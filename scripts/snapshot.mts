@@ -4,10 +4,38 @@
  * workflow before each build (and daily), or by hand: `npm run snapshot` (Node 24).
  * A source that fails keeps its previous value.
  */
+import { build } from 'esbuild';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
 import { dirname } from 'node:path';
-import { SITE } from '../src/app/config/site.ts';
-import { SOURCES, fetchSource, type SourceKey } from '../src/app/data/sources.ts';
+import { fileURLToPath } from 'node:url';
+import type { SITE as Site } from '../src/app/config/site.ts';
+import type {
+  SOURCES as Sources,
+  SourceKey,
+  fetchSource as FetchSource,
+} from '../src/app/data/sources.ts';
+
+// The app's modules, bundled the way the app is: their imports carry no file extension, which
+// Node cannot resolve on its own (importing site.ts straight failed on '../i18n/languages',
+// and every daily refresh kept the snapshot of October 2026).
+const bundle = await build({
+  stdin: {
+    contents: `
+      export { SITE } from './src/app/config/site';
+      export { SOURCES, fetchSource } from './src/app/data/sources';
+    `,
+    resolveDir: fileURLToPath(new URL('..', import.meta.url)),
+    loader: 'ts',
+  },
+  bundle: true,
+  format: 'esm',
+  platform: 'node',
+  write: false,
+  logLevel: 'error',
+});
+const { SITE, SOURCES, fetchSource } = (await import(
+  'data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64')
+)) as { SITE: typeof Site; SOURCES: typeof Sources; fetchSource: typeof FetchSource };
 
 const OUT = new URL('../public/data/snapshot.json', import.meta.url);
 
@@ -22,10 +50,10 @@ let failures = 0;
 for (const key of Object.keys(SOURCES) as SourceKey[]) {
   const source = SOURCES[key];
   // GitHub's API: the releases, and the issues the compatible mods are read from.
-  const init =
-    (key === 'github' || key === 'compat') && token
-      ? { headers: { Authorization: `Bearer ${token}` } }
-      : undefined;
+  // A name of its own: Cloudflare, in front of api.curse.tools, refuses Node's default one.
+  const headers: Record<string, string> = { 'User-Agent': 'living-horizon-website (snapshot)' };
+  if ((key === 'github' || key === 'compat') && token) headers['Authorization'] = `Bearer ${token}`;
+  const init = { headers };
   const value = await fetchSource(source as any, SITE, init);
   if (value === undefined) {
     failures++;

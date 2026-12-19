@@ -43,11 +43,11 @@ lists them:
 | Latest version, date, release files, GitHub downloads | GitHub releases API (`-dev.N` builds skipped) |
 | Changelog | `changelog/en.md` of the mod repository, or the visitor's language (`changelog/<lang>.md`, `pt_br` for `pt-BR`: the mod writes it in all 14) |
 | Minecraft versions, loaders, tested / needs testers | `stonecutter.properties.toml` of the mod (`mod.release_type = "alpha"` = needs testers) |
-| CurseForge downloads | api.cfwidget.com |
+| CurseForge downloads | CurseForge's API through api.curse.tools (no key needed; api.cfwidget.com stopped answering) |
 | Modrinth downloads | Modrinth API, counted in the total only: the project is no longer on Modrinth, so no card or link points there |
 | Nexus Mods downloads | Nexus Mods GraphQL API (`api.nexusmods.com/v2/graphql`, no key) |
 | Modpacks that ship the mod | ModpackIndex API (`/mod/<id>/modpacks`, then `/modpack/<id>` for the authors and game versions of the 30 most downloaded; its filtered search refuses browsers), credited in the footer |
-| Compatible mods | The mod's README ("Compatibility" table) and its issues labelled `mod compatibility` (GitHub API); icons and CurseForge / Modrinth links from ModpackIndex, else Modrinth's search and api.cfwidget.com |
+| Compatible mods | The mod's README ("Compatibility" table) and its issues labelled `mod compatibility` (GitHub API); icons and CurseForge / Modrinth links from ModpackIndex, else Modrinth's search and CurseForge's search through api.curse.tools |
 
 The page first shows `public/data/snapshot.json`, then asks every source from the browser
 (cached 30 minutes in `localStorage`, GitHub allows 60 anonymous calls an hour). A source
@@ -128,7 +128,7 @@ starts so it never shows English first.
   CurseForge page says so) gets a section of its own, after the mods that work: list one
   as a row of the README's table. Each mod's icon and its CurseForge
   and Modrinth pages come from ModpackIndex (`/api/v1/mods?name=`), else Modrinth's search
-  and cfwidget. Notes stay in English, as GitHub has them; to change what the page says,
+  and api.curse.tools. Notes stay in English, as GitHub has them; to change what the page says,
   change the README or the issue.
 - **Modpacks**: `src/app/sections/modpacks.ts` lists the modpacks ModpackIndex finds with the
   mod (`SITE.modpackIndexModId`), how many there are, the most downloaded first: three on the

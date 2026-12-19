@@ -74,7 +74,11 @@ export const LINKS = {
  * with its logo (a file of `public/img/logos/`, or none). The page leaves the block out while
  * the list is empty: add a platform here, never a link nobody gave.
  */
-export const DONATIONS: { name: string; url: string; logo: string | null }[] = [];
+export const DONATIONS: { name: string; url: string; logo: string | null }[] = [
+  // The links of the mod's CurseForge page ("socialLinks" of its project).
+  { name: 'Buy Me a Coffee', url: 'https://buymeacoffee.com/clixmods', logo: null },
+  { name: 'Patreon', url: 'https://www.patreon.com/cw/clixmods', logo: null },
+];
 
 export const SITE = {
   name: 'Living Horizon',
@@ -82,7 +86,8 @@ export const SITE = {
   author: 'clixmods',
 
   repo: { owner: 'MC-Skin-Creator', name: 'living-horizon', branch: 'main' },
-  curseforgePath: 'minecraft/mc-mods/living-horizon',
+  /** The mod's project id on CurseForge (its page's "Project ID"). */
+  curseforgeId: 1730768,
   modrinthSlug: 'living-horizon',
   /** Nexus Mods ids: game 197 is Minecraft. */
   nexusMod: { gameId: 197, modId: 1376 },
