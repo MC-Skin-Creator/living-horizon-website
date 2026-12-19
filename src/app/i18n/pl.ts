@@ -72,6 +72,8 @@ export const pl: Messages = {
     downloads: 'Pobrania',
     minecraft: 'Minecraft',
     loaders: 'Loadery',
+    sourceCode: 'Kod źródłowy',
+    whatsNew: 'Co nowego',
   },
 
   concept: {
@@ -94,7 +96,7 @@ export const pl: Messages = {
     eyebrow: 'Funkcje',
     title: 'Wszystko, co żyje',
     accent: 'poza twoim zasięgiem renderowania.',
-    text: 'Stworzenia, gracze, także ci wylogowani, i ptaki. Rysuje je twoja własna gra, a całość jest na tyle lekka, że możesz ją zostawić włączoną.',
+    text: 'Stworzenia, gracze, wylogowani gracze i ptaki, rysowane przez twoją własną grę i na tyle lekkie, że możesz je zostawić włączone.',
     offline: '(offline)',
     near: 'Z bliska: pełne stworzenie',
     far: 'Z daleka: płaski obraz',
@@ -104,7 +106,7 @@ export const pl: Messages = {
     items: {
       mobs: {
         title: 'Każde stworzenie, aż po horyzont',
-        text: 'Zwierzęta pasą się na dalekich wzgórzach, osadnicy krążą po odległych wioskach, golemy trzymają wartę. Każde stworzenie, które gra potrafi narysować, także te z innych modów.',
+        text: 'Zwierzęta pasą się na dalekich wzgórzach, a osadnicy chodzą po odległych wioskach. Widać tam każde stworzenie, które gra potrafi narysować, także te z innych modów.',
         points: [
           'Na Voxy, Distant Horizons i innym dalekim terenie albo w samej grze',
           'Nawet na ziemiach, których nikt jeszcze nie zbadał',
@@ -116,7 +118,7 @@ export const pl: Messages = {
             title: 'Prawdziwe stworzenia, tam, gdzie je widziano',
             body: [
               [
-                'Każde dalekie stworzenie istnieje naprawdę i stoi tam, gdzie twoja gra lub serwer ostatnio je widziały. Gdy podchodzisz bliżej, po prostu zastępuje je prawdziwe stworzenie. Dalekie stworzenia są tylko na pokaz: nie można ich uderzyć, a farmy i pojawianie się stworzeń działają tak jak bez moda.',
+                'Każde dalekie stworzenie istnieje naprawdę i stoi tam, gdzie twoja gra lub serwer ostatnio je widziały, a gdy podchodzisz bliżej, zastępuje je prawdziwe stworzenie. Dalekie stworzenia są tylko na pokaz: nie możesz ich uderzyć, a farmy i pojawianie się stworzeń działają tak jak bez moda.',
               ],
             ],
           },
@@ -124,7 +126,7 @@ export const pl: Messages = {
             title: 'Jak u siebie na dalekim terenie',
             body: [
               [
-                'Z Voxy, Distant Horizons, Lodistance, Far View lub Ecstatic dalekie stworzenia chodzą po jego gruncie, chowają się za jego wzgórzami i znikają w jego mgle. Bez moda dalekiego terenu widać je poza twoim zasięgiem renderowania, na terenie samej gry (zobacz ',
+                'Z Voxy, Distant Horizons, Lodistance, Far View lub Ecstatic dalekie stworzenia chodzą po jego gruncie, chowają się za jego wzgórzami i spowija je jego mgła. Bez niego widać je poza twoim zasięgiem renderowania, na terenie samej gry (zobacz ',
                 { link: 'compatibilitySection', text: 'Kompatybilność' },
                 ').',
               ],
@@ -134,7 +136,7 @@ export const pl: Messages = {
             title: 'Nawet tam, gdzie nikt nie był',
             body: [
               [
-                'Ziemie, na których nigdy nie byłeś, też mają swoje stada. Living Horizon szacuje je na podstawie ziarna świata, więc gdy tam dotrzesz, mogą wyglądać inaczej albo zniknąć. Spójrz przez lunetę, aby widzieć je tak daleko, jak celujesz.',
+                'Ziemie, na których nigdy nie byłeś, też mają stworzenia: zgadnięte stworzenia, wyliczone z ziarna świata. Gdy tam dotrzesz, mogą wyglądać inaczej albo zniknąć. Spójrz przez lunetę, aby widzieć je tak daleko, jak celujesz.',
               ],
             ],
           },
@@ -142,7 +144,7 @@ export const pl: Messages = {
             title: 'Na serwerze z modem',
             body: [
               [
-                'Widzisz też stworzenia wokół każdego innego gracza, nawet stada, których nigdy nie spotkałeś. Aby szacowane stworzenia były widoczne jeszcze dalej, właściciel serwera może udostępnić ziarno świata. Domyślnie jest to wyłączone, bo ziarno zdradza cały świat (zobacz ',
+                'Widzisz też stworzenia wokół każdego innego gracza, nawet stada, których nigdy nie spotkałeś. Właściciel serwera może udostępnić ziarno świata, aby zgadnięte stworzenia były widoczne jeszcze dalej. Domyślnie jest to wyłączone, bo ziarno zdradza cały świat (zobacz ',
                 { link: 'serverSettings', text: 'ustawienia serwera' },
                 ').',
               ],
@@ -154,13 +156,13 @@ export const pl: Messages = {
               [
                 'Wybierz w ',
                 { em: 'Stworzenia i byty…' },
-                ', które stworzenia są widoczne, a szacowane ukryj opcją ',
+                ', które stworzenia są widoczne, a zgadnięte ukryj opcją ',
                 { em: 'Zgadnięte stworzenia' },
                 '.',
               ],
               [
                 { em: 'Ukryj pod ziemią' },
-                ' przestaje pokazywać stworzenia w jaskiniach i kopalniach, których i tak nikt nie widzi z daleka.',
+                ' pomija stworzenia w jaskiniach i kopalniach, których i tak nikt nie widzi z daleka.',
               ],
             ],
           },
@@ -180,7 +182,7 @@ export const pl: Messages = {
             title: 'Wszyscy, wszędzie',
             body: [
               [
-                'Na serwerze z modem widzisz każdego innego gracza, gdziekolwiek jest, płynnie poruszającego się na swoim wierzchowcu, razem z nazwą nad głową. W świecie otwartym w sieci LAN działa to bez instalowania czegokolwiek.',
+                'Na serwerze z modem widzisz każdego innego gracza, gdziekolwiek jest: porusza się płynnie, na swoim wierzchowcu i z nazwą nad głową. W świecie otwartym w sieci LAN nie trzeba niczego instalować.',
               ],
             ],
           },
@@ -188,7 +190,7 @@ export const pl: Messages = {
             title: 'Decyduje właściciel serwera',
             body: [
               [
-                'Właściciel wybiera, jak daleko widać graczy, czy widzą się tylko członkowie drużyny oraz którzy gracze i wymiary pozostają ukryci. Może też całkiem wyłączyć pokazywanie dalekich graczy (zobacz ',
+                'Właściciel wybiera, jak daleko widać graczy, czy widzą się tylko członkowie drużyny i którzy gracze lub wymiary pozostają ukryci, albo wyłącza dalekich graczy (zobacz ',
                 { link: 'serverSettings', text: 'ustawienia serwera' },
                 ').',
               ],
@@ -231,7 +233,7 @@ export const pl: Messages = {
             title: 'Własne życie',
             body: [
               [
-                'Za dnia spacerują, siadają albo krzątają się przy skrzyni. Nocą idą spać. Łowią ryby nad wodą, chowają się przed deszczem, wieczorem zbierają się przy ognisku i rozmawiają we dwóch.',
+                'Spacerują, siadają, łowią ryby nad wodą, chowają się przed deszczem i wieczorem zbierają się przy ognisku. Nocą idą spać.',
               ],
             ],
           },
@@ -294,7 +296,7 @@ export const pl: Messages = {
             title: 'Reagują na ciebie',
             body: [
               [
-                'Podejdź bliżej, a odlecą i usiądą trochę dalej. Nigdy nie znikają nagle: rozpraszają się i odlatują.',
+                'Podejdź bliżej, a rozproszą się i usiądą trochę dalej. Nigdy nie znikają w miejscu.',
               ],
             ],
           },
@@ -321,7 +323,7 @@ export const pl: Messages = {
       },
       light: {
         title: 'Lekki z założenia',
-        text: 'Dalekie stworzenia zamiast myśleć odtwarzają proste, gotowe animacje, a bardzo daleko zmieniają się w lekkie obrazy samych siebie.',
+        text: 'Dalekie stworzenia zamiast uruchamiać swoje AI odtwarzają proste animacje, a z daleka zmieniają się w uproszczone obrazy.',
         points: [
           'Stworzenia ukryte za wzgórzami nie są rysowane',
           'Zmniejsz zasięg symulacji i zachowaj żywy świat',
@@ -341,7 +343,7 @@ export const pl: Messages = {
             title: 'Uproszczone obrazy',
             body: [
               [
-                'Jak wiele gier, Living Horizon rysuje dalekie stworzenia, pojazdy, graczy i ptaki jako lekkie obrazy zamiast pełnych modeli 3D. Z tej odległości wyglądają tak samo, a kosztują ułamek tego. Z paczką shaderów, taką jak Photon, obrazy są oświetlone jak reszta świata.',
+                'Jak wiele gier, Living Horizon rysuje dalekie stworzenia, pojazdy, graczy i ptaki jako uproszczone obrazy zamiast pełnych modeli 3D: z tej odległości wyglądają tak samo, a kosztują ułamek tego. Obracają się płynnie, gdy je obchodzisz, a z paczką shaderów, taką jak Photon, są oświetlone jak reszta świata.',
               ],
             ],
           },
@@ -385,7 +387,7 @@ export const pl: Messages = {
     eyebrow: 'Przed / po',
     title: 'Ten sam widok.',
     accent: 'Jeden mod.',
-    text: 'Przeciągnij uchwyt. Po lewej daleki teren jest, ale pusty. Po prawej Living Horizon przywraca mu życie.',
+    text: 'Przeciągnij uchwyt: po lewej daleki teren jest pusty, po prawej Living Horizon wypełnia go życiem.',
     tabs: 'Sceny',
     shots: {
       shaders: {
@@ -432,7 +434,7 @@ export const pl: Messages = {
     eyebrow: 'Gra wieloosobowa',
     title: 'Wrzuć go na swój serwer.',
     accent: 'Wszyscy widzą wszystkich.',
-    text: 'Ten sam jar działa na serwerach. Serwer udostępnia wszystkim, którzy mają moda, gdzie jest każdy gracz, jakie stworzenia są wokół niego i gdzie są wylogowani gracze.',
+    text: 'Ten sam jar działa na serwerach. Serwer udostępnia każdego gracza, stworzenia wokół niego i wylogowanych graczy wszystkim, którzy mają moda.',
     cover: 'Napis Living Horizon na tle tłumu głów graczy i stworzeń.',
     matrixTitle: 'Co widzisz, zależnie od miejsca gry',
     matrixText:
@@ -480,7 +482,7 @@ export const pl: Messages = {
     eyebrow: 'Kompatybilność',
     title: 'Distant Horizons, Voxy, Ecstatic…',
     accent: 'albo zupełnie bez nich.',
-    text: 'Living Horizon sam wykrywa twój mod dalekiego terenu: stworzenia i gracze chodzą po jego gruncie, chowają się za jego wzgórzami i znikają w jego mgle. Bez niego utrzymuje świat przy życiu poza twoim zasięgiem renderowania.',
+    text: 'Living Horizon sam wykrywa twój mod dalekiego terenu: stworzenia i gracze chodzą po jego gruncie, chowają się za jego wzgórzami i spowija je jego mgła. Bez niego świat i tak żyje poza twoim zasięgiem renderowania.',
     /** A card per mod; the names are the mods' own. */
     cards: {
       dh: { text: 'Od wersji 2.3. Stworzenia i gracze na jego terenie, za jego wzgórzami.' },
@@ -548,7 +550,7 @@ export const pl: Messages = {
     accent: 'tworzona razem z graczami.',
     test: {
       title: 'Przetestuj u siebie',
-      text: 'Daj znać, jak działa z twoją wersją gry, loaderem i modami, dobrze czy źle. Każde zgłoszenie pomaga.',
+      text: 'Daj znać, jak działa z twoją wersją gry, loaderem i modami, dobrze czy źle: każde zgłoszenie pomaga.',
       /** Under the text, once the builds are known. */
       untested: (n: number) =>
         p(n, {
@@ -629,7 +631,7 @@ export const pl: Messages = {
         q: 'Czym to się różni od większego zasięgu symulacji lub odległości renderowania bytów?',
         a: [
           [
-            'Przy większym zasięgu symulacji serwer obsługuje więcej prawdziwych stworzeń, co dużo kosztuje, a i tak wysyła je tylko do pewnej odległości. Living Horizon rysuje kopie, których serwer nie obsługuje. Odtwarzają one gotowe animacje, a z daleka zmieniają się w płaskie obrazy (',
+            'Przy większym zasięgu symulacji serwer obsługuje więcej prawdziwych stworzeń, co dużo kosztuje, a i tak wysyła je tylko do pewnej odległości. Living Horizon rysuje kopie, których serwer nie obsługuje: odtwarzają proste animacje, a z daleka zmieniają się w uproszczone obrazy (',
             { em: 'Uproszczone byty' },
             ').',
           ],
@@ -689,7 +691,7 @@ export const pl: Messages = {
         q: 'Czy obniży mi liczbę FPS?',
         a: [
           [
-            'Rysowanie większej liczby bytów kosztuje FPS. Jeśli gra zwalnia, zostaw włączone ',
+            'Trochę: rysowanie większej liczby stworzeń kosztuje klatki. Jeśli gra zwalnia, zostaw włączone ',
             { em: 'Uproszczone stworzenia' },
             ' oraz ',
             { em: 'Uproszczone byty' },
@@ -832,33 +834,25 @@ export const pl: Messages = {
         ],
       },
       modrinth: {
-        q: 'Czy jest na Modrinth? Dlaczego jest tam ukryty?',
+        q: 'Dlaczego nie ma go już na Modrinth?',
         a: [
           [
-            'Jest na ',
-            { link: 'modrinth', text: 'Modrinth' },
-            ', ale ukryty: nie pojawia się w wyszukiwarce Modrinth. Od sierpnia 2026 ',
-            { link: 'modrinthRules', text: 'zasady Modrinth' },
-            ' nie pozwalają, by projekt stworzony głównie z pomocą AI był publiczny, więc zespół Modrinth go ukrył. CurseForge, Nexus Mods i ',
-            { link: 'releases', text: 'strona wydań' },
-            ' mają te same pliki.',
+            'Living Horizon był na Modrinth jako ukryty. Po mojej drugiej prośbie o ponowne upublicznienie go Modrinth odrzucił projekt: nie da się go już tam w ogóle znaleźć. Rozmawiam z nimi, żeby spróbować go przywrócić.',
           ],
           [
-            'Ukryty nie znaczy niebezpieczny. Chodzi o to, jak mod jest zrobiony, a nie o to, co robi:',
+            'Do tego czasu te same pliki są na ',
+            { link: 'curseforge', text: 'CurseForge' },
+            ', ',
+            { link: 'nexus', text: 'Nexus Mods' },
+            ' i na ',
+            { link: 'releases', text: 'stronie wydań na GitHubie' },
+            '. Przepraszam wszystkich, którzy pobierali go z Modrinth: ta druga prośba była błędem.',
           ],
-          {
-            list: [
-              [
-                'Kod jest publiczny: każdy może go przeczytać w jego ',
-                { link: 'github', text: 'repozytorium na GitHubie' },
-                '.',
-              ],
-              ['GitHub buduje każde wydanie z tego kodu, a jego logi budowania są publiczne.'],
-              [
-                'Mod nie ma własnego kodu, który łączy się z internetem. Skórki graczy pochodzą od Mojang przez grę, a link do Discorda otwiera się dopiero po kliknięciu.',
-              ],
-            ],
-          },
+          [
+            'Odrzucony nie znaczy niebezpieczny. Kod jest publiczny w jego ',
+            { link: 'github', text: 'repozytorium na GitHubie' },
+            ', GitHub buduje z niego każde wydanie z publicznymi logami budowania, a mod nie ma własnego kodu, który łączy się z internetem.',
+          ],
         ],
       },
     }),

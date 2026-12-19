@@ -83,6 +83,9 @@ export const en = {
     downloads: 'Downloads',
     minecraft: 'Minecraft',
     loaders: 'Loaders',
+    /** The hero's buttons, after Download: the GitHub repository and the changelog page. */
+    sourceCode: 'Source code',
+    whatsNew: "What's new",
   },
 
   concept: {
@@ -106,7 +109,7 @@ export const en = {
     eyebrow: 'Features',
     title: 'Everything that lives',
     accent: 'past your render distance.',
-    text: 'Mobs, players, players who logged off and birds, drawn by your own game and kept light enough to leave on.',
+    text: 'Mobs, players, offline players and birds, drawn by your own game and light enough to leave on.',
     /** The mod's `livinghorizon.offline.tag`. */
     offline: '(offline)',
     near: 'Up close: the full mob',
@@ -117,7 +120,7 @@ export const en = {
     items: {
       mobs: {
         title: 'Every mob, out to the horizon',
-        text: "Animals graze on the far hills, villagers wander around distant villages, golems keep watch. Every mob the game can draw, other mods' mobs included.",
+        text: "Animals graze on the far hills and villagers walk around distant villages. Every mob the game can draw shows there, other mods' mobs included.",
         points: [
           'On Voxy, Distant Horizons and other far terrain, or in vanilla',
           'Even in land nobody has explored yet',
@@ -129,7 +132,7 @@ export const en = {
             title: 'Real mobs, where they were seen',
             body: [
               [
-                'Each distant mob is a real one, shown where your game or the server last saw it. As you come near, the real mob simply takes over. Distant mobs are only for show: they cannot be hit, and farms and spawning work as without the mod.',
+                'Each distant mob is a real one, shown where your game or the server last saw it, and the real mob takes over as you come near. Distant mobs are only for show: you cannot hit them, and farms and spawning work as without the mod.',
               ],
             ],
           },
@@ -137,7 +140,7 @@ export const en = {
             title: 'At home on your far terrain',
             body: [
               [
-                "With Voxy, Distant Horizons, Lodistance, Far View or Ecstatic, distant mobs walk on its ground, disappear behind its hills and fade into its fog. Without a far-terrain mod, they show past your render distance on the game's own terrain (see ",
+                "With Voxy, Distant Horizons, Lodistance, Far View or Ecstatic, distant mobs walk on its ground, hide behind its hills and take on its fog. Without one, they show past your render distance on the game's own terrain (see ",
                 { link: 'compatibilitySection', text: 'Compatibility' },
                 ').',
               ],
@@ -147,7 +150,7 @@ export const en = {
             title: 'Even where nobody has been',
             body: [
               [
-                "Land you have never visited has its herds too. Living Horizon estimates them from the world's seed, so they may differ, or be gone, once you get there. Look through a spyglass to see them as far as you aim.",
+                "Land you have never visited has mobs too: guessed mobs, worked out from the world's seed. They may differ, or be gone, once you get there. Look through a spyglass to see them as far as you aim.",
               ],
             ],
           },
@@ -155,7 +158,7 @@ export const en = {
             title: 'On a server with the mod',
             body: [
               [
-                "You also see the mobs around every other player, even herds you never met. To show estimated mobs farther away, the server's owner can share the world's seed. This is off by default, as the seed reveals the whole world (see the ",
+                "You also see the mobs around every other player, even herds you never met. The server's owner can share the world's seed to show guessed mobs farther away. It is off by default, as the seed reveals the whole world (see the ",
                 { link: 'serverSettings', text: 'server settings' },
                 ').',
               ],
@@ -167,13 +170,13 @@ export const en = {
               [
                 'Choose which mobs show in ',
                 { em: 'Mobs & Entities...' },
-                ', and hide the estimated ones with ',
+                ', and hide the guessed ones with ',
                 { em: 'Show Guessed Mobs' },
                 '.',
               ],
               [
                 { em: 'Hide Underground Mobs' },
-                ' stops drawing the mobs in caves and mines, which nobody sees from afar.',
+                ' leaves out the mobs in caves and mines, which nobody sees from afar.',
               ],
             ],
           },
@@ -193,7 +196,7 @@ export const en = {
             title: 'Everyone, everywhere',
             body: [
               [
-                'On a server with the mod, you see every other player, wherever they are, moving smoothly on their mount, name tag included. In a world opened to LAN, it works with nothing to install.',
+                'On a server with the mod, you see every other player wherever they are, moving smoothly, on their mount and with their name tag. In a world opened to LAN, there is nothing to install.',
               ],
             ],
           },
@@ -201,7 +204,7 @@ export const en = {
             title: 'The server owner decides',
             body: [
               [
-                'The owner chooses how far players are shown, whether only teammates see each other, and which players or dimensions stay hidden. Showing distant players can also be turned off entirely (see the ',
+                'The owner chooses how far players show, whether only teammates see each other and which players or dimensions stay hidden, or turns distant players off (see the ',
                 { link: 'serverSettings', text: 'server settings' },
                 ').',
               ],
@@ -244,7 +247,7 @@ export const en = {
             title: 'A life of their own',
             body: [
               [
-                'By day they stroll, sit down or busy themselves at a chest. At night they go to bed. They fish by the water, take shelter from the rain, gather by a campfire in the evening and chat in pairs.',
+                'They stroll, sit, fish by the water, take shelter from the rain and gather by a campfire in the evening. At night they go to bed.',
               ],
             ],
           },
@@ -307,7 +310,7 @@ export const en = {
             title: 'They react to you',
             body: [
               [
-                'Come close and they fly off to land a little farther away. They never vanish at once: they scatter and fly off.',
+                'Come close and they scatter, to land a little farther away. They never vanish on the spot.',
               ],
             ],
           },
@@ -334,7 +337,7 @@ export const en = {
       },
       light: {
         title: 'Built to stay light',
-        text: 'Distant mobs play simple ready-made animations instead of thinking, and very far away they become light images of themselves.',
+        text: 'Distant mobs play simple animations instead of running their AI, and far away they become simplified images.',
         points: [
           'Mobs hidden behind hills are not drawn',
           'Lower your simulation distance and keep a living world',
@@ -354,7 +357,7 @@ export const en = {
             title: 'Simplified images',
             body: [
               [
-                'Like many games, Living Horizon draws distant mobs, vehicles, players and birds as light images instead of full 3D models. At that distance they look the same, for a fraction of the cost. With a shader pack such as Photon, the images are lit like the rest of the world.',
+                'Like many games, Living Horizon draws distant mobs, vehicles, players and birds as simplified images instead of full 3D models: at that distance they look the same, for a fraction of the cost. They turn smoothly as you walk round them, and with a shader pack such as Photon they are lit like the rest of the world.',
               ],
             ],
           },
@@ -398,7 +401,7 @@ export const en = {
     eyebrow: 'Before / after',
     title: 'Same view.',
     accent: 'One mod.',
-    text: 'Drag the handle. On the left, the far terrain is there but empty. On the right, Living Horizon brings it back to life.',
+    text: 'Drag the handle: on the left the far terrain is empty, on the right Living Horizon fills it with life.',
     tabs: 'Scenes',
     /** The real screenshots of `SITE.screenshots`, by id. */
     shots: {
@@ -447,7 +450,7 @@ export const en = {
     eyebrow: 'Multiplayer',
     title: 'Put it on your server.',
     accent: 'Everyone sees everyone.',
-    text: 'The same jar runs on servers. The server shares where every player is, the mobs around them and the players who logged off, with everyone who has the mod.',
+    text: 'The same jar runs on servers. The server shares every player, the mobs around them and the offline players with everyone who has the mod.',
     cover: 'The Living Horizon title in front of a crowd of player and mob heads.',
     matrixTitle: 'What you see, where you play',
     matrixText:
@@ -496,7 +499,7 @@ export const en = {
     eyebrow: 'Compatibility',
     title: 'Distant Horizons, Voxy, Ecstatic…',
     accent: 'or nothing at all.',
-    text: 'Living Horizon finds your far-terrain mod on its own: mobs and players walk on its ground, hide behind its hills and fade into its fog. Without one, it keeps the world alive past your render distance.',
+    text: 'Living Horizon finds your far-terrain mod on its own: mobs and players walk on its ground, hide behind its hills and take on its fog. Without one, the world stays alive past your render distance.',
     /** A card per mod; the names are the mods' own. */
     cards: {
       dh: { text: 'From 2.3 on. Mobs and players on its terrain, behind its hills.' },
@@ -551,7 +554,7 @@ export const en = {
     accent: 'built with its players.',
     test: {
       title: 'Test it on your setup',
-      text: 'Tell us how it runs on your game version, loader and mods, good or bad. Every report helps.',
+      text: 'Tell us how it runs on your game version, loader and mods, good or bad: every report helps.',
       /** Under the text, once the builds are known. */
       untested: (n: number) =>
         p(n, {
@@ -629,7 +632,7 @@ export const en = {
         q: 'How is it different from a higher simulation or entity distance?',
         a: [
           [
-            'A higher simulation distance makes the server run more real mobs, which costs a lot, and the server still only sends them so far. Living Horizon draws copies that the server does not run. They play ready-made animations, and far away they become flat pictures (',
+            'A higher simulation distance makes the server run more real mobs, which costs a lot, and it still only sends them so far. Living Horizon draws copies the server does not run: they play simple animations, and far away they become simplified images (',
             { em: 'Simplified Entities' },
             ').',
           ],
@@ -689,7 +692,7 @@ export const en = {
         q: 'Will it lower my frame rate?',
         a: [
           [
-            'Drawing more entities costs frame rate. If your game slows down, keep ',
+            'A little: drawing more mobs costs frames. If your game slows down, keep ',
             { em: 'Simplified Mobs' },
             ' and ',
             { em: 'Simplified Entities' },
@@ -832,33 +835,25 @@ export const en = {
         ],
       },
       modrinth: {
-        q: 'Is it on Modrinth? Why is it unlisted there?',
+        q: 'Why is it no longer on Modrinth?',
         a: [
           [
-            'It is on ',
-            { link: 'modrinth', text: 'Modrinth' },
-            ", but unlisted: it does not show in Modrinth's search. Since August 2026, ",
-            { link: 'modrinthRules', text: "Modrinth's rules" },
-            ' do not allow a project made mainly with AI to be public, so its staff unlisted it. CurseForge, Nexus Mods and the ',
-            { link: 'releases', text: 'releases page' },
-            ' have the same files.',
+            'Living Horizon was on Modrinth, unlisted. I asked for it to be made public again, and after this second request Modrinth rejected the project: it can no longer be reached there at all. I am talking with them to try to bring it back.',
           ],
           [
-            'Unlisted does not mean unsafe. It is about how the mod is made, not about what it does:',
+            'In the meantime, the same files are on ',
+            { link: 'curseforge', text: 'CurseForge' },
+            ', ',
+            { link: 'nexus', text: 'Nexus Mods' },
+            ' and the ',
+            { link: 'releases', text: 'GitHub releases page' },
+            '. Sorry to everyone who got it from Modrinth: I should not have asked them again.',
           ],
-          {
-            list: [
-              [
-                'The code is public: anyone can read it in its ',
-                { link: 'github', text: 'GitHub repository' },
-                '.',
-              ],
-              ['GitHub builds every release from this code, and its build logs are public.'],
-              [
-                'The mod has no code of its own that connects to the internet. Player skins come from Mojang through the game, and the Discord link opens only when you click it.',
-              ],
-            ],
-          },
+          [
+            'Rejected does not mean unsafe. The code is public in its ',
+            { link: 'github', text: 'GitHub repository' },
+            ', GitHub builds every release from it with public build logs, and the mod has no code of its own that connects to the internet.',
+          ],
         ],
       },
     }),

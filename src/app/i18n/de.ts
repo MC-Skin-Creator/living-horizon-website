@@ -72,6 +72,8 @@ export const de: Messages = {
     downloads: 'Downloads',
     minecraft: 'Minecraft',
     loaders: 'Loader',
+    sourceCode: 'Quellcode',
+    whatsNew: 'Was ist neu',
   },
 
   concept: {
@@ -94,7 +96,7 @@ export const de: Messages = {
     eyebrow: 'Funktionen',
     title: 'Alles, was lebt,',
     accent: 'auch jenseits deiner Sichtweite.',
-    text: 'Kreaturen, Spieler, abgemeldete Spieler und Vögel, gezeichnet von deinem eigenen Spiel und so leicht, dass du die Mod einfach anlassen kannst.',
+    text: 'Kreaturen, Spieler, abgemeldete Spieler und Vögel, gezeichnet von deinem eigenen Spiel und leicht genug, um die Mod anzulassen.',
     offline: '(offline)',
     near: 'Aus der Nähe: die ganze Kreatur',
     far: 'Aus der Ferne: ein flaches Bild',
@@ -103,7 +105,7 @@ export const de: Messages = {
     items: {
       mobs: {
         title: 'Jede Kreatur, bis zum Horizont',
-        text: 'Tiere grasen auf fernen Hügeln, Dorfbewohner streifen durch entfernte Dörfer, Golems halten Wache. Alle Kreaturen des Spiels sind dabei, auch die aus anderen Mods.',
+        text: 'Tiere grasen auf fernen Hügeln, und Dorfbewohner laufen durch entfernte Dörfer. Jede Kreatur, die das Spiel zeichnen kann, erscheint dort, auch die aus anderen Mods.',
         points: [
           'Mit Voxy, Distant Horizons und anderen Mods für fernes Gelände oder in Vanilla',
           'Sogar in Land, das noch niemand erkundet hat',
@@ -115,7 +117,7 @@ export const de: Messages = {
             title: 'Echte Kreaturen, dort, wo sie gesehen wurden',
             body: [
               [
-                'Jede ferne Kreatur ist eine echte, zu sehen dort, wo dein Spiel oder der Server sie zuletzt gesehen hat. Kommst du näher, übernimmt einfach die echte Kreatur. Ferne Kreaturen sind nur zur Zierde: Du kannst sie nicht schlagen, und Farmen und das Spawnen funktionieren wie ohne die Mod.',
+                'Jede ferne Kreatur ist eine echte, zu sehen dort, wo dein Spiel oder der Server sie zuletzt gesehen hat, und die echte Kreatur übernimmt, wenn du näher kommst. Ferne Kreaturen sind nur zur Zierde: Du kannst sie nicht schlagen, und Farmen und das Spawnen funktionieren wie ohne die Mod.',
               ],
             ],
           },
@@ -123,7 +125,7 @@ export const de: Messages = {
             title: 'Zu Hause auf deinem fernen Gelände',
             body: [
               [
-                'Mit Voxy, Distant Horizons, Lodistance, Far View oder Ecstatic laufen ferne Kreaturen auf dessen Boden, verschwinden hinter dessen Hügeln und verblassen in dessen Nebel. Ohne eine Mod für fernes Gelände erscheinen sie jenseits deiner Sichtweite auf dem Gelände des Spiels selbst (siehe ',
+                'Mit Voxy, Distant Horizons, Lodistance, Far View oder Ecstatic laufen ferne Kreaturen auf dessen Boden, verstecken sich hinter dessen Hügeln und nehmen dessen Nebel an. Ohne eine solche Mod erscheinen sie jenseits deiner Sichtweite auf dem Gelände des Spiels selbst (siehe ',
                 { link: 'compatibilitySection', text: 'Kompatibilität' },
                 ').',
               ],
@@ -133,7 +135,7 @@ export const de: Messages = {
             title: 'Auch dort, wo noch niemand war',
             body: [
               [
-                'Auch Land, das du nie besucht hast, hat seine Herden. Living Horizon schätzt sie anhand des Startwerts der Welt. Da es nur Schätzungen sind, können sie abweichen oder ganz fehlen, wenn du dort ankommst. Durch ein Fernrohr siehst du sie, so weit du zielst.',
+                'Auch Land, das du nie besucht hast, hat Kreaturen: erratene Kreaturen, ermittelt aus dem Startwert der Welt. Sie können abweichen oder ganz fehlen, wenn du dort ankommst. Durch ein Fernrohr siehst du sie, so weit du zielst.',
               ],
             ],
           },
@@ -141,7 +143,7 @@ export const de: Messages = {
             title: 'Auf einem Server mit der Mod',
             body: [
               [
-                'Du siehst auch die Kreaturen rund um jeden anderen Spieler, sogar Herden, denen du nie begegnet bist. Damit geschätzte Kreaturen auch weiter weg erscheinen, kann der Serverbetreiber den Startwert der Welt teilen. Das ist standardmäßig aus, weil der Startwert die ganze Welt verrät (siehe die ',
+                'Du siehst auch die Kreaturen rund um jeden anderen Spieler, sogar Herden, denen du nie begegnet bist. Der Serverbetreiber kann den Startwert der Welt teilen, damit erratene Kreaturen auch weiter weg erscheinen. Das ist standardmäßig aus, weil der Startwert die ganze Welt verrät (siehe die ',
                 { link: 'serverSettings', text: 'Servereinstellungen' },
                 ').',
               ],
@@ -153,13 +155,13 @@ export const de: Messages = {
               [
                 'Wähle in ',
                 { em: 'Kreaturen & Objekte …' },
-                ' aus, welche Kreaturen erscheinen, und blende die geschätzten mit ',
+                ' aus, welche Kreaturen erscheinen, und blende die erratenen mit ',
                 { em: 'Erratene Kreaturen' },
                 ' aus.',
               ],
               [
                 { em: 'Unter Tage ausblenden' },
-                ' blendet die Kreaturen in Höhlen und Minen aus, die aus der Ferne ohnehin niemand sieht.',
+                ' lässt die Kreaturen in Höhlen und Minen weg, die aus der Ferne ohnehin niemand sieht.',
               ],
             ],
           },
@@ -179,7 +181,7 @@ export const de: Messages = {
             title: 'Alle, überall',
             body: [
               [
-                'Auf einem Server mit der Mod siehst du jeden anderen Spieler, wo auch immer er ist, samt Reittier und Namensschild, flüssig in Bewegung. In einer fürs LAN geöffneten Welt funktioniert es, ohne dass du etwas installieren musst.',
+                'Auf einem Server mit der Mod siehst du jeden anderen Spieler, wo auch immer er ist, flüssig in Bewegung, auf seinem Reittier und mit seinem Namensschild. In einer fürs LAN geöffneten Welt musst du nichts installieren.',
               ],
             ],
           },
@@ -187,7 +189,7 @@ export const de: Messages = {
             title: 'Der Serverbetreiber entscheidet',
             body: [
               [
-                'Der Betreiber legt fest, wie weit Spieler zu sehen sind, ob sich nur Teamkameraden sehen und welche Spieler oder Dimensionen verborgen bleiben. Ferne Spieler lassen sich auch ganz abschalten (siehe die ',
+                'Der Betreiber legt fest, wie weit Spieler zu sehen sind, ob sich nur Teamkameraden sehen und welche Spieler oder Dimensionen verborgen bleiben, oder schaltet ferne Spieler ab (siehe die ',
                 { link: 'serverSettings', text: 'Servereinstellungen' },
                 ').',
               ],
@@ -230,7 +232,7 @@ export const de: Messages = {
             title: 'Ein eigenes Leben',
             body: [
               [
-                'Tagsüber spazieren sie, setzen sich oder machen sich an einer Truhe zu schaffen. Nachts gehen sie ins Bett. Sie angeln am Wasser, stellen sich bei Regen unter, versammeln sich abends am Lagerfeuer und plaudern zu zweit.',
+                'Sie spazieren, sitzen, angeln am Wasser, stellen sich bei Regen unter und versammeln sich abends am Lagerfeuer. Nachts gehen sie ins Bett.',
               ],
             ],
           },
@@ -293,7 +295,7 @@ export const de: Messages = {
             title: 'Sie reagieren auf dich',
             body: [
               [
-                'Kommst du näher, fliegen sie auf und landen etwas weiter weg. Sie verschwinden nie auf einen Schlag: Sie zerstreuen sich und fliegen davon.',
+                'Kommst du näher, fliegen sie auseinander und landen etwas weiter weg. Sie verschwinden nie auf der Stelle.',
               ],
             ],
           },
@@ -320,7 +322,7 @@ export const de: Messages = {
       },
       light: {
         title: 'Von Grund auf leicht',
-        text: 'Ferne Kreaturen denken nicht: Sie spielen einfache, fertige Animationen ab. In sehr weiter Ferne werden sie zu leichten Bildern ihrer selbst.',
+        text: 'Ferne Kreaturen spielen einfache Animationen ab, statt ihre KI laufen zu lassen, und in der Ferne werden sie zu vereinfachten Bildern.',
         points: [
           'Hinter Hügeln verborgene Kreaturen werden nicht gezeichnet',
           'Senke deine Simulationsdistanz und behalte eine lebendige Welt',
@@ -340,7 +342,7 @@ export const de: Messages = {
             title: 'Vereinfachte Bilder',
             body: [
               [
-                'Wie viele Spiele zeichnet Living Horizon ferne Kreaturen, Fahrzeuge, Spieler und Vögel als leichte Bilder statt als vollständige 3D-Modelle. Auf diese Entfernung sehen sie gleich aus, für einen Bruchteil des Aufwands. Mit einem Shaderpaket wie Photon werden die Bilder beleuchtet wie der Rest der Welt.',
+                'Wie viele Spiele zeichnet Living Horizon ferne Kreaturen, Fahrzeuge, Spieler und Vögel als vereinfachte Bilder statt als vollständige 3D-Modelle: Auf diese Entfernung sehen sie gleich aus, für einen Bruchteil des Aufwands. Sie drehen sich flüssig, während du um sie herumgehst, und mit einem Shaderpaket wie Photon werden sie beleuchtet wie der Rest der Welt.',
               ],
             ],
           },
@@ -384,7 +386,7 @@ export const de: Messages = {
     eyebrow: 'Vorher / nachher',
     title: 'Gleiche Aussicht.',
     accent: 'Eine Mod.',
-    text: 'Zieh am Regler. Links ist das ferne Gelände da, aber leer. Rechts erweckt Living Horizon es wieder zum Leben.',
+    text: 'Zieh am Regler: Links ist das ferne Gelände leer, rechts füllt Living Horizon es mit Leben.',
     tabs: 'Szenen',
     shots: {
       shaders: {
@@ -431,7 +433,7 @@ export const de: Messages = {
     eyebrow: 'Mehrspieler',
     title: 'Pack sie auf deinen Server.',
     accent: 'Alle sehen alle.',
-    text: 'Dieselbe JAR-Datei läuft auf Servern. Der Server teilt mit allen, die die Mod haben, wo jeder Spieler ist, die Kreaturen um ihn herum und die abgemeldeten Spieler.',
+    text: 'Dieselbe JAR-Datei läuft auf Servern. Der Server teilt jeden Spieler, die Kreaturen um ihn herum und die abgemeldeten Spieler mit allen, die die Mod haben.',
     cover: 'Der Schriftzug von Living Horizon vor einer Menge von Spieler- und Kreaturenköpfen.',
     matrixTitle: 'Was du siehst, je nachdem, wo du spielst',
     matrixText:
@@ -479,7 +481,7 @@ export const de: Messages = {
     eyebrow: 'Kompatibilität',
     title: 'Distant Horizons, Voxy, Ecstatic…',
     accent: 'oder gar nichts.',
-    text: 'Living Horizon erkennt deine Mod für fernes Gelände von selbst: Kreaturen und Spieler laufen auf deren Boden, verschwinden hinter deren Hügeln und verblassen in deren Nebel. Ohne eine solche Mod hält Living Horizon die Welt jenseits deiner Sichtweite lebendig.',
+    text: 'Living Horizon erkennt deine Mod für fernes Gelände von selbst: Kreaturen und Spieler laufen auf deren Boden, verstecken sich hinter deren Hügeln und nehmen deren Nebel an. Ohne eine solche Mod bleibt die Welt jenseits deiner Sichtweite lebendig.',
     cards: {
       dh: { text: 'Ab 2.3. Kreaturen und Spieler auf seinem Gelände, hinter seinen Hügeln.' },
       voxy: { text: 'Kreaturen und Spieler auf seinem Gelände, auch mit Shaderpaketen.' },
@@ -537,7 +539,7 @@ export const de: Messages = {
     accent: 'gebaut mit ihren Spielern.',
     test: {
       title: 'Teste es auf deinem Setup',
-      text: 'Sag uns, wie es auf deiner Spielversion, deinem Loader und mit deinen Mods läuft, gut oder schlecht. Jeder Bericht hilft.',
+      text: 'Sag uns, wie es auf deiner Spielversion, deinem Loader und mit deinen Mods läuft, gut oder schlecht: Jeder Bericht hilft.',
       untested: (n: number) =>
         p(n, {
           one: '{n} Build wartet noch auf einen ersten Tester',
@@ -615,7 +617,7 @@ export const de: Messages = {
         q: 'Was ist der Unterschied zu einer höheren Simulationsdistanz oder Objektweite?',
         a: [
           [
-            'Bei einer höheren Simulationsdistanz berechnet der Server mehr echte Kreaturen, was viel kostet, und trotzdem schickt er sie nur bis zu einer gewissen Entfernung. Living Horizon zeichnet Kopien, die der Server nicht berechnet. Sie spielen fertige Animationen ab und werden in der Ferne zu flachen Bildern (',
+            'Bei einer höheren Simulationsdistanz berechnet der Server mehr echte Kreaturen, was viel kostet, und trotzdem schickt er sie nur bis zu einer gewissen Entfernung. Living Horizon zeichnet Kopien, die der Server nicht berechnet: Sie spielen einfache Animationen ab und werden in der Ferne zu vereinfachten Bildern (',
             { em: 'Vereinfachte Objekte' },
             ').',
           ],
@@ -675,7 +677,7 @@ export const de: Messages = {
         q: 'Kostet es mich FPS?',
         a: [
           [
-            'Mehr Objekte zu zeichnen kostet FPS. Wird dein Spiel langsamer, lass ',
+            'Ein wenig: Mehr Kreaturen zu zeichnen kostet FPS. Wird dein Spiel langsamer, lass ',
             { em: 'Vereinfachte Kreaturen' },
             ' und ',
             { em: 'Vereinfachte Objekte' },
@@ -820,33 +822,25 @@ export const de: Messages = {
         ],
       },
       modrinth: {
-        q: 'Ist es auf Modrinth? Warum ist es dort nicht gelistet?',
+        q: 'Warum ist es nicht mehr auf Modrinth?',
         a: [
           [
-            'Es ist auf ',
-            { link: 'modrinth', text: 'Modrinth' },
-            ', aber nicht gelistet: Es erscheint nicht in der Suche von Modrinth. Seit August 2026 erlauben ',
-            { link: 'modrinthRules', text: 'die Regeln von Modrinth' },
-            ' nicht, dass ein hauptsächlich mit KI gemachtes Projekt öffentlich ist, deshalb hat das Team von Modrinth es aus der Liste genommen. CurseForge, Nexus Mods und die ',
-            { link: 'releases', text: 'Release-Seite' },
-            ' haben dieselben Dateien.',
+            'Living Horizon war auf Modrinth, nicht gelistet. Ich habe darum gebeten, es wieder öffentlich zu machen, und nach dieser zweiten Anfrage hat Modrinth das Projekt abgelehnt: Dort ist es überhaupt nicht mehr erreichbar. Ich spreche mit ihnen, um zu versuchen, es zurückzubringen.',
           ],
           [
-            'Nicht gelistet heißt nicht unsicher. Es geht darum, wie die Mod gemacht ist, nicht darum, was sie tut:',
+            'Bis dahin gibt es dieselben Dateien auf ',
+            { link: 'curseforge', text: 'CurseForge' },
+            ', ',
+            { link: 'nexus', text: 'Nexus Mods' },
+            ' und der ',
+            { link: 'releases', text: 'Release-Seite auf GitHub' },
+            '. Es tut mir leid für alle, die es von Modrinth hatten: Ich hätte sie nicht noch einmal fragen sollen.',
           ],
-          {
-            list: [
-              [
-                'Der Code ist öffentlich: Jeder kann ihn in seinem ',
-                { link: 'github', text: 'GitHub-Repository' },
-                ' lesen.',
-              ],
-              ['GitHub baut jedes Release aus diesem Code, und seine Build-Logs sind öffentlich.'],
-              [
-                'Die Mod hat keinen eigenen Code, der sich mit dem Internet verbindet. Spieler-Skins kommen über das Spiel von Mojang, und der Discord-Link öffnet sich nur, wenn du ihn anklickst.',
-              ],
-            ],
-          },
+          [
+            'Abgelehnt heißt nicht unsicher. Der Code ist öffentlich in seinem ',
+            { link: 'github', text: 'GitHub-Repository' },
+            ', GitHub baut jedes Release daraus mit öffentlichen Build-Logs, und die Mod hat keinen eigenen Code, der sich mit dem Internet verbindet.',
+          ],
         ],
       },
     }),

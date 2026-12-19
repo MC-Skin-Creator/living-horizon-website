@@ -43,9 +43,6 @@ import { Icon } from '../shared/icon';
             <a [href]="site.links.curseforge" target="_blank" rel="noopener"
               ><img src="img/logos/curseforge.svg" alt="" width="16" height="16" />CurseForge</a
             >
-            <a [href]="site.links.modrinth" target="_blank" rel="noopener"
-              ><img src="img/logos/modrinth.svg" alt="" width="16" height="16" />Modrinth</a
-            >
             <a [href]="site.links.nexus" target="_blank" rel="noopener"
               ><img src="img/logos/nexusmods.png" alt="" width="16" height="16" />Nexus Mods</a
             >

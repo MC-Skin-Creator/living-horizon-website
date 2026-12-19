@@ -8,6 +8,7 @@ import {
   inject,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { SITE } from '../config/site';
 import { LOADER_NAMES } from '../data/models';
 import { ProjectData } from '../data/project-data';
@@ -31,7 +32,7 @@ const TURN = 2600;
 @Component({
   selector: 'lh-hero',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [HorizonScene, Icon, CountPipe, AgoPipe],
+  imports: [HorizonScene, Icon, CountPipe, AgoPipe, RouterLink],
   template: `
     @let t = i18n.t();
     <section class="hero" id="top">
@@ -88,7 +89,10 @@ const TURN = 2600;
             ><lh-icon name="download" /> {{ t.common.download }}</a
           >
           <a class="btn" [href]="site.links.github" target="_blank" rel="noopener">
-            <lh-icon name="github" /> GitHub
+            <lh-icon name="github" /> {{ t.hero.sourceCode }}
+          </a>
+          <a class="btn" routerLink="/changelog">
+            <lh-icon name="sparkles" /> {{ t.hero.whatsNew }}
           </a>
         </div>
       </div>

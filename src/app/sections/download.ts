@@ -219,7 +219,6 @@ export class Download {
     const d = this.data.downloads();
     const t = this.i18n.t().download;
     const count = (n: number | null) => (n === null ? t.noCount : t.count(n));
-    const listed = this.data.modrinthListed();
     const packs = this.data.modpacks();
     return <Platform[]>[
       {
@@ -229,14 +228,6 @@ export class Download {
         url: SITE.links.curseforge,
         detail: count(d.curseforge),
         soon: false,
-      },
-      {
-        name: 'Modrinth',
-        logo: 'img/logos/modrinth.svg',
-        tone: 'mr',
-        url: SITE.links.modrinth,
-        detail: listed === false ? t.soon : listed ? count(d.modrinth) : t.checking,
-        soon: listed === false,
       },
       {
         name: 'GitHub Releases',

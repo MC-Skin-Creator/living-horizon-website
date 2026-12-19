@@ -72,6 +72,9 @@ export const es: Messages = {
     downloads: 'Descargas',
     minecraft: 'Minecraft',
     loaders: 'Loaders',
+    /** The hero's buttons, after Download: the GitHub repository and the changelog page. */
+    sourceCode: 'Código fuente',
+    whatsNew: 'Novedades',
   },
 
   concept: {
@@ -94,7 +97,7 @@ export const es: Messages = {
     eyebrow: 'Funciones',
     title: 'Todo lo que vive',
     accent: 'más allá de tu distancia de renderizado.',
-    text: 'Criaturas, jugadores, jugadores desconectados y pájaros, dibujados por tu propio juego y lo bastante ligeros como para dejarlos siempre activados.',
+    text: 'Criaturas, jugadores, jugadores desconectados y pájaros, dibujados por tu propio juego y lo bastante ligeros como para dejarlos activados.',
     offline: '(sin conexión)',
     near: 'De cerca: la criatura completa',
     far: 'De lejos: una imagen plana',
@@ -104,7 +107,7 @@ export const es: Messages = {
     items: {
       mobs: {
         title: 'Todas las criaturas, hasta el horizonte',
-        text: 'Los animales pastan en las colinas lejanas, los aldeanos pasean por aldeas distantes, los gólems montan guardia. Todas las criaturas que el juego puede dibujar, también las de otros mods.',
+        text: 'Los animales pastan en las colinas lejanas y los aldeanos pasean por aldeas distantes. Todas las criaturas que el juego puede dibujar aparecen allí, también las de otros mods.',
         points: [
           'Con Voxy, Distant Horizons y otros terrenos lejanos, o en vanilla',
           'Incluso en tierras que nadie ha explorado todavía',
@@ -117,7 +120,7 @@ export const es: Messages = {
             title: 'Criaturas reales, donde se vieron',
             body: [
               [
-                'Cada criatura lejana es real, y aparece donde tu juego o el servidor la vio por última vez. Al acercarte, la criatura real toma el relevo sin más. Las criaturas lejanas son solo decorado: no se pueden golpear, y las granjas y la aparición de criaturas funcionan igual que sin el mod.',
+                'Cada criatura lejana es real, y aparece donde tu juego o el servidor la vio por última vez; al acercarte, la criatura real toma el relevo. Las criaturas lejanas son solo decorado: no puedes golpearlas, y las granjas y la aparición de criaturas funcionan igual que sin el mod.',
               ],
             ],
           },
@@ -125,7 +128,7 @@ export const es: Messages = {
             title: 'Como en casa en tu terreno lejano',
             body: [
               [
-                'Con Voxy, Distant Horizons, Lodistance, Far View o Ecstatic, las criaturas lejanas caminan sobre su suelo, desaparecen tras sus colinas y se funden con su niebla. Sin un mod de terreno lejano, aparecen más allá de tu distancia de renderizado, sobre el terreno del propio juego (ver ',
+                'Con Voxy, Distant Horizons, Lodistance, Far View o Ecstatic, las criaturas lejanas caminan sobre su suelo, se ocultan tras sus colinas y toman su niebla. Sin ninguno, aparecen más allá de tu distancia de renderizado, sobre el terreno del propio juego (ver ',
                 { link: 'compatibilitySection', text: 'Compatibilidad' },
                 ').',
               ],
@@ -135,7 +138,7 @@ export const es: Messages = {
             title: 'Incluso donde nadie ha estado',
             body: [
               [
-                'Las tierras que nunca has visitado también tienen sus manadas. Living Horizon las estima a partir de la semilla del mundo, así que pueden ser distintas, o haberse ido, cuando llegues. Mira por un catalejo para verlas hasta donde apuntes.',
+                'Las tierras que nunca has visitado también tienen criaturas: criaturas adivinadas, deducidas de la semilla del mundo. Pueden ser distintas, o haberse ido, cuando llegues. Mira por un catalejo para verlas hasta donde apuntes.',
               ],
             ],
           },
@@ -143,7 +146,7 @@ export const es: Messages = {
             title: 'En un servidor con el mod',
             body: [
               [
-                'También ves las criaturas que rodean a cada uno de los demás jugadores, incluso manadas con las que nunca te has cruzado. Para mostrar criaturas estimadas más lejos, el dueño del servidor puede compartir la semilla del mundo. Está desactivado por defecto, porque la semilla revela el mundo entero (ver los ',
+                'También ves las criaturas que rodean a cada uno de los demás jugadores, incluso manadas con las que nunca te has cruzado. El dueño del servidor puede compartir la semilla del mundo para mostrar criaturas adivinadas más lejos. Está desactivado por defecto, porque la semilla revela el mundo entero (ver los ',
                 { link: 'serverSettings', text: 'ajustes del servidor' },
                 ').',
               ],
@@ -155,13 +158,13 @@ export const es: Messages = {
               [
                 'Elige qué criaturas se muestran en ',
                 { em: 'Criaturas y entidades...' },
-                ', y oculta las estimadas con ',
+                ', y oculta las adivinadas con ',
                 { em: 'Criaturas adivinadas' },
                 '.',
               ],
               [
                 { em: 'Ocultar subterráneas' },
-                ' deja de mostrar las criaturas de cuevas y minas, que nadie ve desde lejos.',
+                ' deja fuera las criaturas de cuevas y minas, que nadie ve desde lejos.',
               ],
             ],
           },
@@ -181,7 +184,7 @@ export const es: Messages = {
             title: 'Todos, en todas partes',
             body: [
               [
-                'En un servidor con el mod, ves a todos los demás jugadores, estén donde estén, moviéndose con fluidez sobre su montura, con su nombre encima. En un mundo abierto en LAN, funciona sin instalar nada.',
+                'En un servidor con el mod, ves a todos los demás jugadores estén donde estén, moviéndose con fluidez, sobre su montura y con su nombre encima. En un mundo abierto en LAN, no hay nada que instalar.',
               ],
             ],
           },
@@ -189,7 +192,7 @@ export const es: Messages = {
             title: 'Decide el dueño del servidor',
             body: [
               [
-                'El dueño elige hasta dónde se muestran los jugadores, si solo se ven entre compañeros de equipo y qué jugadores o dimensiones quedan ocultos. También puede desactivar del todo los jugadores lejanos (ver los ',
+                'El dueño elige hasta dónde se muestran los jugadores, si solo se ven entre compañeros de equipo y qué jugadores o dimensiones quedan ocultos, o desactiva los jugadores lejanos (ver los ',
                 { link: 'serverSettings', text: 'ajustes del servidor' },
                 ').',
               ],
@@ -233,7 +236,7 @@ export const es: Messages = {
             title: 'Una vida propia',
             body: [
               [
-                'De día pasean, se sientan o se entretienen junto a un cofre. De noche se van a la cama. Pescan junto al agua, se resguardan de la lluvia, se reúnen alrededor de una hoguera al atardecer y charlan de dos en dos.',
+                'Pasean, se sientan, pescan junto al agua, se resguardan de la lluvia y se reúnen alrededor de una hoguera al atardecer. De noche se van a la cama.',
               ],
             ],
           },
@@ -296,7 +299,7 @@ export const es: Messages = {
             title: 'Reaccionan a ti',
             body: [
               [
-                'Acércate y echan a volar para posarse un poco más allá. Nunca desaparecen de golpe: se dispersan y se alejan volando.',
+                'Acércate y se dispersan para posarse un poco más allá. Nunca desaparecen de golpe.',
               ],
             ],
           },
@@ -323,7 +326,7 @@ export const es: Messages = {
       },
       light: {
         title: 'Pensado para ser ligero',
-        text: 'En lugar de pensar, las criaturas lejanas reproducen animaciones sencillas ya hechas, y muy lejos se convierten en imágenes ligeras de sí mismas.',
+        text: 'Las criaturas lejanas reproducen animaciones sencillas en lugar de ejecutar su IA, y a lo lejos se convierten en imágenes simplificadas.',
         points: [
           'Las criaturas ocultas tras las colinas no se dibujan',
           'Baja tu distancia de simulación y conserva un mundo vivo',
@@ -343,7 +346,7 @@ export const es: Messages = {
             title: 'Imágenes simplificadas',
             body: [
               [
-                'Como muchos juegos, Living Horizon dibuja las criaturas, los vehículos, los jugadores y las aves lejanos como imágenes ligeras en lugar de modelos 3D completos. A esa distancia se ven igual, por una fracción del coste. Con un paquete de shaders como Photon, las imágenes se iluminan como el resto del mundo.',
+                'Como muchos juegos, Living Horizon dibuja las criaturas, los vehículos, los jugadores y las aves lejanos como imágenes simplificadas en lugar de modelos 3D completos: a esa distancia se ven igual, por una fracción del coste. Giran con suavidad mientras caminas a su alrededor y, con un paquete de shaders como Photon, se iluminan como el resto del mundo.',
               ],
             ],
           },
@@ -387,7 +390,7 @@ export const es: Messages = {
     eyebrow: 'Antes / después',
     title: 'La misma vista.',
     accent: 'Un mod.',
-    text: 'Arrastra el control. A la izquierda, el terreno lejano está ahí, pero vacío. A la derecha, Living Horizon le devuelve la vida.',
+    text: 'Arrastra el control: a la izquierda el terreno lejano está vacío, a la derecha Living Horizon lo llena de vida.',
     tabs: 'Escenas',
     shots: {
       shaders: {
@@ -434,7 +437,7 @@ export const es: Messages = {
     eyebrow: 'Multijugador',
     title: 'Ponlo en tu servidor.',
     accent: 'Todos ven a todos.',
-    text: 'El mismo jar funciona en servidores. El servidor comparte dónde está cada jugador, las criaturas a su alrededor y los jugadores desconectados con todos los que tienen el mod.',
+    text: 'El mismo jar funciona en servidores. El servidor comparte a cada jugador, las criaturas a su alrededor y los jugadores desconectados con todos los que tienen el mod.',
     cover:
       'El título de Living Horizon delante de una multitud de cabezas de jugadores y criaturas.',
     matrixTitle: 'Qué ves, según dónde juegas',
@@ -482,7 +485,7 @@ export const es: Messages = {
     eyebrow: 'Compatibilidad',
     title: 'Distant Horizons, Voxy, Ecstatic…',
     accent: 'o nada en absoluto.',
-    text: 'Living Horizon detecta tu mod de terreno lejano por sí solo: las criaturas y los jugadores caminan sobre su suelo, se ocultan tras sus colinas y se desvanecen en su niebla. Sin ninguno, mantiene el mundo con vida más allá de tu distancia de renderizado.',
+    text: 'Living Horizon detecta tu mod de terreno lejano por sí solo: las criaturas y los jugadores caminan sobre su suelo, se ocultan tras sus colinas y toman su niebla. Sin ninguno, el mundo sigue vivo más allá de tu distancia de renderizado.',
     /** A card per mod; the names are the mods' own. */
     cards: {
       dh: { text: 'Desde la 2.3. Criaturas y jugadores sobre su terreno, tras sus colinas.' },
@@ -544,7 +547,7 @@ export const es: Messages = {
     accent: 'hecha con sus jugadores.',
     test: {
       title: 'Pruébalo en tu configuración',
-      text: 'Cuéntanos cómo va con tu versión del juego, tu loader y tus mods, bien o mal. Cada informe ayuda.',
+      text: 'Cuéntanos cómo va con tu versión del juego, tu loader y tus mods, bien o mal: cada informe ayuda.',
       /** Under the text, once the builds are known. */
       untested: (n: number) =>
         p(n, {
@@ -628,7 +631,7 @@ export const es: Messages = {
         q: '¿En qué se diferencia de subir la distancia de simulación o de entidades?',
         a: [
           [
-            'Subir la distancia de simulación hace que el servidor ejecute más criaturas reales, lo que cuesta mucho, y aun así el servidor solo las envía hasta cierta distancia. Living Horizon dibuja copias que el servidor no ejecuta. Reproducen animaciones ya hechas y, a lo lejos, se convierten en imágenes planas (',
+            'Subir la distancia de simulación hace que el servidor ejecute más criaturas reales, lo que cuesta mucho, y aun así solo las envía hasta cierta distancia. Living Horizon dibuja copias que el servidor no ejecuta: reproducen animaciones sencillas y, a lo lejos, se convierten en imágenes simplificadas (',
             { em: 'Entidades simplificadas' },
             ').',
           ],
@@ -688,7 +691,7 @@ export const es: Messages = {
         q: '¿Me bajará los FPS?',
         a: [
           [
-            'Dibujar más entidades cuesta FPS. Si tu juego va lento, deja ',
+            'Un poco: dibujar más criaturas cuesta FPS. Si tu juego va lento, deja ',
             { em: 'Criaturas simplificadas' },
             ' y ',
             { em: 'Entidades simplificadas' },
@@ -831,35 +834,25 @@ export const es: Messages = {
         ],
       },
       modrinth: {
-        q: '¿Está en Modrinth? ¿Por qué no aparece listado allí?',
+        q: '¿Por qué ya no está en Modrinth?',
         a: [
           [
-            'Está en ',
-            { link: 'modrinth', text: 'Modrinth' },
-            ', pero no listado: no aparece en las búsquedas de Modrinth. Desde agosto de 2026, ',
-            { link: 'modrinthRules', text: 'las reglas de Modrinth' },
-            ' no permiten que un proyecto hecho principalmente con IA sea público, así que su equipo lo dejó sin listar. CurseForge, Nexus Mods y la ',
-            { link: 'releases', text: 'página de versiones' },
-            ' tienen los mismos archivos.',
+            'Living Horizon estaba en Modrinth, sin listar. Pedí que volviera a ser público y, tras esta segunda solicitud, Modrinth rechazó el proyecto: ya no se puede acceder a él allí de ninguna forma. Estoy hablando con ellos para intentar recuperarlo.',
           ],
           [
-            'No estar listado no significa que no sea seguro. Tiene que ver con cómo se hace el mod, no con lo que hace:',
+            'Mientras tanto, los mismos archivos están en ',
+            { link: 'curseforge', text: 'CurseForge' },
+            ', ',
+            { link: 'nexus', text: 'Nexus Mods' },
+            ' y en la ',
+            { link: 'releases', text: 'página de versiones de GitHub' },
+            '. Lo siento por quienes lo descargaban de Modrinth: no debí volver a pedírselo.',
           ],
-          {
-            list: [
-              [
-                'El código es público: cualquiera puede leerlo en su ',
-                { link: 'github', text: 'repositorio de GitHub' },
-                '.',
-              ],
-              [
-                'GitHub compila cada versión a partir de este código, y sus registros de compilación son públicos.',
-              ],
-              [
-                'El mod no tiene código propio que se conecte a internet. Los aspectos de los jugadores vienen de Mojang a través del juego, y el enlace de Discord solo se abre cuando haces clic en él.',
-              ],
-            ],
-          },
+          [
+            'Rechazado no significa inseguro. El código es público en su ',
+            { link: 'github', text: 'repositorio de GitHub' },
+            ', GitHub compila cada versión a partir de él con registros de compilación públicos, y el mod no tiene código propio que se conecte a internet.',
+          ],
         ],
       },
     }),
