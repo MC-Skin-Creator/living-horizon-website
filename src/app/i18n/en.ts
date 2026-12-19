@@ -582,7 +582,7 @@ export const en = {
     latest: 'Latest',
     release: 'Release',
     sides: { server: 'Server', client: 'Client' },
-    kinds: { new: 'New', improved: 'Improved', fixed: 'Fixed' },
+    kinds: { added: 'Added', changed: 'Changed', fixed: 'Fixed', compat: 'Compatibility' },
     more: (n: number) => p(n, { one: 'Show {n} more change', other: 'Show {n} more changes' }),
     failed: "The changelog couldn't be loaded right now. It's always on GitHub.",
     full: 'View full changelog on GitHub',

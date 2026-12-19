@@ -566,7 +566,12 @@ export const de: Messages = {
     latest: 'Neueste',
     release: 'Release',
     sides: { server: 'Server', client: 'Client' },
-    kinds: { new: 'Neu', improved: 'Verbessert', fixed: 'Behoben' },
+    kinds: {
+      added: 'Hinzugefügt',
+      changed: 'Geändert',
+      fixed: 'Behoben',
+      compat: 'Kompatibilität',
+    },
     more: (n: number) =>
       p(n, { one: '{n} weitere Änderung zeigen', other: '{n} weitere Änderungen zeigen' }),
     failed: 'Das Changelog konnte gerade nicht geladen werden. Auf GitHub findest du es immer.',

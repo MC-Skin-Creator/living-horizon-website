@@ -572,7 +572,7 @@ export const uk: Messages = {
     latest: 'Останній',
     release: 'Реліз',
     sides: { server: 'Сервер', client: 'Клієнт' },
-    kinds: { new: 'Нове', improved: 'Покращено', fixed: 'Виправлено' },
+    kinds: { added: 'Додано', changed: 'Змінено', fixed: 'Виправлено', compat: 'Сумісність' },
     more: (n: number) =>
       p(n, {
         one: 'Показати ще {n} зміну',

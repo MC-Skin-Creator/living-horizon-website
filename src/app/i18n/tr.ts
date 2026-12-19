@@ -559,7 +559,12 @@ export const tr: Messages = {
     latest: 'Son',
     release: 'Sürüm',
     sides: { server: 'Sunucu', client: 'İstemci' },
-    kinds: { new: 'Yeni', improved: 'İyileştirildi', fixed: 'Düzeltildi' },
+    kinds: {
+      added: 'Eklenenler',
+      changed: 'Değişiklikler',
+      fixed: 'Düzeltmeler',
+      compat: 'Uyumluluk',
+    },
     more: (n: number) => p(n, { other: '{n} değişiklik daha göster' }),
     failed: "Değişiklik günlüğü şu anda yüklenemedi. GitHub'da her zaman bulabilirsiniz.",
     full: "Tüm değişiklik günlüğünü GitHub'da görün",

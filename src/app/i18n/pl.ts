@@ -580,7 +580,7 @@ export const pl: Messages = {
     latest: 'Najnowsza',
     release: 'Wydanie',
     sides: { server: 'Serwer', client: 'Klient' },
-    kinds: { new: 'Nowe', improved: 'Ulepszone', fixed: 'Naprawione' },
+    kinds: { added: 'Dodano', changed: 'Zmiany', fixed: 'Poprawki', compat: 'Zgodność' },
     more: (n: number) =>
       p(n, {
         one: 'Pokaż jeszcze {n} zmianę',

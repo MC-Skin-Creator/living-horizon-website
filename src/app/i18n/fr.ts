@@ -570,7 +570,12 @@ export const fr: Messages = {
     latest: 'Dernière',
     release: 'Release',
     sides: { server: 'Serveur', client: 'Client' },
-    kinds: { new: 'Nouveautés', improved: 'Améliorations', fixed: 'Corrections' },
+    kinds: {
+      added: 'Ajouts',
+      changed: 'Changements',
+      fixed: 'Corrections',
+      compat: 'Compatibilité',
+    },
     more: (n: number) =>
       p(n, {
         one: 'Voir {n} autre changement',

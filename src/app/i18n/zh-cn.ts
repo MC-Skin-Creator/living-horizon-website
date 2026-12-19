@@ -538,7 +538,7 @@ export const zhCN: Messages = {
     latest: '最新',
     release: '版本',
     sides: { server: '服务端', client: '客户端' },
-    kinds: { new: '新增', improved: '改进', fixed: '修复' },
+    kinds: { added: '新增', changed: '变更', fixed: '修复', compat: '兼容性' },
     more: (n: number) => p(n, { other: '再显示 {n} 项更改' }),
     failed: '暂时无法加载更新日志。它一直在 GitHub 上。',
     full: '在 GitHub 上查看完整更新日志',

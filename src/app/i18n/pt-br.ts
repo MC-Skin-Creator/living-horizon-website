@@ -574,7 +574,7 @@ export const ptBR: Messages = {
     latest: 'Última',
     release: 'Versão',
     sides: { server: 'Servidor', client: 'Cliente' },
-    kinds: { new: 'Novo', improved: 'Melhorado', fixed: 'Corrigido' },
+    kinds: { added: 'Adições', changed: 'Mudanças', fixed: 'Correções', compat: 'Compatibilidade' },
     more: (n: number) =>
       p(n, {
         one: 'Mostrar mais {n} mudança',

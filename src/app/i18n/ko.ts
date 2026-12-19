@@ -557,7 +557,7 @@ export const ko: Messages = {
     latest: '최신',
     release: '릴리스',
     sides: { server: '서버', client: '클라이언트' },
-    kinds: { new: '새 기능', improved: '개선', fixed: '수정' },
+    kinds: { added: '추가', changed: '변경', fixed: '수정', compat: '호환성' },
     more: (n: number) => p(n, { other: '변경 사항 {n}개 더 보기' }),
     failed: '지금은 변경 내역을 불러올 수 없습니다. GitHub에서 언제든 볼 수 있습니다.',
     full: 'GitHub에서 전체 변경 내역 보기',

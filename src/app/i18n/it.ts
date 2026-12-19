@@ -574,7 +574,12 @@ export const it: Messages = {
     latest: 'Ultima',
     release: 'Release',
     sides: { server: 'Server', client: 'Client' },
-    kinds: { new: 'Novità', improved: 'Migliorato', fixed: 'Corretto' },
+    kinds: {
+      added: 'Aggiunte',
+      changed: 'Modifiche',
+      fixed: 'Correzioni',
+      compat: 'Compatibilità',
+    },
     more: (n: number) =>
       p(n, { one: 'Mostra {n} altra modifica', other: 'Mostra altre {n} modifiche' }),
     failed: 'Al momento non è stato possibile caricare il changelog. Lo trovi sempre su GitHub.',

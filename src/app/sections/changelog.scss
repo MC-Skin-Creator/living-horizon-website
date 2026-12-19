@@ -143,12 +143,12 @@
   color: var(--muted);
   background: var(--surface-2);
 
-  &.new {
+  &.added {
     color: var(--sky);
     background: rgb(124 196 255 / 0.12);
   }
 
-  &.improved {
+  &.changed {
     color: var(--dusk);
     background: rgb(165 134 255 / 0.14);
   }
@@ -156,6 +156,33 @@
   &.fixed {
     color: var(--grass);
     background: rgb(127 214 138 / 0.12);
+  }
+
+  &.compat {
+    color: var(--sun);
+    background: rgb(255 196 92 / 0.12);
+  }
+}
+
+.summary {
+  margin: 0.4rem 0 0.2rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+.refs {
+  font-size: 0.85em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.ref {
+  color: inherit;
+  text-decoration: none;
+
+  &:hover {
+    color: var(--sun);
+    text-decoration: underline;
   }
 }
 

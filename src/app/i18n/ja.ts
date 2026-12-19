@@ -558,7 +558,7 @@ export const ja: Messages = {
     latest: '最新',
     release: 'リリース',
     sides: { server: 'サーバー', client: 'クライアント' },
-    kinds: { new: '新機能', improved: '改善', fixed: '修正' },
+    kinds: { added: '追加', changed: '変更', fixed: '修正', compat: '互換性' },
     more: (n: number) => p(n, { other: 'さらに{n}件の変更を表示' }),
     failed: '更新履歴を読み込めませんでした。GitHubでいつでも見られます。',
     full: 'GitHubで更新履歴をすべて見る',

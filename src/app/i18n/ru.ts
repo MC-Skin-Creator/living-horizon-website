@@ -575,7 +575,12 @@ export const ru: Messages = {
     latest: 'Последний',
     release: 'Релиз',
     sides: { server: 'Сервер', client: 'Клиент' },
-    kinds: { new: 'Новое', improved: 'Улучшено', fixed: 'Исправлено' },
+    kinds: {
+      added: 'Добавлено',
+      changed: 'Изменено',
+      fixed: 'Исправлено',
+      compat: 'Совместимость',
+    },
     more: (n: number) =>
       p(n, {
         one: 'Показать ещё {n} изменение',

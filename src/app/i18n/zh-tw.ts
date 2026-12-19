@@ -538,7 +538,7 @@ export const zhTW: Messages = {
     latest: '最新',
     release: '版本',
     sides: { server: '伺服器端', client: '用戶端' },
-    kinds: { new: '新增', improved: '改進', fixed: '修正' },
+    kinds: { added: '新增', changed: '變更', fixed: '修正', compat: '相容性' },
     more: (n: number) => p(n, { other: '再顯示 {n} 項變更' }),
     failed: '目前無法載入更新日誌。它一直都在 GitHub 上。',
     full: '在 GitHub 上查看完整更新日誌',
