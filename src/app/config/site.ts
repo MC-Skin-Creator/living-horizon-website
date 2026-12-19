@@ -50,6 +50,20 @@ export const LINKS = {
   modCompatibility: `${REPO}/labels/mod%20compatibility`,
   paperPlugin: `${REPO}/issues/156`,
   sneaking: `${REPO}/issues/269`,
+  /** A new issue asking for a far-terrain mod's support, its fields ready to fill in. */
+  requestFarTerrain:
+    `${REPO}/issues/new?labels=mod%20compatibility&title=` +
+    encodeURIComponent('Far-terrain mod support: <mod name>') +
+    '&body=' +
+    encodeURIComponent(
+      [
+        '**Mod:** <name, and a link to its page>',
+        '**Minecraft version and loader:** <for example 1.21.1, NeoForge>',
+        '**What happens with Living Horizon:** <distant mobs missing, shown through its hills, fine...>',
+        '',
+        '<Anything else: shader pack, other mods, screenshots>',
+      ].join('\n'),
+    ),
   modrinthRules: 'https://modrinth.com/legal/rules',
   portfolio: 'https://clixmods.github.io/',
   nuketown: 'https://steamcommunity.com/sharedfiles/filedetails/?id=2180904327',

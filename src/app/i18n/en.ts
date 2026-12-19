@@ -1,5 +1,5 @@
 import { plural } from './plural';
-import { details, questions } from './rich';
+import { bullets, questions } from './rich';
 
 const p = plural('en');
 
@@ -86,17 +86,19 @@ export const en = {
     /** The hero's buttons, after Download: the GitHub repository and the changelog page. */
     sourceCode: 'Source code',
     whatsNew: "What's new",
+    /** Beside the facts: the platforms the mod can be downloaded from. */
+    platforms: 'Available on',
   },
 
   concept: {
     eyebrow: 'What it does',
-    title: 'Your render distance ends.',
-    accent: "The world doesn't.",
-    text: 'Minecraft stops drawing mobs and players a few chunks away. Far-terrain mods stretch the land to the horizon, but it stays empty and still. Living Horizon fills it back with life.',
+    title: 'Break the render distance limit.',
+    accent: 'Mobs as far as you want, light on your game.',
+    text: 'Minecraft stops drawing mobs and players a few chunks away, and far-terrain mods leave the land past it empty. Living Horizon shows them as far as you choose, as simplified images that cost little.',
     diagram:
       'Diagram: without Living Horizon, mobs only exist within your render distance and the far terrain is empty. With it, mobs, players and birds live across the far terrain up to the horizon.',
     you: 'You',
-    renderDistance: 'Your render distance',
+    renderDistance: 'Render / simulation distance',
     farTerrain: 'Far terrain ·',
     horizon: 'Horizon',
     /** `mark` is highlighted. */
@@ -110,289 +112,125 @@ export const en = {
     title: 'Everything that lives',
     accent: 'past your render distance.',
     text: 'Mobs, players, offline players and birds, drawn by your own game and light enough to leave on.',
+    /** The figures above the cards: a number, then what it counts. */
+    stats: [
+      { value: '512', label: 'blocks by default, up to Unlimited' },
+      { value: '5', label: 'far-terrain mods supported' },
+      { value: '0', label: 'changes to your world' },
+      { value: '14', label: 'languages' },
+    ],
     /** The mod's `livinghorizon.offline.tag`. */
     offline: '(offline)',
     near: 'Up close: the full mob',
-    far: 'Far away: a flat picture',
-    /** The button of each card: it spreads the card across the section, and folds it back. */
-    more: 'More details',
-    less: 'Fewer details',
+    far: 'Far away: a simplified image',
+    /** Each card: its title, short lines as the changelog writes them, and where it works. */
     items: {
       mobs: {
-        title: 'Every mob, out to the horizon',
-        text: "Animals graze on the far hills and villagers walk around distant villages. Every mob the game can draw shows there, other mods' mobs included.",
-        points: [
-          'On Voxy, Distant Horizons and other far terrain, or in vanilla',
-          'Even in land nobody has explored yet',
-          'Hidden behind far hills, shaders included',
-        ],
-        where: 'Everywhere. On a server with the mod, even mobs you never met.',
-        details: details([
-          {
-            title: 'Real mobs, where they were seen',
-            body: [
-              [
-                'Each distant mob is a real one, shown where your game or the server last saw it, and the real mob takes over as you come near. Distant mobs are only for show: you cannot hit them, and farms and spawning work as without the mod.',
-              ],
-            ],
-          },
-          {
-            title: 'At home on your far terrain',
-            body: [
-              [
-                "With Voxy, Distant Horizons, Lodistance, Far View or Ecstatic, distant mobs walk on its ground, hide behind its hills and take on its fog. Without one, they show past your render distance on the game's own terrain (see ",
-                { link: 'compatibilitySection', text: 'Compatibility' },
-                ').',
-              ],
-            ],
-          },
-          {
-            title: 'Even where nobody has been',
-            body: [
-              [
-                "Land you have never visited has mobs too: guessed mobs, worked out from the world's seed. They may differ, or be gone, once you get there. Look through a spyglass to see them as far as you aim.",
-              ],
-            ],
-          },
-          {
-            title: 'On a server with the mod',
-            body: [
-              [
-                "You also see the mobs around every other player, even herds you never met. The server's owner can share the world's seed to show guessed mobs farther away. It is off by default, as the seed reveals the whole world (see the ",
-                { link: 'serverSettings', text: 'server settings' },
-                ').',
-              ],
-            ],
-          },
-          {
-            title: 'In the settings',
-            body: [
-              [
-                'Choose which mobs show in ',
-                { em: 'Mobs & Entities...' },
-                ', and hide the guessed ones with ',
-                { em: 'Show Guessed Mobs' },
-                '.',
-              ],
-              [
-                { em: 'Hide Underground Mobs' },
-                ' leaves out the mobs in caves and mines, which nobody sees from afar.',
-              ],
-            ],
-          },
+        title: 'Distant mobs',
+        lines: bullets([
+          [
+            "Shows every mob past your render distance, other mods' mobs included: 512 blocks by default, up to ",
+            { em: 'Unlimited' },
+            ' with ',
+            { em: 'Mob Render Distance' },
+            '.',
+          ],
+          [
+            'Shows each one where your game or the server last saw it; the real mob takes over as you come near.',
+          ],
+          [
+            'Walks them on the ground of Voxy, Distant Horizons and other far-terrain mods, hidden behind their hills and in their fog (see ',
+            { link: 'compatibilitySection', text: 'Compatibility' },
+            ').',
+          ],
+          [
+            'Fills land nobody has explored with guessed mobs, worked out from the seed: they may differ once you get there (',
+            { em: 'Show Guessed Mobs' },
+            ').',
+          ],
+          ['Only for show: farms, spawning and the mob cap work as without the mod.'],
         ]),
+        where: 'Everywhere. On a server with the mod, even mobs you never met.',
       },
       players: {
-        title: 'Players at any distance',
-        text: 'See every other player, wherever they are on the map, with their skin, their gear and whatever they ride.',
-        points: [
-          'On horseback, in a boat or gliding with an elytra',
-          'They move smoothly, even far away',
-          'Players without the mod can still join',
-        ],
-        where: 'On LAN, and on servers with the mod.',
-        details: details([
-          {
-            title: 'Everyone, everywhere',
-            body: [
-              [
-                'On a server with the mod, you see every other player wherever they are, moving smoothly, on their mount and with their name tag. In a world opened to LAN, there is nothing to install.',
-              ],
-            ],
-          },
-          {
-            title: 'The server owner decides',
-            body: [
-              [
-                'The owner chooses how far players show, whether only teammates see each other and which players or dimensions stay hidden, or turns distant players off (see the ',
-                { link: 'serverSettings', text: 'server settings' },
-                ').',
-              ],
-            ],
-          },
-          {
-            title: 'Never shown',
-            body: [
-              [
-                'Players in spectator mode and invisible players are never shown far away. Sneaking players still are, for now (',
-                { link: 'sneaking', text: '#269' },
-                ').',
-              ],
-            ],
-          },
-          {
-            title: 'In the settings',
-            body: [
-              [
-                { em: 'Player Render Distance' },
-                ' sets how far players show, and ',
-                { em: 'Show Players' },
-                ' turns them off.',
-              ],
-            ],
-          },
+        title: 'Distant players',
+        lines: bullets([
+          [
+            'Shows every other player wherever they are, with their skin, gear and mount, moving smoothly.',
+          ],
+          ['Shows them riding a horse, sailing a boat or gliding with an elytra.'],
+          [
+            'Lets the server owner choose how far, teammates only, and which players or dimensions stay hidden (see the ',
+            { link: 'serverSettings', text: 'server settings' },
+            ').',
+          ],
+          [
+            'Never shows players in spectator mode or invisible ones. Players without the mod can still join.',
+          ],
         ]),
+        where: 'On LAN, and on servers with the mod.',
       },
       offline: {
-        title: 'Players who logged off live on',
-        text: 'When someone logs off, a copy of them stays where they left. It strolls, sits, fishes and sleeps at night, until they come back.',
-        points: [
-          'Their name, with (offline) and when they were last seen',
-          'Even players who left before you joined',
-          'Only for show: walk into them to push them aside',
-        ],
-        where: 'Everywhere. On a server with the mod, every player who ever played there.',
-        details: details([
-          {
-            title: 'A life of their own',
-            body: [
-              [
-                'They stroll, sit, fish by the water, take shelter from the rain and gather by a campfire in the evening. At night they go to bed.',
-              ],
-            ],
-          },
-          {
-            title: 'They notice you',
-            body: [
-              [
-                'Look at one from close by and it looks back at you. Crouch, and it crouches too. When monsters come near, they raise their shield, but they never fight.',
-              ],
-            ],
-          },
-          {
-            title: 'Only for show',
-            body: [
-              [
-                'The world does not know they exist: mobs ignore them and they never block your way. Walk into them to push them aside.',
-              ],
-            ],
-          },
-          {
-            title: 'On a server with the mod',
-            body: [
-              [
-                'You see every player who ever played there, as they looked, even those who left before you joined. Elsewhere, you see the players you saw leave.',
-              ],
-            ],
-          },
-          {
-            title: 'In the settings',
-            body: [
-              [
-                { em: 'Offline Players' },
-                ' shows or hides them, and ',
-                { em: 'Offline Player Activity' },
-                ' turns their life around their spot on or off.',
-              ],
-            ],
-          },
+        title: 'Offline players',
+        lines: bullets([
+          [
+            'Keeps a player who logs off where they left, with their name, ',
+            { em: '(offline)' },
+            ' and when they were last seen.',
+          ],
+          [
+            'Lets them live their day: they stroll, sit, fish, shelter from the rain and sleep at night.',
+          ],
+          [
+            'Makes them look at you, crouch when you crouch and raise their shield when monsters come near.',
+          ],
+          ['Only for show: mobs ignore them, and you can push them aside.'],
         ]),
+        where: 'Everywhere. On a server with the mod, every player who ever played there.',
       },
       birds: {
-        title: 'Birds in the sky',
-        text: 'Flocks, geese in a V, birds of prey, gulls and ducks fill the sky, and you see them from far away.',
-        points: [
-          'They land on trees, roofs, fields and beaches',
-          'Ducks swim on ponds and rivers',
-          'Nothing added to your world',
-        ],
-        where: 'Everywhere, nothing to set up.',
-        details: details([
-          {
-            title: 'Birds of every kind',
-            body: [
-              [
-                'From geese flying in a V to ducks on the ponds, each kind lives where it belongs: in the trees, over the coast, on the roofs, in the fields. Bats come out at night.',
-              ],
-            ],
-          },
-          {
-            title: 'They react to you',
-            body: [
-              [
-                'Come close and they scatter, to land a little farther away. They never vanish on the spot.',
-              ],
-            ],
-          },
-          {
-            title: 'Only on your screen',
-            body: [
-              [
-                'Birds are drawn by your game alone: nothing is added to your world, and they cost very little.',
-              ],
-            ],
-          },
-          {
-            title: 'In the settings',
-            body: [
-              [
-                { em: 'Show Birds' },
-                ' turns them on or off, and ',
-                { em: 'Bird Types...' },
-                ' lets you choose which kinds fly.',
-              ],
-            ],
-          },
+        title: 'Birds',
+        lines: bullets([
+          [
+            'Fills the sky with flocks, geese in a V, birds of prey, gulls and ducks, and bats at night.',
+          ],
+          [
+            'Lands them on trees, roofs, fields, beaches and ponds; they scatter as you come close.',
+          ],
+          ['Draws them on your screen only: nothing is added to your world.'],
+          ['Lets you choose which kinds fly in ', { em: 'Bird Types...' }, '.'],
         ]),
+        where: 'Everywhere, nothing to set up.',
       },
       light: {
-        title: 'Built to stay light',
-        text: 'Distant mobs play simple animations instead of running their AI, and far away they become simplified images.',
-        points: [
-          'Mobs hidden behind hills are not drawn',
-          'Lower your simulation distance and keep a living world',
-          'Many more mobs for the same cost',
-        ],
-        where: 'Everything runs on your game. The server only shares positions.',
-        details: details([
-          {
-            title: 'Simple animations far away',
-            body: [
-              [
-                'Distant mobs have no AI: they walk, graze and look around with animations that fit the ground. Your game does not have to run them, so it stays fast.',
-              ],
-            ],
-          },
-          {
-            title: 'Simplified images',
-            body: [
-              [
-                'Like many games, Living Horizon draws distant mobs, vehicles, players and birds as simplified images instead of full 3D models: at that distance they look the same, for a fraction of the cost. They turn smoothly as you walk round them, and with a shader pack such as Photon they are lit like the rest of the world.',
-              ],
-            ],
-          },
-          {
-            title: 'A living world for less',
-            body: [
-              [
-                'Mobs hidden behind hills or far terrain are not drawn at all. Lower your simulation distance to gain frames, and still see a living world around you. A server with the mod has very little to do: your game handles everything you see.',
-              ],
-            ],
-          },
-          {
-            title: 'Presets',
-            body: [
-              [
-                'Pick a ',
-                { em: 'Preset' },
-                ', from ',
-                { em: 'Low' },
-                ' to ',
-                { em: 'Ultra' },
-                ", to set everything at once; the defaults are the balanced choice. The settings are in the Options screen, Mod Menu and Sodium's Video Settings, in 14 languages.",
-              ],
-              [
-                'Careful: ',
-                { em: 'Max Mobs' },
-                ' and ',
-                { em: 'Mob Render Distance' },
-                ' both on ',
-                { em: 'Unlimited' },
-                ' can crash the game.',
-              ],
-            ],
-          },
+        title: 'Simplified images and performance',
+        lines: bullets([
+          [
+            'Turns distant mobs, vehicles, players and birds into simplified images: they look the same far away, for a fraction of the cost.',
+          ],
+          [
+            'Turns them smoothly as you walk round them, lit like the world by shader packs such as Photon.',
+          ],
+          [
+            'Skips the mobs hidden behind hills, and plays simple animations instead of their AI: lower your simulation distance and keep a living world.',
+          ],
+          [
+            'Sets everything at once with a ',
+            { em: 'Preset' },
+            ', from ',
+            { em: 'Low' },
+            ' to ',
+            { em: 'Ultra' },
+            '. Careful: ',
+            { em: 'Max Mobs' },
+            ' and ',
+            { em: 'Mob Render Distance' },
+            ' both on ',
+            { em: 'Unlimited' },
+            ' can crash the game.',
+          ],
         ]),
+        where: 'Everything runs on your game. The server only shares positions.',
       },
     },
   },
@@ -448,9 +286,9 @@ export const en = {
 
   servers: {
     eyebrow: 'Multiplayer',
-    title: 'Put it on your server.',
-    accent: 'Everyone sees everyone.',
-    text: 'The same jar runs on servers. The server shares every player, the mobs around them and the offline players with everyone who has the mod.',
+    title: 'Install it on your server',
+    accent: 'to see every player, everywhere.',
+    text: 'The same jar runs on the server. It shares every player, the mobs around them and the offline players with everyone who has the mod.',
     cover: 'The Living Horizon title in front of a crowd of player and mob heads.',
     matrixTitle: 'What you see, where you play',
     matrixText:
@@ -497,9 +335,9 @@ export const en = {
 
   compatibility: {
     eyebrow: 'Compatibility',
-    title: 'Distant Horizons, Voxy, Ecstatic…',
-    accent: 'or nothing at all.',
-    text: 'Living Horizon finds your far-terrain mod on its own: mobs and players walk on its ground, hide behind its hills and take on its fog. Without one, the world stays alive past your render distance.',
+    title: 'Made to work alongside',
+    accent: 'your far-terrain mod.',
+    text: 'Living Horizon complements the far-terrain mods below: mobs and players walk on their ground, hide behind their hills and take on their fog. It finds them on its own, and without one the world still lives past your render distance.',
     /** A card per mod; the names are the mods' own. */
     cards: {
       dh: { text: 'From 2.3 on. Mobs and players on its terrain, behind its hills.' },
@@ -524,6 +362,12 @@ export const en = {
             '{n} mods listed: shaders, performance, creature mods. What works, and what still waits for a tester.',
         }),
       link: 'See compatible mods',
+    },
+    /** A card under the mods: an issue, ready to fill in, asking for a far-terrain mod's support. */
+    request: {
+      title: 'Want your far-terrain mod supported?',
+      text: 'Open an issue with the mod and your game version: it is ready to fill in.',
+      link: 'Ask for it',
     },
     matrixTitle: 'Minecraft versions and loaders',
     matrixText: 'One jar per game version and loader.',
@@ -883,7 +727,6 @@ export const en = {
     jar: 'Download the jar',
     releasePage: 'Get it from the release page',
     sameJar: 'The same jar goes on your server',
-    curseforge: 'or get it on CurseForge',
     pick: 'Pick your file on the release page or on CurseForge.',
     total: 'Downloads, all platforms',
     count: (n: number) => p(n, { one: '{n} download', other: '{n} downloads' }),

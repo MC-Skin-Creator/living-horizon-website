@@ -33,3 +33,8 @@ export interface Detail {
 export function details(items: Detail[]): Detail[] {
   return items;
 }
+
+/** The lines of a feature: one list of short sentences, as the changelog writes them. */
+export function bullets(lines: Segment[][]): Block[] {
+  return [{ list: lines }];
+}

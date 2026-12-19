@@ -1,6 +1,6 @@
 import { Messages } from './en';
 import { plural } from './plural';
-import { details, questions } from './rich';
+import { bullets, questions } from './rich';
 
 const p = plural('de');
 
@@ -74,17 +74,18 @@ export const de: Messages = {
     loaders: 'Loader',
     sourceCode: 'Quellcode',
     whatsNew: 'Was ist neu',
+    platforms: 'Erhältlich auf',
   },
 
   concept: {
     eyebrow: 'Worum es geht',
-    title: 'Deine Sichtweite endet.',
-    accent: 'Die Welt nicht.',
-    text: 'Minecraft zeichnet Kreaturen und Spieler nur bis wenige Chunks um dich herum. Mods für fernes Gelände ziehen die Landschaft bis zum Horizont, doch dort bleibt sie leer und still. Living Horizon bringt das Leben dorthin zurück.',
+    title: 'Sprenge die Grenze der Sichtweite.',
+    accent: 'Kreaturen so weit du willst, leicht für dein Spiel.',
+    text: 'Minecraft zeichnet Kreaturen und Spieler nur bis wenige Chunks um dich herum, und Mods für fernes Gelände lassen das Land dahinter leer. Living Horizon zeigt sie so weit, wie du willst, als vereinfachte Bilder, die wenig kosten.',
     diagram:
       'Diagramm: Ohne Living Horizon gibt es Kreaturen nur innerhalb deiner Sichtweite, und das ferne Gelände ist leer. Mit der Mod leben Kreaturen, Spieler und Vögel auf dem ganzen fernen Gelände bis zum Horizont.',
     you: 'Du',
-    renderDistance: 'Deine Sichtweite',
+    renderDistance: 'Sichtweite / Simulationsdistanz',
     farTerrain: 'Fernes Gelände ·',
     horizon: 'Horizont',
     without: { before: '', mark: 'Ohne', after: 'Living Horizon' },
@@ -97,287 +98,124 @@ export const de: Messages = {
     title: 'Alles, was lebt,',
     accent: 'auch jenseits deiner Sichtweite.',
     text: 'Kreaturen, Spieler, abgemeldete Spieler und Vögel, gezeichnet von deinem eigenen Spiel und leicht genug, um die Mod anzulassen.',
+    stats: [
+      { value: '512', label: 'Blöcke standardmäßig, bis Unbegrenzt' },
+      { value: '5', label: 'unterstützte Mods für fernes Gelände' },
+      { value: '0', label: 'Änderungen an deiner Welt' },
+      { value: '14', label: 'Sprachen' },
+    ],
     offline: '(offline)',
     near: 'Aus der Nähe: die ganze Kreatur',
-    far: 'Aus der Ferne: ein flaches Bild',
-    more: 'Mehr Details',
-    less: 'Weniger Details',
+    far: 'Aus der Ferne: ein vereinfachtes Bild',
     items: {
       mobs: {
-        title: 'Jede Kreatur, bis zum Horizont',
-        text: 'Tiere grasen auf fernen Hügeln, und Dorfbewohner laufen durch entfernte Dörfer. Jede Kreatur, die das Spiel zeichnen kann, erscheint dort, auch die aus anderen Mods.',
-        points: [
-          'Mit Voxy, Distant Horizons und anderen Mods für fernes Gelände oder in Vanilla',
-          'Sogar in Land, das noch niemand erkundet hat',
-          'Hinter fernen Hügeln verborgen, auch mit Shadern',
-        ],
-        where: 'Überall. Auf einem Server mit der Mod sogar Kreaturen, denen du nie begegnet bist.',
-        details: details([
-          {
-            title: 'Echte Kreaturen, dort, wo sie gesehen wurden',
-            body: [
-              [
-                'Jede ferne Kreatur ist eine echte, zu sehen dort, wo dein Spiel oder der Server sie zuletzt gesehen hat, und die echte Kreatur übernimmt, wenn du näher kommst. Ferne Kreaturen sind nur zur Zierde: Du kannst sie nicht schlagen, und Farmen und das Spawnen funktionieren wie ohne die Mod.',
-              ],
-            ],
-          },
-          {
-            title: 'Zu Hause auf deinem fernen Gelände',
-            body: [
-              [
-                'Mit Voxy, Distant Horizons, Lodistance, Far View oder Ecstatic laufen ferne Kreaturen auf dessen Boden, verstecken sich hinter dessen Hügeln und nehmen dessen Nebel an. Ohne eine solche Mod erscheinen sie jenseits deiner Sichtweite auf dem Gelände des Spiels selbst (siehe ',
-                { link: 'compatibilitySection', text: 'Kompatibilität' },
-                ').',
-              ],
-            ],
-          },
-          {
-            title: 'Auch dort, wo noch niemand war',
-            body: [
-              [
-                'Auch Land, das du nie besucht hast, hat Kreaturen: erratene Kreaturen, ermittelt aus dem Startwert der Welt. Sie können abweichen oder ganz fehlen, wenn du dort ankommst. Durch ein Fernrohr siehst du sie, so weit du zielst.',
-              ],
-            ],
-          },
-          {
-            title: 'Auf einem Server mit der Mod',
-            body: [
-              [
-                'Du siehst auch die Kreaturen rund um jeden anderen Spieler, sogar Herden, denen du nie begegnet bist. Der Serverbetreiber kann den Startwert der Welt teilen, damit erratene Kreaturen auch weiter weg erscheinen. Das ist standardmäßig aus, weil der Startwert die ganze Welt verrät (siehe die ',
-                { link: 'serverSettings', text: 'Servereinstellungen' },
-                ').',
-              ],
-            ],
-          },
-          {
-            title: 'In den Einstellungen',
-            body: [
-              [
-                'Wähle in ',
-                { em: 'Kreaturen & Objekte …' },
-                ' aus, welche Kreaturen erscheinen, und blende die erratenen mit ',
-                { em: 'Erratene Kreaturen' },
-                ' aus.',
-              ],
-              [
-                { em: 'Unter Tage ausblenden' },
-                ' lässt die Kreaturen in Höhlen und Minen weg, die aus der Ferne ohnehin niemand sieht.',
-              ],
-            ],
-          },
+        title: 'Ferne Kreaturen',
+        lines: bullets([
+          [
+            'Zeigt jede Kreatur jenseits deiner Sichtweite, auch die aus anderen Mods: standardmäßig 512 Blöcke, mit ',
+            { em: 'Kreaturen‐Sichtweite' },
+            ' bis ',
+            { em: 'Unbegrenzt' },
+            '.',
+          ],
+          [
+            'Zeigt jede dort, wo dein Spiel oder der Server sie zuletzt gesehen hat; die echte Kreatur übernimmt, wenn du näher kommst.',
+          ],
+          [
+            'Lässt sie auf dem Boden von Voxy, Distant Horizons und anderen Mods für fernes Gelände laufen, verborgen hinter deren Hügeln und in deren Nebel (siehe ',
+            { link: 'compatibilitySection', text: 'Kompatibilität' },
+            ').',
+          ],
+          [
+            'Füllt unerkundetes Land mit erratenen Kreaturen, ermittelt aus dem Startwert: Sie können abweichen, wenn du dort ankommst (',
+            { em: 'Erratene Kreaturen' },
+            ').',
+          ],
+          [
+            'Nur zur Zierde: Farmen, Spawnen und das Kreaturenlimit funktionieren wie ohne die Mod.',
+          ],
         ]),
+        where: 'Überall. Auf einem Server mit der Mod sogar Kreaturen, denen du nie begegnet bist.',
       },
       players: {
-        title: 'Spieler in jeder Entfernung',
-        text: 'Sieh jeden anderen Spieler, wo auch immer er auf der Karte ist, mit Skin, Ausrüstung und allem, worauf er reitet.',
-        points: [
-          'Zu Pferd, im Boot oder im Gleitflug mit Elytren',
-          'Sie bewegen sich flüssig, auch in der Ferne',
-          'Spieler ohne die Mod können trotzdem beitreten',
-        ],
-        where: 'Im LAN und auf Servern mit der Mod.',
-        details: details([
-          {
-            title: 'Alle, überall',
-            body: [
-              [
-                'Auf einem Server mit der Mod siehst du jeden anderen Spieler, wo auch immer er ist, flüssig in Bewegung, auf seinem Reittier und mit seinem Namensschild. In einer fürs LAN geöffneten Welt musst du nichts installieren.',
-              ],
-            ],
-          },
-          {
-            title: 'Der Serverbetreiber entscheidet',
-            body: [
-              [
-                'Der Betreiber legt fest, wie weit Spieler zu sehen sind, ob sich nur Teamkameraden sehen und welche Spieler oder Dimensionen verborgen bleiben, oder schaltet ferne Spieler ab (siehe die ',
-                { link: 'serverSettings', text: 'Servereinstellungen' },
-                ').',
-              ],
-            ],
-          },
-          {
-            title: 'Nie zu sehen',
-            body: [
-              [
-                'Spieler im Zuschauermodus und unsichtbare Spieler werden in der Ferne nie gezeigt. Schleichende Spieler vorerst schon (',
-                { link: 'sneaking', text: '#269' },
-                ').',
-              ],
-            ],
-          },
-          {
-            title: 'In den Einstellungen',
-            body: [
-              [
-                { em: 'Spieler‐Sichtweite' },
-                ' legt fest, wie weit Spieler erscheinen, und ',
-                { em: 'Spieler anzeigen' },
-                ' schaltet sie ab.',
-              ],
-            ],
-          },
+        title: 'Ferne Spieler',
+        lines: bullets([
+          [
+            'Zeigt jeden anderen Spieler, wo auch immer er ist, mit Skin, Ausrüstung und Reittier, flüssig in Bewegung.',
+          ],
+          ['Zeigt sie zu Pferd, im Boot oder im Gleitflug mit Elytren.'],
+          [
+            'Lässt den Serverbetreiber wählen, wie weit, nur Teamkameraden und welche Spieler oder Dimensionen verborgen bleiben (siehe die ',
+            { link: 'serverSettings', text: 'Servereinstellungen' },
+            ').',
+          ],
+          [
+            'Zeigt nie Spieler im Zuschauermodus oder unsichtbare Spieler. Spieler ohne die Mod können trotzdem beitreten.',
+          ],
         ]),
+        where: 'Im LAN und auf Servern mit der Mod.',
       },
       offline: {
-        title: 'Abgemeldete Spieler leben weiter',
-        text: 'Meldet sich jemand ab, bleibt eine Kopie von ihm dort, wo er gegangen ist. Sie spaziert, sitzt, angelt und schläft nachts, bis er zurückkommt.',
-        points: [
-          'Ihr Name, mit (offline) und wann sie zuletzt gesehen wurden',
-          'Auch Spieler, die gegangen sind, bevor du kamst',
-          'Nur zur Zierde: Lauf in sie hinein, um sie beiseitezuschieben',
-        ],
-        where: 'Überall. Auf einem Server mit der Mod jeder Spieler, der dort je gespielt hat.',
-        details: details([
-          {
-            title: 'Ein eigenes Leben',
-            body: [
-              [
-                'Sie spazieren, sitzen, angeln am Wasser, stellen sich bei Regen unter und versammeln sich abends am Lagerfeuer. Nachts gehen sie ins Bett.',
-              ],
-            ],
-          },
-          {
-            title: 'Sie bemerken dich',
-            body: [
-              [
-                'Schau einen aus der Nähe an, und er schaut zurück. Gehst du in die Hocke, tut er es dir nach. Kommen Monster näher, heben sie ihren Schild, aber sie kämpfen nie.',
-              ],
-            ],
-          },
-          {
-            title: 'Nur zur Zierde',
-            body: [
-              [
-                'Die Welt weiß nicht, dass es sie gibt: Kreaturen ignorieren sie, und sie stehen dir nie im Weg. Lauf in sie hinein, um sie beiseitezuschieben.',
-              ],
-            ],
-          },
-          {
-            title: 'Auf einem Server mit der Mod',
-            body: [
-              [
-                'Du siehst jeden Spieler, der dort je gespielt hat, so wie er aussah, auch die, die gegangen sind, bevor du kamst. Anderswo siehst du die Spieler, die du hast gehen sehen.',
-              ],
-            ],
-          },
-          {
-            title: 'In den Einstellungen',
-            body: [
-              [
-                { em: 'Offline‐Spieler' },
-                ' blendet sie ein oder aus, und ',
-                { em: 'Offline‐Aktivität' },
-                ' schaltet ihr Leben rund um ihren Platz ein oder aus.',
-              ],
-            ],
-          },
+        title: 'Offline‐Spieler',
+        lines: bullets([
+          [
+            'Behält einen Spieler, der sich abmeldet, dort, wo er gegangen ist, mit seinem Namen, ',
+            { em: '(offline)' },
+            ' und wann er zuletzt gesehen wurde.',
+          ],
+          [
+            'Lässt sie ihren Tag leben: Sie spazieren, sitzen, angeln, stellen sich bei Regen unter und schlafen nachts.',
+          ],
+          [
+            'Lässt sie dich anschauen, in die Hocke gehen, wenn du es tust, und ihren Schild heben, wenn Monster näher kommen.',
+          ],
+          ['Nur zur Zierde: Kreaturen ignorieren sie, und du kannst sie beiseiteschieben.'],
         ]),
+        where: 'Überall. Auf einem Server mit der Mod jeder Spieler, der dort je gespielt hat.',
       },
       birds: {
-        title: 'Vögel am Himmel',
-        text: 'Schwärme, Gänse in V-Formation, Greifvögel, Möwen und Enten beleben den Himmel, und du siehst sie schon von Weitem.',
-        points: [
-          'Sie landen auf Bäumen, Dächern, Feldern und Stränden',
-          'Enten schwimmen auf Teichen und Flüssen',
-          'Deiner Welt wird nichts hinzugefügt',
-        ],
-        where: 'Überall, nichts einzurichten.',
-        details: details([
-          {
-            title: 'Vögel aller Art',
-            body: [
-              [
-                'Von Gänsen in V-Formation bis zu Enten auf dem Teich lebt jede Art dort, wo sie hingehört: in den Bäumen, über der Küste, auf den Dächern, auf den Feldern. Nachts kommen Fledermäuse heraus.',
-              ],
-            ],
-          },
-          {
-            title: 'Sie reagieren auf dich',
-            body: [
-              [
-                'Kommst du näher, fliegen sie auseinander und landen etwas weiter weg. Sie verschwinden nie auf der Stelle.',
-              ],
-            ],
-          },
-          {
-            title: 'Nur auf deinem Bildschirm',
-            body: [
-              [
-                'Die Vögel zeichnet allein dein Spiel: Deiner Welt wird nichts hinzugefügt, und sie kosten kaum Leistung.',
-              ],
-            ],
-          },
-          {
-            title: 'In den Einstellungen',
-            body: [
-              [
-                { em: 'Vögel anzeigen' },
-                ' schaltet sie ein oder aus, und mit ',
-                { em: 'Vogelarten …' },
-                ' wählst du, welche Arten fliegen.',
-              ],
-            ],
-          },
+        title: 'Vögel',
+        lines: bullets([
+          [
+            'Füllt den Himmel mit Schwärmen, Gänsen in V-Formation, Greifvögeln, Möwen und Enten, und nachts mit Fledermäusen.',
+          ],
+          [
+            'Lässt sie auf Bäumen, Dächern, Feldern, Stränden und Teichen landen; sie fliegen auseinander, wenn du näher kommst.',
+          ],
+          ['Zeichnet sie nur auf deinem Bildschirm: Deiner Welt wird nichts hinzugefügt.'],
+          ['Lässt dich in ', { em: 'Vogelarten …' }, ' wählen, welche Arten fliegen.'],
         ]),
+        where: 'Überall, nichts einzurichten.',
       },
       light: {
-        title: 'Von Grund auf leicht',
-        text: 'Ferne Kreaturen spielen einfache Animationen ab, statt ihre KI laufen zu lassen, und in der Ferne werden sie zu vereinfachten Bildern.',
-        points: [
-          'Hinter Hügeln verborgene Kreaturen werden nicht gezeichnet',
-          'Senke deine Simulationsdistanz und behalte eine lebendige Welt',
-          'Viel mehr Kreaturen für denselben Aufwand',
-        ],
-        where: 'Alles läuft in deinem Spiel. Der Server teilt nur Positionen.',
-        details: details([
-          {
-            title: 'Einfache Animationen in der Ferne',
-            body: [
-              [
-                'Ferne Kreaturen haben keine KI: Sie laufen, grasen und schauen sich um, mit Animationen, die zum Boden passen. Dein Spiel muss sie nicht steuern, so bleibt es flüssig.',
-              ],
-            ],
-          },
-          {
-            title: 'Vereinfachte Bilder',
-            body: [
-              [
-                'Wie viele Spiele zeichnet Living Horizon ferne Kreaturen, Fahrzeuge, Spieler und Vögel als vereinfachte Bilder statt als vollständige 3D-Modelle: Auf diese Entfernung sehen sie gleich aus, für einen Bruchteil des Aufwands. Sie drehen sich flüssig, während du um sie herumgehst, und mit einem Shaderpaket wie Photon werden sie beleuchtet wie der Rest der Welt.',
-              ],
-            ],
-          },
-          {
-            title: 'Lebendige Welt, wenig Aufwand',
-            body: [
-              [
-                'Kreaturen hinter Hügeln oder fernem Gelände werden gar nicht erst gezeichnet. Senke deine Simulationsdistanz, um FPS zu gewinnen, und sieh trotzdem eine lebendige Welt um dich herum. Ein Server mit der Mod hat sehr wenig zu tun: Dein Spiel übernimmt alles, was du siehst.',
-              ],
-            ],
-          },
-          {
-            title: 'Voreinstellungen',
-            body: [
-              [
-                'Wähle eine ',
-                { em: 'Voreinstellung' },
-                ', von ',
-                { em: 'Niedrig' },
-                ' bis ',
-                { em: 'Ultra' },
-                ', um alles auf einmal einzustellen; die Standardwerte sind die ausgewogene Wahl. Die Einstellungen findest du in den Optionen, in Mod Menu und in den Grafikeinstellungen von Sodium, in 14 Sprachen.',
-              ],
-              [
-                'Vorsicht: Stehen ',
-                { em: 'Max. Kreaturen' },
-                ' und ',
-                { em: 'Kreaturen‐Sichtweite' },
-                ' beide auf ',
-                { em: 'Unbegrenzt' },
-                ', kann das Spiel abstürzen.',
-              ],
-            ],
-          },
+        title: 'Vereinfachte Bilder und Leistung',
+        lines: bullets([
+          [
+            'Macht aus fernen Kreaturen, Fahrzeugen, Spielern und Vögeln vereinfachte Bilder: In der Ferne sehen sie gleich aus, für einen Bruchteil des Aufwands.',
+          ],
+          [
+            'Dreht sie flüssig, während du um sie herumgehst, beleuchtet wie die Welt von Shaderpaketen wie Photon.',
+          ],
+          [
+            'Überspringt die Kreaturen hinter Hügeln und spielt einfache Animationen statt ihrer KI ab: Senke deine Simulationsdistanz und behalte eine lebendige Welt.',
+          ],
+          [
+            'Stellt mit einer ',
+            { em: 'Voreinstellung' },
+            ' alles auf einmal ein, von ',
+            { em: 'Niedrig' },
+            ' bis ',
+            { em: 'Ultra' },
+            '. Vorsicht: Stehen ',
+            { em: 'Max. Kreaturen' },
+            ' und ',
+            { em: 'Kreaturen‐Sichtweite' },
+            ' beide auf ',
+            { em: 'Unbegrenzt' },
+            ', kann das Spiel abstürzen.',
+          ],
         ]),
+        where: 'Alles läuft in deinem Spiel. Der Server teilt nur Positionen.',
       },
     },
   },
@@ -431,9 +269,9 @@ export const de: Messages = {
 
   servers: {
     eyebrow: 'Mehrspieler',
-    title: 'Pack sie auf deinen Server.',
-    accent: 'Alle sehen alle.',
-    text: 'Dieselbe JAR-Datei läuft auf Servern. Der Server teilt jeden Spieler, die Kreaturen um ihn herum und die abgemeldeten Spieler mit allen, die die Mod haben.',
+    title: 'Installiere sie auf deinem Server,',
+    accent: 'um jeden Spieler überall zu sehen.',
+    text: 'Dieselbe JAR-Datei läuft auf dem Server. Er teilt jeden Spieler, die Kreaturen um ihn herum und die abgemeldeten Spieler mit allen, die die Mod haben.',
     cover: 'Der Schriftzug von Living Horizon vor einer Menge von Spieler- und Kreaturenköpfen.',
     matrixTitle: 'Was du siehst, je nachdem, wo du spielst',
     matrixText:
@@ -479,9 +317,9 @@ export const de: Messages = {
 
   compatibility: {
     eyebrow: 'Kompatibilität',
-    title: 'Distant Horizons, Voxy, Ecstatic…',
-    accent: 'oder gar nichts.',
-    text: 'Living Horizon erkennt deine Mod für fernes Gelände von selbst: Kreaturen und Spieler laufen auf deren Boden, verstecken sich hinter deren Hügeln und nehmen deren Nebel an. Ohne eine solche Mod bleibt die Welt jenseits deiner Sichtweite lebendig.',
+    title: 'Gemacht für die Zusammenarbeit',
+    accent: 'mit deiner Mod für fernes Gelände.',
+    text: 'Living Horizon ergänzt die Mods für fernes Gelände unten: Kreaturen und Spieler laufen auf deren Boden, verstecken sich hinter deren Hügeln und nehmen deren Nebel an. Die Mod erkennt sie von selbst, und ohne eine solche Mod lebt die Welt trotzdem jenseits deiner Sichtweite weiter.',
     cards: {
       dh: { text: 'Ab 2.3. Kreaturen und Spieler auf seinem Gelände, hinter seinen Hügeln.' },
       voxy: { text: 'Kreaturen und Spieler auf seinem Gelände, auch mit Shaderpaketen.' },
@@ -512,6 +350,12 @@ export const de: Messages = {
         }),
       link: 'Kompatible Mods ansehen',
     },
+    request: {
+      title: 'Soll deine Mod für fernes Gelände unterstützt werden?',
+      text: 'Öffne ein Issue mit der Mod und deiner Spielversion: Es ist schon zum Ausfüllen vorbereitet.',
+      link: 'Anfragen',
+    },
+
     matrixTitle: 'Minecraft-Versionen und Loader',
     matrixText: 'Eine JAR pro Spielversion und Loader.',
     report: 'Schon ausprobiert? Melde es',
@@ -868,7 +712,6 @@ export const de: Messages = {
     jar: 'JAR herunterladen',
     releasePage: 'Von der Release-Seite holen',
     sameJar: 'Dieselbe JAR kommt auf deinen Server',
-    curseforge: 'oder hol sie dir auf CurseForge',
     pick: 'Wähle deine Datei auf der Release-Seite oder auf CurseForge.',
     total: 'Downloads, alle Plattformen',
     count: (n: number) => p(n, { one: '{n} Download', other: '{n} Downloads' }),

@@ -124,9 +124,6 @@ interface Platform {
               </a>
               <div class="secondary">
                 <a href="#servers">{{ t.sameJar }}</a>
-                <a [href]="site.links.curseforge" target="_blank" rel="noopener">{{
-                  t.curseforge
-                }}</a>
               </div>
             } @else {
               <p class="muted">{{ t.pick }}</p>

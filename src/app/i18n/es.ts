@@ -1,6 +1,6 @@
 import { Messages } from './en';
 import { plural } from './plural';
-import { details, questions } from './rich';
+import { bullets, questions } from './rich';
 
 const p = plural('es');
 
@@ -75,17 +75,19 @@ export const es: Messages = {
     /** The hero's buttons, after Download: the GitHub repository and the changelog page. */
     sourceCode: 'Código fuente',
     whatsNew: 'Novedades',
+    /** Beside the facts: the platforms the mod can be downloaded from. */
+    platforms: 'Disponible en',
   },
 
   concept: {
     eyebrow: 'Qué hace',
-    title: 'Tu distancia de renderizado se acaba.',
-    accent: 'El mundo no.',
-    text: 'Minecraft deja de dibujar criaturas y jugadores a pocos chunks de distancia. Los mods de terreno lejano extienden el paisaje hasta el horizonte, pero se queda vacío e inmóvil. Living Horizon lo vuelve a llenar de vida.',
+    title: 'Rompe el límite de la distancia de renderizado.',
+    accent: 'Criaturas tan lejos como quieras, ligeras para tu juego.',
+    text: 'Minecraft deja de dibujar criaturas y jugadores a pocos chunks de distancia, y los mods de terreno lejano dejan vacío el paisaje más allá. Living Horizon los muestra tan lejos como elijas, como imágenes simplificadas que consumen poco.',
     diagram:
       'Diagrama: sin Living Horizon, las criaturas solo existen dentro de tu distancia de renderizado y el terreno lejano está vacío. Con él, criaturas, jugadores y pájaros viven por todo el terreno lejano hasta el horizonte.',
     you: 'Tú',
-    renderDistance: 'Tu distancia de renderizado',
+    renderDistance: 'Distancia de renderizado / de simulación',
     farTerrain: 'Terreno lejano ·',
     horizon: 'Horizonte',
     without: { before: '', mark: 'Sin', after: 'Living Horizon' },
@@ -98,290 +100,128 @@ export const es: Messages = {
     title: 'Todo lo que vive',
     accent: 'más allá de tu distancia de renderizado.',
     text: 'Criaturas, jugadores, jugadores desconectados y pájaros, dibujados por tu propio juego y lo bastante ligeros como para dejarlos activados.',
+    /** The figures above the cards: a number, then what it counts. */
+    stats: [
+      { value: '512', label: 'bloques por defecto, hasta Sin límite' },
+      { value: '5', label: 'mods de terreno lejano compatibles' },
+      { value: '0', label: 'cambios en tu mundo' },
+      { value: '14', label: 'idiomas' },
+    ],
     offline: '(sin conexión)',
     near: 'De cerca: la criatura completa',
-    far: 'De lejos: una imagen plana',
-    /** The button of each card: it spreads the card across the section, and folds it back. */
-    more: 'Más detalles',
-    less: 'Menos detalles',
+    far: 'De lejos: una imagen simplificada',
+    /** Each card: its title, short lines as the changelog writes them, and where it works. */
     items: {
       mobs: {
-        title: 'Todas las criaturas, hasta el horizonte',
-        text: 'Los animales pastan en las colinas lejanas y los aldeanos pasean por aldeas distantes. Todas las criaturas que el juego puede dibujar aparecen allí, también las de otros mods.',
-        points: [
-          'Con Voxy, Distant Horizons y otros terrenos lejanos, o en vanilla',
-          'Incluso en tierras que nadie ha explorado todavía',
-          'Ocultas tras las colinas lejanas, también con shaders',
-        ],
+        title: 'Criaturas lejanas',
+        lines: bullets([
+          [
+            'Muestra todas las criaturas más allá de tu distancia de renderizado, también las de otros mods: 512 bloques por defecto, hasta ',
+            { em: 'Sin límite' },
+            ' con ',
+            { em: 'Renderizado de criaturas' },
+            '.',
+          ],
+          [
+            'Muestra cada una donde tu juego o el servidor la vio por última vez; al acercarte, la criatura real toma el relevo.',
+          ],
+          [
+            'Las hace caminar sobre el suelo de Voxy, Distant Horizons y otros mods de terreno lejano, ocultas tras sus colinas y en su niebla (ver ',
+            { link: 'compatibilitySection', text: 'Compatibilidad' },
+            ').',
+          ],
+          [
+            'Llena las tierras que nadie ha explorado de criaturas adivinadas, deducidas de la semilla: pueden ser distintas cuando llegues (',
+            { em: 'Criaturas adivinadas' },
+            ').',
+          ],
+          [
+            'Solo decorado: las granjas, la aparición de criaturas y su límite funcionan igual que sin el mod.',
+          ],
+        ]),
         where:
           'En todas partes. En un servidor con el mod, incluso las criaturas con las que nunca te has cruzado.',
-        details: details([
-          {
-            title: 'Criaturas reales, donde se vieron',
-            body: [
-              [
-                'Cada criatura lejana es real, y aparece donde tu juego o el servidor la vio por última vez; al acercarte, la criatura real toma el relevo. Las criaturas lejanas son solo decorado: no puedes golpearlas, y las granjas y la aparición de criaturas funcionan igual que sin el mod.',
-              ],
-            ],
-          },
-          {
-            title: 'Como en casa en tu terreno lejano',
-            body: [
-              [
-                'Con Voxy, Distant Horizons, Lodistance, Far View o Ecstatic, las criaturas lejanas caminan sobre su suelo, se ocultan tras sus colinas y toman su niebla. Sin ninguno, aparecen más allá de tu distancia de renderizado, sobre el terreno del propio juego (ver ',
-                { link: 'compatibilitySection', text: 'Compatibilidad' },
-                ').',
-              ],
-            ],
-          },
-          {
-            title: 'Incluso donde nadie ha estado',
-            body: [
-              [
-                'Las tierras que nunca has visitado también tienen criaturas: criaturas adivinadas, deducidas de la semilla del mundo. Pueden ser distintas, o haberse ido, cuando llegues. Mira por un catalejo para verlas hasta donde apuntes.',
-              ],
-            ],
-          },
-          {
-            title: 'En un servidor con el mod',
-            body: [
-              [
-                'También ves las criaturas que rodean a cada uno de los demás jugadores, incluso manadas con las que nunca te has cruzado. El dueño del servidor puede compartir la semilla del mundo para mostrar criaturas adivinadas más lejos. Está desactivado por defecto, porque la semilla revela el mundo entero (ver los ',
-                { link: 'serverSettings', text: 'ajustes del servidor' },
-                ').',
-              ],
-            ],
-          },
-          {
-            title: 'En los ajustes',
-            body: [
-              [
-                'Elige qué criaturas se muestran en ',
-                { em: 'Criaturas y entidades...' },
-                ', y oculta las adivinadas con ',
-                { em: 'Criaturas adivinadas' },
-                '.',
-              ],
-              [
-                { em: 'Ocultar subterráneas' },
-                ' deja fuera las criaturas de cuevas y minas, que nadie ve desde lejos.',
-              ],
-            ],
-          },
-        ]),
       },
       players: {
-        title: 'Jugadores a cualquier distancia',
-        text: 'Ve a todos los demás jugadores, estén donde estén en el mapa, con su aspecto, su equipo y lo que monten.',
-        points: [
-          'A caballo, en bote o planeando con élitros',
-          'Se mueven con fluidez, incluso a lo lejos',
-          'Los jugadores sin el mod también pueden entrar',
-        ],
-        where: 'En LAN y en servidores con el mod.',
-        details: details([
-          {
-            title: 'Todos, en todas partes',
-            body: [
-              [
-                'En un servidor con el mod, ves a todos los demás jugadores estén donde estén, moviéndose con fluidez, sobre su montura y con su nombre encima. En un mundo abierto en LAN, no hay nada que instalar.',
-              ],
-            ],
-          },
-          {
-            title: 'Decide el dueño del servidor',
-            body: [
-              [
-                'El dueño elige hasta dónde se muestran los jugadores, si solo se ven entre compañeros de equipo y qué jugadores o dimensiones quedan ocultos, o desactiva los jugadores lejanos (ver los ',
-                { link: 'serverSettings', text: 'ajustes del servidor' },
-                ').',
-              ],
-            ],
-          },
-          {
-            title: 'Nunca se muestran',
-            body: [
-              [
-                'Los jugadores en modo espectador y los invisibles nunca se muestran a lo lejos. Los que van agachados sí, por ahora (',
-                { link: 'sneaking', text: '#269' },
-                ').',
-              ],
-            ],
-          },
-          {
-            title: 'En los ajustes',
-            body: [
-              [
-                { em: 'Renderizado de jugadores' },
-                ' fija hasta dónde se ven los jugadores, y ',
-                { em: 'Mostrar jugadores' },
-                ' los desactiva.',
-              ],
-            ],
-          },
+        title: 'Jugadores lejanos',
+        lines: bullets([
+          [
+            'Muestra a todos los demás jugadores estén donde estén, con su aspecto, su equipo y su montura, moviéndose con fluidez.',
+          ],
+          ['Los muestra a caballo, en bote o planeando con élitros.'],
+          [
+            'Deja que el dueño del servidor elija hasta dónde, solo compañeros de equipo, y qué jugadores o dimensiones quedan ocultos (ver los ',
+            { link: 'serverSettings', text: 'ajustes del servidor' },
+            ').',
+          ],
+          [
+            'Nunca muestra a los jugadores en modo espectador ni a los invisibles. Los jugadores sin el mod también pueden entrar.',
+          ],
         ]),
+        where: 'En LAN y en servidores con el mod.',
       },
       offline: {
-        title: 'Los jugadores desconectados siguen viviendo',
-        text: 'Cuando alguien se desconecta, una copia suya se queda en el sitio donde estaba. Pasea, se sienta, pesca y duerme por la noche, hasta que vuelve.',
-        points: [
-          'Su nombre, con (sin conexión) y cuándo se le vio por última vez',
-          'Incluso quienes se fueron antes de que tú entraras',
-          'Solo decorado: camina hacia ellos para apartarlos',
-        ],
+        title: 'Jugadores desconectados',
+        lines: bullets([
+          [
+            'Deja a un jugador que se desconecta donde estaba, con su nombre, ',
+            { em: '(sin conexión)' },
+            ' y cuándo se le vio por última vez.',
+          ],
+          [
+            'Les deja vivir su día: pasean, se sientan, pescan, se resguardan de la lluvia y duermen por la noche.',
+          ],
+          [
+            'Hace que te miren, se agachen cuando te agachas y levanten el escudo cuando se acercan monstruos.',
+          ],
+          ['Solo decorado: las criaturas los ignoran y puedes apartarlos.'],
+        ]),
         where:
           'En todas partes. En un servidor con el mod, todos los que han jugado allí alguna vez.',
-        details: details([
-          {
-            title: 'Una vida propia',
-            body: [
-              [
-                'Pasean, se sientan, pescan junto al agua, se resguardan de la lluvia y se reúnen alrededor de una hoguera al atardecer. De noche se van a la cama.',
-              ],
-            ],
-          },
-          {
-            title: 'Se fijan en ti',
-            body: [
-              [
-                'Mira a uno de cerca y te devuelve la mirada. Agáchate, y él también se agacha. Cuando se acercan monstruos, levantan el escudo, pero nunca luchan.',
-              ],
-            ],
-          },
-          {
-            title: 'Solo decorado',
-            body: [
-              [
-                'El mundo no sabe que existen: las criaturas los ignoran y nunca te cortan el paso. Camina hacia ellos para apartarlos.',
-              ],
-            ],
-          },
-          {
-            title: 'En un servidor con el mod',
-            body: [
-              [
-                'Ves a todos los que han jugado allí alguna vez, con el aspecto que tenían, incluso a quienes se fueron antes de que tú entraras. En otros sitios, ves a los jugadores que viste irse.',
-              ],
-            ],
-          },
-          {
-            title: 'En los ajustes',
-            body: [
-              [
-                { em: 'Mostrar desconectados' },
-                ' los muestra u oculta, y ',
-                { em: 'Actividad sin conexión' },
-                ' activa o desactiva su vida alrededor de su sitio.',
-              ],
-            ],
-          },
-        ]),
       },
       birds: {
-        title: 'Pájaros en el cielo',
-        text: 'Bandadas, gansos en V, aves rapaces, gaviotas y patos llenan el cielo, y los ves desde muy lejos.',
-        points: [
-          'Se posan en árboles, tejados, campos y playas',
-          'Los patos nadan en estanques y ríos',
-          'No se añade nada a tu mundo',
-        ],
-        where: 'En todas partes, sin nada que configurar.',
-        details: details([
-          {
-            title: 'Pájaros de todo tipo',
-            body: [
-              [
-                'Desde los gansos que vuelan en V hasta los patos de los estanques, cada tipo vive donde le corresponde: en los árboles, sobre la costa, en los tejados, en los campos. Los murciélagos salen de noche.',
-              ],
-            ],
-          },
-          {
-            title: 'Reaccionan a ti',
-            body: [
-              [
-                'Acércate y se dispersan para posarse un poco más allá. Nunca desaparecen de golpe.',
-              ],
-            ],
-          },
-          {
-            title: 'Solo en tu pantalla',
-            body: [
-              [
-                'Los pájaros los dibuja solo tu juego: no se añade nada a tu mundo, y consumen muy poco.',
-              ],
-            ],
-          },
-          {
-            title: 'En los ajustes',
-            body: [
-              [
-                { em: 'Mostrar aves' },
-                ' los activa o desactiva, y ',
-                { em: 'Tipos de aves...' },
-                ' te deja elegir qué tipos vuelan.',
-              ],
-            ],
-          },
+        title: 'Pájaros',
+        lines: bullets([
+          [
+            'Llena el cielo de bandadas, gansos en V, aves rapaces, gaviotas y patos, y murciélagos de noche.',
+          ],
+          [
+            'Los posa en árboles, tejados, campos, playas y estanques; se dispersan cuando te acercas.',
+          ],
+          ['Los dibuja solo en tu pantalla: no se añade nada a tu mundo.'],
+          ['Te deja elegir qué tipos vuelan en ', { em: 'Tipos de aves...' }, '.'],
         ]),
+        where: 'En todas partes, sin nada que configurar.',
       },
       light: {
-        title: 'Pensado para ser ligero',
-        text: 'Las criaturas lejanas reproducen animaciones sencillas en lugar de ejecutar su IA, y a lo lejos se convierten en imágenes simplificadas.',
-        points: [
-          'Las criaturas ocultas tras las colinas no se dibujan',
-          'Baja tu distancia de simulación y conserva un mundo vivo',
-          'Muchas más criaturas por el mismo coste',
-        ],
-        where: 'Todo funciona en tu juego. El servidor solo comparte posiciones.',
-        details: details([
-          {
-            title: 'Animaciones sencillas a lo lejos',
-            body: [
-              [
-                'Las criaturas lejanas no tienen IA: caminan, pastan y miran a su alrededor con animaciones que se adaptan al terreno. Tu juego no tiene que hacerlas pensar, así que sigue yendo rápido.',
-              ],
-            ],
-          },
-          {
-            title: 'Imágenes simplificadas',
-            body: [
-              [
-                'Como muchos juegos, Living Horizon dibuja las criaturas, los vehículos, los jugadores y las aves lejanos como imágenes simplificadas en lugar de modelos 3D completos: a esa distancia se ven igual, por una fracción del coste. Giran con suavidad mientras caminas a su alrededor y, con un paquete de shaders como Photon, se iluminan como el resto del mundo.',
-              ],
-            ],
-          },
-          {
-            title: 'Un mundo vivo por menos',
-            body: [
-              [
-                'Las criaturas ocultas tras las colinas o el terreno lejano no se dibujan en absoluto. Baja tu distancia de simulación para ganar FPS y sigue viendo un mundo vivo a tu alrededor. Un servidor con el mod apenas tiene trabajo: tu juego se encarga de todo lo que ves.',
-              ],
-            ],
-          },
-          {
-            title: 'Plantillas',
-            body: [
-              [
-                'Elige una ',
-                { em: 'Plantilla' },
-                ', de ',
-                { em: 'Bajo' },
-                ' a ',
-                { em: 'Ultra' },
-                ', para ajustarlo todo de una vez; los valores por defecto son la opción equilibrada. Los ajustes están en la pantalla Opciones, en Mod Menu y en la configuración de gráficos de Sodium, en 14 idiomas.',
-              ],
-              [
-                'Cuidado: ',
-                { em: 'Máx. de criaturas' },
-                ' y ',
-                { em: 'Renderizado de criaturas' },
-                ' a la vez en ',
-                { em: 'Sin límite' },
-                ' pueden hacer que el juego se cierre de golpe.',
-              ],
-            ],
-          },
+        title: 'Imágenes simplificadas y rendimiento',
+        lines: bullets([
+          [
+            'Convierte las criaturas, los vehículos, los jugadores y los pájaros lejanos en imágenes simplificadas: a lo lejos se ven igual, por una fracción del coste.',
+          ],
+          [
+            'Las gira con suavidad mientras caminas a su alrededor, iluminadas como el mundo con paquetes de shaders como Photon.',
+          ],
+          [
+            'Omite las criaturas ocultas tras las colinas y reproduce animaciones sencillas en lugar de su IA: baja tu distancia de simulación y conserva un mundo vivo.',
+          ],
+          [
+            'Lo ajusta todo de una vez con una ',
+            { em: 'Plantilla' },
+            ', de ',
+            { em: 'Bajo' },
+            ' a ',
+            { em: 'Ultra' },
+            '. Cuidado: ',
+            { em: 'Máx. de criaturas' },
+            ' y ',
+            { em: 'Renderizado de criaturas' },
+            ' a la vez en ',
+            { em: 'Sin límite' },
+            ' pueden hacer que el juego se cierre de golpe.',
+          ],
         ]),
+        where: 'Todo funciona en tu juego. El servidor solo comparte posiciones.',
       },
     },
   },
@@ -435,9 +275,9 @@ export const es: Messages = {
 
   servers: {
     eyebrow: 'Multijugador',
-    title: 'Ponlo en tu servidor.',
-    accent: 'Todos ven a todos.',
-    text: 'El mismo jar funciona en servidores. El servidor comparte a cada jugador, las criaturas a su alrededor y los jugadores desconectados con todos los que tienen el mod.',
+    title: 'Instálalo en tu servidor',
+    accent: 'para ver a todos los jugadores, en todas partes.',
+    text: 'El mismo jar funciona en el servidor. Comparte a cada jugador, las criaturas a su alrededor y los jugadores desconectados con todos los que tienen el mod.',
     cover:
       'El título de Living Horizon delante de una multitud de cabezas de jugadores y criaturas.',
     matrixTitle: 'Qué ves, según dónde juegas',
@@ -483,9 +323,9 @@ export const es: Messages = {
 
   compatibility: {
     eyebrow: 'Compatibilidad',
-    title: 'Distant Horizons, Voxy, Ecstatic…',
-    accent: 'o nada en absoluto.',
-    text: 'Living Horizon detecta tu mod de terreno lejano por sí solo: las criaturas y los jugadores caminan sobre su suelo, se ocultan tras sus colinas y toman su niebla. Sin ninguno, el mundo sigue vivo más allá de tu distancia de renderizado.',
+    title: 'Hecho para funcionar junto a',
+    accent: 'tu mod de terreno lejano.',
+    text: 'Living Horizon complementa los mods de terreno lejano de abajo: las criaturas y los jugadores caminan sobre su suelo, se ocultan tras sus colinas y toman su niebla. Los detecta por sí solo y, sin ninguno, el mundo sigue vivo más allá de tu distancia de renderizado.',
     /** A card per mod; the names are the mods' own. */
     cards: {
       dh: { text: 'Desde la 2.3. Criaturas y jugadores sobre su terreno, tras sus colinas.' },
@@ -513,6 +353,12 @@ export const es: Messages = {
             '{n} mods en la lista: shaders, rendimiento, mods de criaturas. Qué funciona y qué espera todavía a un tester.',
         }),
       link: 'Ver los mods compatibles',
+    },
+    /** A card under the mods: an issue, ready to fill in, asking for a far-terrain mod's support. */
+    request: {
+      title: '¿Quieres que tu mod de terreno lejano sea compatible?',
+      text: 'Abre una issue con el mod y tu versión del juego: ya está lista para rellenar.',
+      link: 'Pídelo',
     },
     matrixTitle: 'Versiones de Minecraft y loaders',
     matrixText: 'Un jar por versión del juego y loader.',
@@ -880,7 +726,6 @@ export const es: Messages = {
     jar: 'Descargar el jar',
     releasePage: 'Descárgalo desde la página de la versión',
     sameJar: 'El mismo jar va en tu servidor',
-    curseforge: 'o descárgalo en CurseForge',
     pick: 'Elige tu archivo en la página de la versión o en CurseForge.',
     total: 'Descargas, todas las plataformas',
     count: (n: number) =>

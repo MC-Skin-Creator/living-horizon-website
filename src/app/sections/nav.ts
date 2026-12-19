@@ -71,6 +71,9 @@ import { LangPicker } from '../shared/lang-picker';
         >
           <lh-icon name="github" />
         </a>
+        <a class="btn small discord" [href]="site.links.discord" target="_blank" rel="noopener">
+          <lh-icon name="discord" /> Discord
+        </a>
         <a class="btn primary small" routerLink="/" fragment="download" (click)="open.set(false)">
           <lh-icon name="download" /> {{ t.nav.download(data.version()) }}
         </a>

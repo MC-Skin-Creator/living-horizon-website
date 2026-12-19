@@ -10,6 +10,7 @@ import {
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SITE } from '../config/site';
+import { FAR_MODS, FAR_MOD_TURN } from '../shared/far-mods';
 import { LOADER_NAMES } from '../data/models';
 import { ProjectData } from '../data/project-data';
 import { I18n } from '../i18n/i18n';
@@ -18,16 +19,7 @@ import { AgoPipe, CountPipe } from '../shared/format';
 import { Icon } from '../shared/icon';
 
 /** The far-terrain mods the hero names in turn, with their logo in `img/logos/`. */
-const FAR_MODS = [
-  { name: 'Voxy', logo: 'voxy' },
-  { name: 'Distant Horizons', logo: 'distant-horizons' },
-  { name: 'Lodistance', logo: 'lodistance' },
-  { name: 'Far View', logo: 'far-view' },
-  { name: 'Ecstatic', logo: 'ecstatic' },
-];
-
-/** How long each mod stays, in milliseconds. */
-const TURN = 2600;
+const TURN = FAR_MOD_TURN;
 
 @Component({
   selector: 'lh-hero',
@@ -94,6 +86,9 @@ const TURN = 2600;
           <a class="btn" routerLink="/changelog">
             <lh-icon name="sparkles" /> {{ t.hero.whatsNew }}
           </a>
+          <a class="btn discord" [href]="site.links.discord" target="_blank" rel="noopener">
+            <lh-icon name="discord" /> Discord
+          </a>
         </div>
       </div>
 
@@ -126,6 +121,19 @@ const TURN = 2600;
             <span class="v">{{ loaderNames() }}</span>
           </li>
         </ul>
+        <!-- Where to download it, without scrolling down to the download section. -->
+        <nav class="platforms" [attr.aria-label]="t.hero.platforms">
+          <span class="k">{{ t.hero.platforms }}</span>
+          <a [href]="site.links.curseforge" target="_blank" rel="noopener"
+            ><img src="img/logos/curseforge.svg" alt="" width="18" height="18" />CurseForge</a
+          >
+          <a [href]="site.links.nexus" target="_blank" rel="noopener"
+            ><img src="img/logos/nexusmods.png" alt="" width="18" height="18" />Nexus Mods</a
+          >
+          <a [href]="site.links.releases" target="_blank" rel="noopener"
+            ><img src="img/logos/github.svg" alt="" width="18" height="18" />GitHub</a
+          >
+        </nav>
       </div>
     </section>
   `,

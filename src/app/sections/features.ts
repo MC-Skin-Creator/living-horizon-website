@@ -1,12 +1,5 @@
 import { NgTemplateOutlet } from '@angular/common';
-import {
-  ChangeDetectionStrategy,
-  ChangeDetectorRef,
-  Component,
-  ElementRef,
-  inject,
-  signal,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { I18n } from '../i18n/i18n';
 import { FigureView } from '../scene/figure';
 import { MobView } from '../scene/mob';
@@ -140,51 +133,27 @@ interface Feature {
       <div class="container">
         <header lhHead [texts]="t" [text]="t.text" lhReveal></header>
 
-        <div class="grid" [class.has-open]="opened() !== null">
+        <ul class="stats" lhReveal>
+          @for (st of t.stats; track $index) {
+            <li>
+              <strong>{{ st.value }}</strong>
+              <span>{{ st.label }}</span>
+            </li>
+          }
+        </ul>
+
+        <div class="grid">
           @for (f of features; track f.stage; let i = $index) {
             @let item = t.items[f.stage];
-            @let open = opened() === i;
-            <article
-              class="card feature"
-              [class]="'f-' + f.stage"
-              [class.open]="open"
-              [lhReveal]="(i % 3) * 80"
-              [style.view-transition-name]="'feature-' + f.stage"
-            >
+            <article class="card feature" [class]="'f-' + f.stage" [lhReveal]="(i % 3) * 80">
               <ng-container *ngTemplateOutlet="stageOf; context: { $implicit: f.stage }" />
 
               <div class="body">
                 <h3 [id]="'feature-' + f.stage"><lh-icon [name]="f.icon" /> {{ item.title }}</h3>
-                <p>{{ item.text }}</p>
-                @if (!open) {
-                  <ul>
-                    @for (p of item.points; track $index) {
-                      <li><lh-icon name="check" /> {{ p }}</li>
-                    }
-                  </ul>
-                }
+                <lh-rich class="lines" [blocks]="item.lines" />
                 <p class="where" [class.everywhere]="f.everywhere">
                   <lh-icon [name]="f.everywhere ? 'sparkles' : 'users'" /> {{ item.where }}
                 </p>
-                @if (open) {
-                  <div class="parts" [id]="'feature-details-' + f.stage">
-                    @for (d of item.details; track $index) {
-                      <section class="part">
-                        <h4>{{ d.title }}</h4>
-                        <lh-rich [blocks]="d.body" />
-                      </section>
-                    }
-                  </div>
-                }
-                <button
-                  type="button"
-                  class="more"
-                  [attr.aria-expanded]="open"
-                  [attr.aria-controls]="open ? 'feature-details-' + f.stage : null"
-                  (click)="toggle(i)"
-                >
-                  {{ open ? t.less : t.more }} <lh-icon [name]="open ? 'close' : 'arrow-right'" />
-                </button>
               </div>
             </article>
           }
@@ -199,8 +168,6 @@ interface Feature {
 })
 export class Features {
   protected readonly i18n = inject(I18n);
-  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
-  private readonly changes = inject(ChangeDetectorRef);
 
   protected readonly features: Feature[] = [
     { stage: 'mobs', icon: 'eye', everywhere: true },
@@ -215,26 +182,4 @@ export class Features {
     Math.random() < 0.3
       ? (['mobs', 'offline', 'birds'] as const)[Math.floor(Math.random() * 3)]
       : null;
-
-  /**
-   * The card spread across the section, its details shown, the others below it; `null`
-   * when every card is folded.
-   */
-  protected readonly opened = signal<number | null>(null);
-
-  protected toggle(index: number) {
-    const next = this.opened() === index ? null : index;
-    const apply = () => {
-      this.opened.set(next);
-      this.changes.detectChanges();
-    };
-    // The cards slide to their new places where the browser can animate it.
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const transition = still ? undefined : document.startViewTransition?.(apply);
-    if (!transition) apply();
-    void (transition?.finished ?? Promise.resolve()).then(() => {
-      const card = this.host.nativeElement.querySelectorAll('.feature')[next ?? index];
-      card?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
-    });
-  }
 }
