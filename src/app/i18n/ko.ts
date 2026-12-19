@@ -35,6 +35,8 @@ export const ko: Messages = {
     mods: '모드',
     modpacks: '모드팩',
     faq: 'FAQ',
+    /** The link to the support page. */
+    support: '후원',
     download: (version: string) => `v${version} 다운로드`,
   },
 
@@ -50,6 +52,11 @@ export const ko: Messages = {
         'Living Horizon이 들어 있는 Minecraft 모드팩과 CurseForge, Modrinth 다운로드 링크.',
     },
     changelog: { title: '변경 내역', description: 'Living Horizon의 모든 버전과 바뀐 점.' },
+    support: {
+      title: '프로젝트 후원',
+      description:
+        'Living Horizon을 돕는 방법: 후원, GitHub 스타, 내 환경에서 테스트, 기여, 그리고 소개.',
+    },
   },
 
   hero: {
@@ -730,6 +737,40 @@ export const ko: Messages = {
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: '지금은 목록을 불러올 수 없습니다. GitHub에서 언제든 볼 수 있습니다.',
     failedLink: 'GitHub에서 목록 보기',
+  },
+
+  /** The support page: donations first, then the other ways to help. */
+  support: {
+    eyebrow: '프로젝트 후원',
+    title: 'Living Horizon이',
+    accent: '계속 자라도록 도와주세요.',
+    text: 'Living Horizon은 무료이며 여가 시간에 만들어집니다. 후원이든 몇 분의 시간이든, 모든 도움이 프로젝트를 이어 가게 합니다.',
+    donate: {
+      title: '후원하기',
+      text: '후원은 모드에 들이는 시간에 쓰입니다: 새 기능, 수정, 더 많은 버전 지원.',
+    },
+    others: '다른 도움 방법',
+    star: {
+      title: 'GitHub에 스타 누르기',
+      text: '스타는 다른 플레이어가 프로젝트를 찾는 데 도움이 됩니다.',
+      link: 'GitHub에 스타 누르기',
+    },
+    test: {
+      title: '내 환경에서 테스트하기',
+      text: '사용하는 게임 버전, 로더, 모드에서 어떻게 작동하는지 좋든 나쁘든 알려 주세요.',
+      link: '호환성 보고하기',
+    },
+    contribute: {
+      title: '번역하거나 기여하기',
+      text: '코드, 수정, 번역은 GitHub에 풀 리퀘스트로 올라옵니다.',
+      link: '기여 가이드',
+    },
+    share: {
+      title: '소개하기',
+      text: '스크린샷을 공유하고, 친구에게 알리고, 다음에 보고 싶은 것을 Discord에서 말해 주세요.',
+      link: 'Discord 참여',
+    },
+    thanks: 'Living Horizon과 함께 플레이해 주셔서 감사합니다.',
   },
 
   footer: {

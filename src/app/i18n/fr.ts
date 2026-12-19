@@ -35,6 +35,8 @@ export const fr: Messages = {
     mods: 'Mods',
     modpacks: 'Modpacks',
     faq: 'FAQ',
+    /** The link to the support page. */
+    support: 'Soutenir',
     download: (version: string) => `Télécharger v${version}`,
   },
 
@@ -52,6 +54,11 @@ export const fr: Messages = {
     changelog: {
       title: 'Mises à jour',
       description: 'Chaque version de Living Horizon et ce qui a changé.',
+    },
+    support: {
+      title: 'Soutenir le projet',
+      description:
+        "Les façons d'aider Living Horizon : faire un don, lui donner une étoile sur GitHub, le tester sur ta config, contribuer ou en parler.",
     },
   },
 
@@ -779,6 +786,40 @@ export const fr: Messages = {
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: "La liste n'a pas pu être chargée pour l'instant. Elle est toujours sur GitHub.",
     failedLink: 'Voir la liste sur GitHub',
+  },
+
+  /** The support page: donations first, then the other ways to help. */
+  support: {
+    eyebrow: 'Soutenir le projet',
+    title: 'Aide Living Horizon',
+    accent: 'à grandir.',
+    text: 'Living Horizon est gratuit et fait sur du temps libre. Chaque coup de main, un don ou quelques minutes, le fait avancer.',
+    donate: {
+      title: 'Faire un don',
+      text: 'Un don paie le temps passé sur le mod : nouvelles fonctionnalités, corrections et prise en charge de plus de versions.',
+    },
+    others: "D'autres façons d'aider",
+    star: {
+      title: 'Une étoile sur GitHub',
+      text: "Une étoile aide d'autres joueurs à trouver le projet.",
+      link: 'Mettre une étoile sur GitHub',
+    },
+    test: {
+      title: 'Teste-le sur ta config',
+      text: 'Dis-nous comment il tourne avec ta version du jeu, ton loader et tes mods, en bien ou en mal.',
+      link: 'Signaler la compatibilité',
+    },
+    contribute: {
+      title: 'Traduire ou contribuer',
+      text: 'Le code, les corrections et les traductions arrivent sous forme de pull requests sur GitHub.',
+      link: 'Guide de contribution',
+    },
+    share: {
+      title: 'Parles-en',
+      text: "Partage tes captures d'écran, parles-en à tes amis, et dis sur le Discord ce que tu aimerais voir ensuite.",
+      link: 'Rejoindre le Discord',
+    },
+    thanks: 'Merci de jouer avec Living Horizon !',
   },
 
   footer: {

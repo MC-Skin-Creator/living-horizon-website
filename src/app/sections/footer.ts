@@ -35,6 +35,7 @@ import { Icon } from '../shared/icon';
             <a routerLink="/mods">{{ t.pages.mods.title }}</a>
             <a routerLink="/modpacks">{{ t.pages.modpacks.title }}</a>
             <a routerLink="/changelog">{{ t.common.changelog }}</a>
+            <a routerLink="/support">{{ t.nav.support }}</a>
             <a [href]="site.links.readme" target="_blank" rel="noopener">{{ t.footer.docs }}</a>
             <a [href]="site.links.license" target="_blank" rel="noopener">{{ t.footer.license }}</a>
           </nav>

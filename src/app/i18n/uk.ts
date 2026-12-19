@@ -35,6 +35,8 @@ export const uk: Messages = {
     mods: 'Моди',
     modpacks: 'Збірки',
     faq: 'Питання',
+    /** The link to the support page. */
+    support: 'Підтримати',
     download: (version: string) => `Завантажити v${version}`,
   },
 
@@ -50,6 +52,11 @@ export const uk: Messages = {
         'Збірки Minecraft із Living Horizon і посилання на їх завантаження на CurseForge і Modrinth.',
     },
     changelog: { title: 'Зміни', description: 'Кожна версія Living Horizon і що в ній змінилося.' },
+    support: {
+      title: 'Підтримати проєкт',
+      description:
+        'Як допомогти Living Horizon: пожертвувати, поставити зірку на GitHub, протестувати на своїй збірці, долучитися або розповісти про нього.',
+    },
   },
 
   hero: {
@@ -776,6 +783,40 @@ export const uk: Messages = {
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: 'Не вдалося завантажити список. Він завжди є на GitHub.',
     failedLink: 'Відкрити список на GitHub',
+  },
+
+  /** The support page: donations first, then the other ways to help. */
+  support: {
+    eyebrow: 'Підтримати проєкт',
+    title: 'Допоможіть Living Horizon',
+    accent: 'рости далі.',
+    text: 'Living Horizon безкоштовний і створюється у вільний час. Будь-яка допомога, пожертва чи кілька хвилин, підтримує його життя.',
+    donate: {
+      title: 'Зробити пожертву',
+      text: 'Пожертва оплачує час, витрачений на мод: нові функції, виправлення й підтримку нових версій.',
+    },
+    others: 'Інші способи допомогти',
+    star: {
+      title: 'Поставте зірку на GitHub',
+      text: 'Зірка допомагає іншим гравцям знайти проєкт.',
+      link: 'Поставити зірку на GitHub',
+    },
+    test: {
+      title: 'Протестуйте на своїй збірці',
+      text: 'Розкажіть, як він працює з вашою версією гри, завантажувачем і модами, добре чи погано.',
+      link: 'Повідомити про сумісність',
+    },
+    contribute: {
+      title: 'Перекладайте або долучайтеся',
+      text: 'Код, виправлення й переклади надходять як pull request на GitHub.',
+      link: 'Посібник для учасників',
+    },
+    share: {
+      title: 'Розкажіть про нього',
+      text: 'Діліться знімками екрана, розкажіть друзям і напишіть у Discord, що хотіли б побачити далі.',
+      link: 'Приєднатися до Discord',
+    },
+    thanks: 'Дякуємо, що граєте з Living Horizon.',
   },
 
   footer: {

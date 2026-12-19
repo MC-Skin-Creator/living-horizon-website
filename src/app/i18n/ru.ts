@@ -35,6 +35,8 @@ export const ru: Messages = {
     mods: 'Моды',
     modpacks: 'Сборки',
     faq: 'Вопросы',
+    /** The link to the support page. */
+    support: 'Поддержать',
     download: (version: string) => `Скачать v${version}`,
   },
 
@@ -52,6 +54,11 @@ export const ru: Messages = {
     changelog: {
       title: 'Изменения',
       description: 'Каждая версия Living Horizon и что в ней изменилось.',
+    },
+    support: {
+      title: 'Поддержать проект',
+      description:
+        'Как помочь Living Horizon: пожертвовать, поставить звезду на GitHub, протестировать на своей сборке, внести вклад или рассказать о нём.',
     },
   },
 
@@ -784,6 +791,40 @@ export const ru: Messages = {
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: 'Не удалось загрузить список. Он всегда есть на GitHub.',
     failedLink: 'Открыть список на GitHub',
+  },
+
+  /** The support page: donations first, then the other ways to help. */
+  support: {
+    eyebrow: 'Поддержать проект',
+    title: 'Помогите Living Horizon',
+    accent: 'расти дальше.',
+    text: 'Living Horizon бесплатен и делается в свободное время. Любая помощь, пожертвование или несколько минут, помогает ему жить.',
+    donate: {
+      title: 'Сделать пожертвование',
+      text: 'Пожертвование оплачивает время, потраченное на мод: новые функции, исправления и поддержку новых версий.',
+    },
+    others: 'Другие способы помочь',
+    star: {
+      title: 'Поставьте звезду на GitHub',
+      text: 'Звезда помогает другим игрокам найти проект.',
+      link: 'Поставить звезду на GitHub',
+    },
+    test: {
+      title: 'Протестируйте на своей сборке',
+      text: 'Расскажите, как он работает с вашей версией игры, загрузчиком и модами, хорошо или плохо.',
+      link: 'Сообщить о совместимости',
+    },
+    contribute: {
+      title: 'Переводите или участвуйте',
+      text: 'Код, исправления и переводы приходят в виде pull request на GitHub.',
+      link: 'Руководство для участников',
+    },
+    share: {
+      title: 'Расскажите о нём',
+      text: 'Делитесь скриншотами, расскажите друзьям и напишите в Discord, что хотели бы увидеть дальше.',
+      link: 'Зайти в Discord',
+    },
+    thanks: 'Спасибо, что играете с Living Horizon.',
   },
 
   footer: {

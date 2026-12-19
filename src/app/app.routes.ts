@@ -3,6 +3,7 @@ import { ChangelogPage } from './pages/changelog-page';
 import { Home } from './pages/home';
 import { ModpacksPage } from './pages/modpacks-page';
 import { ModsPage } from './pages/mods-page';
+import { SupportPage } from './pages/support-page';
 
 /**
  * The site's pages. Each path other than the home page gets an `index.html` of its own at
@@ -14,5 +15,6 @@ export const routes: Routes = [
   { path: 'mods', component: ModsPage },
   { path: 'modpacks', component: ModpacksPage },
   { path: 'changelog', component: ChangelogPage },
+  { path: 'support', component: SupportPage },
   { path: '**', redirectTo: '' },
 ];

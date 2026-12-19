@@ -69,6 +69,13 @@ export const LINKS = {
   nuketown: 'https://steamcommunity.com/sharedfiles/filedetails/?id=2180904327',
 };
 
+/**
+ * Where to give money to the project, shown on the support page in this order, each a button
+ * with its logo (a file of `public/img/logos/`, or none). The page leaves the block out while
+ * the list is empty: add a platform here, never a link nobody gave.
+ */
+export const DONATIONS: { name: string; url: string; logo: string | null }[] = [];
+
 export const SITE = {
   name: 'Living Horizon',
   tagline: 'Gives life to the distance.',

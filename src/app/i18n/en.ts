@@ -45,6 +45,8 @@ export const en = {
     mods: 'Mods',
     modpacks: 'Modpacks',
     faq: 'FAQ',
+    /** The link to the support page. */
+    support: 'Support',
     download: (version: string) => `Download v${version}`,
   },
 
@@ -62,6 +64,11 @@ export const en = {
     changelog: {
       title: 'Changelog',
       description: 'Every version of Living Horizon and what changed in it.',
+    },
+    support: {
+      title: 'Support the project',
+      description:
+        'Ways to help Living Horizon: donate, star it on GitHub, test it on your setup, contribute or talk about it.',
     },
   },
 
@@ -775,6 +782,40 @@ export const en = {
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: "The list couldn't be loaded right now. It's always on GitHub.",
     failedLink: 'Open the list on GitHub',
+  },
+
+  /** The support page: donations first, then the other ways to help. */
+  support: {
+    eyebrow: 'Support the project',
+    title: 'Help Living Horizon',
+    accent: 'keep growing.',
+    text: 'Living Horizon is free and made in spare time. Every bit of help, a donation or a few minutes, keeps it going.',
+    donate: {
+      title: 'Make a donation',
+      text: 'A donation pays for the time spent on the mod: new features, fixes and support for more versions.',
+    },
+    others: 'Other ways to help',
+    star: {
+      title: 'Star it on GitHub',
+      text: 'A star helps other players find the project.',
+      link: 'Star on GitHub',
+    },
+    test: {
+      title: 'Test it on your setup',
+      text: 'Tell us how it runs with your game version, loader and mods, good or bad.',
+      link: 'Report compatibility',
+    },
+    contribute: {
+      title: 'Translate or contribute',
+      text: 'Code, fixes and translations land as pull requests on GitHub.',
+      link: 'Contributing guide',
+    },
+    share: {
+      title: 'Talk about it',
+      text: 'Share your screenshots, tell your friends, and say what you would like next on the Discord.',
+      link: 'Join the Discord',
+    },
+    thanks: 'Thank you for playing with Living Horizon.',
   },
 
   footer: {

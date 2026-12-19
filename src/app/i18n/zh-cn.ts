@@ -35,6 +35,8 @@ export const zhCN: Messages = {
     mods: '模组',
     modpacks: '整合包',
     faq: '常见问题',
+    /** The link to the support page. */
+    support: '支持',
     download: (version: string) => `下载 v${version}`,
   },
 
@@ -50,6 +52,11 @@ export const zhCN: Messages = {
         '收录 Living Horizon 的 Minecraft 整合包，以及它们在 CurseForge 和 Modrinth 上的下载链接。',
     },
     changelog: { title: '更新日志', description: 'Living Horizon 的每个版本及其改动。' },
+    support: {
+      title: '支持本项目',
+      description:
+        '帮助 Living Horizon 的方式：捐赠、在 GitHub 上点星、在你的配置上测试、参与贡献或向别人介绍它。',
+    },
   },
 
   hero: {
@@ -705,6 +712,40 @@ export const zhCN: Messages = {
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: '列表暂时无法加载。它始终在 GitHub 上。',
     failedLink: '在 GitHub 上查看列表',
+  },
+
+  /** The support page: donations first, then the other ways to help. */
+  support: {
+    eyebrow: '支持本项目',
+    title: '帮助 Living Horizon',
+    accent: '继续成长。',
+    text: 'Living Horizon 是免费的，在业余时间制作。每一份帮助，无论是捐赠还是几分钟的时间，都能让它继续下去。',
+    donate: {
+      title: '捐赠',
+      text: '捐赠用于支付花在模组上的时间：新功能、修复，以及对更多版本的支持。',
+    },
+    others: '其他帮助方式',
+    star: {
+      title: '在 GitHub 上点星',
+      text: '一颗星能帮助其他玩家找到这个项目。',
+      link: '在 GitHub 上点星',
+    },
+    test: {
+      title: '在你的配置上测试',
+      text: '告诉我们它在你的游戏版本、加载器和模组下运行得怎么样，好坏都行。',
+      link: '报告兼容性',
+    },
+    contribute: {
+      title: '翻译或参与贡献',
+      text: '代码、修复和翻译都以拉取请求的形式提交到 GitHub。',
+      link: '贡献指南',
+    },
+    share: {
+      title: '向别人介绍它',
+      text: '分享你的截图，告诉你的朋友，并在 Discord 上说说你接下来想看到什么。',
+      link: '加入 Discord',
+    },
+    thanks: '感谢你和 Living Horizon 一起游玩。',
   },
 
   footer: {

@@ -19,7 +19,7 @@ import type { Messages } from '../src/app/i18n/en.ts';
 import type { Block, Segment } from '../src/app/i18n/rich.ts';
 
 /** Every path of `src/app/app.routes.ts` but the home page. */
-const PAGES = ['mods', 'modpacks', 'changelog'];
+const PAGES = ['mods', 'modpacks', 'changelog', 'support'];
 
 const OUT = new URL('../dist/living-horizon-website/browser/', import.meta.url);
 const ROOT = fileURLToPath(new URL('..', import.meta.url));

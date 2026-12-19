@@ -35,6 +35,8 @@ export const tr: Messages = {
     mods: 'Modlar',
     modpacks: 'Mod paketleri',
     faq: 'SSS',
+    /** The link to the support page. */
+    support: 'Destek',
     download: (version: string) => `v${version} İndir`,
   },
 
@@ -52,6 +54,11 @@ export const tr: Messages = {
     changelog: {
       title: 'Değişiklikler',
       description: "Living Horizon'un her sürümü ve neyin değiştiği.",
+    },
+    support: {
+      title: 'Projeyi destekleyin',
+      description:
+        "Living Horizon'a yardım etmenin yolları: bağış yapın, GitHub'da yıldız verin, kendi sisteminizde test edin, katkıda bulunun ya da ondan bahsedin.",
     },
   },
 
@@ -746,6 +753,40 @@ export const tr: Messages = {
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: "Liste şu anda yüklenemedi. Her zaman GitHub'da.",
     failedLink: "Listeyi GitHub'da görün",
+  },
+
+  /** The support page: donations first, then the other ways to help. */
+  support: {
+    eyebrow: 'Projeyi destekleyin',
+    title: "Living Horizon'ın",
+    accent: 'büyümesine yardım edin.',
+    text: 'Living Horizon ücretsizdir ve boş zamanlarda yapılır. Her yardım, bir bağış ya da birkaç dakika, onu ileri taşır.',
+    donate: {
+      title: 'Bağış yapın',
+      text: 'Bağış, moda harcanan zamanı karşılar: yeni özellikler, düzeltmeler ve daha fazla sürüm desteği.',
+    },
+    others: 'Yardım etmenin diğer yolları',
+    star: {
+      title: "GitHub'da yıldız verin",
+      text: 'Bir yıldız, diğer oyuncuların projeyi bulmasına yardım eder.',
+      link: "GitHub'da yıldız verin",
+    },
+    test: {
+      title: 'Kendi sisteminizde test edin',
+      text: "Oyun sürümünüz, loader'ınız ve modlarınızla nasıl çalıştığını, iyi ya da kötü, bize anlatın.",
+      link: 'Uyumluluk bildirin',
+    },
+    contribute: {
+      title: 'Çevirin ya da katkıda bulunun',
+      text: "Kod, düzeltmeler ve çeviriler GitHub'a pull request olarak gelir.",
+      link: 'Katkı rehberi',
+    },
+    share: {
+      title: 'Ondan bahsedin',
+      text: "Ekran görüntülerinizi paylaşın, arkadaşlarınıza anlatın ve sırada ne görmek istediğinizi Discord'da söyleyin.",
+      link: "Discord'a katılın",
+    },
+    thanks: 'Living Horizon ile oynadığınız için teşekkürler.',
   },
 
   footer: {

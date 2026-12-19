@@ -104,6 +104,7 @@ export class Nav {
       { page: '/modpacks', label: (t) => t.nav.modpacks },
       { page: '/changelog', label: (t) => t.common.changelog },
       { fragment: 'faq', label: (t) => t.nav.faq },
+      { page: '/support', label: (t) => t.nav.support },
     ];
 
   constructor() {

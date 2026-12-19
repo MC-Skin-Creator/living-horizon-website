@@ -35,6 +35,8 @@ export const ja: Messages = {
     mods: 'MOD',
     modpacks: 'Modパック',
     faq: 'よくある質問',
+    /** The link to the support page. */
+    support: '支援',
     download: (version: string) => `v${version}をダウンロード`,
   },
 
@@ -50,6 +52,11 @@ export const ja: Messages = {
         'Living Horizonを含むMinecraftのModパックと、CurseForgeやModrinthでのダウンロードリンク。',
     },
     changelog: { title: '更新履歴', description: 'Living Horizonの各バージョンとその変更点。' },
+    support: {
+      title: 'プロジェクトを支援',
+      description:
+        'Living Horizonを支援する方法：寄付、GitHubでスター、自分の環境でテスト、貢献、そして紹介。',
+    },
   },
 
   hero: {
@@ -733,6 +740,40 @@ export const ja: Messages = {
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: '一覧を読み込めませんでした。GitHubでいつでも見られます。',
     failedLink: 'GitHubで一覧を見る',
+  },
+
+  /** The support page: donations first, then the other ways to help. */
+  support: {
+    eyebrow: 'プロジェクトを支援',
+    title: 'Living Horizonの',
+    accent: '成長を支えてください。',
+    text: 'Living Horizonは無料で、空いた時間に作られています。寄付でも数分の時間でも、どんな助けも開発を続ける力になります。',
+    donate: {
+      title: '寄付する',
+      text: '寄付はMODに費やす時間に充てられます：新機能、修正、そしてより多くのバージョンへの対応です。',
+    },
+    others: 'ほかの支援方法',
+    star: {
+      title: 'GitHubでスターを付ける',
+      text: 'スターがあると、ほかのプレイヤーがプロジェクトを見つけやすくなります。',
+      link: 'GitHubでスターを付ける',
+    },
+    test: {
+      title: '自分の環境でテストする',
+      text: 'お使いのゲームバージョン、ローダー、MODでどう動いたか、良くても悪くても教えてください。',
+      link: '互換性を報告する',
+    },
+    contribute: {
+      title: '翻訳や貢献をする',
+      text: 'コード、修正、翻訳は、GitHubへのプルリクエストとして集まります。',
+      link: '貢献ガイド',
+    },
+    share: {
+      title: '紹介する',
+      text: 'スクリーンショットを共有したり、友だちに話したり、次に見たいものをDiscordで教えてください。',
+      link: 'Discordに参加',
+    },
+    thanks: 'Living Horizonで遊んでいただき、ありがとうございます。',
   },
 
   footer: {
