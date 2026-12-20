@@ -6,7 +6,7 @@ const p = plural('ko');
 
 export const ko: Messages = {
   meta: {
-    title: 'Living Horizon: 먼 곳에 생명을 불어넣다',
+    title: 'Living Horizon – 먼 곳의 몹과 플레이어를 보여 주는 Minecraft 모드',
     description:
       'Living Horizon은 몹, 주민, 새, 다른 플레이어가 렌더 거리 너머, 그리고 Distant Horizons와 Voxy의 원거리 지형 위에서도 지평선까지 계속 살아 있게 해 주는 Minecraft 모드입니다. 싱글플레이, LAN, 서버 지원. Fabric, Quilt, NeoForge, Forge. 현재 베타입니다.',
   },

@@ -6,7 +6,7 @@ const p = plural('zh-CN');
 
 export const zhCN: Messages = {
   meta: {
-    title: 'Living Horizon：让远方充满生机',
+    title: 'Living Horizon – 显示远处生物和玩家的 Minecraft 模组',
     description:
       'Living Horizon 是一款 Minecraft 模组，让生物、村民、鸟类和其他玩家在地平线上继续活动：超出你的渲染距离，也遍布 Distant Horizons 和 Voxy 的远景地形。支持单人游戏、局域网和服务器，适用于 Fabric、Quilt、NeoForge 和 Forge。现处于测试阶段。',
   },

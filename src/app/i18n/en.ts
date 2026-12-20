@@ -16,7 +16,7 @@ const p = plural('en');
  */
 export const en = {
   meta: {
-    title: 'Living Horizon: gives life to the distance',
+    title: 'Living Horizon – Minecraft mod for distant mobs and players',
     description:
       'Living Horizon is a Minecraft mod that keeps mobs, villagers, birds and other players alive on the horizon, past your render distance and on the far terrain of Distant Horizons and Voxy. In single player, on LAN and on servers. Fabric, Quilt, NeoForge and Forge. Now in beta.',
   },

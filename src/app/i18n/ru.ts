@@ -6,7 +6,7 @@ const p = plural('ru');
 
 export const ru: Messages = {
   meta: {
-    title: 'Living Horizon: оживляет даль',
+    title: 'Living Horizon – мод для Minecraft: далёкие мобы и игроки',
     description:
       'Living Horizon — мод для Minecraft, который оживляет горизонт: мобы, жители, птицы и другие игроки остаются видны за дальностью прорисовки и на дальнем ландшафте Distant Horizons и Voxy. В одиночной игре, по LAN и на серверах. Fabric, Quilt, NeoForge и Forge. Сейчас в бете.',
   },

@@ -6,7 +6,7 @@ const p = plural('de');
 
 export const de: Messages = {
   meta: {
-    title: 'Living Horizon: bringt Leben in die Ferne',
+    title: 'Living Horizon – Minecraft-Mod für ferne Kreaturen und Spieler',
     description:
       'Living Horizon ist eine Minecraft-Mod, die Kreaturen, Dorfbewohner, Vögel und andere Spieler am Horizont lebendig hält, über deine Sichtweite hinaus und auf dem fernen Gelände von Distant Horizons und Voxy. Im Einzelspieler, im LAN und auf Servern. Fabric, Quilt, NeoForge und Forge. Jetzt als Beta.',
   },

@@ -6,7 +6,7 @@ const p = plural('tr');
 
 export const tr: Messages = {
   meta: {
-    title: 'Living Horizon: uzaklara hayat verir',
+    title: 'Living Horizon – Uzaktaki canlılar ve oyuncular için Minecraft modu',
     description:
       "Living Horizon; canlıları, köylüleri, kuşları ve diğer oyuncuları ufukta, görüş mesafenizin ötesinde ve Distant Horizons ile Voxy'nin uzak arazisinde yaşatan bir Minecraft modudur. Tek oyunculu oyunda, LAN'da ve sunucularda. Fabric, Quilt, NeoForge ve Forge. Şu anda beta aşamasında.",
   },
