@@ -142,32 +142,8 @@
       margin: 10px 0 0;
     }
   }
-
-  .lang {
-    margin-left: 0;
-  }
 }
 
 :host(.compact.open) .links {
   display: flex;
-}
-
-.lang {
-  margin-left: 4px;
-}
-
-// On phones the language button moves into the menu, at its end.
-.lang-in-menu {
-  display: none;
-  margin-top: 10px;
-}
-
-@media (max-width: 520px) {
-  .bar > .lang {
-    display: none;
-  }
-
-  :host(.compact) .lang-in-menu {
-    display: flex;
-  }
 }

@@ -4,6 +4,7 @@ import {
   ElementRef,
   computed,
   inject,
+  input,
   signal,
   viewChild,
 } from '@angular/core';
@@ -13,7 +14,7 @@ import { Icon } from './icon';
 
 let pickers = 0;
 
-/** The language button of the nav and its list: each language in its own words. */
+/** The language button of the footer and its list: each language in its own words. */
 @Component({
   selector: 'lh-lang-picker',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -21,6 +22,7 @@ let pickers = 0;
   host: {
     '(document:click)': 'onDocumentClick($event)',
     '(keydown.escape)': 'close(true)',
+    '[class.up]': 'up()',
   },
   template: `
     <button
@@ -91,6 +93,12 @@ let pickers = 0;
       text-transform: uppercase;
       letter-spacing: 0.02em;
     }
+    :host(.up) .menu {
+      top: auto;
+      bottom: calc(100% + 8px);
+      right: auto;
+      left: 0;
+    }
     .menu {
       position: absolute;
       top: calc(100% + 8px);
@@ -139,6 +147,8 @@ let pickers = 0;
 })
 export class LangPicker {
   protected readonly i18n = inject(I18n);
+  /** The list opens above the button: at the foot of the page. */
+  readonly up = input(false);
   protected readonly menuId = `lang-menu-${++pickers}`;
   protected readonly open = signal(false);
   protected readonly current = computed(() =>

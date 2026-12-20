@@ -17,12 +17,11 @@ import { ProjectData } from '../data/project-data';
 import { Messages } from '../i18n/en';
 import { I18n } from '../i18n/i18n';
 import { Icon } from '../shared/icon';
-import { LangPicker } from '../shared/lang-picker';
 
 @Component({
   selector: 'lh-nav',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, LangPicker, RouterLink, RouterLinkActive],
+  imports: [Icon, RouterLink, RouterLinkActive],
   host: {
     '[class.scrolled]': 'scrolled()',
     '[class.open]': 'open()',
@@ -84,9 +83,7 @@ import { LangPicker } from '../shared/lang-picker';
         <a class="btn primary small" routerLink="/" fragment="download" (click)="open.set(false)">
           <lh-icon name="download" /> {{ t.common.download }}
         </a>
-        <lh-lang-picker class="lang-in-menu" />
       </div>
-      <lh-lang-picker class="lang" />
     </nav>
   `,
   styleUrl: './nav.scss',
@@ -108,7 +105,7 @@ export class Nav {
     [
       { fragment: 'features', label: (t) => t.nav.features },
       { page: '/mods', label: (t) => t.nav.mods },
-      // Modpacks stays in the footer and on the home page: the bar holds one line from 1280 px.
+      { page: '/modpacks', label: (t) => t.nav.modpacks },
       { page: '/changelog', label: (t) => t.common.changelog },
       { page: '/testing', label: (t) => t.nav.testing },
       { fragment: 'faq', label: (t) => t.nav.faq },

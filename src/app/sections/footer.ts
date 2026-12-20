@@ -1,3 +1,4 @@
+import { LangPicker } from '../shared/lang-picker';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SITE } from '../config/site';
@@ -7,7 +8,7 @@ import { Icon } from '../shared/icon';
 @Component({
   selector: 'lh-footer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, RouterLink],
+  imports: [Icon, LangPicker, RouterLink],
   template: `
     @let t = i18n.t();
     <footer>
@@ -70,6 +71,7 @@ import { Icon } from '../shared/icon';
         </div>
 
         <div class="bottom">
+          <lh-lang-picker [up]="true" />
           <p>© {{ year }} {{ site.author }} · Living Horizon</p>
           <p>
             {{ t.footer.modpacks.before }}
@@ -157,6 +159,7 @@ import { Icon } from '../shared/icon';
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 8px 24px;
+      align-items: center;
       font-size: 0.82rem;
       color: var(--dim);
     }
