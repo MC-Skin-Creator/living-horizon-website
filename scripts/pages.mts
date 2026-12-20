@@ -25,23 +25,6 @@ const OUT = new URL('../dist/living-horizon-website/browser/', import.meta.url);
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const SITE_URL = process.env['SITE_URL']?.replace(/\/?$/, '/');
 
-let html = await readFile(new URL('index.html', OUT), 'utf8');
-if (!html.includes('<base href="./">')) {
-  throw new Error('pages: index.html has no <base href="./">; build with --base-href ./');
-}
-if (SITE_URL) {
-  html = html.replace('content="img/og-cover.jpg"', `content="${SITE_URL}img/og-cover.jpg"`);
-  await writeFile(new URL('index.html', OUT), html);
-}
-const nested = html.replace('<base href="./">', '<base href="../">');
-
-for (const page of PAGES) {
-  const dir = new URL(`${page}/`, OUT);
-  await mkdir(dir, { recursive: true });
-  await writeFile(new URL('index.html', dir), nested);
-}
-console.log(`pages: ${PAGES.map((p) => `${p}/index.html`).join(', ')}`);
-
 // The dictionaries, bundled the way the app is: their imports carry no file extension.
 const bundle = await build({
   stdin: {
@@ -109,6 +92,133 @@ function cut(text: string, max: number, spaceless: boolean): string {
   const head = text.slice(0, max - 1);
   const end = spaceless ? head.length : head.lastIndexOf(' ');
   return head.slice(0, end > max / 2 ? end : head.length).replace(/[\s,.;:،、，。]+$/, '') + '…';
+}
+
+// Each page's own head: its title and description (English; the app writes the visitor's
+// language once it runs), its address, the same page in every language, and on the home page
+// what the site is about for search engines (schema.org). The addresses need `SITE_URL`.
+const en = i18n.DICTIONARIES['en'];
+const LANG_PARAM = (code: string) => (code === 'en' ? '' : `?lang=${code}`);
+
+/** `<link>`s naming this page in every language. */
+function addresses(path: string): string {
+  if (!SITE_URL) return '';
+  const url = SITE_URL + path;
+  // No canonical here: every language shares this file, and the app writes the canonical
+  // address of the language shown (`page-meta.ts`), or Google would take ?lang=fr for a copy.
+  return [
+    `<meta property="og:url" content="${url}" />`,
+    ...i18n.LANGUAGES.map(
+      (l) => `<link rel="alternate" hreflang="${l.code}" href="${url}${LANG_PARAM(l.code)}" />`,
+    ),
+    `<link rel="alternate" hreflang="x-default" href="${url}" />`,
+  ].join('\n    ');
+}
+
+/** The page's head with its own title and description. */
+function withHead(source: string, title: string, description: string, extra: string): string {
+  return source
+    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(title)}</title>`)
+    .replace(/(name="description"\s+content=")[^"]*"/, `$1${escape(description)}"`)
+    .replace(/(property="og:title"\s+content=")[^"]*"/, `$1${escape(title)}"`)
+    .replace(/(property="og:description"\s+content=")[^"]*"/, `$1${escape(description)}"`)
+    .replace('</head>', extra ? `  ${extra}\n  </head>` : '</head>');
+}
+
+let html = await readFile(new URL('index.html', OUT), 'utf8');
+if (!html.includes('<base href="./">')) {
+  throw new Error('pages: index.html has no <base href="./">; build with --base-href ./');
+}
+if (SITE_URL) {
+  html = html.replace('content="img/og-cover.jpg"', `content="${SITE_URL}img/og-cover.jpg"`);
+}
+
+// What the site is about, for search engines: the mod, and the answers of the FAQ.
+const faqKeys = i18n.FAQ_GROUPS.flatMap(
+  (g) => g.questions,
+) as (keyof Messages['faq']['questions'])[];
+const structured = SITE_URL
+  ? [
+      {
+        '@context': 'https://schema.org',
+        '@type': 'SoftwareApplication',
+        name: 'Living Horizon',
+        description: en.meta.description,
+        url: SITE_URL,
+        image: `${SITE_URL}img/og-cover.jpg`,
+        applicationCategory: 'GameApplication',
+        applicationSubCategory: 'Minecraft mod',
+        operatingSystem: 'Windows, macOS, Linux',
+        offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+        downloadUrl: 'https://github.com/MC-Skin-Creator/living-horizon/releases',
+        author: { '@type': 'Person', name: 'clixmods', url: 'https://clixmods.github.io/' },
+        sameAs: [
+          'https://github.com/MC-Skin-Creator/living-horizon',
+          'https://www.curseforge.com/minecraft/mc-mods/living-horizon',
+          'https://www.nexusmods.com/minecraft/mods/1376',
+        ],
+      },
+      {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: faqKeys.map((key) => ({
+          '@type': 'Question',
+          name: en.faq.questions[key].q,
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: plain(en.faq.questions[key].a, false).join(' '),
+          },
+        })),
+      },
+    ]
+      .map(
+        (d) =>
+          `<script type="application/ld+json">${JSON.stringify(d).replace(/</g, '\\u003c')}</script>`,
+      )
+      .join('\n    ')
+  : '';
+
+// The pages one folder down start from the home page's head before its own additions.
+const nested = html.replace('<base href="./">', '<base href="../">');
+await writeFile(
+  new URL('index.html', OUT),
+  withHead(
+    html,
+    en.meta.title,
+    en.meta.description,
+    [addresses(''), structured].filter(Boolean).join('\n    '),
+  ),
+);
+for (const page of PAGES) {
+  const meta = en.pages[page as keyof Messages['pages']];
+  const dir = new URL(`${page}/`, OUT);
+  await mkdir(dir, { recursive: true });
+  await writeFile(
+    new URL('index.html', dir),
+    withHead(nested, `${meta.title} · Living Horizon`, meta.description, addresses(`${page}/`)),
+  );
+}
+console.log(`pages: ${PAGES.map((p) => `${p}/index.html`).join(', ')}`);
+
+// Every page in every language, for search engines (Search Console reads it at its address).
+if (SITE_URL) {
+  const entries = ['', ...PAGES.map((p) => `${p}/`)].map((path) => {
+    const url = SITE_URL + path;
+    const alternates = i18n.LANGUAGES.map(
+      (l) =>
+        `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${escape(url + LANG_PARAM(l.code))}" />`,
+    ).join('\n');
+    return `  <url>\n    <loc>${url}</loc>\n${alternates}\n  </url>`;
+  });
+  await writeFile(
+    new URL('sitemap.xml', OUT),
+    `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.join('\n')}
+</urlset>
+`,
+  );
+  console.log(`pages: sitemap.xml, ${entries.length} pages in ${i18n.LANGUAGES.length} languages`);
 }
 
 let count = 0;
