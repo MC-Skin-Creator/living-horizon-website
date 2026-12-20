@@ -6,7 +6,7 @@ const p = plural('ja');
 
 export const ja: Messages = {
   meta: {
-    title: 'Living Horizon：遠くに命を吹き込む',
+    title: 'Living Horizon – 遠くのMobとプレイヤーを表示するMinecraft MOD',
     description:
       'Living Horizonは、Mob、村人、鳥、ほかのプレイヤーが、描画距離の先やDistant Horizons・Voxyの遠方の地形の上で、地平線まで生き続けるようにするMinecraft MODです。シングルプレイ、LAN、サーバーに対応。Fabric、Quilt、NeoForge、Forge。現在ベータ版です。',
   },

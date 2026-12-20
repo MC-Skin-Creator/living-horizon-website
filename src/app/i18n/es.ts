@@ -6,7 +6,7 @@ const p = plural('es');
 
 export const es: Messages = {
   meta: {
-    title: 'Living Horizon: da vida a la distancia',
+    title: 'Living Horizon – Mod de Minecraft para criaturas y jugadores lejanos',
     description:
       'Living Horizon es un mod de Minecraft que da vida a criaturas, aldeanos, pájaros y otros jugadores en el horizonte, más allá de tu distancia de renderizado y sobre el terreno lejano de Distant Horizons y Voxy. En un jugador, en LAN y en servidores. Fabric, Quilt, NeoForge y Forge. Ya en beta.',
   },
