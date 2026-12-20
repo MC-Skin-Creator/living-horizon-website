@@ -82,6 +82,16 @@
   }
 }
 
+// The Discord button: its logo alone, in its own colour.
+.icon-only {
+  padding-inline: 10px;
+
+  lh-icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
 .icon-link lh-icon {
   width: 20px;
   height: 20px;
