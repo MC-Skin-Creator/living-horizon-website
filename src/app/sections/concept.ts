@@ -1,4 +1,12 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  DestroyRef,
+  afterNextRender,
+  inject,
+  signal,
+} from '@angular/core';
+import { FAR_MODS, FAR_MOD_TURN } from '../shared/far-mods';
 import { FigureView } from '../scene/figure';
 import { Skin } from '../scene/figures';
 import { MobView } from '../scene/mob';
@@ -31,12 +39,12 @@ interface Figure {
           <div class="axis" aria-hidden="true">
             <span class="you"><lh-figure skin="steve" kind="drops" [pixel]="1" /> {{ t.you }}</span>
             <span class="zone z1">{{ t.renderDistance }}</span>
+            <!-- Each far-terrain mod in turn, as in the hero. -->
+            @let mod = farMods[current()];
             <span class="zone z2"
               >{{ t.farTerrain }}
-              <img src="img/logos/distant-horizons.webp" alt="" width="16" height="16" />
-              Distant Horizons /
-              <img src="img/logos/voxy.webp" alt="" width="16" height="16" />
-              Voxy</span
+              <img [src]="'img/logos/' + mod.logo + '.webp'" alt="" width="16" height="16" />
+              {{ mod.name }}</span
             >
             <span class="zone z3">{{ t.horizon }}</span>
           </div>
@@ -120,6 +128,20 @@ interface Figure {
 })
 export class Concept {
   protected readonly i18n = inject(I18n);
+  protected readonly farMods = FAR_MODS;
+  protected readonly current = signal(0);
+
+  constructor() {
+    const destroyRef = inject(DestroyRef);
+    afterNextRender(() => {
+      // One after the other only where motion is welcome; else the first stays.
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const timer = setInterval(() => {
+        if (!document.hidden) this.current.set((this.current() + 1) % FAR_MODS.length);
+      }, FAR_MOD_TURN);
+      destroyRef.onDestroy(() => clearInterval(timer));
+    });
+  }
   protected readonly near: Figure[] = [
     { sprite: 'cow', mob: 'cow', flip: true },
     { sprite: 'player', skin: 'steve' },

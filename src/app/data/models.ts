@@ -48,8 +48,10 @@ export interface GhRelease {
   draft: boolean;
   /** Downloads of every file of the release. */
   downloads: number;
-  /** Only kept for the latest announced releases. */
+  /** Only kept for the latest announced releases and the latest test builds. */
   assets: GhAsset[];
+  /** Its notes, kept for the latest test builds only: the changelog they bring. */
+  body?: string;
 }
 
 export interface CfFile {
@@ -139,18 +141,42 @@ export interface Release {
   assets: GhAsset[];
 }
 
+/** A build of develop for the testers: a GitHub pre-release `vX.Y.Z-dev.N`. */
+export interface TestBuild {
+  version: string;
+  url: string;
+  date: string | null;
+  downloads: number;
+  /** Its files, by game version and loader; empty for the older builds. */
+  jars: TestJar[];
+  /** What it brings, from its notes; null for the older builds. */
+  notes: ChangelogVersion | null;
+}
+
+export interface TestJar {
+  /** The game version the file names, `1.21.11` or `26.4`. */
+  minecraft: string;
+  loader: Loader;
+  url: string;
+  name: string;
+}
+
 export type Inline = { kind: 'text' | 'strong' | 'em' | 'code'; text: string };
 
 export interface ChangeEntry {
+  /** The bold title of an older entry, or the mod a Compatibility line is about. */
   subject: Inline[];
   body: Inline[];
+  /** The pull requests or issues it ends with, `(#512, #514)`: 512, 514. */
+  refs: number[];
 }
 
 export type ChangeSide = 'server' | 'client';
 
 export interface ChangeGroup {
   title: string;
-  kind: 'new' | 'improved' | 'fixed' | 'other';
+  /** Added, Changed, Fixed or Compatibility (the older New and Improved read as the first two). */
+  kind: 'added' | 'changed' | 'fixed' | 'compat' | 'other';
   /** The `### Server` or `### Client` part it sits under; null in older versions. */
   side: ChangeSide | null;
   entries: ChangeEntry[];
@@ -159,6 +185,8 @@ export interface ChangeGroup {
 export interface ChangelogVersion {
   version: string;
   date: string | null;
+  /** The sentence under the version's title that says what it is about; empty when it has none. */
+  summary: Inline[];
   groups: ChangeGroup[];
 }
 

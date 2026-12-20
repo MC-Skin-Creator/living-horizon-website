@@ -31,7 +31,9 @@ export type IconName =
   | 'film'
   | 'globe'
   | 'search'
-  | 'link';
+  | 'link'
+  | 'heart'
+  | 'star';
 
 /** Line icons on a 24 px grid; GitHub and Discord are their own marks. */
 @Component({
@@ -169,6 +171,14 @@ export type IconName =
             }
             @case ('menu') {
               <path d="M4 7h16M4 12h16M4 17h16" />
+            }
+            @case ('heart') {
+              <path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z" />
+            }
+            @case ('star') {
+              <path
+                d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6L12 16.7 6.6 19.6l1.1-6L3.2 9.4l6.1-.8L12 3Z"
+              />
             }
             @case ('close') {
               <path d="M6 6l12 12M18 6 6 18" />

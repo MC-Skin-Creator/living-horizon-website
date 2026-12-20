@@ -1,3 +1,4 @@
+import { LangPicker } from '../shared/lang-picker';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SITE } from '../config/site';
@@ -7,7 +8,7 @@ import { Icon } from '../shared/icon';
 @Component({
   selector: 'lh-footer',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, RouterLink],
+  imports: [Icon, LangPicker, RouterLink],
   template: `
     @let t = i18n.t();
     <footer>
@@ -35,6 +36,8 @@ import { Icon } from '../shared/icon';
             <a routerLink="/mods">{{ t.pages.mods.title }}</a>
             <a routerLink="/modpacks">{{ t.pages.modpacks.title }}</a>
             <a routerLink="/changelog">{{ t.common.changelog }}</a>
+            <a routerLink="/testing">{{ t.nav.testing }}</a>
+            <a routerLink="/support">{{ t.nav.support }}</a>
             <a [href]="site.links.readme" target="_blank" rel="noopener">{{ t.footer.docs }}</a>
             <a [href]="site.links.license" target="_blank" rel="noopener">{{ t.footer.license }}</a>
           </nav>
@@ -42,9 +45,6 @@ import { Icon } from '../shared/icon';
             <h3>{{ t.common.download }}</h3>
             <a [href]="site.links.curseforge" target="_blank" rel="noopener"
               ><img src="img/logos/curseforge.svg" alt="" width="16" height="16" />CurseForge</a
-            >
-            <a [href]="site.links.modrinth" target="_blank" rel="noopener"
-              ><img src="img/logos/modrinth.svg" alt="" width="16" height="16" />Modrinth</a
             >
             <a [href]="site.links.nexus" target="_blank" rel="noopener"
               ><img src="img/logos/nexusmods.png" alt="" width="16" height="16" />Nexus Mods</a
@@ -71,6 +71,7 @@ import { Icon } from '../shared/icon';
         </div>
 
         <div class="bottom">
+          <lh-lang-picker [up]="true" />
           <p>© {{ year }} {{ site.author }} · Living Horizon</p>
           <p>
             {{ t.footer.modpacks.before }}
@@ -158,6 +159,7 @@ import { Icon } from '../shared/icon';
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 8px 24px;
+      align-items: center;
       font-size: 0.82rem;
       color: var(--dim);
     }

@@ -50,10 +50,51 @@ export const LINKS = {
   modCompatibility: `${REPO}/labels/mod%20compatibility`,
   paperPlugin: `${REPO}/issues/156`,
   sneaking: `${REPO}/issues/269`,
+  /** A new issue asking for a far-terrain mod's support, its fields ready to fill in. */
+  requestFarTerrain:
+    `${REPO}/issues/new?labels=mod%20compatibility&title=` +
+    encodeURIComponent('Far-terrain mod support: <mod name>') +
+    '&body=' +
+    encodeURIComponent(
+      [
+        '**Mod:** <name, and a link to its page>',
+        '**Minecraft version and loader:** <for example 1.21.1, NeoForge>',
+        '**What happens with Living Horizon:** <distant mobs missing, shown through its hills, fine...>',
+        '',
+        '<Anything else: shader pack, other mods, screenshots>',
+      ].join('\n'),
+    ),
   modrinthRules: 'https://modrinth.com/legal/rules',
   portfolio: 'https://clixmods.github.io/',
   nuketown: 'https://steamcommunity.com/sharedfiles/filedetails/?id=2180904327',
 };
+
+/**
+ * Where to give money to the project, shown on the support page in this order, each a button
+ * with its logo (a file of `public/img/logos/`, or none). The page leaves the block out while
+ * the list is empty: add a platform here, never a link nobody gave.
+ */
+export const DONATIONS: {
+  name: string;
+  url: string;
+  logo: string | null;
+  /** A button class of `styles.scss` in the platform's own colours. */
+  tone: 'bmc' | 'patreon' | 'primary';
+}[] = [
+  // The links of the mod's CurseForge page ("socialLinks" of its project).
+  {
+    name: 'Buy Me a Coffee',
+    url: 'https://buymeacoffee.com/clixmods',
+    logo: 'buymeacoffee.svg',
+    tone: 'bmc',
+  },
+  {
+    name: 'Patreon',
+    url: 'https://www.patreon.com/cw/clixmods',
+    logo: 'patreon.svg',
+    tone: 'patreon',
+  },
+];
 
 export const SITE = {
   name: 'Living Horizon',
@@ -61,7 +102,8 @@ export const SITE = {
   author: 'clixmods',
 
   repo: { owner: 'MC-Skin-Creator', name: 'living-horizon', branch: 'main' },
-  curseforgePath: 'minecraft/mc-mods/living-horizon',
+  /** The mod's project id on CurseForge (its page's "Project ID"). */
+  curseforgeId: 1730768,
   modrinthSlug: 'living-horizon',
   /** Nexus Mods ids: game 197 is Minecraft. */
   nexusMod: { gameId: 197, modId: 1376 },

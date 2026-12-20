@@ -4,7 +4,7 @@
 
 .grid {
   display: grid;
-  // Three cards, then two wider ones; a card opened spans the whole row, above the others.
+  // Three cards, then two wider ones.
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 18px;
 }
@@ -12,24 +12,38 @@
 .feature {
   grid-column: span 2;
 
-  &:nth-child(n + 4),
-  .has-open & {
+  &:nth-child(n + 4) {
     grid-column: span 3;
   }
+}
 
-  // The whole row, above the others: its picture as a band, its details below.
-  &.open,
-  .has-open &.open {
-    order: -1;
-    grid-column: 1 / -1;
+// The figures above the cards.
+.stats {
+  list-style: none;
+  margin: 0 0 22px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
 
-    .stage {
-      height: 220px;
-    }
+  li {
+    display: grid;
+    gap: 2px;
+    padding: 14px 18px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: var(--surface);
+  }
 
-    &:hover {
-      transform: none;
-    }
+  strong {
+    font: 700 1.9rem var(--font-display);
+    color: var(--sun);
+    line-height: 1.1;
+  }
+
+  span {
+    color: var(--muted);
+    font-size: 0.9rem;
   }
 }
 
@@ -315,77 +329,30 @@
   }
 }
 
-/* What an opened card adds: its details, part by part. */
-.parts {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
-  gap: 12px;
-  margin-top: 4px;
-}
-
-.part {
-  display: grid;
-  align-content: start;
-  gap: 6px;
-  padding: 14px 16px;
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  font-size: 0.92rem;
-
-  h4 {
-    font-size: 0.98rem;
-  }
-}
-
-.more {
-  align-self: flex-start;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 0;
-  border: 0;
-  background: none;
-  color: var(--sun);
-  font: 600 0.92rem var(--font-body);
-  cursor: pointer;
-
-  lh-icon {
-    width: 15px;
-    height: 15px;
-    transition: transform 0.2s var(--ease-out);
-  }
-
-  &:hover lh-icon,
-  &:focus-visible lh-icon {
-    transform: translateX(3px);
-  }
+// The lines of a card, as the changelog writes them.
+.lines {
+  font-size: 0.93rem;
 }
 
 @media (max-width: 1020px) {
-  // Two by two; with five cards and none opened, the last one takes a row of its own.
+  // Two by two; with five cards, the last one takes a row of its own.
   .feature,
   .feature:nth-child(n + 4) {
     grid-column: span 3;
   }
 
-  .grid:not(.has-open) .feature:last-child,
-  .has-open .feature.open {
+  .feature:last-child {
     grid-column: 1 / -1;
+  }
+
+  .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 640px) {
   .feature,
-  .feature:nth-child(n + 4),
-  .has-open .feature {
+  .feature:nth-child(n + 4) {
     grid-column: 1 / -1;
-  }
-
-  .feature.open .stage {
-    height: 150px;
-  }
-
-  .parts {
-    grid-template-columns: 1fr;
   }
 }

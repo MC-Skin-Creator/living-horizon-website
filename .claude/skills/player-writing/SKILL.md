@@ -1,14 +1,14 @@
 ---
 name: player-writing
-description: Write or rewrite any text of the site that tells players about the mod - feature cards and their details, the multiplayer notes, the compatibility cards, the FAQ, the hero, the help section - as clear, player-first copy, in the way the mod's own changelog is written (its `changelog-writing` skill). Use whenever a text of `src/app/i18n/` describes what Living Horizon does, how it works, where it works or how to set it up, even for one sentence, and when the user finds a text unclear, too technical or not user-friendly.
+description: Write or rewrite any text of the site that tells players about the mod - feature cards and their details, the multiplayer notes, the compatibility cards, the FAQ, the hero, the help section - as short, clear, player-first copy, in the way the mod's own changelog is written (its `changelog-writing` skill): one plain idea per sentence, what the player sees first, every condition kept. Use whenever a text of `src/app/i18n/` describes what Living Horizon does, how it works, where it works or how to set it up, even for one sentence, and when the user finds a text unclear, too technical or not user-friendly.
 ---
 
 # Writing for players
 
 The site is read by Minecraft players deciding whether to install the mod, or wondering how
-it works. Every text about the mod must read like the store page of a polished, professional
-mod: confident, natural, short, understood at once by someone who has never seen the code.
-It says what the player sees, gets or can do, not what the code does.
+it works. Every text about the mod reads like the mod's own release notes: short and scannable, plain
+sentences a player runs an eye down, understood at once by someone who has never seen the
+code. It says what the player sees, gets or can do, not what the code does.
 
 This is the mod repository's `changelog-writing` skill
 (`.claude/skills/changelog-writing/SKILL.md` in MC-Skin-Creator/living-horizon), adapted to
@@ -28,6 +28,10 @@ wins; for the mod's own terms, follow the mod.
 
 ## Voice
 
+- **Short, plain sentences, one idea each.** Cut every word that does not carry a fact: "They
+  stroll, sit, fish by the water and gather by a campfire in the evening.", not a list of
+  everything they may do. Shorten the wording, never the facts: a condition, a limit or an
+  honest caveat ("a guess", "off by default") always stays.
 - **Benefit first.** Lead with what the player gets, in a positive form: "Players who logged
   off live on", not "Offline player simulation".
 - **What the player sees**, in the present: "Animals graze on the far hills", "You see every
@@ -35,8 +39,7 @@ wins; for the mod's own terms, follow the mod.
 - **Summarise, do not enumerate.** "birds of all kinds, from geese to ducks" rather than
   the list of every species; "with their gear and their mount" rather than cape, elytra,
   armour. A player does not need a full list to picture it.
-- **Say why it matters** in a short second sentence when it is not obvious: "So you can
-  lower your render distance and keep a living world."
+- **Say why it matters** only when it is not obvious, in a few words.
 - **"Living Horizon" as the subject** for what the mod does; "your game" for what runs on
   the player's computer; "the server" for what a server with the mod does.
 - **Drop side details** a player does not act on: how something is stored, sent or
@@ -55,8 +58,9 @@ answers ("Even where nobody has been", "Only for show", "Where to find it"), the
 three sentences, one idea each. Four or five parts at most per feature: what it shows, how
 far / where, its limits, what a server adds, where its settings are.
 
-**A FAQ answer**: the answer in its first words ("Yes.", "No.", "Most likely."), then the
-one thing to know, then a pointer to the section that says more.
+**A FAQ answer**: the answer in its first words ("Yes.", "No.", "Most likely.", "A
+little:"), then the one thing to know, then a pointer to the section that says more. Where it
+applies goes last, in brackets, as in the changelog: "(Fabric, Minecraft 26.3.)".
 
 ## Rules
 
@@ -70,10 +74,10 @@ one thing to know, then a pointer to the section that says more.
    player asks how to turn something off.
 3. **Explain the mod's own terms** when the context does not: simplified images (the light
    pictures that replace distant 3D models), offline players (players who logged off, still
-   shown where they left), estimated mobs (worked out from the world's seed, never seen).
-4. **Never over-promise.** What is estimated is said to be estimated, with its limit: "As
-   they are only estimates, they may differ or be gone once you get there." Never "shows the
-   mobs that are there".
+   shown where they left), guessed mobs (worked out from the world's seed, never seen: the
+   *Show Guessed Mobs* setting).
+4. **Never over-promise.** What is guessed is said to be guessed, with its limit: "They may
+   differ, or be gone, once you get there." Never "shows the mobs that are there".
 5. **Most important first**: the feature, then the condition.
 6. **Not documentation.** One how-to sentence at most; no click-by-click procedure. The
    settings are named, in the mod's words, not explained one by one.

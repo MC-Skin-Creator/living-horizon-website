@@ -2,6 +2,9 @@ import {
   ChangeGroup,
   ChangeSide,
   ChangelogVersion,
+  ChangeEntry,
+  TestBuild,
+  TestJar,
   GhRelease,
   Inline,
   LOADERS,
@@ -29,6 +32,48 @@ export function parseReleases(releases: GhRelease[] | undefined): Release[] {
       date: r.published_at,
       assets: r.assets ?? [],
     }))
+    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+}
+
+/** A test build's file: `livinghorizon-0.22.0-dev.1430+mc1.21.11-neoforge.jar`. */
+const TEST_JAR = /^livinghorizon-.+?\+mc(.+?)(?:-(quilt|neoforge|forge))?\.jar$/;
+
+/**
+ * The builds of develop published for the testers (`vX.Y.Z-dev.N` pre-releases), newest
+ * first, with the files and notes of those the source kept them for. A build's notes open
+ * with a warning paragraph, then the next version's changelog in the mod's layout.
+ */
+export function parseTestBuilds(releases: GhRelease[] | undefined): TestBuild[] {
+  if (!releases) return [];
+  return releases
+    .filter((r) => !r.draft && isDevTag(r.tag_name))
+    .map((r): TestBuild => {
+      const version = r.tag_name.replace(/^v/i, '');
+      const jars = (r.assets ?? []).flatMap((a): TestJar[] => {
+        const m = TEST_JAR.exec(a.name);
+        return m
+          ? [
+              {
+                minecraft: m[1],
+                loader: (m[2] as Loader) ?? 'fabric',
+                url: a.browser_download_url,
+                name: a.name,
+              },
+            ]
+          : [];
+      });
+      // The warning paragraph says what a test build is: the page says it itself.
+      const body = (r.body ?? '').replace(/^A build of develop[\s\S]*?\n\s*\n/, '');
+      const notes = r.body ? (parseChangelog(`## ${version}\n\n${body}`)[0] ?? null) : null;
+      return {
+        version,
+        url: r.html_url,
+        date: r.published_at,
+        downloads: r.downloads ?? 0,
+        jars,
+        notes,
+      };
+    })
     .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 }
 
@@ -137,47 +182,92 @@ export function jarName(version: string, row: TargetRow, loader: Loader): string
  * `changelog/languages.json` names them (`kinds` and `parts`).
  */
 const GROUP_KINDS: Record<string, ChangeGroup['kind']> = {
-  new: 'new',
-  improved: 'improved',
+  // The headings of today, `kinds` in the mod's languages.json: Added, Changed, Fixed, Compatibility.
+  added: 'added',
+  changed: 'changed',
   fixed: 'fixed',
-  nouveautés: 'new',
-  améliorations: 'improved',
+  compatibility: 'compat',
+  ajouts: 'added',
+  changements: 'changed',
   corrections: 'fixed',
-  neu: 'new',
-  verbessert: 'improved',
+  compatibilité: 'compat',
+  hinzugefügt: 'added',
+  geändert: 'changed',
   behoben: 'fixed',
-  novedades: 'new',
-  mejoras: 'improved',
+  kompatibilität: 'compat',
+  añadido: 'added',
+  cambios: 'changed',
   correcciones: 'fixed',
-  novità: 'new',
-  miglioramenti: 'improved',
+  compatibilidad: 'compat',
+  aggiunte: 'added',
+  modifiche: 'changed',
   correzioni: 'fixed',
-  novidades: 'new',
-  melhorias: 'improved',
+  compatibilità: 'compat',
+  adições: 'added',
+  mudanças: 'changed',
   correções: 'fixed',
-  nowości: 'new',
-  ulepszenia: 'improved',
+  compatibilidade: 'compat',
+  dodano: 'added',
+  zmiany: 'changed',
   poprawki: 'fixed',
-  yenilikler: 'new',
-  i̇yileştirmeler: 'improved',
+  zgodność: 'compat',
+  eklenenler: 'added',
+  değişiklikler: 'changed',
   düzeltmeler: 'fixed',
-  новое: 'new',
-  улучшения: 'improved',
-  исправления: 'fixed',
-  нове: 'new',
-  покращення: 'improved',
-  виправлення: 'fixed',
-  新内容: 'new',
-  改进: 'improved',
+  uyumluluk: 'compat',
+  добавлено: 'added',
+  изменено: 'changed',
+  исправлено: 'fixed',
+  совместимость: 'compat',
+  додано: 'added',
+  змінено: 'changed',
+  виправлено: 'fixed',
+  сумісність: 'compat',
+  新增: 'added',
+  变更: 'changed',
   修复: 'fixed',
-  新內容: 'new',
-  改進: 'improved',
+  兼容性: 'compat',
+  變更: 'changed',
   修正: 'fixed',
-  新機能: 'new',
-  改善: 'improved',
-  '새로운 기능': 'new',
-  개선: 'improved',
+  相容性: 'compat',
+  追加: 'added',
+  変更: 'changed',
+  互換性: 'compat',
+  추가: 'added',
+  변경: 'changed',
   수정: 'fixed',
+  호환성: 'compat',
+  // The headings of the changelog before December 2026: New, Improved, Fixed.
+  new: 'added',
+  improved: 'changed',
+  nouveautés: 'added',
+  améliorations: 'changed',
+  neu: 'added',
+  verbessert: 'changed',
+  novedades: 'added',
+  mejoras: 'changed',
+  novità: 'added',
+  miglioramenti: 'changed',
+  novidades: 'added',
+  melhorias: 'changed',
+  nowości: 'added',
+  ulepszenia: 'changed',
+  yenilikler: 'added',
+  i̇yileştirmeler: 'changed',
+  новое: 'added',
+  улучшения: 'changed',
+  исправления: 'fixed',
+  нове: 'added',
+  покращення: 'changed',
+  виправлення: 'fixed',
+  新内容: 'added',
+  改进: 'changed',
+  新內容: 'added',
+  改進: 'changed',
+  新機能: 'added',
+  改善: 'changed',
+  '새로운 기능': 'added',
+  개선: 'changed',
 };
 
 const SIDES: Record<string, ChangeSide> = {
@@ -210,9 +300,11 @@ export function isUpcoming(v: ChangelogVersion): boolean {
 
 /**
  * Reads `changelog/<lang>.md`: `## 0.5.0 — 2026-10-13` sections (and `## Unreleased`), each
- * with `### Server` and `### Client` parts holding `#### New`, `#### Improved` and
- * `#### Fixed` groups of `- **Subject** — text` bullets. Older versions have the groups
- * straight under the version, as `### New`… A group named twice in a part is merged.
+ * with an optional summary sentence, then `### Server` and `### Client` parts holding
+ * `#### Added`, `#### Changed`, `#### Fixed` and `#### Compatibility` groups of bullets:
+ * `- Fixed ... (#512)`, `- **Mod**: Fixed ... (#514)`, or `- **Subject** — text` in the
+ * changelog before December 2026. Older versions have the groups straight under the
+ * version, as `### Added`… A group named twice in a part is merged.
  */
 export function parseChangelog(md: string | undefined): ChangelogVersion[] {
   if (!md) return [];
@@ -244,7 +336,7 @@ export function parseChangelog(md: string | undefined): ChangelogVersion[] {
       const title = heading[2];
       if (level === 2) {
         const [name, date] = title.split(/\s+[—–-]\s+/);
-        current = { version: name.trim(), date: date?.trim() ?? null, groups: [] };
+        current = { version: name.trim(), date: date?.trim() ?? null, summary: [], groups: [] };
         versions.push(current);
         side = null;
         group = null;
@@ -260,7 +352,13 @@ export function parseChangelog(md: string | undefined): ChangelogVersion[] {
       }
       continue;
     }
-    if (!group) continue;
+    if (!group) {
+      // A paragraph right under the version's title: its summary.
+      if (current && side === null && line.trim() && !/^\s*[-*]\s/.test(line)) {
+        current.summary.push(...parseInline((current.summary.length ? ' ' : '') + line.trim()));
+      }
+      continue;
+    }
     const item = /^\s*[-*]\s+(.*)$/.exec(line);
     if (item) {
       flush();
@@ -276,10 +374,17 @@ export function parseChangelog(md: string | undefined): ChangelogVersion[] {
   return versions.filter((v) => v.groups.length);
 }
 
-function parseEntry(text: string) {
-  const m = /^\*\*(.+?)\*\*\s*[—–-]\s*(.*)$/.exec(text);
-  if (m) return { subject: parseInline(m[1]), body: parseInline(m[2]) };
-  return { subject: [], body: parseInline(text) };
+/** The refs a bullet ends with, `(#512, #514)`, and the text before them. */
+const REFS = /\s*\((#\d+(?:,\s*#\d+)*)\)\s*$/;
+
+function parseEntry(line: string): ChangeEntry {
+  const r = REFS.exec(line);
+  const refs = r ? r[1].split(',').map((n) => Number(n.trim().slice(1))) : [];
+  const text = r ? line.slice(0, r.index) : line;
+  // `**Title** — text` before December 2026; `**Mod**: text` on a Compatibility line.
+  const m = /^\*\*(.+?)\*\*\s*(?:[—–-]|:)\s*(.*)$/.exec(text);
+  if (m) return { subject: parseInline(m[1]), body: parseInline(m[2]), refs };
+  return { subject: [], body: parseInline(text), refs };
 }
 
 /** Bold, italic and code spans; links keep their text. Never produces HTML. */

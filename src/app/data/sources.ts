@@ -14,9 +14,38 @@ import type {
   RawData,
 } from './models';
 
+/** CurseForge's API, served without a key (https://api.curse.tools). */
+const CURSE_TOOLS = 'https://api.curse.tools/v1';
+
+/** CurseForge's file release types, as its API numbers them. */
+const RELEASE_TYPES: Record<number, string> = { 1: 'release', 2: 'beta', 3: 'alpha' };
+
+/** CurseForge's classes of Minecraft projects, by the section of their page's address. */
+const CF_CLASSES: Record<string, number> = { 'mc-mods': 6, shaders: 6552, 'texture-packs': 12 };
+
+/**
+ * A project of CurseForge by the address of its page (`minecraft/mc-mods/<slug>`): its name,
+ * icon and page; null when CurseForge has none there.
+ */
+async function curseforgeProject(
+  path: string,
+): Promise<{ title: string; thumbnail: string | null; url: string } | null> {
+  const [, section, slug] = path.split('/');
+  const classId = CF_CLASSES[section];
+  if (!classId || !slug) return null;
+  const d = await getJson(
+    `${CURSE_TOOLS}/mods/search?gameId=432&classId=${classId}&slug=${encodeURIComponent(slug)}`,
+  );
+  const m = d?.data?.[0];
+  return m
+    ? { title: m.name, thumbnail: m.logo?.thumbnailUrl ?? null, url: m.links?.websiteUrl }
+    : null;
+}
+
 export interface ProjectRef {
   repo: { owner: string; name: string; branch: string };
-  curseforgePath: string;
+  /** The mod's project id on CurseForge. */
+  curseforgeId: number;
   modrinthSlug: string;
   nexusMod: { gameId: number; modId: number };
   modpackIndexModId: number;
@@ -54,9 +83,13 @@ export const SOURCES: { [K in SourceKey]: Source<K> } = {
     // the latest announced releases, which is all the download picker offers.
     trim: (list: any[]): GhRelease[] => {
       let announced = 0;
+      let tests = 0;
       return list.map((r) => {
         const assets: any[] = r.assets ?? [];
-        const keep = !r.draft && !/-dev\./i.test(r.tag_name) && announced++ < 2;
+        const dev = /-dev\./i.test(r.tag_name);
+        // The latest test builds keep their files and notes too: the testing page offers them.
+        const test = !r.draft && dev && tests++ < 3;
+        const keep = (!r.draft && !dev && announced++ < 2) || test;
         return {
           tag_name: r.tag_name,
           name: r.name,
@@ -73,6 +106,12 @@ export const SOURCES: { [K in SourceKey]: Source<K> } = {
                 size: a.size ?? 0,
               }))
             : [],
+          ...(test &&
+            r.body && {
+              body: String(r.body)
+                .replace(/<!--[\s\S]*?-->/g, '')
+                .trim(),
+            }),
         };
       });
     },
@@ -92,22 +131,27 @@ export const SOURCES: { [K in SourceKey]: Source<K> } = {
   curseforge: {
     key: 'curseforge',
     kind: 'json',
-    url: (p) => `https://api.cfwidget.com/${p.curseforgePath}`,
-    trim: (d: any): CfProject => ({
-      title: d.title,
-      urls: { curseforge: d.urls?.curseforge, project: d.urls?.project },
-      downloads: { total: d.downloads?.total ?? 0, monthly: d.downloads?.monthly },
+    // CurseForge's own API wants a key; api.curse.tools serves it without one, CORS open.
+    // api.cfwidget.com, used before, stopped answering (Cloudflare error 522).
+    url: (p) => `${CURSE_TOOLS}/mods/${p.curseforgeId}`,
+    trim: ({ data: d }: any): CfProject => ({
+      title: d.name,
+      urls: { curseforge: d.links?.websiteUrl, project: d.links?.websiteUrl },
+      downloads: { total: d.downloadCount ?? 0 },
       // Newest first; only the latest few are needed for the last update date.
-      files: (d.files ?? []).slice(0, 8).map((f: any) => ({
-        id: f.id,
-        url: f.url,
-        display: f.display,
-        name: f.name,
-        type: f.type,
-        versions: f.versions ?? [],
-        downloads: f.downloads ?? 0,
-        uploaded_at: f.uploaded_at,
-      })),
+      files: [...(d.latestFiles ?? [])]
+        .sort((a: any, b: any) => (b.fileDate ?? '').localeCompare(a.fileDate ?? ''))
+        .slice(0, 8)
+        .map((f: any) => ({
+          id: f.id,
+          url: `${d.links?.websiteUrl}/files/${f.id}`,
+          display: f.displayName,
+          name: f.fileName,
+          type: RELEASE_TYPES[f.releaseType] ?? 'release',
+          versions: f.gameVersions ?? [],
+          downloads: f.downloadCount ?? 0,
+          uploaded_at: f.fileDate,
+        })),
     }),
   },
   modrinth: {
@@ -373,7 +417,7 @@ type Found = Pick<CompatMod, 'name' | 'icon' | 'modrinth' | 'curseforge'>;
 
 /**
  * A mod by name. ModpackIndex first: one call gives its CurseForge and Modrinth pages and its
- * icon. A mod it does not know: Modrinth's search, then CurseForge through cfwidget, which
+ * icon. A mod it does not know: Modrinth's search, then CurseForge through api.curse.tools, which
  * only finds a page by the slug it most likely has. `null` when nobody knows it.
  */
 async function lookupName(name: string): Promise<Found | null> {
@@ -464,7 +508,7 @@ async function lookupLinks(
   const slug = lastSegment(modrinth);
   const project = slug ? await getJson(`https://api.modrinth.com/v2/project/${slug}`) : null;
   const cfPath = curseforge?.match(/curseforge\.com\/(minecraft\/[\w-]+\/[\w-]+)/)?.[1];
-  const widget = !project && cfPath ? await getJson(`https://api.cfwidget.com/${cfPath}`) : null;
+  const widget = !project && cfPath ? await curseforgeProject(cfPath) : null;
   const title: string | undefined = project?.title ?? widget?.title;
   if (!title) return null;
   const byName = await lookupName(cleanTitle(title));
@@ -500,12 +544,12 @@ async function curseforgeFor(
   const section =
     type === 'shader' ? 'shaders' : type === 'resourcepack' ? 'texture-packs' : 'mc-mods';
   for (const slug of [...new Set(slugs.filter(Boolean))]) {
-    const d = await getJson(`https://api.cfwidget.com/minecraft/${section}/${slug}`);
+    const d = await curseforgeProject(`minecraft/${section}/${slug}`);
     if (d?.title && matches(d.title, name)) {
       return {
         name: d.title,
-        icon: d.thumbnail ?? null,
-        url: d.urls?.curseforge ?? `https://www.curseforge.com/minecraft/${section}/${slug}`,
+        icon: d.thumbnail,
+        url: d.url ?? `https://www.curseforge.com/minecraft/${section}/${slug}`,
       };
     }
   }

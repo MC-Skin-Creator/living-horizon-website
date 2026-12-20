@@ -85,6 +85,22 @@ type CompatibilityTexts = Messages['compatibility'];
           <span class="go">{{ t.others.link }} <lh-icon name="arrow-right" /></span>
         </a>
 
+        <!-- A far-terrain mod not supported yet: an issue ready to fill in. -->
+        <a
+          class="card others request"
+          [href]="site.links.requestFarTerrain"
+          target="_blank"
+          rel="noopener"
+          lhReveal
+        >
+          <span class="icon"><lh-icon name="mountain" /></span>
+          <span class="copy">
+            <strong>{{ t.request.title }}</strong>
+            <span>{{ t.request.text }}</span>
+          </span>
+          <span class="go">{{ t.request.link }} <lh-icon name="external" /></span>
+        </a>
+
         <details class="matrix card" lhReveal>
           <summary class="matrix-head">
             <span>

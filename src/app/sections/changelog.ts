@@ -71,6 +71,11 @@ const HOME_ENTRIES = 6;
                   }
                 </div>
                 <div class="groups">
+                  @if (v.summary.length) {
+                    <p class="summary">
+                      <ng-container *ngTemplateOutlet="inline; context: { $implicit: v.summary }" />
+                    </p>
+                  }
                   @for (g of v.groups; track g.side + g.title) {
                     @if (visible(v, g.entries.length, $index); as limit) {
                       @if (g.side && g.side !== v.groups[$index - 1]?.side) {
@@ -93,6 +98,10 @@ const HOME_ENTRIES = 6;
                               <ng-container
                                 *ngTemplateOutlet="inline; context: { $implicit: e.body }"
                               />
+                              @if (e.refs.length) {
+                                <!-- prettier-ignore -->
+                                <span class="refs">&nbsp;(@for (n of e.refs; track n; let last = $last) {<a class="ref" [href]="site.links.issues + '/' + n" target="_blank" rel="noopener">#{{ n }}</a>@if (!last) {, }})</span>
+                              }
                             </li>
                           }
                         </ul>
@@ -150,7 +159,7 @@ export class Changelog {
     this.page() ? this.data.changelog() : this.data.changelog().slice(0, HOME_VERSIONS),
   );
 
-  /** New, Improved, Fixed in the page's language; any other group keeps its own title. */
+  /** Added, Changed, Fixed, Compatibility in the page's language; any other group keeps its own title. */
   protected kindName(t: Messages['changelog'], g: ChangeGroup): string {
     return g.kind === 'other' ? g.title : t.kinds[g.kind];
   }

@@ -17,12 +17,11 @@ import { ProjectData } from '../data/project-data';
 import { Messages } from '../i18n/en';
 import { I18n } from '../i18n/i18n';
 import { Icon } from '../shared/icon';
-import { LangPicker } from '../shared/lang-picker';
 
 @Component({
   selector: 'lh-nav',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, LangPicker, RouterLink, RouterLinkActive],
+  imports: [Icon, RouterLink, RouterLinkActive],
   host: {
     '[class.scrolled]': 'scrolled()',
     '[class.open]': 'open()',
@@ -71,12 +70,20 @@ import { LangPicker } from '../shared/lang-picker';
         >
           <lh-icon name="github" />
         </a>
-        <a class="btn primary small" routerLink="/" fragment="download" (click)="open.set(false)">
-          <lh-icon name="download" /> {{ t.nav.download(data.version()) }}
+        <a
+          class="btn small discord icon-only"
+          [href]="site.links.discord"
+          target="_blank"
+          rel="noopener"
+          aria-label="Discord"
+          title="Discord"
+        >
+          <lh-icon name="discord" />
         </a>
-        <lh-lang-picker class="lang-in-menu" />
+        <a class="btn primary small" routerLink="/" fragment="download" (click)="open.set(false)">
+          <lh-icon name="download" /> {{ t.common.download }}
+        </a>
       </div>
-      <lh-lang-picker class="lang" />
     </nav>
   `,
   styleUrl: './nav.scss',
@@ -100,7 +107,9 @@ export class Nav {
       { page: '/mods', label: (t) => t.nav.mods },
       { page: '/modpacks', label: (t) => t.nav.modpacks },
       { page: '/changelog', label: (t) => t.common.changelog },
+      { page: '/testing', label: (t) => t.nav.testing },
       { fragment: 'faq', label: (t) => t.nav.faq },
+      { page: '/support', label: (t) => t.nav.support },
     ];
 
   constructor() {

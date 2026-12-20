@@ -351,3 +351,19 @@ tbody tr:hover {
     padding: 8px 6px;
   }
 }
+
+// Asking for a far-terrain mod's support: the same card as the mods page's, with an icon.
+.request .icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: rgb(165 134 255 / 0.14);
+  color: var(--dusk);
+
+  lh-icon {
+    width: 22px;
+    height: 22px;
+  }
+}

@@ -1,4 +1,5 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { SITE } from '../config/site';
 import { ProjectData } from '../data/project-data';
 import { I18n } from '../i18n/i18n';
@@ -11,7 +12,7 @@ import { SectionHead } from '../shared/section-head';
 @Component({
   selector: 'lh-help',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, Reveal, SectionHead],
+  imports: [Icon, Reveal, RouterLink, SectionHead],
   template: `
     @let t = i18n.t().help;
     <section class="section" id="help">
@@ -26,9 +27,14 @@ import { SectionHead } from '../shared/section-head';
             @if (untested(); as n) {
               <p class="stat"><span class="dot"></span> {{ t.test.untested(n) }}</p>
             }
-            <a class="btn primary small" [href]="reportUrl()" target="_blank" rel="noopener">
-              <lh-icon name="bug" /> {{ t.test.report }}
-            </a>
+            <div class="buttons">
+              <a class="btn primary small" routerLink="/testing">
+                <lh-icon name="flask" /> {{ t.test.builds }}
+              </a>
+              <a class="btn small" [href]="reportUrl()" target="_blank" rel="noopener">
+                <lh-icon name="bug" /> {{ t.test.report }}
+              </a>
+            </div>
           </article>
 
           <article class="card way" [lhReveal]="80">
