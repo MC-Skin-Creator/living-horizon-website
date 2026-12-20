@@ -74,10 +74,26 @@ export const LINKS = {
  * with its logo (a file of `public/img/logos/`, or none). The page leaves the block out while
  * the list is empty: add a platform here, never a link nobody gave.
  */
-export const DONATIONS: { name: string; url: string; logo: string | null }[] = [
+export const DONATIONS: {
+  name: string;
+  url: string;
+  logo: string | null;
+  /** A button class of `styles.scss` in the platform's own colours. */
+  tone: 'bmc' | 'patreon' | 'primary';
+}[] = [
   // The links of the mod's CurseForge page ("socialLinks" of its project).
-  { name: 'Buy Me a Coffee', url: 'https://buymeacoffee.com/clixmods', logo: null },
-  { name: 'Patreon', url: 'https://www.patreon.com/cw/clixmods', logo: null },
+  {
+    name: 'Buy Me a Coffee',
+    url: 'https://buymeacoffee.com/clixmods',
+    logo: 'buymeacoffee.svg',
+    tone: 'bmc',
+  },
+  {
+    name: 'Patreon',
+    url: 'https://www.patreon.com/cw/clixmods',
+    logo: 'patreon.svg',
+    tone: 'patreon',
+  },
 ];
 
 export const SITE = {

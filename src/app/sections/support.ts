@@ -27,7 +27,7 @@ import { SectionHead } from '../shared/section-head';
             </div>
             <div class="buttons">
               @for (d of donations; track d.name) {
-                <a class="btn primary" [href]="d.url" target="_blank" rel="noopener">
+                <a [class]="'btn ' + d.tone" [href]="d.url" target="_blank" rel="noopener">
                   @if (d.logo) {
                     <img [src]="'img/logos/' + d.logo" alt="" width="18" height="18" />
                   } @else {
