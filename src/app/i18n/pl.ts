@@ -35,7 +35,8 @@ export const pl: Messages = {
     mods: 'Mody',
     modpacks: 'Modpacki',
     faq: 'FAQ',
-    /** The link to the support page. */
+    /** The links to the testing and support pages. */
+    testing: 'Testy',
     support: 'Wsparcie',
     download: (version: string) => `Pobierz v${version}`,
   },
@@ -54,6 +55,11 @@ export const pl: Messages = {
     changelog: {
       title: 'Lista zmian',
       description: 'Każda wersja Living Horizon i co się w niej zmieniło.',
+    },
+    testing: {
+      title: 'Wersje testowe',
+      description:
+        'Najnowsza wersja testowa Living Horizon, przed wydaniem: pobierz ją na swoją wersję gry i loader i zobacz, co wnosi.',
     },
     support: {
       title: 'Wesprzyj projekt',
@@ -407,6 +413,8 @@ export const pl: Messages = {
           other: '{n} buildu wciąż czeka na pierwszego testera',
         }),
       report: 'Zgłoś kompatybilność',
+      /** The link to the testing page. */
+      builds: 'Pobierz wersję testową',
     },
     code: {
       title: 'Współtwórz',
@@ -792,6 +800,37 @@ export const pl: Messages = {
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: 'Nie udało się teraz wczytać listy. Zawsze jest na GitHubie.',
     failedLink: 'Zobacz listę na GitHubie',
+  },
+
+  /** The testing page: the latest build of develop for the testers, what it brings, the ones before. */
+  testing: {
+    eyebrow: 'Testy',
+    title: 'Wypróbuj następną wersję',
+    accent: 'przed jej wydaniem.',
+    text: 'Wersje testowe pojawiają się, gdy tylko zmiana jest gotowa, na każdą wersję gry i każdy loader. Powiedz nam, co znajdziesz: od tego zależy, kiedy nastąpi wydanie.',
+    latest: 'Najnowsza wersja testowa',
+    badge: 'Wersja testowa',
+    warning:
+      'To nie jest wydanie: może coś zepsuć. Zrób kopię zapasową swoich światów, zanim ją wypróbujesz.',
+    version: 'Wersja Minecrafta',
+    loader: 'Loader',
+    download: 'Pobierz jar',
+    allFiles: 'Wszystkie pliki na GitHubie',
+    notes: 'Co wnosi',
+    /** Shown in a language other than English: the notes come from GitHub. */
+    notesEnglish: 'Prosto z wersji na GitHubie, po angielsku.',
+    previous: 'Wcześniejsze wersje testowe',
+    none: 'Teraz nie ma żadnej wersji testowej. Następna pojawi się tutaj, gdy tylko zostanie opublikowana.',
+    report: {
+      title: 'Znalazłeś problem?',
+      text: 'Otwórz zgłoszenie z wersją gry, loaderem, modami i tym, co zobaczyłeś.',
+      link: 'Otwórz zgłoszenie',
+    },
+    discord: {
+      title: 'Dołącz do testerów',
+      text: 'Każda wersja testowa jest ogłaszana na Discordzie, gdzie testerzy dzielą się tym, co znajdą.',
+      link: 'Dołącz do Discorda',
+    },
   },
 
   /** The support page: donations first, then the other ways to help. */

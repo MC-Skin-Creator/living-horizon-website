@@ -75,7 +75,7 @@ import { LangPicker } from '../shared/lang-picker';
           <lh-icon name="discord" /> Discord
         </a>
         <a class="btn primary small" routerLink="/" fragment="download" (click)="open.set(false)">
-          <lh-icon name="download" /> {{ t.nav.download(data.version()) }}
+          <lh-icon name="download" /> {{ t.common.download }}
         </a>
         <lh-lang-picker class="lang-in-menu" />
       </div>
@@ -101,8 +101,9 @@ export class Nav {
     [
       { fragment: 'features', label: (t) => t.nav.features },
       { page: '/mods', label: (t) => t.nav.mods },
-      { page: '/modpacks', label: (t) => t.nav.modpacks },
+      // Modpacks stays in the footer and on the home page: the bar holds one line from 1280 px.
       { page: '/changelog', label: (t) => t.common.changelog },
+      { page: '/testing', label: (t) => t.nav.testing },
       { fragment: 'faq', label: (t) => t.nav.faq },
       { page: '/support', label: (t) => t.nav.support },
     ];

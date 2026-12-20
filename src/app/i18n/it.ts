@@ -35,7 +35,8 @@ export const it: Messages = {
     mods: 'Mod',
     modpacks: 'Modpack',
     faq: 'FAQ',
-    /** The link to the support page. */
+    /** The links to the testing and support pages. */
+    testing: 'Test',
     support: 'Supporta',
     download: (version: string) => `Scarica v${version}`,
   },
@@ -54,6 +55,11 @@ export const it: Messages = {
     changelog: {
       title: 'Changelog',
       description: 'Ogni versione di Living Horizon e cosa è cambiato.',
+    },
+    testing: {
+      title: 'Versioni di test',
+      description:
+        "L'ultima versione di test di Living Horizon, prima del rilascio: scaricala per la tua versione del gioco e il tuo loader, e scopri cosa porta.",
     },
     support: {
       title: 'Supporta il progetto',
@@ -403,6 +409,8 @@ export const it: Messages = {
           other: '{n} build aspettano ancora un primo tester',
         }),
       report: 'Segnala compatibilità',
+      /** The link to the testing page. */
+      builds: 'Prendi la versione di test',
     },
     code: {
       title: 'Contribuisci',
@@ -777,6 +785,37 @@ export const it: Messages = {
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: "Non è stato possibile caricare l'elenco. È sempre su GitHub.",
     failedLink: "Vedi l'elenco su GitHub",
+  },
+
+  /** The testing page: the latest build of develop for the testers, what it brings, the ones before. */
+  testing: {
+    eyebrow: 'Test',
+    title: 'Prova la prossima versione',
+    accent: 'prima del rilascio.',
+    text: 'Le versioni di test escono appena una modifica è pronta, per ogni versione del gioco e ogni loader. Dicci cosa trovi: è questo a decidere quando arriva il rilascio.',
+    latest: 'Ultima versione di test',
+    badge: 'Versione di test',
+    warning:
+      'Non è una versione definitiva: può rompere qualcosa. Fai un backup dei tuoi mondi prima di provarla.',
+    version: 'Versione di Minecraft',
+    loader: 'Loader',
+    download: 'Scarica il jar',
+    allFiles: 'Tutti i file su GitHub',
+    notes: 'Cosa porta',
+    /** Shown in a language other than English: the notes come from GitHub. */
+    notesEnglish: 'Direttamente dalla versione su GitHub, in inglese.',
+    previous: 'Versioni di test precedenti',
+    none: "Al momento non c'è nessuna versione di test. La prossima comparirà qui appena pubblicata.",
+    report: {
+      title: 'Hai trovato un problema?',
+      text: 'Apri una issue con la tua versione del gioco, il loader, le mod e cosa hai visto.',
+      link: 'Apri una issue',
+    },
+    discord: {
+      title: 'Unisciti ai tester',
+      text: 'Ogni versione di test viene annunciata sul Discord, dove i tester condividono cosa trovano.',
+      link: 'Entra su Discord',
+    },
   },
 
   /** The support page: donations first, then the other ways to help. */

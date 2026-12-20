@@ -8,6 +8,7 @@ import {
   isUpcoming,
   parseChangelog,
   parseReleases,
+  parseTestBuilds,
   parseTargets,
   targetStats,
 } from './parsers';
@@ -41,6 +42,8 @@ export class ProjectData {
 
   readonly releases = computed(() => parseReleases(this.raw().github));
   readonly latest = computed<Release | null>(() => this.releases()[0] ?? null);
+  /** The builds of develop published for the testers, newest first. */
+  readonly testBuilds = computed(() => parseTestBuilds(this.raw().github));
 
   private readonly i18n = inject(I18n);
   /** The mod's changelog in another language than English, once loaded. */

@@ -48,8 +48,10 @@ export interface GhRelease {
   draft: boolean;
   /** Downloads of every file of the release. */
   downloads: number;
-  /** Only kept for the latest announced releases. */
+  /** Only kept for the latest announced releases and the latest test builds. */
   assets: GhAsset[];
+  /** Its notes, kept for the latest test builds only: the changelog they bring. */
+  body?: string;
 }
 
 export interface CfFile {
@@ -137,6 +139,26 @@ export interface Release {
   url: string;
   date: string | null;
   assets: GhAsset[];
+}
+
+/** A build of develop for the testers: a GitHub pre-release `vX.Y.Z-dev.N`. */
+export interface TestBuild {
+  version: string;
+  url: string;
+  date: string | null;
+  downloads: number;
+  /** Its files, by game version and loader; empty for the older builds. */
+  jars: TestJar[];
+  /** What it brings, from its notes; null for the older builds. */
+  notes: ChangelogVersion | null;
+}
+
+export interface TestJar {
+  /** The game version the file names, `1.21.11` or `26.4`. */
+  minecraft: string;
+  loader: Loader;
+  url: string;
+  name: string;
 }
 
 export type Inline = { kind: 'text' | 'strong' | 'em' | 'code'; text: string };

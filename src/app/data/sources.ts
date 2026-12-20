@@ -83,9 +83,13 @@ export const SOURCES: { [K in SourceKey]: Source<K> } = {
     // the latest announced releases, which is all the download picker offers.
     trim: (list: any[]): GhRelease[] => {
       let announced = 0;
+      let tests = 0;
       return list.map((r) => {
         const assets: any[] = r.assets ?? [];
-        const keep = !r.draft && !/-dev\./i.test(r.tag_name) && announced++ < 2;
+        const dev = /-dev\./i.test(r.tag_name);
+        // The latest test builds keep their files and notes too: the testing page offers them.
+        const test = !r.draft && dev && tests++ < 3;
+        const keep = (!r.draft && !dev && announced++ < 2) || test;
         return {
           tag_name: r.tag_name,
           name: r.name,
@@ -102,6 +106,12 @@ export const SOURCES: { [K in SourceKey]: Source<K> } = {
                 size: a.size ?? 0,
               }))
             : [],
+          ...(test &&
+            r.body && {
+              body: String(r.body)
+                .replace(/<!--[\s\S]*?-->/g, '')
+                .trim(),
+            }),
         };
       });
     },

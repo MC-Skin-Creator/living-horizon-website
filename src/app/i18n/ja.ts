@@ -35,7 +35,8 @@ export const ja: Messages = {
     mods: 'MOD',
     modpacks: 'Modパック',
     faq: 'よくある質問',
-    /** The link to the support page. */
+    /** The links to the testing and support pages. */
+    testing: 'テスト',
     support: '支援',
     download: (version: string) => `v${version}をダウンロード`,
   },
@@ -52,6 +53,11 @@ export const ja: Messages = {
         'Living Horizonを含むMinecraftのModパックと、CurseForgeやModrinthでのダウンロードリンク。',
     },
     changelog: { title: '更新履歴', description: 'Living Horizonの各バージョンとその変更点。' },
+    testing: {
+      title: 'テストビルド',
+      description:
+        'リリース前の Living Horizon の最新テストビルド：ゲームバージョンとローダーに合わせてダウンロードし、何が入っているか確かめましょう。',
+    },
     support: {
       title: 'プロジェクトを支援',
       description:
@@ -381,6 +387,8 @@ export const ja: Messages = {
           other: '{n}ビルドが、まだ最初のテスターを待っています',
         }),
       report: '互換性を報告',
+      /** The link to the testing page. */
+      builds: 'テストビルドを入手',
     },
     code: {
       title: '開発に参加',
@@ -740,6 +748,37 @@ export const ja: Messages = {
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: '一覧を読み込めませんでした。GitHubでいつでも見られます。',
     failedLink: 'GitHubで一覧を見る',
+  },
+
+  /** The testing page: the latest build of develop for the testers, what it brings, the ones before. */
+  testing: {
+    eyebrow: 'テスト',
+    title: '次のバージョンを試そう、',
+    accent: 'リリースより先に。',
+    text: 'テストビルドは変更の準備ができるとすぐ、すべてのゲームバージョンとローダー向けに出ます。見つけたことを教えてください：それでリリースの時期が決まります。',
+    latest: '最新のテストビルド',
+    badge: 'テストビルド',
+    warning:
+      'リリース版ではありません：不具合が起きるかもしれません。試す前にワールドをバックアップしてください。',
+    version: 'Minecraftのバージョン',
+    loader: 'ローダー',
+    download: 'jarをダウンロード',
+    allFiles: 'GitHubのすべてのファイル',
+    notes: 'このビルドの内容',
+    /** Shown in a language other than English: the notes come from GitHub. */
+    notesEnglish: 'GitHubのビルドからそのまま、英語で表示しています。',
+    previous: '以前のテストビルド',
+    none: '今はテストビルドがありません。次のビルドは公開され次第ここに表示されます。',
+    report: {
+      title: '問題を見つけましたか？',
+      text: 'ゲームバージョン、ローダー、MOD、そして見たことを書いてIssueを開いてください。',
+      link: 'Issueを開く',
+    },
+    discord: {
+      title: 'テスターに参加しよう',
+      text: 'テストビルドはすべてDiscordで告知され、テスターがそこで見つけたことを共有しています。',
+      link: 'Discordに参加',
+    },
   },
 
   /** The support page: donations first, then the other ways to help. */

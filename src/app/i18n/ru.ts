@@ -34,8 +34,9 @@ export const ru: Messages = {
     features: 'Возможности',
     mods: 'Моды',
     modpacks: 'Сборки',
-    faq: 'Вопросы',
-    /** The link to the support page. */
+    faq: 'FAQ',
+    /** The links to the testing and support pages. */
+    testing: 'Тесты',
     support: 'Поддержать',
     download: (version: string) => `Скачать v${version}`,
   },
@@ -54,6 +55,11 @@ export const ru: Messages = {
     changelog: {
       title: 'Изменения',
       description: 'Каждая версия Living Horizon и что в ней изменилось.',
+    },
+    testing: {
+      title: 'Тестовые сборки',
+      description:
+        'Последняя тестовая сборка Living Horizon до её выхода: скачайте её для своей версии игры и загрузчика и посмотрите, что в ней нового.',
     },
     support: {
       title: 'Поддержать проект',
@@ -406,6 +412,8 @@ export const ru: Messages = {
           other: '{n} сборки ещё ждут первого тестера',
         }),
       report: 'Сообщить о совместимости',
+      /** The link to the testing page. */
+      builds: 'Скачать тестовую сборку',
     },
     code: {
       title: 'Внесите вклад',
@@ -791,6 +799,37 @@ export const ru: Messages = {
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: 'Не удалось загрузить список. Он всегда есть на GitHub.',
     failedLink: 'Открыть список на GitHub',
+  },
+
+  /** The testing page: the latest build of develop for the testers, what it brings, the ones before. */
+  testing: {
+    eyebrow: 'Тестирование',
+    title: 'Попробуйте следующую версию',
+    accent: 'до её выхода.',
+    text: 'Тестовые сборки выходят, как только изменение готово, для каждой версии игры и загрузчика. Расскажите, что вы нашли: от этого зависит, когда выйдет релиз.',
+    latest: 'Последняя тестовая сборка',
+    badge: 'Тестовая сборка',
+    warning:
+      'Это не релиз: что-то может сломаться. Сделайте резервную копию миров, прежде чем пробовать.',
+    version: 'Версия Minecraft',
+    loader: 'Загрузчик',
+    download: 'Скачать jar',
+    allFiles: 'Все файлы на GitHub',
+    notes: 'Что нового',
+    /** Shown in a language other than English: the notes come from GitHub. */
+    notesEnglish: 'Прямо из сборки на GitHub, на английском.',
+    previous: 'Предыдущие тестовые сборки',
+    none: 'Сейчас тестовой сборки нет. Следующая появится здесь, как только её опубликуют.',
+    report: {
+      title: 'Нашли проблему?',
+      text: 'Откройте issue с версией игры, загрузчиком, модами и тем, что вы увидели.',
+      link: 'Открыть issue',
+    },
+    discord: {
+      title: 'Присоединяйтесь к тестерам',
+      text: 'О каждой тестовой сборке объявляют в Discord, где тестеры делятся тем, что нашли.',
+      link: 'Зайти в Discord',
+    },
   },
 
   /** The support page: donations first, then the other ways to help. */

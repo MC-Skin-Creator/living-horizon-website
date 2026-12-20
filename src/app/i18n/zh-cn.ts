@@ -35,7 +35,8 @@ export const zhCN: Messages = {
     mods: '模组',
     modpacks: '整合包',
     faq: '常见问题',
-    /** The link to the support page. */
+    /** The links to the testing and support pages. */
+    testing: '测试',
     support: '支持',
     download: (version: string) => `下载 v${version}`,
   },
@@ -52,6 +53,11 @@ export const zhCN: Messages = {
         '收录 Living Horizon 的 Minecraft 整合包，以及它们在 CurseForge 和 Modrinth 上的下载链接。',
     },
     changelog: { title: '更新日志', description: 'Living Horizon 的每个版本及其改动。' },
+    testing: {
+      title: '测试构建',
+      description:
+        'Living Horizon 发布前的最新测试构建：按你的游戏版本和加载器下载，看看它带来了什么。',
+    },
     support: {
       title: '支持本项目',
       description:
@@ -352,6 +358,8 @@ export const zhCN: Messages = {
       text: '告诉我们它在你的游戏版本、加载器和模组上运行得怎么样，好坏都行：每份报告都有帮助。',
       untested: (n: number) => p(n, { other: '{n} 个构建仍在等待第一位测试者' }),
       report: '报告兼容性',
+      /** The link to the testing page. */
+      builds: '获取测试构建',
     },
     code: {
       title: '参与贡献',
@@ -712,6 +720,36 @@ export const zhCN: Messages = {
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: '列表暂时无法加载。它始终在 GitHub 上。',
     failedLink: '在 GitHub 上查看列表',
+  },
+
+  /** The testing page: the latest build of develop for the testers, what it brings, the ones before. */
+  testing: {
+    eyebrow: '测试',
+    title: '抢先试玩下一个版本，',
+    accent: '赶在发布之前。',
+    text: '每项改动一准备好就会推出测试构建，覆盖每个游戏版本和加载器。告诉我们你发现了什么：这决定了正式版何时发布。',
+    latest: '最新测试构建',
+    badge: '测试构建',
+    warning: '这不是正式版：可能会出问题。试用前请先备份你的世界。',
+    version: 'Minecraft 版本',
+    loader: '加载器',
+    download: '下载 jar',
+    allFiles: 'GitHub 上的全部文件',
+    notes: '带来了什么',
+    /** Shown in a language other than English: the notes come from GitHub. */
+    notesEnglish: '直接取自 GitHub 上的构建，为英文。',
+    previous: '更早的测试构建',
+    none: '目前没有测试构建。下一个一发布就会出现在这里。',
+    report: {
+      title: '发现问题了？',
+      text: '开一个 Issue，写上你的游戏版本、加载器和模组，以及你看到了什么。',
+      link: '开一个 Issue',
+    },
+    discord: {
+      title: '加入测试者',
+      text: '每个测试构建都会在 Discord 上公布，测试者在那里分享他们的发现。',
+      link: '加入 Discord',
+    },
   },
 
   /** The support page: donations first, then the other ways to help. */

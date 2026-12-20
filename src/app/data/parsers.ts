@@ -3,6 +3,8 @@ import {
   ChangeSide,
   ChangelogVersion,
   ChangeEntry,
+  TestBuild,
+  TestJar,
   GhRelease,
   Inline,
   LOADERS,
@@ -30,6 +32,48 @@ export function parseReleases(releases: GhRelease[] | undefined): Release[] {
       date: r.published_at,
       assets: r.assets ?? [],
     }))
+    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+}
+
+/** A test build's file: `livinghorizon-0.22.0-dev.1430+mc1.21.11-neoforge.jar`. */
+const TEST_JAR = /^livinghorizon-.+?\+mc(.+?)(?:-(quilt|neoforge|forge))?\.jar$/;
+
+/**
+ * The builds of develop published for the testers (`vX.Y.Z-dev.N` pre-releases), newest
+ * first, with the files and notes of those the source kept them for. A build's notes open
+ * with a warning paragraph, then the next version's changelog in the mod's layout.
+ */
+export function parseTestBuilds(releases: GhRelease[] | undefined): TestBuild[] {
+  if (!releases) return [];
+  return releases
+    .filter((r) => !r.draft && isDevTag(r.tag_name))
+    .map((r): TestBuild => {
+      const version = r.tag_name.replace(/^v/i, '');
+      const jars = (r.assets ?? []).flatMap((a): TestJar[] => {
+        const m = TEST_JAR.exec(a.name);
+        return m
+          ? [
+              {
+                minecraft: m[1],
+                loader: (m[2] as Loader) ?? 'fabric',
+                url: a.browser_download_url,
+                name: a.name,
+              },
+            ]
+          : [];
+      });
+      // The warning paragraph says what a test build is: the page says it itself.
+      const body = (r.body ?? '').replace(/^A build of develop[\s\S]*?\n\s*\n/, '');
+      const notes = r.body ? (parseChangelog(`## ${version}\n\n${body}`)[0] ?? null) : null;
+      return {
+        version,
+        url: r.html_url,
+        date: r.published_at,
+        downloads: r.downloads ?? 0,
+        jars,
+        notes,
+      };
+    })
     .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 }
 

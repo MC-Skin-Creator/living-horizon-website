@@ -35,7 +35,8 @@ export const ko: Messages = {
     mods: '모드',
     modpacks: '모드팩',
     faq: 'FAQ',
-    /** The link to the support page. */
+    /** The links to the testing and support pages. */
+    testing: '테스트',
     support: '후원',
     download: (version: string) => `v${version} 다운로드`,
   },
@@ -52,6 +53,11 @@ export const ko: Messages = {
         'Living Horizon이 들어 있는 Minecraft 모드팩과 CurseForge, Modrinth 다운로드 링크.',
     },
     changelog: { title: '변경 내역', description: 'Living Horizon의 모든 버전과 바뀐 점.' },
+    testing: {
+      title: '테스트 빌드',
+      description:
+        '출시 전 Living Horizon의 최신 테스트 빌드: 내 게임 버전과 로더에 맞게 다운로드하고 무엇이 달라졌는지 확인하세요.',
+    },
     support: {
       title: '프로젝트 후원',
       description:
@@ -377,6 +383,8 @@ export const ko: Messages = {
           other: '빌드 {n}개가 아직 첫 테스터를 기다리고 있습니다',
         }),
       report: '호환성 보고',
+      /** The link to the testing page. */
+      builds: '테스트 빌드 받기',
     },
     code: {
       title: '기여하기',
@@ -737,6 +745,36 @@ export const ko: Messages = {
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: '지금은 목록을 불러올 수 없습니다. GitHub에서 언제든 볼 수 있습니다.',
     failedLink: 'GitHub에서 목록 보기',
+  },
+
+  /** The testing page: the latest build of develop for the testers, what it brings, the ones before. */
+  testing: {
+    eyebrow: '테스트',
+    title: '다음 버전을 먼저 써 보세요,',
+    accent: '출시되기 전에.',
+    text: '테스트 빌드는 변경이 준비되는 대로 모든 게임 버전과 로더용으로 나옵니다. 발견한 것을 알려 주세요: 그에 따라 출시 시기가 정해집니다.',
+    latest: '최신 테스트 빌드',
+    badge: '테스트 빌드',
+    warning: '정식 출시가 아닙니다: 문제가 생길 수 있습니다. 써 보기 전에 월드를 백업하세요.',
+    version: 'Minecraft 버전',
+    loader: '로더',
+    download: 'jar 다운로드',
+    allFiles: 'GitHub의 모든 파일',
+    notes: '달라진 점',
+    /** Shown in a language other than English: the notes come from GitHub. */
+    notesEnglish: 'GitHub의 빌드에서 그대로 가져온 영어 내용입니다.',
+    previous: '이전 테스트 빌드',
+    none: '지금은 테스트 빌드가 없습니다. 다음 빌드는 공개되는 대로 여기에 나타납니다.',
+    report: {
+      title: '문제를 발견하셨나요?',
+      text: '게임 버전, 로더, 모드와 본 내용을 적어 이슈를 열어 주세요.',
+      link: '이슈 열기',
+    },
+    discord: {
+      title: '테스터와 함께하기',
+      text: '모든 테스트 빌드는 Discord에서 공지되며, 테스터들이 그곳에서 발견한 것을 나눕니다.',
+      link: 'Discord 참여하기',
+    },
   },
 
   /** The support page: donations first, then the other ways to help. */

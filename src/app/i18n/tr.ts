@@ -35,7 +35,8 @@ export const tr: Messages = {
     mods: 'Modlar',
     modpacks: 'Mod paketleri',
     faq: 'SSS',
-    /** The link to the support page. */
+    /** The links to the testing and support pages. */
+    testing: 'Test',
     support: 'Destek',
     download: (version: string) => `v${version} İndir`,
   },
@@ -54,6 +55,11 @@ export const tr: Messages = {
     changelog: {
       title: 'Değişiklikler',
       description: "Living Horizon'un her sürümü ve neyin değiştiği.",
+    },
+    testing: {
+      title: 'Test sürümleri',
+      description:
+        "Living Horizon'un çıkmadan önceki en son test sürümü: oyun sürümünüz ve yükleyiciniz için indirin, neler getirdiğine bakın.",
     },
     support: {
       title: 'Projeyi destekleyin',
@@ -386,6 +392,8 @@ export const tr: Messages = {
       text: 'Oyun sürümünüzde, yükleyicinizde ve modlarınızla nasıl çalıştığını, iyi ya da kötü, bize anlatın: her rapor yardımcı olur.',
       untested: (n: number) => p(n, { other: '{n} derleme hâlâ ilk testçisini bekliyor' }),
       report: 'Uyumluluk bildirin',
+      /** The link to the testing page. */
+      builds: 'Test sürümünü alın',
     },
     code: {
       title: 'Katkıda bulunun',
@@ -753,6 +761,37 @@ export const tr: Messages = {
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: "Liste şu anda yüklenemedi. Her zaman GitHub'da.",
     failedLink: "Listeyi GitHub'da görün",
+  },
+
+  /** The testing page: the latest build of develop for the testers, what it brings, the ones before. */
+  testing: {
+    eyebrow: 'Test',
+    title: 'Bir sonraki sürümü deneyin',
+    accent: 'çıkmadan önce.',
+    text: 'Test sürümleri bir değişiklik hazır olur olmaz, her oyun sürümü ve her yükleyici için çıkar. Bulduklarınızı bize söyleyin: sürümün ne zaman çıkacağına bu karar verir.',
+    latest: 'En son test sürümü',
+    badge: 'Test sürümü',
+    warning:
+      'Bu bir kararlı sürüm değil: bazı şeyleri bozabilir. Denemeden önce dünyalarınızı yedekleyin.',
+    version: 'Minecraft sürümü',
+    loader: 'Yükleyici',
+    download: "Jar'ı indirin",
+    allFiles: "GitHub'daki tüm dosyalar",
+    notes: 'Neler getiriyor',
+    /** Shown in a language other than English: the notes come from GitHub. */
+    notesEnglish: "Doğrudan GitHub'daki sürümden, İngilizce.",
+    previous: 'Önceki test sürümleri',
+    none: 'Şu anda test sürümü yok. Bir sonraki, yayımlanır yayımlanmaz burada görünür.',
+    report: {
+      title: 'Bir sorun mu buldunuz?',
+      text: 'Oyun sürümünüz, yükleyiciniz, modlarınız ve gördüklerinizle bir sorun kaydı açın.',
+      link: 'Sorun kaydı açın',
+    },
+    discord: {
+      title: 'Test edenlere katılın',
+      text: "Her test sürümü Discord'da duyurulur; test edenler bulduklarını orada paylaşır.",
+      link: "Discord'a katılın",
+    },
   },
 
   /** The support page: donations first, then the other ways to help. */

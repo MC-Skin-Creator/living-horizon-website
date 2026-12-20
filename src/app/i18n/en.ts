@@ -45,7 +45,8 @@ export const en = {
     mods: 'Mods',
     modpacks: 'Modpacks',
     faq: 'FAQ',
-    /** The link to the support page. */
+    /** The links to the testing and support pages. */
+    testing: 'Testing',
     support: 'Support',
     download: (version: string) => `Download v${version}`,
   },
@@ -64,6 +65,11 @@ export const en = {
     changelog: {
       title: 'Changelog',
       description: 'Every version of Living Horizon and what changed in it.',
+    },
+    testing: {
+      title: 'Test builds',
+      description:
+        'The latest test build of Living Horizon, before its release: download it for your game version and loader, and see what it brings.',
     },
     support: {
       title: 'Support the project',
@@ -413,6 +419,8 @@ export const en = {
           other: '{n} builds still wait for a first tester',
         }),
       report: 'Report compatibility',
+      /** The link to the testing page. */
+      builds: 'Get the test build',
     },
     code: {
       title: 'Contribute',
@@ -782,6 +790,36 @@ export const en = {
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: "The list couldn't be loaded right now. It's always on GitHub.",
     failedLink: 'Open the list on GitHub',
+  },
+
+  /** The testing page: the latest build of develop for the testers, what it brings, the ones before. */
+  testing: {
+    eyebrow: 'Testing',
+    title: 'Try the next version',
+    accent: 'before its release.',
+    text: 'Test builds come out as soon as a change is ready, for every game version and loader. Tell us what you find: it decides when the release comes.',
+    latest: 'Latest test build',
+    badge: 'Test build',
+    warning: 'Not a release: it may break things. Back up your worlds before you try it.',
+    version: 'Minecraft version',
+    loader: 'Loader',
+    download: 'Download the jar',
+    allFiles: 'All files on GitHub',
+    notes: 'What it brings',
+    /** Shown in a language other than English: the notes come from GitHub. */
+    notesEnglish: 'Straight from the build on GitHub, in English.',
+    previous: 'Earlier test builds',
+    none: 'No test build right now. The next one shows up here as soon as it is published.',
+    report: {
+      title: 'Found a problem?',
+      text: 'Open an issue with your game version, loader and mods, and what you saw.',
+      link: 'Open an issue',
+    },
+    discord: {
+      title: 'Join the testers',
+      text: 'Each test build is announced on the Discord, where testers share what they find.',
+      link: 'Join the Discord',
+    },
   },
 
   /** The support page: donations first, then the other ways to help. */

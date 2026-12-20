@@ -35,7 +35,8 @@ export const uk: Messages = {
     mods: 'Моди',
     modpacks: 'Збірки',
     faq: 'Питання',
-    /** The link to the support page. */
+    /** The links to the testing and support pages. */
+    testing: 'Тести',
     support: 'Підтримати',
     download: (version: string) => `Завантажити v${version}`,
   },
@@ -52,6 +53,11 @@ export const uk: Messages = {
         'Збірки Minecraft із Living Horizon і посилання на їх завантаження на CurseForge і Modrinth.',
     },
     changelog: { title: 'Зміни', description: 'Кожна версія Living Horizon і що в ній змінилося.' },
+    testing: {
+      title: 'Тестові збірки',
+      description:
+        'Остання тестова збірка Living Horizon до її виходу: завантажте її для своєї версії гри й завантажувача та подивіться, що в ній нового.',
+    },
     support: {
       title: 'Підтримати проєкт',
       description:
@@ -403,6 +409,8 @@ export const uk: Messages = {
           other: '{n} збірки ще чекають на першого тестувальника',
         }),
       report: 'Повідомити про сумісність',
+      /** The link to the testing page. */
+      builds: 'Завантажити тестову збірку',
     },
     code: {
       title: 'Зробіть внесок',
@@ -783,6 +791,36 @@ export const uk: Messages = {
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: 'Не вдалося завантажити список. Він завжди є на GitHub.',
     failedLink: 'Відкрити список на GitHub',
+  },
+
+  /** The testing page: the latest build of develop for the testers, what it brings, the ones before. */
+  testing: {
+    eyebrow: 'Тестування',
+    title: 'Спробуйте наступну версію',
+    accent: 'до її виходу.',
+    text: 'Тестові збірки виходять, щойно зміна готова, для кожної версії гри й завантажувача. Розкажіть, що ви знайшли: від цього залежить, коли вийде реліз.',
+    latest: 'Остання тестова збірка',
+    badge: 'Тестова збірка',
+    warning: 'Це не реліз: щось може зламатися. Зробіть резервну копію світів, перш ніж пробувати.',
+    version: 'Версія Minecraft',
+    loader: 'Завантажувач',
+    download: 'Завантажити jar',
+    allFiles: 'Усі файли на GitHub',
+    notes: 'Що нового',
+    /** Shown in a language other than English: the notes come from GitHub. */
+    notesEnglish: 'Просто зі збірки на GitHub, англійською.',
+    previous: 'Попередні тестові збірки',
+    none: "Зараз тестової збірки немає. Наступна з'явиться тут, щойно її опублікують.",
+    report: {
+      title: 'Знайшли проблему?',
+      text: 'Відкрийте issue з версією гри, завантажувачем, модами й тим, що ви побачили.',
+      link: 'Відкрити issue',
+    },
+    discord: {
+      title: 'Приєднуйтеся до тестувальників',
+      text: 'Про кожну тестову збірку оголошують у Discord, де тестувальники діляться тим, що знайшли.',
+      link: 'Приєднатися до Discord',
+    },
   },
 
   /** The support page: donations first, then the other ways to help. */
