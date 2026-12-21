@@ -677,14 +677,18 @@ export const ptBR: Messages = {
         q: 'Ele foi feito com IA?',
         a: [
           [
-            'Sim, em parte. A IA escreve boa parte do código. O autor, clixmods, decide como o mod funciona, testa cada mudança no jogo e corrige o que dá errado. Sem IA, um projeto deste tamanho não existiria.',
+            'Sim, de propósito. O Living Horizon é antes de tudo um campo de experimentação para mim, onde desenvolvo minhas habilidades em orquestração de IA. A IA agora faz parte do desenvolvimento de software, e um dia vai rodar localmente para todos: é preciso se preparar, e eu escolhi fazer isso com este projeto. Também o fiz porque este mod não existia e eu precisava dele.',
           ],
           [
-            'As ideias vêm do desenvolvimento de jogos, que é o trabalho do clixmods: impostores, LODs e animações prontas são truques que os jogos usam há anos. O clixmods faz mods desde 2017, como o mapa de Call of Duty: Black Ops III ',
-            { link: 'nuketown', text: 'Nuketown Zombies Legacy' },
-            ', baixado mais de um milhão de vezes na Oficina da Steam (veja o ',
+            'A IA escreve boa parte do código. Eu decido como o mod funciona, testo cada mudança no jogo e corrijo o que dá errado. Sei como ele funciona: suas técnicas, como impostores, LODs ou animações prontas, são comuns no desenvolvimento de jogos, o meu trabalho. Sem IA, este projeto não poderia existir: ele roda em quatro loaders e cerca de quinze versões do Minecraft, junto com muitos outros mods, e cada versão traz muito para adaptar e corrigir.',
+          ],
+          [
+            'O que este projeto mais me ensinou foi automação: o que dá para automatizar, como organizar o projeto, o que a IA sabe ou não fazer. Entendo tudo o que foi montado, e questiono a estrutura o tempo todo. Pedir para a IA fazer tudo não funciona: é preciso entender do assunto e guiá-la. Um projeto assim não está ao alcance de todos, ainda não. Ele ainda me toma tempo: testes, leitura, entender o que as automações fazem, muita reflexão.',
+          ],
+          [
+            'Entendo que isso possa desanimar você. Mas o desenvolvimento de software de antes acabou. Eu mesmo fui modder em Call of Duty: Black Ops III, a partir de 2017: meus mods foram baixados mais de um milhão de vezes na Oficina da Steam (veja o meu ',
             { link: 'portfolio', text: 'portfólio' },
-            ').',
+            '). Infelizmente, é preciso acompanhar o progresso.',
           ],
         ],
       },

@@ -655,14 +655,18 @@ export const tr: Messages = {
         q: 'Yapay zekâyla mı yapıldı?',
         a: [
           [
-            'Evet, kısmen. Kodun büyük kısmını yapay zekâ yazıyor. Modun yapımcısı clixmods, modun nasıl çalışacağına karar veriyor, her değişikliği oyunda test ediyor ve ters gideni düzeltiyor. Yapay zekâ olmasaydı, bu büyüklükte bir proje var olmazdı.',
+            'Evet, bilerek. Living Horizon her şeyden önce benim için bir deneme alanı; yapay zekâ orkestrasyonu becerilerimi burada geliştiriyorum. Yapay zekâ artık yazılım geliştirmenin bir parçası ve bir gün herkes için yerelde çalışacak: buna hazırlanmak gerekiyor, ben de bunu bu projeyle yapmayı seçtim. Bu modu ayrıca, böyle bir mod olmadığı ve ona ihtiyacım olduğu için yaptım.',
           ],
           [
-            "Fikirler, clixmods'un mesleği olan oyun geliştirmeden geliyor: impostor'lar, LOD'lar ve hazır animasyonlar, oyunların yıllardır kullandığı hilelerdir. clixmods 2017'den beri mod yapıyor; örneğin Steam Atölyesi'nde bir milyondan fazla indirilen Call of Duty: Black Ops III haritası ",
-            { link: 'nuketown', text: 'Nuketown Zombies Legacy' },
-            ' (bkz. ',
-            { link: 'portfolio', text: 'portfolyo' },
-            ').',
+            "Kodun büyük kısmını yapay zekâ yazıyor. Modun nasıl çalışacağına ben karar veriyorum, her değişikliği oyunda test ediyorum ve ters gideni düzeltiyorum. Nasıl çalıştığını biliyorum: impostor'lar, LOD'lar ve hazır animasyonlar gibi teknikleri, mesleğim olan oyun geliştirmede yaygındır. Yapay zekâ olmasaydı bu proje var olamazdı: dört loader'da ve on beş kadar Minecraft sürümünde, birçok başka modla birlikte çalışıyor ve her sürümde uyarlanacak, düzeltilecek çok şey çıkıyor.",
+          ],
+          [
+            'Bu proje bana en çok otomasyonu öğretti: neyin otomatikleştirilebileceğini, projenin nasıl düzenleneceğini, yapay zekânın neyi yapıp neyi yapamadığını. Kurulan her şeyi anlıyorum ve yapısını sürekli sorguluyorum. Yapay zekâdan her şeyi yapmasını istemek işe yaramıyor: işi bilmek ve onu yönlendirmek gerekiyor. Böyle bir proje herkesin yapabileceği bir şey değil, henüz değil. Yine de zamanımı alıyor: testler, okumalar, otomasyonların ne yaptığını anlamak, uzun uzun düşünmek.',
+          ],
+          [
+            "Bunun bazı kişileri soğutabileceğini anlıyorum. Ama eskiden bildiğimiz yazılım geliştirme bitti. Ben de 2017'den itibaren Call of Duty: Black Ops III için mod yapıyordum: modlarım Steam Atölyesi'nde bir milyondan fazla indirildi (bkz. ",
+            { link: 'portfolio', text: 'portfolyom' },
+            '). Ne yazık ki ilerlemeye ayak uydurmak gerekiyor.',
           ],
         ],
       },
