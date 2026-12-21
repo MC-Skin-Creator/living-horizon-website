@@ -669,14 +669,18 @@ export const de: Messages = {
         q: 'Wurde es mit KI gemacht?',
         a: [
           [
-            'Ja, zum Teil. KI schreibt einen Großteil des Codes. Der Autor, clixmods, entscheidet, wie die Mod funktioniert, testet jede Änderung im Spiel und behebt, was schiefgeht. Ohne KI gäbe es ein Projekt dieser Größe nicht.',
+            'Ja, mit Absicht. Living Horizon ist vor allem eine Spielwiese für mich, auf der ich meine Fähigkeiten in der Orchestrierung von KI ausbaue. KI gehört heute zur Softwareentwicklung, und eines Tages wird sie für alle lokal laufen: Darauf muss man sich vorbereiten, und ich habe mich entschieden, es mit diesem Projekt zu tun. Ich habe es auch gemacht, weil es diese Mod nicht gab und ich sie brauchte.',
           ],
           [
-            'Die Ideen kommen aus der Spieleentwicklung, dem Beruf von clixmods: Impostors, LODs und fertige Animationen sind Tricks, die Spiele seit Jahren nutzen. clixmods macht seit 2017 Mods, etwa die Karte ',
-            { link: 'nuketown', text: 'Nuketown Zombies Legacy' },
-            ' für Call of Duty: Black Ops III, im Steam Workshop über eine Million Mal heruntergeladen (siehe das ',
+            'KI schreibt einen Großteil des Codes. Ich entscheide, wie die Mod funktioniert, teste jede Änderung im Spiel und behebe, was schiefgeht. Ich weiß, wie sie funktioniert: Ihre Techniken, etwa Impostors, LODs oder fertige Animationen, sind in der Spieleentwicklung üblich, meinem Beruf. Ohne KI könnte es dieses Projekt nicht geben: Es läuft auf vier Loadern und rund fünfzehn Minecraft-Versionen, mit vielen anderen Mods, und jede Version bringt viel anzupassen und zu beheben.',
+          ],
+          [
+            'Am meisten habe ich bei diesem Projekt über Automatisierung gelernt: was sich automatisieren lässt, wie man das Projekt aufbaut, was KI kann und was nicht. Ich verstehe alles, was eingerichtet wurde, und stelle seine Struktur ständig infrage. Der KI zu sagen, sie solle alles machen, funktioniert nicht: Man muss sich auskennen und sie führen. Ein solches Projekt ist nicht für jeden machbar, noch nicht. Es kostet mich trotzdem Zeit: Tests, Lesen, verstehen, was die Automatisierungen tun, viel Nachdenken.',
+          ],
+          [
+            'Ich verstehe, dass dich das abschrecken kann. Aber die Softwareentwicklung von früher ist vorbei. Ich war selbst Modder bei Call of Duty: Black Ops III, ab 2017: Meine Mods wurden im Steam Workshop über eine Million Mal heruntergeladen (siehe mein ',
             { link: 'portfolio', text: 'Portfolio' },
-            ').',
+            '). Leider muss man mit dem Fortschritt gehen.',
           ],
         ],
       },

@@ -3,14 +3,14 @@ import type { Messages } from '../i18n/en';
 type Groups = Messages['faq']['groups'];
 type Questions = Messages['faq']['questions'];
 
-/** The groups and their questions, in the order of the mod's README. */
+/** The groups and their questions: the AI question first, then the order of the mod's README. */
 export const FAQ_GROUPS: { key: keyof Groups; questions: (keyof Questions)[] }[] = [
+  { key: 'ai', questions: ['ai', 'modrinth'] },
   { key: 'how', questions: ['visual', 'real', 'simulation', 'range'] },
   { key: 'compatibility', questions: ['mods', 'modMobs', 'farTerrain'] },
   { key: 'performance', questions: ['frameRate', 'choose', 'world'] },
   { key: 'multiplayer', questions: ['server', 'paper', 'nothing', 'cheat'] },
   { key: 'downloads', questions: ['bedrock', 'version', 'modpack', 'abandoned'] },
-  { key: 'ai', questions: ['ai', 'modrinth'] },
 ];
 
 /** A question's name in its links: `frameRate` → `frame-rate`. */

@@ -682,14 +682,18 @@ export const en = {
         q: 'Was it made with AI?',
         a: [
           [
-            'Yes, in part. AI writes much of the code. The author, clixmods, decides how the mod works, tests every change in the game and fixes what goes wrong. Without AI, a project this size would not exist.',
+            'Yes, on purpose. Living Horizon is first of all a playground for me, where I build my skills in orchestrating AI. AI is now part of how software is made, and one day it will run locally for everyone: we need to get ready for it, and I chose to do it with this project. I also made it because this mod did not exist and I needed it.',
           ],
           [
-            "The ideas come from game development, which is clixmods' job: impostors, LODs and ready-made animations are tricks games have used for years. clixmods has made mods since 2017, such as the Call of Duty: Black Ops III map ",
-            { link: 'nuketown', text: 'Nuketown Zombies Legacy' },
-            ', downloaded over a million times on the Steam Workshop (see the ',
+            'AI writes much of the code. I decide how the mod works, test every change in the game and fix what goes wrong. I know how it works: its techniques, such as impostors, LODs and ready-made animations, are common in game development, my job. Without AI, this project could not exist: it runs on four loaders and about fifteen Minecraft versions, alongside many other mods, and every version brings a lot to adapt and fix.',
+          ],
+          [
+            "What this project taught me most is automation: what can be automated, how to organise the project, what AI can and cannot do. I understand everything that has been set up, and I keep challenging its structure. Asking AI to do everything does not work: you need to know the craft and guide it. A project like this is not within everyone's reach, not yet. It still takes me time: tests, reading, understanding what the automations do, a lot of thinking.",
+          ],
+          [
+            'I understand that this can put you off. But software development as it used to be is over. I was a modder myself on Call of Duty: Black Ops III, starting in 2017: my mods were downloaded over a million times on the Steam Workshop (see my ',
             { link: 'portfolio', text: 'portfolio' },
-            ').',
+            '). Sadly, you have to keep up with progress.',
           ],
         ],
       },

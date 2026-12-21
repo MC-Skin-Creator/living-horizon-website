@@ -677,14 +677,18 @@ export const pl: Messages = {
         q: 'Czy powstał z pomocą AI?',
         a: [
           [
-            'Tak, częściowo. AI pisze dużą część kodu. Autor, clixmods, decyduje, jak działa mod, testuje każdą zmianę w grze i poprawia to, co nie działa. Bez AI projekt tej wielkości by nie powstał.',
+            'Tak, celowo. Living Horizon to przede wszystkim mój poligon, na którym rozwijam umiejętności orkiestracji AI. AI jest już częścią tworzenia oprogramowania, a kiedyś będzie dostępna lokalnie dla każdego: trzeba się na to przygotować, a ja postanowiłem zrobić to z tym projektem. Zrobiłem go też dlatego, że takiego moda nie było, a był mi potrzebny.',
           ],
           [
-            'Pomysły pochodzą z tworzenia gier, czym clixmods zajmuje się zawodowo: impostory, LOD-y i gotowe animacje to sztuczki, których gry używają od lat. clixmods robi mody od 2017 roku, na przykład mapę do Call of Duty: Black Ops III ',
-            { link: 'nuketown', text: 'Nuketown Zombies Legacy' },
-            ', pobraną ponad milion razy w Steam Workshop (zobacz jego ',
+            'AI pisze dużą część kodu. Ja decyduję, jak działa mod, testuję każdą zmianę w grze i poprawiam to, co nie działa. Wiem, jak działa: jego techniki, takie jak impostory, LOD-y czy gotowe animacje, są powszechne w tworzeniu gier, czym zajmuję się zawodowo. Bez AI ten projekt nie mógłby istnieć: działa na czterech loaderach i około piętnastu wersjach Minecrafta, razem z wieloma innymi modami, a każda wersja przynosi wiele do dostosowania i poprawienia.',
+          ],
+          [
+            'Najwięcej nauczyłem się przy tym projekcie o automatyzacji: co da się zautomatyzować, jak zorganizować projekt, co AI potrafi, a czego nie. Rozumiem wszystko, co zostało wdrożone, i stale kwestionuję jego strukturę. Poproszenie AI, żeby zrobiła wszystko, nie działa: trzeba się na tym znać i ją prowadzić. Taki projekt nie jest w zasięgu każdego, jeszcze nie. Wciąż zajmuje mi czas: testy, czytanie, zrozumienie, co robią automatyzacje, dużo przemyśleń.',
+          ],
+          [
+            'Rozumiem, że może cię to zniechęcać. Ale dawne tworzenie oprogramowania się skończyło. Sam byłem modderem Call of Duty: Black Ops III, od 2017 roku: moje mody pobrano ponad milion razy w Steam Workshop (zobacz moje ',
             { link: 'portfolio', text: 'portfolio' },
-            ').',
+            '). Niestety, trzeba iść z postępem.',
           ],
         ],
       },

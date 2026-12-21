@@ -677,14 +677,18 @@ export const fr: Messages = {
         q: "Il a été fait avec de l'IA ?",
         a: [
           [
-            "Oui, en partie. L'IA écrit une grande partie du code. L'auteur, clixmods, décide comment le mod fonctionne, teste chaque changement en jeu et corrige ce qui ne va pas. Sans l'IA, un projet de cette taille n'existerait pas.",
+            "Oui, et c'est voulu. Living Horizon est avant tout un terrain de jeu pour moi : j'y développe mes compétences en orchestration d'IA. L'IA fait désormais partie du développement logiciel, et elle sera un jour disponible en local pour tous : il faut s'y préparer, et j'ai choisi de le faire avec ce projet. Je l'ai aussi fait parce que ce mod n'existait pas et que j'en avais besoin.",
           ],
           [
-            'Les idées viennent du développement de jeux vidéo, le métier de clixmods : les impostors, les LOD et les animations toutes prêtes sont des astuces que les jeux utilisent depuis des années. clixmods fait des mods depuis 2017, comme la map ',
-            { link: 'nuketown', text: 'Nuketown Zombies Legacy' },
-            " pour Call of Duty: Black Ops III, téléchargée plus d'un million de fois sur le Steam Workshop (voir son ",
+            "L'IA écrit une grande partie du code. Moi, je décide comment le mod fonctionne, je teste chaque changement en jeu et je corrige ce qui ne va pas. Je sais comment il marche : ses techniques, comme les impostors, les LOD ou les animations toutes prêtes, sont courantes dans le jeu vidéo, mon métier de base. Sans l'IA, ce projet n'aurait pas pu exister : il tourne sur quatre loaders et une quinzaine de versions de Minecraft, avec de nombreux autres mods, et à chaque version il y a beaucoup à adapter et à corriger.",
+          ],
+          [
+            "Ce projet m'a surtout appris l'automatisation : ce qu'on peut automatiser, comment organiser le projet, ce que l'IA sait faire ou non. Je comprends tout ce qui a été mis en place, et j'en remets la structure en question en permanence. Demander à l'IA de tout faire ne marche pas : il faut s'y connaître et la guider. Ce projet n'est pas à la portée de tout le monde, pas encore. Il me prend du temps : des tests, de la lecture, comprendre ce que font les automatisations, toute une réflexion.",
+          ],
+          [
+            "Je comprends que ça puisse rebuter. Mais le développement d'avant, c'est fini. J'ai moi-même été moddeur sur Call of Duty: Black Ops III, à partir de 2017 : mes mods ont été téléchargés plus d'un million de fois sur le Steam Workshop (voir mon ",
             { link: 'portfolio', text: 'portfolio' },
-            ').',
+            '). Malheureusement, il faut suivre le progrès.',
           ],
         ],
       },
