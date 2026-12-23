@@ -13,17 +13,18 @@ import {
   TargetRow,
   TargetStatus,
 } from './models';
+import { isOfficialTag } from './sources';
 
 /** Development builds (`v0.5.0-dev.43`) are published for testing, not announced. */
 export function isDevTag(tag: string): boolean {
   return /-dev\./i.test(tag);
 }
 
-/** Announced releases, newest first. */
+/** Official releases, newest first: never a build for testing. */
 export function parseReleases(releases: GhRelease[] | undefined): Release[] {
   if (!releases) return [];
   return releases
-    .filter((r) => !r.draft && !isDevTag(r.tag_name))
+    .filter((r) => !r.draft && isOfficialTag(r.tag_name))
     .map((r) => ({
       version: r.tag_name.replace(/^v/i, ''),
       tag: r.tag_name,

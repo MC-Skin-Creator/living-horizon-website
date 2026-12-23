@@ -40,7 +40,7 @@ lists them:
 
 | Data | Source |
 |---|---|
-| Latest version, date, release files, GitHub downloads | GitHub releases API (`-dev.N` builds skipped) |
+| Latest version, date, release files, GitHub downloads | GitHub releases API (only plain `vX.Y.Z` tags: `-dev.N` and `-pr.N` test builds skipped) |
 | Changelog | `changelog/en.md` of the mod repository, or the visitor's language (`changelog/<lang>.md`, `pt_br` for `pt-BR`: the mod writes it in all 14) |
 | Minecraft versions, loaders, tested / needs testers | `stonecutter.properties.toml` of the mod (`mod.release_type = "alpha"` = needs testers) |
 | CurseForge downloads | CurseForge's API through api.curse.tools (no key needed; api.cfwidget.com stopped answering) |
