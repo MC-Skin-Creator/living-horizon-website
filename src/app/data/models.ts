@@ -48,7 +48,7 @@ export interface GhRelease {
   draft: boolean;
   /** Downloads of every file of the release. */
   downloads: number;
-  /** Only kept for the latest announced releases and the latest test builds. */
+  /** Only kept for the latest official releases and the latest test builds. */
   assets: GhAsset[];
   /** Its notes, kept for the latest test builds only: the changelog they bring. */
   body?: string;

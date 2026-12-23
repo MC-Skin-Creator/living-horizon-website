@@ -129,7 +129,7 @@ interface Platform {
               <p class="muted">{{ t.pick }}</p>
               <a
                 class="btn primary wide"
-                [href]="data.latest()?.url ?? site.links.releases"
+                [href]="data.latest()?.url ?? site.links.latestRelease"
                 target="_blank"
                 rel="noopener"
               >
@@ -209,7 +209,7 @@ export class Download {
 
   protected readonly jarDirect = computed(() => !!this.asset());
   protected readonly jarUrl = computed(
-    () => this.asset()?.browser_download_url ?? this.data.latest()?.url ?? SITE.links.releases,
+    () => this.asset()?.browser_download_url ?? this.data.latest()?.url ?? SITE.links.latestRelease,
   );
 
   protected readonly platforms = computed(() => {
@@ -230,7 +230,7 @@ export class Download {
         name: 'GitHub Releases',
         logo: 'img/logos/github.svg',
         tone: 'gh',
-        url: SITE.links.releases,
+        url: SITE.links.latestRelease,
         detail: `${count(d.github)} · ${t.everyFile}`,
         soon: false,
       },

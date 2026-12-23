@@ -23,6 +23,8 @@ export interface Screenshots {
 export const LINKS = {
   github: REPO,
   releases: `${REPO}/releases`,
+  /** The latest official release: the list above opens on the test builds. */
+  latestRelease: `${REPO}/releases/latest`,
   issues: `${REPO}/issues`,
   newIssue: `${REPO}/issues/new`,
   changelog: `${REPO}/blob/main/changelog/en.md`,

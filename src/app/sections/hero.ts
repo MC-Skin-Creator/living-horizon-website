@@ -130,7 +130,7 @@ const TURN = FAR_MOD_TURN;
           <a [href]="site.links.nexus" target="_blank" rel="noopener"
             ><img src="img/logos/nexusmods.png" alt="" width="18" height="18" />Nexus Mods</a
           >
-          <a [href]="site.links.releases" target="_blank" rel="noopener"
+          <a [href]="site.links.latestRelease" target="_blank" rel="noopener"
             ><img src="img/logos/github.svg" alt="" width="18" height="18" />GitHub</a
           >
         </nav>

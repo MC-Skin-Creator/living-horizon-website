@@ -42,6 +42,15 @@ async function curseforgeProject(
     : null;
 }
 
+/**
+ * An official release has a plain version tag, `v0.22.0`. Any suffix is a build for testing:
+ * `v0.22.0-dev.1435` (develop), `v0.22.1-pr.545.1` (a pull request). GitHub's pre-release flag
+ * does not tell them apart: the releases up to 0.10.0 carry it too.
+ */
+export function isOfficialTag(tag: string): boolean {
+  return /^v?\d+(\.\d+)*$/i.test(tag);
+}
+
 export interface ProjectRef {
   repo: { owner: string; name: string; branch: string };
   /** The mod's project id on CurseForge. */
@@ -80,16 +89,16 @@ export const SOURCES: { [K in SourceKey]: Source<K> } = {
     kind: 'json',
     url: (p) => `https://api.github.com/repos/${p.repo.owner}/${p.repo.name}/releases?per_page=100`,
     // Every release counts towards the downloads; the files themselves are only kept for
-    // the latest announced releases, which is all the download picker offers.
+    // the latest official releases, which is all the download picker offers.
     trim: (list: any[]): GhRelease[] => {
-      let announced = 0;
+      let official = 0;
       let tests = 0;
       return list.map((r) => {
         const assets: any[] = r.assets ?? [];
         const dev = /-dev\./i.test(r.tag_name);
         // The latest test builds keep their files and notes too: the testing page offers them.
         const test = !r.draft && dev && tests++ < 3;
-        const keep = (!r.draft && !dev && announced++ < 2) || test;
+        const keep = (!r.draft && isOfficialTag(r.tag_name) && official++ < 2) || test;
         return {
           tag_name: r.tag_name,
           name: r.name,
