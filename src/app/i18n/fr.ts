@@ -117,7 +117,6 @@ export const fr: Messages = {
       { value: '0', label: 'modification de ton monde' },
       { value: '14', label: 'langues' },
     ],
-    offline: '(hors ligne)',
     near: 'De près : le mob complet',
     far: 'De loin : une image simplifiée',
     items: {
@@ -243,44 +242,61 @@ export const fr: Messages = {
     text: 'Fais glisser la poignée : à gauche le terrain lointain est vide, à droite Living Horizon le remplit de vie.',
     tabs: 'Scènes',
     shots: {
+      valley: {
+        title: 'Vallée',
+        text: 'Des troupeaux de moutons, de vaches et de cochons remplissent la vallée.',
+      },
+      village: {
+        title: 'Village',
+        text: 'Un village à 1 500 blocs, avec ses villageois et leur golem de fer.',
+      },
+      pillagers: {
+        title: 'Pillards',
+        text: 'Une patrouille de pillards sur une crête, à 250 blocs.',
+      },
+      ghasts: {
+        title: 'Nether',
+        text: "Des ghasts dérivent au-dessus de la lave, bien au-delà de ta distance d'affichage.",
+      },
+      endermen: { title: 'End', text: "Des endermen parcourent une île de l'End." },
+      'offline-players': {
+        title: 'Joueurs déconnectés',
+        text: 'Un camp dont les joueurs se sont déconnectés : ils continuent de vivre là où ils sont partis.',
+      },
+      birds: { title: 'Oiseaux', text: "Des nuées d'oiseaux traversent le ciel." },
       shaders: {
-        title: 'En jeu · Shaders',
+        title: 'Shaders',
         text: "Avec un pack de shaders, distance d'affichage et de simulation à 12 : les animaux sont de retour sur les collines lointaines.",
       },
       vanilla: {
-        title: 'En jeu · Vanilla',
+        title: 'Vanilla',
         text: "Sans shaders, distance d'affichage et de simulation à 12 : des troupeaux de vaches et de chevaux remplissent les plaines lointaines.",
       },
     },
-    scenes: {
-      village: {
-        title: 'Village dans les plaines',
-        text: "Des villageois, un golem et des animaux qui broutent autour d'un village lointain.",
-      },
-      ridge: {
-        title: 'Cavaliers sur la crête',
-        text: "D'autres joueurs et leurs chevaux sur les collines, pseudo au-dessus de la tête.",
-      },
-      coast: {
-        title: 'La côte à midi',
-        text: "Des bateaux au large, des villageois sur la rive d'en face, des mouettes au-dessus de l'eau.",
-      },
-    },
-    legendNear: "Ta distance d'affichage : vivante dans les deux cas",
-    legendFar: 'Terrain lointain : vide sans le mod',
-    note: {
-      before:
-        "Illustration stylisée de l'effet. Les premiers onglets sont de vraies captures d'écran en jeu. Tu en as une belle ?",
-      link: 'Partage-la sur Discord',
-      after: '.',
-    },
     shotWithout: (text: string) => `Capture d'écran en jeu sans Living Horizon. ${text}`,
     shotWith: (text: string) => `Capture d'écran en jeu avec Living Horizon. ${text}`,
-    sceneWithout: (text: string) => `Sans Living Horizon : ${text}`,
-    sceneWith: (text: string) => `Avec Living Horizon : ${text}`,
     badgeWithout: 'Sans le mod',
     badgeWith: 'Avec Living Horizon',
     slider: 'Déplace pour comparer la vue sans et avec Living Horizon',
+  },
+
+  clips: {
+    'distance-comes-alive':
+      "Les créatures vivent au-delà de ta distance d'affichage, sur le terrain de Voxy ou de Distant Horizons.",
+    'village-1500-blocks': 'Un village et ses villageois, à 1 500 blocs.',
+    'pillager-patrol': "Repère une patrouille de pillards avant qu'elle ne te voie.",
+    'wild-horses-spyglass': 'Trouve un cheval sauvage à la longue-vue, à des centaines de blocs.',
+    'distance-is-yours':
+      "Tu choisis jusqu'où tu vois les créatures : 3 000 blocs, plus, ou sans aucune limite.",
+    'nether-ghasts': "Des ghasts dérivent dans le Nether, bien au-delà de ta distance d'affichage.",
+    'nether-piglins': "Chaque piglin, de l'autre côté de la lave.",
+    'endermen-islands':
+      "Des endermen sur chaque île de l'End, devinés là où personne n'est jamais allé.",
+    'distant-players': 'Tes amis restent visibles à toute distance, si le serveur a aussi le mod.',
+    'offline-players':
+      'Les joueurs déconnectés restent là où ils sont partis, et continuent de vivre.',
+    birds: "Des nuées d'oiseaux traversent le ciel.",
+    'works-with': 'Marche avec Voxy, Distant Horizons et les packs de shaders.',
   },
 
   servers: {

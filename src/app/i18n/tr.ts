@@ -118,7 +118,6 @@ export const tr: Messages = {
       { value: '0', label: 'dünyanızda değişiklik' },
       { value: '14', label: 'dil' },
     ],
-    offline: '(çevrim dışı)',
     near: 'Yakında: canlının tamamı',
     far: 'Uzakta: basitleştirilmiş bir resim',
     items: {
@@ -239,44 +238,54 @@ export const tr: Messages = {
     text: 'Tutamacı sürükleyin: solda uzak arazi boş, sağda Living Horizon onu hayatla dolduruyor.',
     tabs: 'Sahneler',
     shots: {
+      valley: { title: 'Vadi', text: 'Koyun, inek ve domuz sürüleri vadiyi dolduruyor.' },
+      village: {
+        title: 'Köy',
+        text: '1.500 blok uzakta bir köy, köylüleri ve demir golemiyle birlikte.',
+      },
+      pillagers: { title: 'Yağmacılar', text: '250 blok uzakta, sırtta bir yağmacı devriyesi.' },
+      ghasts: {
+        title: 'Nether',
+        text: 'Ghastlar lavın üzerinde, görüş mesafenizin çok ötesinde süzülüyor.',
+      },
+      endermen: { title: 'End', text: "Endermanler End'in bir adasında dolaşıyor." },
+      'offline-players': {
+        title: 'Çevrim dışı oyuncular',
+        text: 'Oyuncuları oyundan çıkmış bir kamp: ayrıldıkları yerde yaşamaya devam ediyorlar.',
+      },
+      birds: { title: 'Kuşlar', text: 'Kuş sürüleri gökyüzünü boydan boya geçiyor.' },
       shaders: {
-        title: 'Oyun içi · Gölgelendiriciler',
+        title: 'Gölgelendiriciler',
         text: 'Gölgelendirici paketiyle, görüş ve simülasyon mesafesi 12: uzak tepelerdeki hayvanlar geri döndü.',
       },
       vanilla: {
-        title: 'Oyun içi · Vanilla',
+        title: 'Vanilla',
         text: 'Gölgelendirici yok, görüş ve simülasyon mesafesi 12: inek ve at sürüleri uzak ovaları dolduruyor.',
       },
     },
-    scenes: {
-      village: {
-        title: 'Ovadaki köy',
-        text: 'Uzak bir köyün çevresinde köylüler, bir golem ve otlayan hayvanlar.',
-      },
-      ridge: {
-        title: 'Sırttaki biniciler',
-        text: 'Tepelerde diğer oyuncular ve atları, ad etiketleriyle birlikte.',
-      },
-      coast: {
-        title: 'Öğle vakti kıyı',
-        text: 'Denizde tekneler, uzak kıyıda köylüler, suyun üzerinde martılar.',
-      },
-    },
-    legendNear: 'Görüş mesafeniz: her iki durumda da canlı',
-    legendFar: 'Uzak arazi: mod olmadan boş',
-    note: {
-      before:
-        'Etkinin stilize bir çizimi. İlk sekmeler gerçek oyun içi ekran görüntüleri. Sizin de güzel bir görüntünüz mü var?',
-      link: "Discord'da paylaşın",
-      after: '.',
-    },
     shotWithout: (text: string) => `Living Horizon olmadan oyun içi ekran görüntüsü. ${text}`,
     shotWith: (text: string) => `Living Horizon ile oyun içi ekran görüntüsü. ${text}`,
-    sceneWithout: (text: string) => `Living Horizon olmadan: ${text}`,
-    sceneWith: (text: string) => `Living Horizon ile: ${text}`,
     badgeWithout: 'Mod olmadan',
     badgeWith: 'Living Horizon ile',
     slider: 'Görünümü Living Horizon olmadan ve onunla karşılaştırmak için kaydırın',
+  },
+
+  clips: {
+    'distance-comes-alive':
+      'Canlılar, görüş mesafenizin ötesinde, Voxy veya Distant Horizons arazisinde yaşamaya devam eder.',
+    'village-1500-blocks': '1.500 blok uzakta bir köy ve köylüleri.',
+    'pillager-patrol': 'Bir yağmacı devriyesini, o sizi görmeden görün.',
+    'wild-horses-spyglass': 'Dürbünle yüzlerce blok uzakta yabani bir at bulun.',
+    'distance-is-yours':
+      'Canlıları ne kadar uzaktan göreceğinizi siz seçersiniz: 3.000 blok, daha fazlası ya da tamamen sınırsız.',
+    'nether-ghasts': "Ghastlar Nether'da, görüş mesafenizin çok ötesinde süzülür.",
+    'nether-piglins': 'Lavın öte yanındaki her piglin.',
+    'endermen-islands':
+      "End'in her adasında endermanler; kimsenin gitmediği yerlerde tahmin edilirler.",
+    'distant-players': 'Sunucuda da mod varsa arkadaşlarınız her mesafeden görünür.',
+    'offline-players': 'Oyundan çıkan oyuncular ayrıldıkları yerde kalır ve yaşamaya devam eder.',
+    birds: 'Kuş sürüleri gökyüzünü boydan boya geçer.',
+    'works-with': 'Voxy, Distant Horizons ve gölgelendirici paketleriyle çalışır.',
   },
 
   servers: {

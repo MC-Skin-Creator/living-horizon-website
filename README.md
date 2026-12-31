@@ -86,7 +86,7 @@ starts so it never shows English first.
   questions is `FAQ_GROUPS` there.
 - **Rare figures**: on some visits (`EGG_CHANCE`), an illustration hides one figure of the
   mod's own surprises far off: Herobrine on a ridge, a ghost, Bigfoot, a saucer
-  (`eggs` of each scene in `src/app/scene/scenes.ts`, `egg` in `features.ts`). The page never
+  (`eggs` of the scene in `src/app/scene/scenes.ts`). The page never
   names them, as the mod never does.
 - **Players**: the people in the illustrations are skins made with
   [MC Skin Creator](https://mcskincreator.app/) (sources in `art/skins/`), exported there as
@@ -156,10 +156,54 @@ starts so it never shows English first.
   dictionary. The CurseForge, Modrinth and GitHub marks
   come from [Simple Icons](https://simpleicons.org/) in their brand colours, the Nexus Mods
   one from its site's icon; they mark the download platforms. All belong to their owners.
-- **Screenshots**: the before / after slider opens on real in-game screenshots, listed in
-  `SITE.screenshots` (the two shots in `public/img/compare/`, same framing, mod off then on;
-  the tab's title and sentence in `compare.shots` of every dictionary), then shows the
-  stylised illustrations (`src/app/scene/`).
+- **Before / after**: the slider's tabs are `SITE.screenshots`, each a pair of in-game
+  screenshots with the same framing, mod off then on: `<id>-before.webp` and `<id>-after.webp`
+  in `public/img/compare/`, the tab's title and sentence in `compare.shots` of every
+  dictionary.
+- **Clips**: the in-game videos are in `public/media/`, and `<lh-clip clip="birds" />`
+  (`src/app/shared/clip.ts`) shows one like a moving picture: silent, looping, playing only
+  while it is on screen, with no player to see or click. A visitor who asked for less motion
+  or less data gets the still instead, and no video is loaded. The mobs' card plays several in
+  turn (`<lh-clip-reel>`), the others one each (`clips` in `src/app/sections/features.ts`).
+  What each clip shows is in `clips` of every dictionary, by file name.
+
+  To add or change one, put its master in a folder (`<clip>.mp4` in 1080p, and `<clip>.jpg`,
+  its best moment without text) and run `python3 scripts/clips.py <folder> [clip...]`, with
+  ffmpeg and gifsicle installed. The masters stay out of the repository.
+
+### The clips on other platforms
+
+Every clip is also there to be shown elsewhere, at an address that does not change:
+
+    https://mc-skin-creator.github.io/living-horizon-website/media/<clip>.gif
+    https://mc-skin-creator.github.io/living-horizon-website/media/<clip>.mp4
+
+The **GIF** (5 MB at most) is a picture: it plays by itself where only pictures are taken, such
+as a CurseForge description, Nexus Mods or a GitHub README. The **MP4** is lighter and
+sharper, for Discord, social networks or another site. In a CurseForge description (HTML
+source):
+
+```html
+<img src="https://mc-skin-creator.github.io/living-horizon-website/media/versus-valley.gif" alt="The same valley, without Living Horizon and with it." width="800">
+```
+
+GitHub Pages allows about 100 GB a month for the whole site, some 20,000 views of a 5 MB GIF.
+On a page as visited as the mod's on CurseForge, upload the GIF there and use the address
+CurseForge gives it.
+
+| Clip | What it shows |
+|---|---|
+| `distance-comes-alive` | Mobs live on past your render distance |
+| `distance-is-yours` | How far mobs are drawn, up to no limit |
+| `village-1500-blocks` | A village, 1,500 blocks away |
+| `pillager-patrol` | A pillager patrol, seen first |
+| `wild-horses-spyglass` | A wild horse, found with a spyglass |
+| `nether-ghasts`, `nether-piglins` | The Nether |
+| `endermen-islands` | The End |
+| `distant-players`, `offline-players` | Players far away, players who logged off |
+| `birds` | Birds |
+| `works-with` | Voxy, Distant Horizons and shader packs |
+| `versus-valley`, `versus-village`, `versus-pillagers`, `versus-ghasts`, `versus-endermen`, `versus-offline-players`, `versus-birds` | The same view without and with the mod. Not on the site, which has the slider |
 
 ## Deploy
 

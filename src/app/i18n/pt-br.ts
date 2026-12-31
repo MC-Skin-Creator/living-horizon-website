@@ -120,7 +120,6 @@ export const ptBR: Messages = {
       { value: '0', label: 'mudanças no seu mundo' },
       { value: '14', label: 'idiomas' },
     ],
-    offline: '(offline)',
     near: 'De perto: a criatura completa',
     far: 'De longe: uma imagem simplificada',
     /** Each card: its title, short lines as the changelog writes them, and where it works. */
@@ -244,44 +243,57 @@ export const ptBR: Messages = {
     text: 'Arraste o controle: à esquerda o terreno distante está vazio, à direita o Living Horizon o enche de vida.',
     tabs: 'Cenas',
     shots: {
+      valley: { title: 'Vale', text: 'Rebanhos de ovelhas, vacas e porcos enchem o vale.' },
+      village: {
+        title: 'Vila',
+        text: 'Uma vila a 1.500 blocos, com seus aldeões e o golem de ferro deles.',
+      },
+      pillagers: {
+        title: 'Saqueadores',
+        text: 'Uma patrulha de saqueadores em uma crista, a 250 blocos.',
+      },
+      ghasts: {
+        title: 'Nether',
+        text: 'Ghasts flutuam sobre a lava, muito além da sua distância de renderização.',
+      },
+      endermen: { title: 'End', text: 'Endermen vagam por uma ilha do End.' },
+      'offline-players': {
+        title: 'Jogadores offline',
+        text: 'Um acampamento cujos jogadores saíram do jogo: eles continuam vivendo onde estavam.',
+      },
+      birds: { title: 'Pássaros', text: 'Bandos de pássaros cruzam o céu.' },
       shaders: {
-        title: 'No jogo · Shaders',
+        title: 'Shaders',
         text: 'Com um pacote de shaders, distância de renderização e de simulação 12: os animais voltaram às colinas distantes.',
       },
       vanilla: {
-        title: 'No jogo · Vanilla',
+        title: 'Vanilla',
         text: 'Sem shaders, distância de renderização e de simulação 12: rebanhos de vacas e cavalos enchem as planícies distantes.',
       },
     },
-    scenes: {
-      village: {
-        title: 'Vila na planície',
-        text: 'Aldeões, um golem e animais pastando ao redor de uma vila distante.',
-      },
-      ridge: {
-        title: 'Cavaleiros na serra',
-        text: 'Outros jogadores e seus cavalos nas colinas, com nome e tudo.',
-      },
-      coast: {
-        title: 'Litoral ao meio-dia',
-        text: 'Botes no mar, aldeões na margem distante, gaivotas sobre a água.',
-      },
-    },
-    legendNear: 'Sua distância de renderização: viva de qualquer jeito',
-    legendFar: 'Terreno distante: vazio sem o mod',
-    note: {
-      before:
-        'Ilustração estilizada do efeito. As primeiras abas são capturas de tela reais do jogo. Tem uma boa?',
-      link: 'Compartilhe no Discord',
-      after: '.',
-    },
     shotWithout: (text: string) => `Captura de tela do jogo sem o Living Horizon. ${text}`,
     shotWith: (text: string) => `Captura de tela do jogo com o Living Horizon. ${text}`,
-    sceneWithout: (text: string) => `Sem o Living Horizon: ${text}`,
-    sceneWith: (text: string) => `Com o Living Horizon: ${text}`,
     badgeWithout: 'Sem o mod',
     badgeWith: 'Com o Living Horizon',
     slider: 'Mova para comparar a vista sem e com o Living Horizon',
+  },
+
+  clips: {
+    'distance-comes-alive':
+      'As criaturas continuam vivendo além da sua distância de renderização, no terreno do Voxy ou do Distant Horizons.',
+    'village-1500-blocks': 'Uma vila e seus aldeões, a 1.500 blocos.',
+    'pillager-patrol': 'Veja uma patrulha de saqueadores antes que ela veja você.',
+    'wild-horses-spyglass': 'Encontre um cavalo selvagem com a luneta, a centenas de blocos.',
+    'distance-is-yours':
+      'Você escolhe até onde vê as criaturas: 3.000 blocos, mais ou sem limite nenhum.',
+    'nether-ghasts': 'Ghasts flutuam pelo Nether, muito além da sua distância de renderização.',
+    'nether-piglins': 'Cada piglin, do outro lado da lava.',
+    'endermen-islands': 'Endermen em cada ilha do End, adivinhados onde ninguém nunca esteve.',
+    'distant-players':
+      'Seus amigos continuam à vista a qualquer distância, se o servidor também tiver o mod.',
+    'offline-players': 'Quem saiu do jogo fica onde estava e continua vivendo.',
+    birds: 'Bandos de pássaros cruzam o céu.',
+    'works-with': 'Funciona com Voxy, Distant Horizons e pacotes de shaders.',
   },
 
   servers: {

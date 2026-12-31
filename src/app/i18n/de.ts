@@ -117,7 +117,6 @@ export const de: Messages = {
       { value: '0', label: 'Änderungen an deiner Welt' },
       { value: '14', label: 'Sprachen' },
     ],
-    offline: '(offline)',
     near: 'Aus der Nähe: die ganze Kreatur',
     far: 'Aus der Ferne: ein vereinfachtes Bild',
     items: {
@@ -240,44 +239,58 @@ export const de: Messages = {
     text: 'Zieh am Regler: Links ist das ferne Gelände leer, rechts füllt Living Horizon es mit Leben.',
     tabs: 'Szenen',
     shots: {
+      valley: { title: 'Tal', text: 'Herden von Schafen, Kühen und Schweinen füllen das Tal.' },
+      village: {
+        title: 'Dorf',
+        text: 'Ein Dorf in 1.500 Blöcken Entfernung, mit seinen Dorfbewohnern und ihrem Eisengolem.',
+      },
+      pillagers: {
+        title: 'Plünderer',
+        text: 'Eine Plünderer-Patrouille auf einem Kamm, 250 Blöcke entfernt.',
+      },
+      ghasts: {
+        title: 'Nether',
+        text: 'Ghasts schweben über der Lava, weit jenseits deiner Sichtweite.',
+      },
+      endermen: { title: 'Ende', text: 'Endermen streifen über eine Insel des Endes.' },
+      'offline-players': {
+        title: 'Offline‐Spieler',
+        text: 'Ein Lager, dessen Spieler sich abgemeldet haben: Sie leben weiter, wo sie gegangen sind.',
+      },
+      birds: { title: 'Vögel', text: 'Vogelschwärme ziehen über den Himmel.' },
       shaders: {
-        title: 'Im Spiel · Shader',
+        title: 'Shader',
         text: 'Mit Shaderpaket, Sichtweite und Simulationsdistanz 12: Die Tiere auf den fernen Hügeln sind zurück.',
       },
       vanilla: {
-        title: 'Im Spiel · Vanilla',
+        title: 'Vanilla',
         text: 'Ohne Shader, Sichtweite und Simulationsdistanz 12: Herden von Kühen und Pferden füllen die fernen Ebenen.',
       },
     },
-    scenes: {
-      village: {
-        title: 'Dorf in der Ebene',
-        text: 'Dorfbewohner, ein Golem und grasende Tiere rund um ein fernes Dorf.',
-      },
-      ridge: {
-        title: 'Reiter auf dem Kamm',
-        text: 'Andere Spieler mit ihren Pferden auf den Hügeln, samt Namen über dem Kopf.',
-      },
-      coast: {
-        title: 'Küste am Mittag',
-        text: 'Boote auf dem Meer, Dorfbewohner am fernen Ufer, Möwen über dem Wasser.',
-      },
-    },
-    legendNear: 'Deine Sichtweite: so oder so lebendig',
-    legendFar: 'Fernes Gelände: ohne die Mod leer',
-    note: {
-      before:
-        'Stilisierte Darstellung des Effekts. Die ersten Tabs sind echte Screenshots aus dem Spiel. Hast du selbst einen guten?',
-      link: 'Teil ihn auf Discord',
-      after: '.',
-    },
     shotWithout: (text: string) => `Screenshot aus dem Spiel ohne Living Horizon. ${text}`,
     shotWith: (text: string) => `Screenshot aus dem Spiel mit Living Horizon. ${text}`,
-    sceneWithout: (text: string) => `Ohne Living Horizon: ${text}`,
-    sceneWith: (text: string) => `Mit Living Horizon: ${text}`,
     badgeWithout: 'Ohne die Mod',
     badgeWith: 'Mit Living Horizon',
     slider: 'Verschieben, um die Ansicht ohne und mit Living Horizon zu vergleichen',
+  },
+
+  clips: {
+    'distance-comes-alive':
+      'Kreaturen leben auch jenseits deiner Sichtweite, auf dem Gelände von Voxy oder Distant Horizons.',
+    'village-1500-blocks': 'Ein Dorf und seine Dorfbewohner, 1.500 Blöcke entfernt.',
+    'pillager-patrol': 'Entdecke eine Plünderer-Patrouille, bevor sie dich sieht.',
+    'wild-horses-spyglass': 'Finde mit dem Fernrohr ein wildes Pferd, Hunderte Blöcke entfernt.',
+    'distance-is-yours':
+      'Du bestimmst, wie weit du Kreaturen siehst: 3.000 Blöcke, mehr oder ganz ohne Grenze.',
+    'nether-ghasts': 'Ghasts schweben durch den Nether, weit jenseits deiner Sichtweite.',
+    'nether-piglins': 'Jeder Piglin, bis auf die andere Seite der Lava.',
+    'endermen-islands': 'Endermen auf jeder Insel des Endes, erraten, wo noch nie jemand war.',
+    'distant-players':
+      'Deine Freunde bleiben auf jede Entfernung sichtbar, wenn auch der Server die Mod hat.',
+    'offline-players':
+      'Spieler, die sich abgemeldet haben, bleiben, wo sie gegangen sind, und leben weiter.',
+    birds: 'Vogelschwärme ziehen über den Himmel.',
+    'works-with': 'Funktioniert mit Voxy, Distant Horizons und Shaderpaketen.',
   },
 
   servers: {

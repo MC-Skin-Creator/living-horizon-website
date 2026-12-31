@@ -113,7 +113,6 @@ export const zhCN: Messages = {
       { value: '0', label: '处对你世界的改动' },
       { value: '14', label: '种语言' },
     ],
-    offline: '（离线）',
     near: '近处：完整的生物',
     far: '远处：一张简化图像',
     items: {
@@ -212,43 +211,45 @@ export const zhCN: Messages = {
     text: '拖动滑块：左边的远景地形空无一物，右边的 Living Horizon 让它充满生机。',
     tabs: '场景',
     shots: {
+      valley: { title: '山谷', text: '成群的绵羊、牛和猪布满山谷。' },
+      village: { title: '村庄', text: '1500 格外的村庄，有村民和他们的铁傀儡。' },
+      pillagers: { title: '掠夺者', text: '250 格外，山脊上的一支掠夺者巡逻队。' },
+      ghasts: { title: '下界', text: '恶魂在熔岩上方飘荡，远在你的渲染距离之外。' },
+      endermen: { title: '末地', text: '末影人在末地的一座岛上游荡。' },
+      'offline-players': {
+        title: '离线玩家',
+        text: '营地里的玩家都已下线：他们在离开的地方继续生活。',
+      },
+      birds: { title: '鸟类', text: '成群的鸟儿飞过天空。' },
       shaders: {
-        title: '游戏内 · 光影',
+        title: '光影',
         text: '使用光影包，渲染距离和模拟距离均为 12：远处山丘上的动物回来了。',
       },
       vanilla: {
-        title: '游戏内 · 原版',
+        title: '原版',
         text: '不用光影，渲染距离和模拟距离均为 12：成群的牛和马布满远方的平原。',
       },
     },
-    scenes: {
-      village: {
-        title: '平原上的村庄',
-        text: '远方村庄周围的村民、一只傀儡和吃草的动物。',
-      },
-      ridge: {
-        title: '山脊上的骑手',
-        text: '山丘上的其他玩家和他们的马，头顶的名字一个不少。',
-      },
-      coast: {
-        title: '正午的海岸',
-        text: '海上的船，远岸的村民，水面上的海鸥。',
-      },
-    },
-    legendNear: '你的渲染距离：有没有模组都有生机',
-    legendFar: '远景地形：没有模组就空无一物',
-    note: {
-      before: '效果示意插图。前几个标签页是真实的游戏截图。你也拍到了好看的？',
-      link: '来 Discord 分享',
-      after: '吧。',
-    },
     shotWithout: (text: string) => `未安装 Living Horizon 的游戏截图。${text}`,
     shotWith: (text: string) => `安装 Living Horizon 后的游戏截图。${text}`,
-    sceneWithout: (text: string) => `没有 Living Horizon：${text}`,
-    sceneWith: (text: string) => `有了 Living Horizon：${text}`,
     badgeWithout: '没有模组',
     badgeWith: '有 Living Horizon',
     slider: '拖动以对比没有和有 Living Horizon 时的画面',
+  },
+
+  clips: {
+    'distance-comes-alive': '在渲染距离之外，生物依然在 Voxy 或 Distant Horizons 的地形上生活。',
+    'village-1500-blocks': '1500 格外的村庄和它的村民。',
+    'pillager-patrol': '在掠夺者巡逻队发现你之前，先发现它们。',
+    'wild-horses-spyglass': '用望远镜找到数百格外的野马。',
+    'distance-is-yours': '能看到多远的生物由你决定：3000 格、更远，或者完全没有限制。',
+    'nether-ghasts': '恶魂在下界飘荡，远在你的渲染距离之外。',
+    'nether-piglins': '熔岩对岸的每一只猪灵。',
+    'endermen-islands': '末地的每座岛上都有末影人；无人到过的地方，由模组推测。',
+    'distant-players': '服务器也装有本模组时，无论多远都能看到你的朋友。',
+    'offline-players': '下线的玩家留在他们离开的地方，继续生活。',
+    birds: '成群的鸟儿飞过天空。',
+    'works-with': '可与 Voxy、Distant Horizons 和光影包一起使用。',
   },
 
   servers: {

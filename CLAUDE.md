@@ -45,7 +45,7 @@ the nav; the browser's language is the default, and `?lang=fr` forces one.
   Dates and numbers are formatted by the pipes of `src/app/shared/format.ts` in the page's
   language: never `Intl` with a fixed `'en'`.
 - New screenshots (`SITE.screenshots`) take their texts from `compare.shots` of the
-  dictionaries: add them in every language.
+  dictionaries, new clips (`public/media/`) from `clips`: add them in every language.
 - Text that comes from the mod repository (the changelog) is shown in the visitor's language
   when the mod has it (`SITE.changelogLanguages`, `changelog/<code>.md`), else in English.
 - A new language: add it to `LANGUAGES` and `DICTIONARIES` (`src/app/i18n/i18n.ts`) and write

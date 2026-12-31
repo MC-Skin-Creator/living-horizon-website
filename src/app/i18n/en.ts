@@ -132,8 +132,6 @@ export const en = {
       { value: '0', label: 'changes to your world' },
       { value: '14', label: 'languages' },
     ],
-    /** The mod's `livinghorizon.offline.tag`. */
-    offline: '(offline)',
     near: 'Up close: the full mob',
     far: 'Far away: a simplified image',
     /** Each card: its title, short lines as the changelog writes them, and where it works. */
@@ -254,47 +252,56 @@ export const en = {
     accent: 'One mod.',
     text: 'Drag the handle: on the left the far terrain is empty, on the right Living Horizon fills it with life.',
     tabs: 'Scenes',
-    /** The real screenshots of `SITE.screenshots`, by id. */
+    /** The pairs of `SITE.screenshots`, by id: a tab's name, and what the picture shows. */
     shots: {
+      valley: { title: 'Valley', text: 'Herds of sheep, cows and pigs fill the valley.' },
+      village: {
+        title: 'Village',
+        text: 'A village 1,500 blocks away, with its villagers and their iron golem.',
+      },
+      pillagers: { title: 'Pillagers', text: 'A pillager patrol on a ridge, 250 blocks away.' },
+      ghasts: {
+        title: 'The Nether',
+        text: 'Ghasts drift over the lava, far past your render distance.',
+      },
+      endermen: { title: 'The End', text: 'Endermen roam an island of the End.' },
+      'offline-players': {
+        title: 'Offline players',
+        text: 'A camp whose players logged off: they live on where they left.',
+      },
+      birds: { title: 'Birds', text: 'Flocks of birds cross the sky.' },
       shaders: {
-        title: 'In game · Shaders',
+        title: 'Shaders',
         text: 'With a shader pack, render and simulation distance 12: the animals on the far hills are back.',
       },
       vanilla: {
-        title: 'In game · Vanilla',
+        title: 'Vanilla',
         text: 'No shaders, render and simulation distance 12: herds of cows and horses fill the far plains.',
       },
     },
-    /** The stylised illustrations. */
-    scenes: {
-      village: {
-        title: 'Village on the plains',
-        text: 'Villagers, a golem and grazing animals around a far-off village.',
-      },
-      ridge: {
-        title: 'Riders on the ridge',
-        text: 'Other players and their horses on the hills, name tags and all.',
-      },
-      coast: {
-        title: 'Coast at midday',
-        text: 'Boats out at sea, villagers on the far shore, gulls over the water.',
-      },
-    },
-    legendNear: 'Your render distance: alive either way',
-    legendFar: 'Far terrain: empty without the mod',
-    note: {
-      before:
-        'Stylised illustration of the effect. The first tabs are real in-game screenshots. Got a good one of your own?',
-      link: 'Share it on Discord',
-      after: '.',
-    },
     shotWithout: (text: string) => `In-game screenshot without Living Horizon. ${text}`,
     shotWith: (text: string) => `In-game screenshot with Living Horizon. ${text}`,
-    sceneWithout: (text: string) => `Without Living Horizon: ${text}`,
-    sceneWith: (text: string) => `With Living Horizon: ${text}`,
     badgeWithout: 'Without the mod',
     badgeWith: 'With Living Horizon',
     slider: 'Move to compare the view without and with Living Horizon',
+  },
+
+  /** The clips of `public/media/`, by file name: what each one shows. */
+  clips: {
+    'distance-comes-alive':
+      'Mobs live on past your render distance, on the terrain of Voxy or Distant Horizons.',
+    'village-1500-blocks': 'A village and its villagers, 1,500 blocks away.',
+    'pillager-patrol': 'See a pillager patrol before it sees you.',
+    'wild-horses-spyglass': 'Find a wild horse with a spyglass, hundreds of blocks away.',
+    'distance-is-yours': 'You choose how far you see mobs: 3,000 blocks, more, or no limit at all.',
+    'nether-ghasts': 'Ghasts drift over the Nether, far past your render distance.',
+    'nether-piglins': 'Every piglin, across the lava.',
+    'endermen-islands': 'Endermen on every island of the End, guessed where no one has ever been.',
+    'distant-players':
+      'Your friends stay in sight at any distance, with the mod on the server too.',
+    'offline-players': 'Players who logged off stay where they left, and live on.',
+    birds: 'Flocks of birds cross the sky.',
+    'works-with': 'Works with Voxy, Distant Horizons and shader packs.',
   },
 
   servers: {

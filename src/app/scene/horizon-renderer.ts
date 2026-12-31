@@ -3,10 +3,7 @@
  * with mobs, players and birds on them. Everything is drawn at a low resolution and scaled
  * up without smoothing, like the game's own pixels.
  *
- * `alive = false` keeps life on the near layer only (the game's render distance): the far
- * terrain stays, empty, as with Voxy or Distant Horizons alone. `alive = true` brings it to
- * life, as Living Horizon does. Every motion is a function of time, so two scenes built
- * from the same preset move in step.
+ * Every motion is a function of time.
  */
 import { BIRD_FRAMES, PALETTE, RGB, SPRITES, SpriteName } from './sprites';
 import {
@@ -194,7 +191,7 @@ export class HorizonRenderer {
    * are scaled up whole, band by band, and the players drawn from skins go between the
    * bands at the canvas's own resolution, so that their pixels stay sharp.
    */
-  draw(target: CanvasRenderingContext2D, t: number, alive: boolean) {
+  draw(target: CanvasRenderingContext2D, t: number) {
     const { width: w, height: h } = this;
     const tw = target.canvas.width;
     const th = target.canvas.height;
@@ -213,20 +210,16 @@ export class HorizonRenderer {
       band.clearRect(0, 0, w, h);
       band.drawImage(layer.canvas, 0, 0);
       const players: (() => void)[] = [];
-      if (alive || layer.vanilla) {
-        for (const mob of this.mobs) {
-          if (mob.layer === i) this.drawMob(band, target, k, mob, layer, t, players);
-        }
+      for (const mob of this.mobs) {
+        if (mob.layer === i) this.drawMob(band, target, k, mob, layer, t, players);
       }
       flush();
       for (const draw of players) draw();
     });
 
-    if (alive) {
-      band.clearRect(0, 0, w, h);
-      this.drawBirds(band, t);
-      flush();
-    }
+    band.clearRect(0, 0, w, h);
+    this.drawBirds(band, t);
+    flush();
   }
 
   private buildSky(rand: () => number): Canvas {

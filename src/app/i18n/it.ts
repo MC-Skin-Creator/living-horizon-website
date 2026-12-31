@@ -117,7 +117,6 @@ export const it: Messages = {
       { value: '0', label: 'modifiche al tuo mondo' },
       { value: '14', label: 'lingue' },
     ],
-    offline: '(non in linea)',
     near: 'Da vicino: la creatura completa',
     far: "Da lontano: un'immagine semplificata",
     items: {
@@ -240,44 +239,59 @@ export const it: Messages = {
     text: 'Trascina il cursore: a sinistra il terreno lontano è vuoto, a destra Living Horizon lo riempie di vita.',
     tabs: 'Scene',
     shots: {
+      valley: { title: 'Valle', text: 'Greggi di pecore, mucche e maiali riempiono la valle.' },
+      village: {
+        title: 'Villaggio',
+        text: 'Un villaggio a 1500 blocchi, con i suoi villici e il loro golem di ferro.',
+      },
+      pillagers: {
+        title: 'Predoni',
+        text: 'Una pattuglia di predoni su una cresta, a 250 blocchi.',
+      },
+      ghasts: {
+        title: 'Nether',
+        text: 'I ghast fluttuano sopra la lava, ben oltre la tua distanza visiva.',
+      },
+      endermen: { title: 'End', text: "Gli enderman si aggirano su un'isola dell'End." },
+      'offline-players': {
+        title: 'Giocatori disconnessi',
+        text: 'Un accampamento i cui giocatori si sono disconnessi: continuano a vivere dove se ne sono andati.',
+      },
+      birds: { title: 'Uccelli', text: 'Stormi di uccelli attraversano il cielo.' },
       shaders: {
-        title: 'In gioco · Shader',
+        title: 'Shader',
         text: 'Con un pacchetto di shader, distanza visiva e di simulazione a 12: gli animali sulle colline lontane sono tornati.',
       },
       vanilla: {
-        title: 'In gioco · Vanilla',
+        title: 'Vanilla',
         text: 'Senza shader, distanza visiva e di simulazione a 12: mandrie di mucche e cavalli riempiono le pianure lontane.',
       },
     },
-    scenes: {
-      village: {
-        title: 'Villaggio in pianura',
-        text: 'Villici, un golem e animali al pascolo attorno a un villaggio lontano.',
-      },
-      ridge: {
-        title: 'Cavalieri sulla cresta',
-        text: 'Altri giocatori e i loro cavalli sulle colline, nomi sopra la testa compresi.',
-      },
-      coast: {
-        title: 'Costa a mezzogiorno',
-        text: "Barche al largo, villici sulla riva lontana, gabbiani sull'acqua.",
-      },
-    },
-    legendNear: 'La tua distanza visiva: viva in ogni caso',
-    legendFar: 'Terreno lontano: vuoto senza la mod',
-    note: {
-      before:
-        "Illustrazione stilizzata dell'effetto. Le prime schede sono vere schermate di gioco. Ne hai una bella anche tu?",
-      link: 'Condividila su Discord',
-      after: '.',
-    },
     shotWithout: (text: string) => `Schermata di gioco senza Living Horizon. ${text}`,
     shotWith: (text: string) => `Schermata di gioco con Living Horizon. ${text}`,
-    sceneWithout: (text: string) => `Senza Living Horizon: ${text}`,
-    sceneWith: (text: string) => `Con Living Horizon: ${text}`,
     badgeWithout: 'Senza la mod',
     badgeWith: 'Con Living Horizon',
     slider: 'Sposta per confrontare la vista senza e con Living Horizon',
+  },
+
+  clips: {
+    'distance-comes-alive':
+      'Le creature continuano a vivere oltre la tua distanza visiva, sul terreno di Voxy o Distant Horizons.',
+    'village-1500-blocks': 'Un villaggio e i suoi villici, a 1500 blocchi.',
+    'pillager-patrol': 'Scopri una pattuglia di predoni prima che ti veda.',
+    'wild-horses-spyglass':
+      'Trova un cavallo selvatico con il cannocchiale, a centinaia di blocchi.',
+    'distance-is-yours':
+      'Scegli tu fin dove vedere le creature: 3000 blocchi, di più o senza alcun limite.',
+    'nether-ghasts': 'I ghast fluttuano nel Nether, ben oltre la tua distanza visiva.',
+    'nether-piglins': "Ogni piglin, dall'altra parte della lava.",
+    'endermen-islands': "Enderman su ogni isola dell'End, indovinati dove nessuno è mai stato.",
+    'distant-players':
+      'I tuoi amici restano in vista a qualsiasi distanza, se anche il server ha la mod.',
+    'offline-players':
+      'I giocatori disconnessi restano dove se ne sono andati e continuano a vivere.',
+    birds: 'Stormi di uccelli attraversano il cielo.',
+    'works-with': 'Funziona con Voxy, Distant Horizons e i pacchetti di shader.',
   },
 
   servers: {

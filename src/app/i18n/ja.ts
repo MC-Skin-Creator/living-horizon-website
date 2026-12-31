@@ -114,7 +114,6 @@ export const ja: Messages = {
       { value: '0', label: 'ワールドへの変更' },
       { value: '14', label: '言語' },
     ],
-    offline: '（オフライン）',
     near: '近く：完全なMob',
     far: '遠く：簡略化した画像',
     items: {
@@ -230,44 +229,47 @@ export const ja: Messages = {
     text: 'ハンドルをドラッグしてください：左は遠方の地形が空っぽ、右はLiving Horizonが命で満たした景色です。',
     tabs: 'シーン',
     shots: {
+      valley: { title: '谷', text: 'ヒツジ、ウシ、ブタの群れが谷を埋めています。' },
+      village: { title: '村', text: '1,500ブロック先の村。村人たちとアイアンゴーレムがいます。' },
+      pillagers: { title: 'ピリジャー', text: '250ブロック先の尾根に、ピリジャーの巡回部隊。' },
+      ghasts: { title: 'ネザー', text: '描画距離のはるか向こうで、ガストが溶岩の上を漂います。' },
+      endermen: { title: 'ジ・エンド', text: 'ジ・エンドの島をエンダーマンが歩き回ります。' },
+      'offline-players': {
+        title: 'オフラインのプレイヤー',
+        text: 'プレイヤーがログアウトしたキャンプ：去った場所で暮らし続けています。',
+      },
+      birds: { title: '鳥', text: '鳥の群れが空を渡ります。' },
       shaders: {
-        title: 'ゲーム内 · シェーダー',
+        title: 'シェーダー',
         text: 'シェーダーパックあり、描画距離とシミュレーション距離は12：遠くの丘に動物たちが戻っています。',
       },
       vanilla: {
-        title: 'ゲーム内 · バニラ',
+        title: 'バニラ',
         text: 'シェーダーなし、描画距離とシミュレーション距離は12：ウシとウマの群れが遠くの平原を埋めています。',
       },
     },
-    scenes: {
-      village: {
-        title: '平原の村',
-        text: '遠くの村の周りに、村人、ゴーレム、草を食べる動物たち。',
-      },
-      ridge: {
-        title: '尾根を行く騎手',
-        text: 'ほかのプレイヤーとそのウマが丘の上に。名札もそのままです。',
-      },
-      coast: {
-        title: '真昼の海岸',
-        text: '沖に浮かぶボート、遠くの岸の村人、海の上を飛ぶカモメ。',
-      },
-    },
-    legendNear: '描画距離：どちらでも生きている',
-    legendFar: '遠方の地形：MODなしでは空っぽ',
-    note: {
-      before:
-        '効果を表したイラストです。最初のタブはゲーム内の実際のスクリーンショットです。いい一枚が撮れましたか？',
-      link: 'Discordで共有してください',
-      after: '。',
-    },
     shotWithout: (text: string) => `Living Horizonなしのゲーム内スクリーンショット。${text}`,
     shotWith: (text: string) => `Living Horizonありのゲーム内スクリーンショット。${text}`,
-    sceneWithout: (text: string) => `Living Horizonなし：${text}`,
-    sceneWith: (text: string) => `Living Horizonあり：${text}`,
     badgeWithout: 'MODなし',
     badgeWith: 'Living Horizonあり',
     slider: '動かして、Living Horizonなしとありの景色を比べる',
+  },
+
+  clips: {
+    'distance-comes-alive':
+      '描画距離の向こうでも、VoxyやDistant Horizonsの地形の上でMobは生き続けます。',
+    'village-1500-blocks': '1,500ブロック先の村と村人たち。',
+    'pillager-patrol': 'ピリジャーの巡回部隊に見つかる前に、こちらが見つけられます。',
+    'wild-horses-spyglass': '望遠鏡で、何百ブロックも先の野生のウマを見つけられます。',
+    'distance-is-yours': 'Mobをどこまで見るかは自由：3,000ブロックでも、もっと先でも、無制限でも。',
+    'nether-ghasts': '描画距離のはるか向こうで、ガストがネザーを漂います。',
+    'nether-piglins': '溶岩の向こう岸にいるピグリンを、1匹残らず。',
+    'endermen-islands':
+      'ジ・エンドのどの島にもエンダーマンが。まだ誰も訪れていない場所では、推測したものです。',
+    'distant-players': 'サーバーにもMODがあれば、友達はどれだけ離れていても見えます。',
+    'offline-players': 'ログアウトしたプレイヤーは去った場所に残り、暮らし続けます。',
+    birds: '鳥の群れが空を渡ります。',
+    'works-with': 'Voxy、Distant Horizons、シェーダーパックと一緒に使えます。',
   },
 
   servers: {

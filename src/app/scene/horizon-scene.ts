@@ -18,8 +18,7 @@ const STILL_TIME = 14;
 const FRAME_MS = 1000 / 15;
 
 /**
- * One illustrated horizon on a canvas. `aspect` fixes the shape (width / height); without
- * it the picture takes the shape of its box, as the hero's backdrop does.
+ * One illustrated horizon on a canvas, in the shape of its box: the hero's backdrop.
  */
 @Component({
   selector: 'lh-horizon',
@@ -40,11 +39,9 @@ const FRAME_MS = 1000 / 15;
 })
 export class HorizonScene {
   readonly scene = input.required<SceneId>();
-  readonly alive = input(true);
   readonly animate = input(true);
   /** Height of the picture in game-like pixels. */
   readonly resolution = input(200);
-  readonly aspect = input<number | null>(null);
   readonly label = input('');
 
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
@@ -83,15 +80,13 @@ export class HorizonScene {
       });
     });
 
-    // Rebuild when the scene or its shape changes; redraw when life is switched.
+    // Rebuild when the scene or its shape changes.
     effect(() => {
       this.scene();
-      this.aspect();
       this.resolution();
       this.rebuild();
     });
     effect(() => {
-      this.alive();
       this.animate();
       this.paint();
       this.schedule();
@@ -113,7 +108,7 @@ export class HorizonScene {
       canvas.height = deviceH;
     }
     const height = this.resolution();
-    const aspect = this.aspect() ?? el.clientWidth / Math.max(1, el.clientHeight);
+    const aspect = el.clientWidth / Math.max(1, el.clientHeight);
     const width = Math.max(60, Math.round(height * aspect));
     const scene = this.scene();
     if (
@@ -136,7 +131,7 @@ export class HorizonScene {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
     const moving = this.animate() && !this.reduced;
-    this.renderer.draw(ctx, moving ? performance.now() / 1000 : STILL_TIME, this.alive());
+    this.renderer.draw(ctx, moving ? performance.now() / 1000 : STILL_TIME);
   }
 
   private schedule() {

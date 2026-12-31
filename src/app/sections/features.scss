@@ -4,17 +4,13 @@
 
 .grid {
   display: grid;
-  // Three cards, then two wider ones.
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  // The mobs across the whole row, then two by two.
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
-.feature {
-  grid-column: span 2;
-
-  &:nth-child(n + 4) {
-    grid-column: span 3;
-  }
+.f-mobs {
+  grid-column: 1 / -1;
 }
 
 // The figures above the cards.
@@ -62,174 +58,16 @@
   }
 }
 
-/* A small piece of the horizon at the top of each card. */
-.stage {
-  --sky-top: #231c52;
-  --sky-low: #6b4a86;
-  position: relative;
-  height: 150px;
-  overflow: hidden;
-  background: linear-gradient(180deg, var(--sky-top), var(--sky-low));
+lh-clip,
+.swap {
   border-bottom: 1px solid var(--line);
 }
 
-.f-players .stage {
-  --sky-top: #1d2b5c;
-  --sky-low: #5a6fa8;
-}
-
-.f-offline .stage {
-  --sky-top: #0c1030;
-  --sky-low: #2c2a5a;
-}
-
-.f-birds .stage {
-  --sky-top: #2a5d9c;
-  --sky-low: #9cc4e4;
-}
-
-.f-light .stage {
-  --sky-top: #161b36;
-  --sky-low: #24294a;
-}
-
-.ground {
-  position: absolute;
-  inset-inline: 0;
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-evenly;
-  padding-inline: 14px;
-
-  /* A hazy ridge behind, where the far figures stand. */
-  &.far {
-    bottom: 24px;
-    padding-bottom: 12px;
-    justify-content: space-around;
-    background: linear-gradient(
-      180deg,
-      transparent calc(100% - 12px),
-      rgb(150 120 170 / 0.55) calc(100% - 12px)
-    );
-  }
-
-  &.near {
-    bottom: 0;
-    height: 24px;
-    align-items: flex-start;
-    /* Grass over dirt, the game's blocks seen from the side. */
-    background: linear-gradient(180deg, #5aa63f 0 6px, #6e4b2e 6px);
-
-    > * {
-      transform: translateY(-100%);
-      margin-top: 6px;
-    }
-  }
-}
-
-.f-offline .ground.near {
-  background: linear-gradient(180deg, #3f6b38 0 6px, #46301f 6px);
-}
-
-.tagged {
-  position: relative;
-  display: inline-flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-
-.nametag {
-  padding: 1px 5px;
-  background: rgb(0 0 0 / 0.45);
-  color: #fff;
-  font: 0.6rem var(--font-pixel);
-  white-space: nowrap;
-
-  em {
-    font-style: normal;
-    color: #b8b8b8;
-  }
-}
-
-.mount {
-  position: relative;
-  display: inline-block;
-
-  lh-figure {
-    position: absolute;
-    left: 50%;
-    top: -15px;
-    transform: translateX(-60%);
-  }
-}
-
-/* A figure seen now and then (`egg`). */
-.egg.ghostly {
-  position: absolute;
-  bottom: 30px;
-  right: 18%;
-  opacity: 0.45;
-}
-
-.egg.ufo {
-  position: absolute;
-  top: 14px;
-  right: 12%;
-  animation: hover 4s ease-in-out infinite;
-}
-
-@keyframes hover {
-  50% {
-    transform: translate(-14px, 3px);
-  }
-}
-
-.moon {
-  position: absolute;
-  top: 18px;
-  right: 26px;
-  width: 22px;
-  height: 22px;
-  background: #e9ecf6;
-  box-shadow: 0 0 24px rgb(233 236 246 / 0.5);
-}
-
-.flock {
-  position: absolute;
-  display: flex;
-  gap: 8px;
-
-  &.v {
-    top: 26px;
-    left: 18%;
-
-    lh-sprite:nth-child(1),
-    lh-sprite:nth-child(5) {
-      margin-top: 16px;
-    }
-
-    lh-sprite:nth-child(2),
-    lh-sprite:nth-child(4) {
-      margin-top: 8px;
-    }
-  }
-
-  &.loose {
-    top: 50px;
-    right: 14%;
-    gap: 14px;
-    opacity: 0.7;
-
-    lh-sprite:nth-child(2) {
-      margin-top: -8px;
-    }
-  }
-}
-
+/* Near and far, drawn: what a simplified image is, no clip tells it as plainly. */
 .swap {
-  height: 100%;
+  aspect-ratio: 16 / 9;
   padding-inline: 12px;
+  background: linear-gradient(180deg, #161b36, #24294a);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -241,7 +79,7 @@
     justify-items: center;
     align-content: end;
     gap: 8px;
-    height: 112px;
+    height: 200px;
   }
 
   figcaption {
@@ -334,25 +172,26 @@
   font-size: 0.93rem;
 }
 
+@media (min-width: 1021px) {
+  // The clips beside the text.
+  .f-mobs {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+
+    lh-clip-reel {
+      border-right: 1px solid var(--line);
+    }
+  }
+}
+
 @media (max-width: 1020px) {
-  // Two by two; with five cards, the last one takes a row of its own.
-  .feature,
-  .feature:nth-child(n + 4) {
-    grid-column: span 3;
-  }
-
-  .feature:last-child {
-    grid-column: 1 / -1;
-  }
-
   .stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 640px) {
-  .feature,
-  .feature:nth-child(n + 4) {
-    grid-column: 1 / -1;
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
