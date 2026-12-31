@@ -9,14 +9,15 @@ picture is made; read it before changing a section or adding a page.
 Everything in the repository (code, comments, docs, commits) is in **English**. The texts
 the visitor reads are the exception: they live in the dictionaries of `src/app/i18n/`.
 
-## Texts about the mod: written for players
+## Every text of the site: written for players
 
-Every text that tells players what the mod does, how it works, where it works or how to set
-it up (feature cards and details, multiplayer, compatibility, FAQ, hero, help) follows the
-**`player-writing`** skill (`.claude/skills/player-writing/SKILL.md`), the site's version of
-the mod's `changelog-writing` skill: benefit first, the player's side never the code's, no
-list a player does not need, estimates called estimates. Use it for every such text, even
-one sentence, and whenever a text reads too technical.
+Everything a visitor reads (headings, sentences, buttons, nav, captions, alt texts,
+aria-labels, empty and error states, page titles and meta descriptions, on the home page as on
+the mods, modpacks, changelog, testing and support pages) follows the **`player-writing`** skill
+(`.claude/skills/player-writing/SKILL.md`), the site's version of the mod's `changelog-writing`
+and `readme-writing` skills: what the player sees first, the player's side never the code's,
+concrete over clever, nothing obvious, the limits said plainly, guesses called guesses. Use it for
+every such text, even one word on a button, and whenever a text reads too technical.
 
 ## Localization: every change updates every language
 
