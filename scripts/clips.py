@@ -15,8 +15,9 @@ It writes, in `public/media/`:
 
 - `<clip>.mp4`: 1280x720, 30 frames a second, no sound, 3 MB at most. What the site plays.
 - `<clip>.gif`: 5 MB at most, for the pages that only take pictures (CurseForge, a README).
-- `<clip>-animated.webp`, 4 MB at most, for the clips of `ANIMATED` only: a picture too, but
-  sharper and lighter than the GIF. CurseForge drops the videos of a description.
+- `<clip>-animated.avif`, 4 MB at most, for the clips of `ANIMATED` only: a picture too, but
+  1280x720 at 15 frames a second, as sharp as the MP4. CurseForge drops the videos of a
+  description.
 - `<clip>-start.webp`: the first frame, shown until the clip plays, so it starts unnoticed.
 - `<clip>.webp`: the still, for visitors who asked for less motion.
 - `<clip>-thumb.webp`: the still again, small, for the row under the features' clip.
@@ -24,9 +25,10 @@ It writes, in `public/media/`:
 and the slider's pictures, `public/img/compare/<scene>-before.webp` and `-after.webp`. The
 `versus-*` clips only get their MP4 and their GIF: the site shows the slider instead.
 
-With clip names after the folder, only those are made. Needs ffmpeg and gifsicle.
+With clip names after the folder, only those are made. Needs ffmpeg (with SVT-AV1) and gifsicle.
 """
 
+import os
 import shutil
 import subprocess
 import sys
@@ -67,11 +69,14 @@ ANIMATED = {
     "works-with",
 }
 ANIMATED_MAX = 4_000_000
-ANIMATED_QUALITY = [50, 40, 30, 20]
+# AV1 quality, the best first.
+ANIMATED_CRF = [26, 29, 32, 36]
 
 
 def ffmpeg(*args):
-    subprocess.run(["ffmpeg", "-v", "error", "-y", *map(str, args)], check=True)
+    # SVT-AV1 has a log of its own: errors only.
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *map(str, args)], check=True,
+                   env={**os.environ, "SVT_LOG": "1"})
 
 
 def webp(source, out, width, quality=80):
@@ -111,14 +116,13 @@ def gif(source, out):
 
 
 def animated(source, out):
-    for quality in ANIMATED_QUALITY:
-        # Through RGB: a WebP always reads its colours as BT.601, and the masters are in BT.709.
-        ffmpeg("-i", source, "-an", "-vf",
-               "fps=15,scale=800:-2:flags=lanczos:in_color_matrix=bt709,format=bgra",
-               "-c:v", "libwebp_anim", "-lossless", 0, "-quality", quality,
-               "-compression_level", 4, "-loop", 0, out)
+    for crf in ANIMATED_CRF:
+        ffmpeg("-i", source, "-an", "-vf", "fps=15,scale=1280:-2:flags=lanczos,format=yuv420p",
+               "-c:v", "libsvtav1", "-preset", 6, "-crf", crf, "-svtav1-params", "tune=0",
+               "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709",
+               "-color_range", "tv", "-loop", 0, "-f", "avif", out)
         if out.stat().st_size <= ANIMATED_MAX:
-            return f"quality {quality}"
+            return f"crf {crf}"
     sys.exit(f"{out.name}: over {ANIMATED_MAX} bytes even at the lowest quality; shorten the clip")
 
 
@@ -132,7 +136,7 @@ def clip(source, masters):
     else:
         size = gif(source, MEDIA / f"{name}.gif")
     if name in ANIMATED:
-        animated(source, MEDIA / f"{name}-animated.webp")
+        animated(source, MEDIA / f"{name}-animated.avif")
     if not name.startswith("versus-"):
         still = masters[f"{name}.jpg"]
         webp(source, MEDIA / f"{name}-start.webp", 1280)
