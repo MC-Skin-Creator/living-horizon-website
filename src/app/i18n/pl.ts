@@ -117,7 +117,6 @@ export const pl: Messages = {
       { value: '0', label: 'zmian w twoim świecie' },
       { value: '14', label: 'języków' },
     ],
-    offline: '(offline)',
     near: 'Z bliska: pełne stworzenie',
     far: 'Z daleka: uproszczony obraz',
     items: {
@@ -238,44 +237,54 @@ export const pl: Messages = {
     text: 'Przeciągnij uchwyt: po lewej daleki teren jest pusty, po prawej Living Horizon wypełnia go życiem.',
     tabs: 'Sceny',
     shots: {
+      valley: { title: 'Dolina', text: 'Stada owiec, krów i świń wypełniają dolinę.' },
+      village: {
+        title: 'Wioska',
+        text: 'Wioska 1500 bloków dalej, z osadnikami i ich żelaznym golemem.',
+      },
+      pillagers: { title: 'Rozbójnicy', text: 'Patrol rozbójników na grani, 250 bloków dalej.' },
+      ghasts: {
+        title: 'Nether',
+        text: 'Ghasty unoszą się nad lawą, daleko poza twoim zasięgiem renderowania.',
+      },
+      endermen: { title: 'End', text: 'Endermany krążą po wyspie Endu.' },
+      'offline-players': {
+        title: 'Gracze offline',
+        text: 'Obóz, którego gracze się wylogowali: żyją dalej tam, gdzie skończyli grę.',
+      },
+      birds: { title: 'Ptaki', text: 'Stada ptaków przelatują po niebie.' },
       shaders: {
-        title: 'W grze · Shadery',
+        title: 'Shadery',
         text: 'Z paczką shaderów, zasięg renderowania i symulacji 12: zwierzęta na dalekich wzgórzach wróciły.',
       },
       vanilla: {
-        title: 'W grze · Vanilla',
+        title: 'Vanilla',
         text: 'Bez shaderów, zasięg renderowania i symulacji 12: stada krów i koni wypełniają dalekie równiny.',
       },
     },
-    scenes: {
-      village: {
-        title: 'Wioska na równinach',
-        text: 'Osadnicy, golem i pasące się zwierzęta wokół odległej wioski.',
-      },
-      ridge: {
-        title: 'Jeźdźcy na grani',
-        text: 'Inni gracze i ich konie na wzgórzach, razem z nazwami nad głowami.',
-      },
-      coast: {
-        title: 'Wybrzeże w południe',
-        text: 'Łódki na morzu, osadnicy na dalekim brzegu, mewy nad wodą.',
-      },
-    },
-    legendNear: 'Twój zasięg renderowania: żywy tak czy inaczej',
-    legendFar: 'Daleki teren: pusty bez moda',
-    note: {
-      before:
-        'Stylizowana ilustracja efektu. Pierwsze karty to prawdziwe zrzuty ekranu z gry. Masz własny udany zrzut?',
-      link: 'Wrzuć go na Discord',
-      after: '.',
-    },
     shotWithout: (text: string) => `Zrzut ekranu z gry bez Living Horizon. ${text}`,
     shotWith: (text: string) => `Zrzut ekranu z gry z Living Horizon. ${text}`,
-    sceneWithout: (text: string) => `Bez Living Horizon: ${text}`,
-    sceneWith: (text: string) => `Z Living Horizon: ${text}`,
     badgeWithout: 'Bez moda',
     badgeWith: 'Z Living Horizon',
     slider: 'Przesuń, aby porównać widok bez Living Horizon i z nim',
+  },
+
+  clips: {
+    'distance-comes-alive':
+      'Stworzenia żyją dalej poza twoim zasięgiem renderowania, na terenie Voxy lub Distant Horizons.',
+    'village-1500-blocks': 'Wioska i jej osadnicy, 1500 bloków dalej.',
+    'pillager-patrol': 'Zobacz patrol rozbójników, zanim on zobaczy ciebie.',
+    'wild-horses-spyglass': 'Znajdź dzikiego konia przez lunetę, setki bloków dalej.',
+    'distance-is-yours':
+      'To ty wybierasz, jak daleko widzisz stworzenia: 3000 bloków, więcej albo bez żadnego limitu.',
+    'nether-ghasts': 'Ghasty unoszą się nad Netherem, daleko poza twoim zasięgiem renderowania.',
+    'nether-piglins': 'Każdy piglin, po drugiej stronie lawy.',
+    'endermen-islands':
+      'Endermany na każdej wyspie Endu, zgadnięte tam, gdzie nikt jeszcze nie był.',
+    'distant-players': 'Twoi znajomi są widoczni z każdej odległości, jeśli serwer też ma moda.',
+    'offline-players': 'Wylogowani gracze zostają tam, gdzie skończyli grę, i żyją dalej.',
+    birds: 'Stada ptaków przelatują po niebie.',
+    'works-with': 'Działa z Voxy, Distant Horizons i paczkami shaderów.',
   },
 
   servers: {

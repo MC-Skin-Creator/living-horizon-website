@@ -6,6 +6,7 @@ import { LOADERS, LOADER_NAMES } from '../data/models';
 import { ProjectData } from '../data/project-data';
 import { Messages } from '../i18n/en';
 import { I18n } from '../i18n/i18n';
+import { Clip } from '../shared/clip';
 import { Icon, IconName } from '../shared/icon';
 import { Reveal } from '../shared/reveal';
 import { SectionHead } from '../shared/section-head';
@@ -16,12 +17,15 @@ type CompatibilityTexts = Messages['compatibility'];
 @Component({
   selector: 'lh-compatibility',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, Reveal, RouterLink, NgTemplateOutlet, SectionHead],
+  imports: [Clip, Icon, Reveal, RouterLink, NgTemplateOutlet, SectionHead],
   template: `
     @let t = i18n.t().compatibility;
     <section class="section" id="compatibility">
       <div class="container">
-        <header lhHead [texts]="t" [text]="t.text" lhReveal></header>
+        <div class="head-media">
+          <header lhHead [texts]="t" [text]="t.text" lhReveal></header>
+          <lh-clip class="screen" clip="works-with" [lhReveal]="80" />
+        </div>
 
         <ul class="works">
           @for (w of works; track w.tone; let i = $index) {

@@ -15,32 +15,6 @@
   filter: blur(20px);
 }
 
-.intro {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: clamp(28px, 4vw, 56px);
-  align-items: center;
-  margin-bottom: clamp(32px, 4vw, 48px);
-
-  .section-head {
-    margin-bottom: 0;
-  }
-}
-
-.cover {
-  position: relative;
-  margin: 0;
-  border-radius: var(--radius);
-  overflow: hidden;
-  border: 1px solid var(--line-strong);
-  box-shadow: 0 30px 80px -30px rgb(255 140 92 / 0.35);
-
-  img {
-    width: 100%;
-    height: auto;
-  }
-}
-
 .matrix {
   display: grid;
   gap: 18px;
@@ -163,10 +137,6 @@ thead th.hl {
 }
 
 @media (max-width: 1020px) {
-  .intro {
-    grid-template-columns: 1fr;
-  }
-
   .notes {
     grid-template-columns: 1fr 1fr;
   }

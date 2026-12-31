@@ -13,6 +13,7 @@ import { MobView } from '../scene/mob';
 import { Sprite } from '../scene/sprite';
 import { SpriteName } from '../scene/sprites';
 import { I18n } from '../i18n/i18n';
+import { Clip } from '../shared/clip';
 import { Reveal } from '../shared/reveal';
 import { SectionHead } from '../shared/section-head';
 
@@ -28,12 +29,15 @@ interface Figure {
 @Component({
   selector: 'lh-concept',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Sprite, FigureView, MobView, Reveal, SectionHead],
+  imports: [Clip, Sprite, FigureView, MobView, Reveal, SectionHead],
   template: `
     @let t = i18n.t().concept;
     <section class="section" id="what">
       <div class="container">
-        <header lhHead [texts]="t" [text]="t.text" lhReveal></header>
+        <div class="head-media">
+          <header lhHead [texts]="t" [text]="t.text" lhReveal></header>
+          <lh-clip class="screen" clip="distance-is-yours" [lhReveal]="80" />
+        </div>
 
         <div class="diagram card" lhReveal role="figure" [attr.aria-label]="t.diagram">
           <div class="axis" aria-hidden="true">

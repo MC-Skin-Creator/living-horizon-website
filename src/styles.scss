@@ -173,6 +173,36 @@ p {
   }
 }
 
+/* A section's heading beside a picture or a clip of what it says. */
+.head-media {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+  margin-bottom: clamp(32px, 4vw, 48px);
+
+  .section-head {
+    margin-bottom: 0;
+  }
+
+  @media (max-width: 1020px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+.screen {
+  margin: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 30px 80px -30px rgb(255 140 92 / 0.35);
+
+  > img {
+    width: 100%;
+    height: auto;
+  }
+}
+
 .eyebrow {
   font-family: var(--font-pixel);
   font-size: 0.78rem;

@@ -9,50 +9,33 @@ import {
   signal,
   untracked,
 } from '@angular/core';
-import { Screenshots } from '../config/site';
+import { Screenshot } from '../config/site';
 import { I18n } from '../i18n/i18n';
-import { HorizonScene } from '../scene/horizon-scene';
-
-export type SliderScene = 'village' | 'ridge' | 'coast';
 
 /**
- * The same view without and with the mod, split by a handle: a pair of real screenshots
- * (`shots`), or else the stylised illustration of `scene`.
+ * The same view without and with the mod, split by a handle: the two screenshots of `shot`.
  */
 @Component({
   selector: 'lh-before-after',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [HorizonScene],
   template: `
     @let t = i18n.t().compare;
     <div class="frame" [style.--pos.%]="pos()">
       <div class="layer before">
-        @if (shots(); as s) {
-          <img [src]="s.before" [alt]="t.shotWithout(description())" loading="lazy" />
-        } @else {
-          <lh-horizon
-            [scene]="scene() ?? 'village'"
-            [aspect]="16 / 9"
-            [resolution]="225"
-            [alive]="false"
-            [label]="t.sceneWithout(description())"
-          />
-        }
+        <img
+          [src]="'img/compare/' + shot() + '-before.webp'"
+          [alt]="t.shotWithout(description())"
+          loading="lazy"
+        />
         <!-- Inside its picture: the other one covers it as the handle moves over it. -->
         <span class="badge left">{{ t.badgeWithout }}</span>
       </div>
       <div class="layer after">
-        @if (shots(); as s) {
-          <img [src]="s.after" [alt]="t.shotWith(description())" loading="lazy" />
-        } @else {
-          <lh-horizon
-            [scene]="scene() ?? 'village'"
-            [aspect]="16 / 9"
-            [resolution]="225"
-            [alive]="true"
-            [label]="t.sceneWith(description())"
-          />
-        }
+        <img
+          [src]="'img/compare/' + shot() + '-after.webp'"
+          [alt]="t.shotWith(description())"
+          loading="lazy"
+        />
         <span class="badge right">{{ t.badgeWith }}</span>
       </div>
 
@@ -73,8 +56,7 @@ export type SliderScene = 'village' | 'ridge' | 'coast';
   styleUrl: './before-after.scss',
 })
 export class BeforeAfter {
-  readonly scene = input<SliderScene | null>(null);
-  readonly shots = input<Screenshots | null>(null);
+  readonly shot = input.required<Screenshot>();
   readonly description = input('');
 
   protected readonly i18n = inject(I18n);
@@ -102,8 +84,7 @@ export class BeforeAfter {
       observer.observe(el);
     });
     effect(() => {
-      this.scene();
-      this.shots();
+      this.shot();
       untracked(() => {
         if (this.seen) this.sweep();
       });

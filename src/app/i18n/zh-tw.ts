@@ -113,7 +113,6 @@ export const zhTW: Messages = {
       { value: '0', label: '處對您世界的變更' },
       { value: '14', label: '種語言' },
     ],
-    offline: '（離線）',
     near: '近處：完整的生物',
     far: '遠處：一張簡化圖像',
     items: {
@@ -212,43 +211,45 @@ export const zhTW: Messages = {
     text: '拖動滑桿：左邊的遠景地形空無一物，右邊的 Living Horizon 讓它充滿生機。',
     tabs: '場景',
     shots: {
+      valley: { title: '山谷', text: '成群的綿羊、牛和豬布滿山谷。' },
+      village: { title: '村莊', text: '1500 格外的村莊，有村民和他們的鐵魔像。' },
+      pillagers: { title: '掠奪者', text: '250 格外，山脊上的一支掠奪者巡邏隊。' },
+      ghasts: { title: '地獄', text: '地獄幽靈在熔岩上方飄盪，遠在您的顯示距離之外。' },
+      endermen: { title: '終界', text: '終界使者在終界的一座島上遊蕩。' },
+      'offline-players': {
+        title: '離線玩家',
+        text: '營地裡的玩家都已下線：他們在離開的地方繼續生活。',
+      },
+      birds: { title: '鳥類', text: '成群的鳥兒飛過天空。' },
       shaders: {
-        title: '遊戲內 · 光影',
+        title: '光影',
         text: '使用光影包，顯示距離與模擬距離皆為 12：遠處山丘上的動物回來了。',
       },
       vanilla: {
-        title: '遊戲內 · 原版',
+        title: '原版',
         text: '不用光影，顯示距離與模擬距離皆為 12：成群的牛和馬布滿遠方的平原。',
       },
     },
-    scenes: {
-      village: {
-        title: '平原上的村莊',
-        text: '遠方村莊周圍的村民、一隻魔像和吃草的動物。',
-      },
-      ridge: {
-        title: '山脊上的騎手',
-        text: '山丘上的其他玩家和他們的馬，頭上的名字一個不少。',
-      },
-      coast: {
-        title: '正午的海岸',
-        text: '海上的船，遠岸的村民，水面上的海鷗。',
-      },
-    },
-    legendNear: '您的顯示距離：有沒有模組都有生機',
-    legendFar: '遠景地形：沒有模組就空無一物',
-    note: {
-      before: '效果示意插圖。前幾個分頁是真實的遊戲螢幕截圖。您也拍到了漂亮的？',
-      link: '來 Discord 分享',
-      after: '吧。',
-    },
     shotWithout: (text: string) => `未安裝 Living Horizon 的遊戲螢幕截圖。${text}`,
     shotWith: (text: string) => `安裝 Living Horizon 後的遊戲螢幕截圖。${text}`,
-    sceneWithout: (text: string) => `沒有 Living Horizon：${text}`,
-    sceneWith: (text: string) => `有了 Living Horizon：${text}`,
     badgeWithout: '沒有模組',
     badgeWith: '有 Living Horizon',
     slider: '拖動以比較沒有和有 Living Horizon 時的畫面',
+  },
+
+  clips: {
+    'distance-comes-alive': '在顯示距離之外，生物依然在 Voxy 或 Distant Horizons 的地形上生活。',
+    'village-1500-blocks': '1500 格外的村莊和它的村民。',
+    'pillager-patrol': '在掠奪者巡邏隊發現您之前，先發現牠們。',
+    'wild-horses-spyglass': '用望遠鏡找到數百格外的野馬。',
+    'distance-is-yours': '能看到多遠的生物由您決定：3000 格、更遠，或者完全沒有限制。',
+    'nether-ghasts': '地獄幽靈在地獄飄盪，遠在您的顯示距離之外。',
+    'nether-piglins': '熔岩對岸的每一隻豬布林。',
+    'endermen-islands': '終界的每座島上都有終界使者；無人到過的地方，由模組推測。',
+    'distant-players': '伺服器也裝有本模組時，無論多遠都能看到您的朋友。',
+    'offline-players': '下線的玩家留在他們離開的地方，繼續生活。',
+    birds: '成群的鳥兒飛過天空。',
+    'works-with': '可與 Voxy、Distant Horizons 和光影包一起使用。',
   },
 
   servers: {

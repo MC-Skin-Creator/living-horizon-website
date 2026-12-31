@@ -114,7 +114,6 @@ export const ko: Messages = {
       { value: '0', label: '세계에 가하는 변경' },
       { value: '14', label: '지원 언어' },
     ],
-    offline: '(오프라인)',
     near: '가까이: 완전한 몹',
     far: '멀리: 간소화된 그림',
     items: {
@@ -226,44 +225,48 @@ export const ko: Messages = {
     text: '손잡이를 드래그하세요: 왼쪽은 원거리 지형이 텅 비어 있고, 오른쪽은 Living Horizon이 생명으로 채운 모습입니다.',
     tabs: '장면',
     shots: {
+      valley: { title: '계곡', text: '양, 소, 돼지 떼가 계곡을 채웁니다.' },
+      village: { title: '마을', text: '1,500블록 떨어진 마을과 주민들, 그리고 철 골렘.' },
+      pillagers: { title: '약탈자', text: '250블록 떨어진 능선 위의 약탈자 순찰대.' },
+      ghasts: { title: '네더', text: '렌더 거리 저 너머에서 가스트가 용암 위를 떠다닙니다.' },
+      endermen: { title: '엔드', text: '엔더맨이 엔드의 섬을 돌아다닙니다.' },
+      'offline-players': {
+        title: '오프라인 플레이어',
+        text: '플레이어들이 접속을 종료한 캠프: 떠난 자리에서 계속 살아갑니다.',
+      },
+      birds: { title: '새', text: '새 떼가 하늘을 가로지릅니다.' },
       shaders: {
-        title: '게임 내 · 셰이더',
+        title: '셰이더',
         text: '셰이더 팩 사용, 렌더 및 시뮬레이션 거리 12: 먼 언덕에 동물들이 돌아왔습니다.',
       },
       vanilla: {
-        title: '게임 내 · 바닐라',
+        title: '바닐라',
         text: '셰이더 없음, 렌더 및 시뮬레이션 거리 12: 소와 말 떼가 먼 평원을 채웁니다.',
       },
     },
-    scenes: {
-      village: {
-        title: '평원의 마을',
-        text: '먼 마을 주변의 주민, 골렘, 풀을 뜯는 동물들.',
-      },
-      ridge: {
-        title: '능선 위의 기수',
-        text: '언덕 위의 다른 플레이어와 그들의 말, 이름표까지 그대로.',
-      },
-      coast: {
-        title: '한낮의 해안',
-        text: '바다에 뜬 보트, 먼 해안의 주민, 물 위를 나는 갈매기.',
-      },
-    },
-    legendNear: '렌더 거리: 어느 쪽이든 살아 있음',
-    legendFar: '원거리 지형: 모드 없이는 비어 있음',
-    note: {
-      before:
-        '효과를 표현한 일러스트입니다. 앞쪽 탭은 실제 게임 스크린샷입니다. 멋진 스크린샷이 있나요?',
-      link: 'Discord에 공유하세요',
-      after: '.',
-    },
     shotWithout: (text: string) => `Living Horizon 없이 찍은 게임 스크린샷. ${text}`,
     shotWith: (text: string) => `Living Horizon을 켜고 찍은 게임 스크린샷. ${text}`,
-    sceneWithout: (text: string) => `Living Horizon 없음: ${text}`,
-    sceneWith: (text: string) => `Living Horizon 있음: ${text}`,
     badgeWithout: '모드 없음',
     badgeWith: 'Living Horizon 있음',
     slider: '움직여서 Living Horizon이 없을 때와 있을 때의 풍경을 비교하세요',
+  },
+
+  clips: {
+    'distance-comes-alive':
+      '렌더 거리 너머에서도 Voxy나 Distant Horizons의 지형 위에서 몹이 살아갑니다.',
+    'village-1500-blocks': '1,500블록 떨어진 마을과 주민들.',
+    'pillager-patrol': '약탈자 순찰대가 나를 보기 전에 먼저 발견하세요.',
+    'wild-horses-spyglass': '망원경으로 수백 블록 떨어진 야생마를 찾아보세요.',
+    'distance-is-yours':
+      '몹을 얼마나 멀리까지 볼지는 직접 고릅니다: 3,000블록, 그 이상, 또는 완전히 무제한.',
+    'nether-ghasts': '렌더 거리 저 너머에서 가스트가 네더를 떠다닙니다.',
+    'nether-piglins': '용암 건너편의 모든 피글린.',
+    'endermen-islands':
+      '엔드의 모든 섬에 엔더맨이 있습니다. 아무도 가 보지 않은 곳은 추측한 것입니다.',
+    'distant-players': '서버에도 모드가 있으면 친구들이 아무리 멀리 있어도 보입니다.',
+    'offline-players': '접속을 종료한 플레이어는 떠난 자리에 남아 계속 살아갑니다.',
+    birds: '새 떼가 하늘을 가로지릅니다.',
+    'works-with': 'Voxy, Distant Horizons, 셰이더 팩과 함께 작동합니다.',
   },
 
   servers: {

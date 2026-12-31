@@ -22,10 +22,10 @@ const WITH_MOD = 2;
     <div class="part" id="servers">
       <div class="glow" aria-hidden="true"></div>
       <div class="container">
-        <div class="intro">
+        <div class="head-media">
           <header lhHead [texts]="t" [text]="t.text" lhReveal></header>
 
-          <figure class="cover" [lhReveal]="80">
+          <figure class="screen" [lhReveal]="80">
             <img
               src="img/brand/cover.webp"
               width="1280"

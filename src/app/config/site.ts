@@ -11,13 +11,11 @@ const REPO = 'https://github.com/MC-Skin-Creator/living-horizon';
 /** The mod's changelog file name for a language of the site: `pt-BR` → `pt_br`. */
 const changelogName = (code: string) => code.toLowerCase().replace('-', '_');
 
-export interface Screenshots {
-  /** Its tab's name and sentence are `compare.shots.<id>` in the dictionaries. */
-  id: keyof Messages['compare']['shots'];
-  /** Real in-game shots, same framing, mod off then on. Paths relative to `public/`. */
-  before: string;
-  after: string;
-}
+/**
+ * The same view in the game without and with the mod, same framing. Its tab's name and
+ * sentence are `compare.shots.<id>` in the dictionaries.
+ */
+export type Screenshot = keyof Messages['compare']['shots'];
 
 /** Every link of the page. The dictionaries' rich texts name them by key. */
 export const LINKS = {
@@ -129,20 +127,16 @@ export const SITE = {
   changelogName,
   changelogFile: (code: string) => `${REPO}/blob/main/changelog/${changelogName(code)}.md`,
 
-  /**
-   * Real in-game screenshots for the before / after slider. They come first, the stylised
-   * illustrations after them.
-   */
+  /** The before / after slider, one tab each: `public/img/compare/<id>-before.webp`, `-after`. */
   screenshots: [
-    {
-      id: 'shaders',
-      before: 'img/compare/shaders-before.webp',
-      after: 'img/compare/shaders-after.webp',
-    },
-    {
-      id: 'vanilla',
-      before: 'img/compare/vanilla-before.webp',
-      after: 'img/compare/vanilla-after.webp',
-    },
-  ] as Screenshots[],
+    'valley',
+    'village',
+    'pillagers',
+    'ghasts',
+    'endermen',
+    'offline-players',
+    'birds',
+    'shaders',
+    'vanilla',
+  ] as Screenshot[],
 };
