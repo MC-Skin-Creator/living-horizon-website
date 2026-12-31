@@ -92,7 +92,8 @@ export const fr: Messages = {
 
   concept: {
     eyebrow: 'Le principe',
-    title: "Des créatures au-delà de ta distance d'affichage,",
+    // \u2060 keeps "au-delà" on one line.
+    title: "Des créatures au-\u2060delà de ta distance d'affichage,",
     accent: 'aussi loin que tu veux.',
     text: "Minecraft arrête d'afficher les créatures et les joueurs à quelques chunks de toi, et les mods de terrain lointain laissent le paysage vide au-delà. Living Horizon les affiche aussi loin que tu le choisis, en images simplifiées, légères pour ton jeu.",
     diagram:
@@ -109,7 +110,7 @@ export const fr: Messages = {
   features: {
     eyebrow: 'Fonctionnalités',
     title: 'Tout ce qui vit',
-    accent: "au-delà de ta distance d'affichage.",
+    accent: "au-\u2060delà de ta distance d'affichage.",
     text: 'Les créatures, les joueurs, les joueurs déconnectés et les oiseaux, assez légers pour tout laisser activé en permanence.',
     stats: [
       { value: '512', label: 'blocs par défaut pour les créatures, ou sans limite' },
