@@ -8,7 +8,7 @@ export const zhCN: Messages = {
   meta: {
     title: 'Living Horizon – 显示远处生物和玩家的 Minecraft 模组',
     description:
-      'Living Horizon 是一款 Minecraft 模组，让生物、村民、鸟类和其他玩家在地平线上继续活动：超出你的渲染距离，也遍布 Distant Horizons 和 Voxy 的远景地形。支持单人游戏、局域网和服务器，适用于 Fabric、Quilt、NeoForge 和 Forge。现处于测试阶段。',
+      'Living Horizon 是一款 Minecraft 模组，让你看到远超渲染距离的生物、玩家和鸟类，在 Distant Horizons 和 Voxy 的远景地形上也可以。支持单人游戏、局域网和服务器，适用于 Fabric、Quilt、NeoForge 和 Forge。现处于测试阶段。',
   },
 
   language: {
@@ -45,7 +45,7 @@ export const zhCN: Messages = {
     mods: {
       title: '兼容模组',
       description:
-        'Living Horizon 与其他 Minecraft 模组的兼容情况：远景地形、光影、性能和生物模组。哪些可用，哪些有已知问题，哪些还在等人测试。',
+        '哪些 Minecraft 模组能和 Living Horizon 一起用，哪些有已知问题，哪些还没有人测试过：远景地形、光影、性能和新增生物的模组。',
     },
     modpacks: {
       title: '整合包',
@@ -56,7 +56,7 @@ export const zhCN: Messages = {
     testing: {
       title: '测试构建',
       description:
-        'Living Horizon 发布前的最新测试构建：按你的游戏版本和加载器下载，看看它带来了什么。',
+        '在发布前试玩 Living Horizon 的下一个版本：按你的游戏版本和加载器下载最新测试构建，看看它带来了什么。',
     },
     support: {
       title: '支持本项目',
@@ -66,14 +66,13 @@ export const zhCN: Messages = {
   },
 
   hero: {
-    scene:
-      '插图：黄昏时分，方块山丘连到地平线，远处的村民、动物、骑手和其他玩家依然在活动，一群大雁从空中飞过。',
+    scene: '插图：黄昏的山丘，远处有村民、动物、骑手和其他玩家，天上飞着大雁。',
     news: '现已支持 Lodistance、Far View 和 Ecstatic 地形',
     tagline: '让远方',
     taglineAccent: '充满生机。',
     lede: {
-      before: '动物、村民、鸟类和其他玩家在地平线上继续生活，远远超出你的渲染距离，就在',
-      after: '的远景地形上，原版也一样。单人游戏、局域网和服务器都支持。',
+      before: '从远处就能看到生物、鸟类和其他玩家：在游戏自身的地形上，或在',
+      after: '的远景地形上，远超你的渲染距离。单人游戏、局域网和服务器都支持。',
     },
     facts: '项目概览',
     latest: '最新版本',
@@ -88,11 +87,11 @@ export const zhCN: Messages = {
 
   concept: {
     eyebrow: '它的作用',
-    title: '打破渲染距离的限制。',
-    accent: '生物想看多远就看多远，游戏依然轻快。',
-    text: 'Minecraft 只在几个区块之内绘制生物和玩家，远景地形模组则让那之外的大地空空荡荡。Living Horizon 按你选择的距离显示它们，用开销很小的简化图像。',
+    title: '看见渲染距离之外的生物，',
+    accent: '想看多远就看多远。',
+    text: '几个区块之外，Minecraft 就不再显示生物和玩家；即使装了远景地形模组，更远处的大地也空无一物。Living Horizon 会按你选择的距离显示它们，用的是对游戏负担很小的简化图像。',
     diagram:
-      '示意图：没有 Living Horizon 时，生物只存在于你的渲染距离之内，远景地形空无一物。有了它，生物、玩家和鸟类遍布整片远景地形，一直到地平线。',
+      '示意图：没有 Living Horizon 时，你只能看到渲染距离之内的生物，远景地形上空无一物。有了它，你能在整片远景地形上看到生物、玩家和鸟类，一直到地平线。',
     you: '你',
     renderDistance: '渲染距离 / 模拟距离',
     farTerrain: '远景地形 ·',
@@ -104,12 +103,12 @@ export const zhCN: Messages = {
 
   features: {
     eyebrow: '功能',
-    title: '渲染距离之外的一切，',
-    accent: '都活着。',
-    text: '生物、玩家、离线玩家和鸟类，由你自己的游戏绘制，轻量到可以一直开着。',
+    title: '生活在',
+    accent: '渲染距离之外的一切。',
+    text: '生物、玩家、离线玩家和鸟类，足够轻量，可以一直开着。',
     stats: [
-      { value: '512', label: '格（默认），最高可达无限制' },
-      { value: '5', label: '个支持的远景地形模组' },
+      { value: '512', label: '格（生物默认距离），最高可达无限制' },
+      { value: '6', label: '个支持的远景地形模组' },
       { value: '0', label: '处对你世界的改动' },
       { value: '14', label: '种语言' },
     ],
@@ -120,77 +119,85 @@ export const zhCN: Messages = {
         title: '远处的生物',
         lines: bullets([
           [
-            '显示渲染距离之外的每一个生物，其他模组的生物也不例外：默认 512 格，用',
+            '你能看到远超渲染距离的生物，其他模组的生物也包括在内：默认 512 格，用',
             { em: '生物渲染距离' },
             '最高可设为',
             { em: '无限制' },
             '。',
           ],
-          ['把每个生物显示在你的游戏或服务器最后一次看到它的地方；你走近时，真正的生物会接替它。'],
+          ['每个生物都在你的游戏或服务器最后一次看到它的地方。你走近时，真正的生物会接替它。'],
           [
-            '让它们走在 Voxy、Distant Horizons 等远景地形模组的地面上，藏在它们的山丘后面和雾中（见',
+            '它们会在 Voxy、Distant Horizons 等远景地形模组的地形上行走（见',
             { link: 'compatibilitySection', text: '兼容性' },
             '）。',
           ],
           [
-            '用推测的生物填满无人探索过的土地，根据种子算出：等你到了那里，它们可能有所不同（',
+            '无人探索过的土地上也有生物，根据种子推测得出（',
             { em: '推测的生物' },
-            '）。',
+            '）。当你到达时，它们可能有所不同，或已经不在。',
           ],
-          ['仅供观赏：农场、生物生成和生物上限都和没装本模组时一样。'],
+          ['它们只是视觉效果：刷怪塔、生物生成和生物上限都和没装本模组时一样。'],
         ]),
         where: '任何地方。在装有本模组的服务器上，连你从未遇到过的生物也能看到。',
       },
       players: {
         title: '远处的玩家',
         lines: bullets([
-          ['显示其他每一位玩家，无论他们在哪里，连同皮肤、装备和坐骑，动作流畅。'],
-          ['显示他们骑马、乘船或用鞘翅滑翔。'],
           [
-            '让服主决定显示多远、是否只显示队友，以及哪些玩家或维度保持隐藏（见',
+            '你能从远处看到其他玩家，连同他们的皮肤、装备和坐骑：默认 4000 格，用',
+            { em: '玩家渲染距离' },
+            '最高可设为',
+            { em: '无限制' },
+            '。',
+          ],
+          ['你能看到他们骑马、乘船或用鞘翅滑翔。'],
+          [
+            '共享什么由服主决定：多远、是否只限队友，以及哪些玩家和维度保持隐藏（见',
             { link: 'serverSettings', text: '服务器设置' },
             '）。',
           ],
-          ['从不显示处于旁观模式或隐身的玩家。没装本模组的玩家照样可以加入。'],
+          ['处于旁观模式的玩家和隐身的玩家从不显示。没装本模组的玩家照样可以加入。'],
         ]),
         where: '在局域网中，以及装有本模组的服务器上。',
       },
       offline: {
         title: '离线玩家',
         lines: bullets([
-          ['把下线的玩家留在他离开的地方，带着名字、', { em: '（离线）' }, '和最后上线的时间。'],
-          ['让他们过自己的日子：散步、坐下、钓鱼、避雨，夜里睡觉。'],
-          ['让他们看着你，你蹲下时跟着蹲下，怪物靠近时举起盾牌。'],
-          ['仅供观赏：生物会无视他们，你也可以把他们推开。'],
+          ['下线的玩家会留在他们离开的地方，带着名字、', { em: '（离线）' }, '和最后上线的时间。'],
+          ['他们会散步、坐下、钓鱼、避雨，夜里睡觉。'],
+          ['他们会回望你，在你潜行时跟着潜行，怪物靠近时举起盾牌。'],
+          ['他们只是视觉效果：生物会无视他们，你走过去就能把他们从路上推开。'],
         ]),
-        where: '任何地方。在装有本模组的服务器上，每一位曾在那里玩过的玩家都在。',
+        where: '任何地方。在装有本模组的服务器上，连你加入前离开的玩家也在。',
       },
       birds: {
         title: '鸟类',
         lines: bullets([
-          ['让鸟群、排成 V 字的大雁、猛禽、海鸥和鸭子布满天空，夜里还有蝙蝠。'],
-          ['让它们落在树上、屋顶、田野、海滩和池塘里；你靠近时，它们会四散飞开。'],
-          ['只在你的屏幕上绘制它们：不会往你的世界里添加任何东西。'],
-          ['在', { em: '鸟类种类…' }, '中选择哪些种类会飞。'],
+          ['各种鸟类在大地上空飞翔，从排成 V 字的大雁到海岸边的海鸥。夜里会有蝙蝠出来。'],
+          ['它们会落在树上、屋顶、田野、海滩和池塘里，你靠近时会四散飞开。'],
+          ['只有你能看到它们：不会往你的世界里添加任何东西。'],
+          ['你可以在', { em: '鸟类种类…' }, '中选择哪些种类会飞。'],
         ]),
         where: '任何地方，无需设置。',
       },
       light: {
         title: '简化图像与性能',
         lines: bullets([
-          ['把远处的生物、载具、玩家和鸟变成简化图像：在远处看起来一模一样，开销却只有一小部分。'],
           [
-            '你绕着它们走时，它们会平滑地转动；搭配 Photon 这样的光影包时，它们会和世界一样受到光照。',
+            '在远处，生物、载具、玩家和鸟类会变成简化图像。绘制它们的开销小得多，所以你能看到的也多得多。',
           ],
-          ['跳过被山丘挡住的生物，并用简单的动画代替它们的 AI：调低模拟距离，世界依然生机勃勃。'],
+          [
+            '你绕着它们走动时，图像会平滑转动；Photon 这样的光影包会像照亮世界其他部分一样照亮它们。',
+          ],
+          ['远处的生物没有 AI，只有简单的动画：你可以调低模拟距离，依然能看到生机勃勃的世界。'],
           [
             '用',
             { em: '预设' },
             '（从',
-            { em: '低' },
+            { em: '土豆' },
             '到',
             { em: '极高' },
-            '）一次调好所有设置。注意：',
+            '）可以一次调好所有设置。注意：',
             { em: '最大生物数量' },
             '和',
             { em: '生物渲染距离' },
@@ -206,9 +213,9 @@ export const zhCN: Messages = {
 
   compare: {
     eyebrow: '前后对比',
-    title: '同样的视野。',
-    accent: '一个模组。',
-    text: '拖动滑块：左边的远景地形空无一物，右边的 Living Horizon 让它充满生机。',
+    title: '同一片景色，',
+    accent: '没有模组和有模组的样子。',
+    text: '拖动滑块：左边的远处空无一物，右边的远处满是生物、玩家和鸟类。',
     tabs: '场景',
     shots: {
       valley: { title: '山谷', text: '成群的绵羊、牛和猪布满山谷。' },
@@ -223,7 +230,7 @@ export const zhCN: Messages = {
       birds: { title: '鸟类', text: '成群的鸟儿飞过天空。' },
       shaders: {
         title: '光影',
-        text: '使用光影包，渲染距离和模拟距离均为 12：远处山丘上的动物回来了。',
+        text: '使用光影包，渲染距离和模拟距离均为 12：远处的山丘上能看到动物。',
       },
       vanilla: {
         title: '原版',
@@ -244,8 +251,8 @@ export const zhCN: Messages = {
     'wild-horses-spyglass': '用望远镜找到数百格外的野马。',
     'distance-is-yours': '能看到多远的生物由你决定：3000 格、更远，或者完全没有限制。',
     'nether-ghasts': '恶魂在下界飘荡，远在你的渲染距离之外。',
-    'nether-piglins': '熔岩对岸的每一只猪灵。',
-    'endermen-islands': '末地的每座岛上都有末影人；无人到过的地方，由模组推测。',
+    'nether-piglins': '熔岩对岸的猪灵。',
+    'endermen-islands': '末地远处岛屿上的末影人：只是推测，并非它们真正的位置。',
     'distant-players': '服务器也装有本模组时，无论多远都能看到你的朋友。',
     'offline-players': '下线的玩家留在他们离开的地方，继续生活。',
     birds: '成群的鸟儿飞过天空。',
@@ -254,12 +261,12 @@ export const zhCN: Messages = {
 
   servers: {
     eyebrow: '多人游戏',
-    title: '把它装到你的服务器上',
-    accent: '处处都能看到每一位玩家。',
-    text: '同一个 jar 也能在服务器上运行。它会把每位玩家、他们周围的生物以及离线玩家，共享给所有装有本模组的人。',
+    title: '把它装到你的服务器上，',
+    accent: '从远处就能看到其他玩家。',
+    text: '服务器上放的也是同一个文件。装好后，服务器会把每位玩家、他们周围的生物以及离线玩家，共享给所有装有本模组的人。',
     cover: 'Living Horizon 标题前，是一大群玩家和生物的头像。',
-    matrixTitle: '在哪里玩，能看到什么',
-    matrixText: '单人游戏中一切功能都可用。在服务器上，其余的由服务器上的模组完成。',
+    matrixTitle: '能看到什么，取决于在哪里玩',
+    matrixText: '单人游戏中一切功能都可用。在服务器上，有些功能需要服务器装有本模组。',
     matrixLabel: '按游戏方式划分的功能',
     feature: '功能',
     places: ['单人游戏', '局域网世界', '装有模组的服务器', '未装模组的服务器'],
@@ -290,7 +297,7 @@ export const zhCN: Messages = {
       },
       join: {
         title: '任何人都能加入',
-        text: '没装本模组的玩家照样可以加入。服务器不会向他们发送任何东西。',
+        text: '没装本模组的玩家照样可以加入。本模组不会向他们发送任何东西。',
       },
       tell: {
         title: '告诉你的玩家',
@@ -301,43 +308,49 @@ export const zhCN: Messages = {
 
   compatibility: {
     eyebrow: '兼容性',
-    title: '与你的远景地形模组',
-    accent: '相辅相成。',
-    text: 'Living Horizon 是下列远景地形模组的绝佳补充：生物和玩家走在它们的地面上，藏在它们的山丘后面，并染上它们的雾。它会自动识别这些模组；没有这类模组时，渲染距离之外的世界依然生机勃勃。',
+    title: '支持',
+    accent: '这些远景地形模组。',
+    text: '在下列模组的远景地形上，你能看到生物和玩家，无需任何设置。没有这类模组时，你能在游戏自身的地形上看到它们，直到你的渲染距离为止。',
     cards: {
-      dh: { text: '2.3 及更高版本。生物和玩家显示在它的地形上，会被它的山丘遮挡。' },
+      dh: { text: '2.3 及更高版本。生物和玩家显示在它的地形上。' },
       voxy: { text: '生物和玩家显示在它的地形上，使用光影包时也一样。' },
-      lodistance: { text: 'Fabric，Minecraft 26.3，需使用 OpenGL，且不开光影。' },
+      lodistance: {
+        text: 'Fabric，Minecraft 26.3。生物和玩家显示在它的地形上，需使用 OpenGL 并关闭光影。',
+      },
       farView: { text: 'Forge 和 NeoForge，Minecraft 1.20.1 至 1.21.4。生物显示在它的地形上。' },
-      ecstatic: { text: 'NeoForge，Minecraft 1.21.1，单人游戏。生物显示在它的地形上。' },
+      ecstatic: {
+        text: 'NeoForge，Minecraft 1.21.1，单人游戏。生物显示在它的地形上，需关闭光影。',
+      },
       bobby: { text: '生物和玩家显示在它保存的、超出服务器视距的地形上。' },
       iris: { text: '光影包可以正常使用，例如 Photon 和 Complementary Unbound。' },
       vanilla: {
         title: '原版',
-        text: '无需远景地形模组：调低渲染距离和模拟距离，依然能看到生机勃勃的世界。',
+        text: '无需远景地形模组：调低模拟距离，依然能看到生机勃勃的世界，直到你的渲染距离为止。',
       },
     },
     /** The link to the compatible mods page, under the cards. */
     others: {
       title: '你的其他模组呢？',
       text: (n: number) =>
-        p(n, { other: '已列出 {n} 个模组：光影、性能、生物模组。哪些可用，哪些还在等人测试。' }),
+        p(n, {
+          other: '已列出 {n} 个模组：光影、性能、新增生物。看看哪些可用，哪些还没有人测试过。',
+        }),
       link: '查看兼容模组',
     },
     request: {
       title: '想让你的远景地形模组得到支持？',
-      text: '提交一个 Issue，写明模组和你的游戏版本：模板已经准备好了。',
+      text: '填写 GitHub 上现成的 Issue 模板，告诉我们是哪个模组，以及你玩的是哪个游戏版本。',
       link: '提出请求',
     },
     matrixTitle: 'Minecraft 版本和加载器',
     matrixText: '每个游戏版本和加载器各一个 jar。',
     report: '试过其中一个？报告一下',
     builds: (builds: number, range: string) =>
-      p(builds, { other: `{n} 个构建，适用于 ${range}。` }),
+      p(builds, { other: `{n} 个文件，适用于 Minecraft ${range}。` }),
     keyUntested: '能启动，需要测试者',
     table: '兼容性表格',
-    untested: '能在游戏中启动，但还没人看到它在世界中绘制',
-    noBuild: '无构建',
+    untested: '装上它后游戏能启动，但还没有人告诉我们它在世界中是否正常',
+    noBuild: '此版本没有文件',
     notAvailable: '不可用',
     fallback: (range: string) =>
       `Minecraft ${range}，支持 Fabric、Quilt、NeoForge（1.20.6 及更高版本）和 Forge。`,
@@ -357,14 +370,14 @@ export const zhCN: Messages = {
     test: {
       title: '在你的配置上测试',
       text: '告诉我们它在你的游戏版本、加载器和模组上运行得怎么样，好坏都行：每份报告都有帮助。',
-      untested: (n: number) => p(n, { other: '{n} 个构建仍在等待第一位测试者' }),
-      report: '报告兼容性',
+      untested: (n: number) => p(n, { other: '{n} 个文件仍在等待第一位测试者' }),
+      report: '提交报告',
       /** The link to the testing page. */
       builds: '获取测试构建',
     },
     code: {
       title: '参与贡献',
-      text: '代码、修复和翻译都以拉取请求的形式提交到 GitHub。欢迎使用 AI，只要你阅读、理解并测试它写的东西。',
+      text: '把你的代码、修复和翻译以拉取请求的形式提交到 GitHub。欢迎使用 AI，只要你阅读、理解并测试它写的东西。',
       guide: '贡献指南',
     },
     discord: {
@@ -376,12 +389,12 @@ export const zhCN: Messages = {
 
   changelog: {
     eyebrow: '最新动态',
-    title: '频繁发布，',
-    accent: '快速修复。',
-    text: '直接来自项目在 GitHub 上的更新日志。',
-    textEnglish: '直接来自项目在 GitHub 上的更新日志（英文）。',
+    title: '看看每个版本',
+    accent: '改动了什么。',
+    text: '本模组的更新日志，与 GitHub 上的一致。',
+    textEnglish: '本模组的更新日志，与 GitHub 上的一致，为英文。',
     latest: '最新',
-    release: '版本',
+    release: '发布页面',
     sides: { server: '服务端', client: '客户端' },
     kinds: { added: '新增', changed: '变更', fixed: '修复', compat: '兼容性' },
     more: (n: number) => p(n, { other: '再显示 {n} 项更改' }),
@@ -410,7 +423,7 @@ export const zhCN: Messages = {
         q: '它只是视觉效果吗？会影响刷怪塔吗？',
         a: [
           [
-            '只是视觉效果，没有 AI。真正的生物和没装本模组时一样运作，所以刷怪塔、生物生成和生物数量上限都不会改变。你无法攻击远处的生物。',
+            '只是视觉效果：远处的生物没有 AI，你也无法攻击它们。刷怪塔、生物生成和生物上限都和没装本模组时一样。',
           ],
         ],
       },
@@ -418,7 +431,7 @@ export const zhCN: Messages = {
         q: '远处的生物是真实的，还是随机放置的？',
         a: [
           [
-            '它们是真实的生物，位于你的游戏或服务器最后一次看到它们的地方。此后死亡或消失的生物，在你走近之前可能仍会显示。走近之后，它就会被遗忘。',
+            '它们是真实的生物，位于你的游戏或服务器最后一次看到它们的地方。此后死亡或消失的生物，在你走近之前可能仍会显示。在无人探索过的土地上，生物是根据种子推测的：当你到达时，它们可能有所不同，或已经不在。',
           ],
         ],
       },
@@ -426,7 +439,7 @@ export const zhCN: Messages = {
         q: '它和调高模拟距离或实体渲染距离有什么不同？',
         a: [
           [
-            '调高模拟距离会让服务器运行更多真实的生物，开销很大，而且它发送生物的距离依然有限。Living Horizon 绘制的是服务器不运行的副本：它们播放简单的动画，到了远处会变成简化图像（',
+            '它不运行任何真实的生物。调高模拟距离会让服务器运行更多真实的生物，开销很大，而且服务器发送生物的距离依然有限。Living Horizon 显示的则是副本：它们播放简单的动画，到了远处会变成简化图像（',
             { em: '简化实体' },
             '）。',
           ],
@@ -440,11 +453,11 @@ export const zhCN: Messages = {
             { em: '生物渲染距离' },
             '最高可设为',
             { em: '无限制' },
-            '。玩家、船和载具：默认不限距离，可用',
+            '。玩家、船和载具：默认 4000 格，可用',
             { em: '玩家渲染距离' },
             '和',
             { em: '实体渲染距离' },
-            '加以限制。生物只有在你的游戏或服务器见过之后才会显示。',
+            '更改。生物只有在你的游戏或服务器见过之后才会显示，或在无人探索过的土地上作为推测显示。',
           ],
         ],
       },
@@ -454,7 +467,7 @@ export const zhCN: Messages = {
           [
             '很有可能。Voxy、Distant Horizons、Lodistance、Ecstatic、Bobby、Sodium、Iris 和光影包都能与它配合使用（见',
             { link: 'compatibilitySection', text: '兼容性' },
-            '）。Living Horizon 只添加它自己的形象，不会改变其他模组绘制世界的方式。尚未测试的模组列在 GitHub 的 ',
+            '）。Living Horizon 只添加远处的生物、玩家和鸟类，不会改变其他模组显示世界的方式。尚未测试的模组列在 GitHub 的 ',
             { link: 'modCompatibility', text: 'mod compatibility' },
             ' 标签下。如果出了问题，请提交一个 ',
             { link: 'issues', text: 'Issue' },
@@ -466,11 +479,11 @@ export const zhCN: Messages = {
         q: '其他模组的生物也会在远处显示吗？',
         a: [
           [
-            '会，只要它们使用 Minecraft 自身的实体系统。如果某个模组的实体运作方式差别太大，可以提交 ',
+            '会，除非它们的模组制作生物的方式与 Minecraft 差别太大。如果有生物没有显示，可以提交 ',
             { link: 'issues', text: 'Issue' },
             ' 或到 ',
             { link: 'discord', text: 'Discord' },
-            ' 上请求支持它。',
+            ' 上请求支持它的模组。',
           ],
         ],
       },
@@ -478,7 +491,7 @@ export const zhCN: Messages = {
         q: '我需要 Voxy、Distant Horizons、Lodistance 或 Ecstatic 吗？',
         a: [
           [
-            '不需要。没有它们时，远处的生物和玩家会显示在游戏自身的地形上，直到你的渲染距离为止。装了其中之一后，它们也会显示在它的远景地形上。',
+            '不需要。没有它们时，你能在游戏自身的地形上看到远处的生物和玩家，直到你的渲染距离为止。装了其中之一后，你还能在它的远景地形上看到它们。',
           ],
         ],
       },
@@ -537,7 +550,7 @@ export const zhCN: Messages = {
         q: '服务器需要安装本模组吗？',
         a: [
           [
-            '不需要。几乎所有功能在单人游戏中都可用，你也可以装着它加入任何服务器。但要看到任意距离的玩家，服务器上需要装本模组，这样服务器还会共享更多生物和已下线的玩家。见',
+            '不需要：几乎所有功能在单人游戏中都可用，你也可以装着它加入任何服务器。但要从远处看到其他玩家，服务器也需要装有本模组。这样，服务器还会共享更多生物和已下线的玩家。见',
             { link: 'serversSection', text: '多人游戏' },
             '。',
           ],
@@ -547,7 +560,7 @@ export const zhCN: Messages = {
         q: '它能在 Paper 或 Spigot 服务器上用吗？',
         a: [
           [
-            '你可以装着本模组在这些服务器上玩，就像在任何没装它的服务器上一样。服务器端只能在 Fabric、Quilt、NeoForge 和 Forge 上运行，所以 Paper 或 Spigot 服务器不会共享任何东西。Paper 插件的讨论见 ',
+            '你可以装着本模组在这些服务器上玩，就像在任何没装它的服务器上一样。但本模组只能装在 Fabric、Quilt、NeoForge 和 Forge 服务器上，所以 Paper 或 Spigot 服务器不会共享任何东西。Paper 插件的讨论见 ',
             { link: 'paperPlugin', text: '#156' },
             '。',
           ],
@@ -559,11 +572,13 @@ export const zhCN: Messages = {
           {
             list: [
               [
-                '远处的玩家需要服务器装有本模组。服主也可能限制了共享哪些人（见',
+                '要看到远处的玩家，服务器也需要装有本模组。服主还可能限制了共享哪些人（见',
                 { link: 'serverSettings', text: '服务器设置' },
                 '）。',
               ],
-              ['在没装本模组的服务器上，只会显示你遇到过的生物。'],
+              [
+                '在没装本模组的服务器上，你只能看到你遇到过的生物。装有 Voxy 或 Distant Horizons 时，你还能看到推测的生物。',
+              ],
             ],
           },
         ],
@@ -666,14 +681,14 @@ export const zhCN: Messages = {
     title: '获取',
     accent: 'Living Horizon',
     text: {
-      before: '免费，每个游戏版本和加载器各一个 jar，客户端和服务器通用。把它放进',
-      after: '文件夹，地平线就活了过来。',
+      before: '免费。选择你的游戏版本和加载器，然后把文件放进你的',
+      after: '文件夹。',
     },
     latest: '最新版本',
     version: 'Minecraft 版本',
     loader: '加载器',
     needs: { before: '· 需要', after: '' },
-    untested: '此构建能在游戏中启动，但还没有人报告它能在世界中正常绘制',
+    untested: '装上此文件后游戏能启动，但还没有人告诉我们它在世界中是否正常',
     jar: '下载 jar',
     releasePage: '从发布页面获取',
     sameJar: '服务器上用同一个 jar',
@@ -697,16 +712,16 @@ export const zhCN: Messages = {
     /** A button to the modpack's own page on CurseForge or Modrinth. */
     get: (platform: string) => `在 ${platform} 下载`,
     none: '还没有整合包收录 Living Horizon。你的可能是第一个。',
-    loading: '整合包马上就会显示在这里。',
+    loading: '正在加载整合包…',
     /** The link to the modpacks page, under the home page's cards. */
     all: (n: number) => p(n, { other: '查看全部 {n} 个整合包' }),
   },
 
   mods: {
     eyebrow: '兼容性',
-    title: '与你的模组',
-    accent: '和睦相处。',
-    text: '直接取自 GitHub 上的项目，随测试更新：哪些可用，哪些有已知问题，哪些还在等人试一试。说明为英文。',
+    title: '它能和',
+    accent: '你的模组一起用吗？',
+    text: '看看哪些模组可用，哪些有已知问题，哪些还没有人测试过。每次测试都会让列表变长。说明为英文。',
     search: '搜索模组',
     filter: '按状态筛选',
     all: '全部',
@@ -720,7 +735,7 @@ export const zhCN: Messages = {
     missing: {
       title: '列表里缺了某个模组？',
       text: '告诉我们 Living Horizon 和它一起运行得如何，好坏都行：每份反馈都有帮助。',
-      link: '报告模组',
+      link: '反馈模组情况',
     },
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: '列表暂时无法加载。它始终在 GitHub 上。',
@@ -732,10 +747,10 @@ export const zhCN: Messages = {
     eyebrow: '测试',
     title: '抢先试玩下一个版本，',
     accent: '赶在发布之前。',
-    text: '每项改动一准备好就会推出测试构建，覆盖每个游戏版本和加载器。告诉我们你发现了什么：这决定了正式版何时发布。',
+    text: '每项改动一准备好就会推出测试构建，覆盖每个游戏版本和加载器。告诉我们你发现了什么：你的反馈决定这个版本何时发布。',
     latest: '最新测试构建',
     badge: '测试构建',
-    warning: '这不是正式版：可能会出问题。试用前请先备份你的世界。',
+    warning: '这个版本尚未完成：可能会出问题。试用前请先备份你的世界。',
     version: 'Minecraft 版本',
     loader: '加载器',
     download: '下载 jar',
@@ -776,11 +791,11 @@ export const zhCN: Messages = {
     test: {
       title: '在你的配置上测试',
       text: '告诉我们它在你的游戏版本、加载器和模组下运行得怎么样，好坏都行。',
-      link: '报告兼容性',
+      link: '提交报告',
     },
     contribute: {
       title: '翻译或参与贡献',
-      text: '代码、修复和翻译都以拉取请求的形式提交到 GitHub。',
+      text: '把你的代码、修复和翻译以拉取请求的形式提交到 GitHub。',
       link: '贡献指南',
     },
     share: {
