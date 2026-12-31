@@ -15,6 +15,8 @@ It writes, in `public/media/`:
 
 - `<clip>.mp4`: 1280x720, 30 frames a second, no sound, 3 MB at most. What the site plays.
 - `<clip>.gif`: 5 MB at most, for the pages that only take pictures (CurseForge, a README).
+- `<clip>-animated.webp`, 4 MB at most, for the clips of `ANIMATED` only: a picture too, but
+  sharper and lighter than the GIF. CurseForge drops the videos of a description.
 - `<clip>-start.webp`: the first frame, shown until the clip plays, so it starts unnoticed.
 - `<clip>.webp`: the still, for visitors who asked for less motion.
 - `<clip>-thumb.webp`: the still again, small, for the row under the features' clip.
@@ -54,6 +56,18 @@ GIF_SIZES = [
     (480, 10, 160),
     (400, 10, 160),
 ]
+
+# The clips shown on the mod's CurseForge page.
+ANIMATED = {
+    "wild-horses-spyglass",
+    "village-1500-blocks",
+    "distant-players",
+    "offline-players",
+    "birds",
+    "works-with",
+}
+ANIMATED_MAX = 4_000_000
+ANIMATED_QUALITY = [50, 40, 30, 20]
 
 
 def ffmpeg(*args):
@@ -96,6 +110,18 @@ def gif(source, out):
     sys.exit(f"{out.name}: over {GIF_MAX} bytes even at the smallest size; shorten the clip")
 
 
+def animated(source, out):
+    for quality in ANIMATED_QUALITY:
+        # Through RGB: a WebP always reads its colours as BT.601, and the masters are in BT.709.
+        ffmpeg("-i", source, "-an", "-vf",
+               "fps=15,scale=800:-2:flags=lanczos:in_color_matrix=bt709,format=bgra",
+               "-c:v", "libwebp_anim", "-lossless", 0, "-quality", quality,
+               "-compression_level", 4, "-loop", 0, out)
+        if out.stat().st_size <= ANIMATED_MAX:
+            return f"quality {quality}"
+    sys.exit(f"{out.name}: over {ANIMATED_MAX} bytes even at the lowest quality; shorten the clip")
+
+
 def clip(source, masters):
     name = source.stem
     quality = mp4(source, MEDIA / f"{name}.mp4")
@@ -105,6 +131,8 @@ def clip(source, masters):
         shutil.copyfile(made, MEDIA / f"{name}.gif")
     else:
         size = gif(source, MEDIA / f"{name}.gif")
+    if name in ANIMATED:
+        animated(source, MEDIA / f"{name}-animated.webp")
     if not name.startswith("versus-"):
         still = masters[f"{name}.jpg"]
         webp(source, MEDIA / f"{name}-start.webp", 1280)
