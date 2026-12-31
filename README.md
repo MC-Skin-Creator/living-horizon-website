@@ -177,22 +177,22 @@ Every clip is also there to be shown elsewhere, at an address that does not chan
 
     https://mc-skin-creator.github.io/living-horizon-website/media/<clip>.mp4
     https://mc-skin-creator.github.io/living-horizon-website/media/<clip>.gif
-    https://mc-skin-creator.github.io/living-horizon-website/media/<clip>-animated.webp
+    https://mc-skin-creator.github.io/living-horizon-website/media/<clip>-animated.avif
 
 - The **MP4** is the lightest and the sharpest, for Discord, social networks or another site.
 - The **GIF** (5 MB at most) is a picture: it plays by itself where videos are not taken, such
   as Nexus Mods or a GitHub README.
-- The **animated WebP** (4 MB at most) is a picture too, sharper and lighter than the GIF. Only
-  the clips of the mod's CurseForge page have one (`ANIMATED` in `scripts/clips.py`), as
-  CurseForge drops the videos of a description.
+- The **animated AVIF** (4 MB at most) is a picture too, as sharp as the MP4. Only the clips of the mod's CurseForge page have one (`ANIMATED` in `scripts/clips.py`), as
+  CurseForge drops the videos of a description. Each also has a `-animated.webp`, made before:
+  blurrier, kept for the pages that already show it.
 
 In a CurseForge description (HTML source):
 
 ```html
-<img src="https://mc-skin-creator.github.io/living-horizon-website/media/wild-horses-spyglass-animated.webp" alt="A wild horse, found with a spyglass 345 blocks away." width="800">
+<img src="https://mc-skin-creator.github.io/living-horizon-website/media/wild-horses-spyglass-animated.avif" alt="A wild horse, found with a spyglass 345 blocks away." width="800">
 ```
 
-GitHub Pages allows about 100 GB a month for the whole site, some 45,000 views of this one.
+GitHub Pages allows about 100 GB a month for the whole site, some 50,000 views of this one.
 
 | Clip | What it shows |
 |---|---|
