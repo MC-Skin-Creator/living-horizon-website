@@ -6,7 +6,7 @@ const p = plural('tr');
 
 export const tr: Messages = {
   meta: {
-    title: 'Living Horizon – Uzaktaki canlılar ve oyuncular için Minecraft modu',
+    title: 'Living Horizon – Minecraft için sınırsız canlı görüş mesafesi',
     description:
       'Living Horizon, canlılar için sınırsız görüş mesafesi sunan bir Minecraft modudur: tüm canlılar ve tüm oyuncular görüş ve simülasyon mesafenizin dışında, her uzaklıkta, optimize edilmiş şekilde çizilir. Voxy ve Distant Horizons ile, tek oyunculuda ve sunucularda çalışır. Fabric, Quilt, NeoForge ve Forge için. Şu anda beta aşamasında.',
   },
@@ -116,107 +116,115 @@ export const tr: Messages = {
       { value: '0', label: 'dünyanızda değişiklik' },
       { value: '14', label: 'dil' },
     ],
-    near: 'Yakında: canlının tamamı',
+    near: 'Yakında: 3B canlı',
     far: 'Uzakta: basit bir resim',
     items: {
       mobs: {
         title: 'Uzaktaki canlılar',
         lines: bullets([
           [
-            'Görüş mesafenizin çok ötesindeki canlıları, diğer modlarınkiler de dahil, görürsünüz: varsayılan olarak 512 blok, ',
+            'Tüm canlılar, diğer modlarınkiler de dahil, görüş mesafenizin dışında çizilir: varsayılan olarak 512 blok, ',
             { em: 'Canlı Görüş Mesafesi' },
             ' ile ',
             { em: 'Sınırsız' },
             ' seçeneğine kadar.',
           ],
           [
-            'Her biri, oyununuzun ya da sunucunun onu en son gördüğü yerde görünür. Yaklaştığınızda yerini gerçek canlı alır.',
+            'Her canlı, oyununuzun ya da sunucunun onu en son gördüğü yerde görünür. Yaklaştığınızda yerini gerçeği alır.',
           ],
           [
-            'Voxy, Distant Horizons ve benzeri modların çizdiği blokların üzerinde de yürürler (bkz. ',
+            'Voxy, Distant Horizons ve benzeri modların çizdiği blokların üzerinde de çalışır (bkz. ',
             { link: 'compatibilitySection', text: 'Uyumluluk' },
             ').',
           ],
           [
-            'Kimsenin keşfetmediği topraklarda da tohumdan tahmin edilen canlılar vardır (',
+            'Kimsenin keşfetmediği yığınlarda da tohumdan tahmin edilen canlılar vardır (',
             { em: 'Tahmini Canlılar' },
             '). Oraya vardığınızda farklı olabilir ya da orada olmayabilirler.',
           ],
-          [
-            'Yalnızca görseldirler: çiftlikler, canlıların doğması ve canlı sınırı mod yokmuş gibi çalışır.',
-          ],
+          ['Yalnızca görsel: canlı çiftlikleri, canlıların doğması ve canlı sınırı değişmez.'],
         ]),
-        where: 'Her yerde. Modlu bir sunucuda, hiç karşılaşmadığınız canlılar bile.',
+        where:
+          'Tek oyunculuda ve her sunucuda. Sunucuda mod varsa hiç karşılaşmadığınız canlılar bile.',
       },
       players: {
         title: 'Uzaktaki oyuncular',
         lines: bullets([
           [
-            'Diğer oyuncuları uzaktan, görünümleri, teçhizatları ve binekleriyle görürsünüz: varsayılan olarak 4.000 blok, ',
+            'Oyuncular varsayılan olarak 4.000 bloğa kadar çizilir; ',
             { em: 'Oyuncu Görüş Mesafesi' },
-            ' ile ',
+            ' ayarı ',
             { em: 'Sınırsız' },
-            ' seçeneğine kadar.',
+            ' ise her uzaklıkta.',
           ],
           [
             'Neyin paylaşılacağını sunucunun sahibi seçer: ne kadar uzağa kadar, yalnızca takım arkadaşlarıyla mı, hangi oyuncuların ve boyutların gizli kalacağı (bkz. ',
             { link: 'serverSettings', text: 'sunucu ayarları' },
             ').',
           ],
-          [
-            'İzleyici modundaki oyuncular ve görünmez oyuncular asla gösterilmez. Modu olmayan oyuncular yine de katılabilir.',
-          ],
+          ['İzleyici modundaki oyuncular ve görünmez oyuncular asla çizilmez.'],
+          ['Modu olmayan oyuncular yine de sunucuya katılabilir.'],
         ]),
-        where: 'LAN üzerinde ve modlu sunucularda.',
+        where: "LAN'da ve modlu sunucularda.",
       },
       offline: {
         title: 'Çevrim dışı oyuncular',
         lines: bullets([
           [
-            'Oyundan çıkan oyuncular adları, ',
+            'Oyundan çıkan oyuncular, adları, ',
             { em: '(çevrim dışı)' },
-            ' işareti ve en son ne zaman görüldükleriyle birlikte ayrıldıkları yerde kalır.',
+            ' işareti ve en son ne zaman görüldükleriyle birlikte ayrıldıkları yerde çizilmeye devam eder.',
           ],
-          ['Dolaşır, oturur, balık tutar, yağmurdan korunur ve gece uyurlar.'],
+          ['Yakınınızdayken yürür, oturur, balık tutar ve gece uyurlar.'],
           [
-            'Dönüp size bakar, siz eğildiğinizde eğilir ve canavarlar yaklaştığında kalkanlarını kaldırırlar.',
+            'Tepki verirler: size bakar, siz eğildiğinizde eğilir ve canavarlar yaklaştığında kalkanlarını kaldırırlar.',
           ],
-          [
-            'Yalnızca görseldirler: canlılar onları yok sayar, siz de üzerlerine yürüyerek onları yolunuzdan itersiniz.',
-          ],
+          ['Yalnızca görsel: canlılar onları yok sayar, siz de onları itebilirsiniz.'],
         ]),
-        where: 'Her yerde. Modlu bir sunucuda, siz katılmadan önce ayrılanlar bile.',
+        where:
+          'Tek oyunculuda ve her sunucuda. Sunucuda mod varsa siz katılmadan önce ayrılanlar bile.',
       },
       birds: {
         title: 'Kuşlar',
         lines: bullets([
           [
-            'V şeklinde uçan kazlardan kıyıdaki martılara, arazinin üzerinde her türden kuş uçar. Geceleri yarasalar ortaya çıkar.',
+            'Gökyüzüne kuşlar ekler: sürüler, kazlar, yırtıcı kuşlar, martılar, ördekler ve geceleri yarasalar.',
           ],
           [
-            'Ağaçlara, çatılara, tarlalara, kumsallara ve göletlere konar, yaklaştığınızda dağılırlar.',
+            'Varsayılan olarak 800 bloğa kadar çizilir. Bunu ',
+            { em: 'Kuş Mesafesi' },
+            ' değiştirir.',
           ],
-          ['Onları yalnızca siz görürsünüz: dünyanıza hiçbir şey eklenmez.'],
-          ['Hangi türlerin uçacağını ', { em: 'Kuş Türleri...' }, ' içinde seçersiniz.'],
+          ['Hangilerinin görüneceğini ', { em: 'Kuş Türleri...' }, ' içinde seçersiniz.'],
+          ['Yalnızca görsel: onları başka kimse görmez ve dünyanıza hiçbir şey eklenmez.'],
         ]),
-        where: 'Her yerde, hiçbir ayar gerekmez.',
+        where: 'Tek oyunculuda ve her sunucuda.',
       },
       light: {
-        title: 'Basit resimler ve performans',
+        title: 'Optimize çizim',
         lines: bullets([
           [
-            'Uzakta canlılar, araçlar, oyuncular ve kuşlar basit resimlere dönüşür. Bunları çizmek oyunu çok daha az yorar, böylece çok daha fazlasını görebilirsiniz.',
+            'Uzakta canlılar, oyuncular, araçlar ve kuşlar 3B model yerine basit resimler olarak çizilir. Bu çok daha az yorar, böylece çok daha fazlasını görebilirsiniz.',
           ],
           [
             'Uzaktaki canlıların yapay zekâsı yoktur, yalnızca basit animasyonları vardır: simülasyon mesafenizi düşürebilir ve yine de uzaktaki canlıları görebilirsiniz.',
           ],
           [
+            'Varsayılan olarak kapalı olan ',
+            { em: 'Hedef FPS' },
+            ' ile bir FPS değeri seçersiniz: mod, oyununuz yetiştikçe daha fazla, yavaşladığında daha az canlı çizer.',
+          ],
+          [
+            'Ne kadar çok canlı çizilirse o kadar çok FPS harcanır. ',
             { em: 'Patates' },
             ' ile ',
             { em: 'Ultra' },
             ' arasından seçtiğiniz bir ',
             { em: 'Hazır Ayar' },
-            ' her şeyi tek seferde ayarlar. Dikkat: ',
+            ' her şeyi tek seferde ayarlar.',
+          ],
+          [
+            'Dikkat: ',
             { em: 'En Fazla Canlı' },
             ' ve ',
             { em: 'Canlı Görüş Mesafesi' },
@@ -225,7 +233,7 @@ export const tr: Messages = {
             ' olursa oyun çökebilir.',
           ],
         ]),
-        where: 'Her şey oyununuzda çalışır. Sunucu yalnızca konumları paylaşır.',
+        where: 'Her şey sizin oyununuzda çalışır. Sunucu yalnızca konumları paylaşır.',
       },
     },
   },
@@ -234,29 +242,29 @@ export const tr: Messages = {
     title: 'Önce / sonra',
     tabs: 'Sahneler',
     shots: {
-      valley: { title: 'Vadi', text: 'Koyun, inek ve domuz sürüleri vadiyi dolduruyor.' },
+      valley: { title: 'Vadi', text: 'Bütün vadide koyunlar, inekler ve domuzlar.' },
       village: {
         title: 'Köy',
         text: '1.500 blok uzakta bir köy, köylüleri ve demir golemiyle birlikte.',
       },
-      pillagers: { title: 'Yağmacılar', text: '250 blok uzakta, sırtta bir yağmacı devriyesi.' },
+      pillagers: { title: 'Yağmacılar', text: '250 blok uzakta bir yağmacı devriyesi.' },
       ghasts: {
         title: 'Nether',
-        text: 'Ghastlar lavın üzerinde, görüş mesafenizin çok ötesinde süzülüyor.',
+        text: 'Lavın üzerinde, görüş mesafesinin dışında ghastlar.',
       },
-      endermen: { title: 'End', text: "Endermanler End'in bir adasında dolaşıyor." },
+      endermen: { title: 'End', text: "End'in bir adasında endermanler." },
       'offline-players': {
         title: 'Çevrim dışı oyuncular',
         text: 'Oyuncuları oyundan çıkmış bir kamp: ayrıldıkları yerde görünmeye devam ediyorlar.',
       },
-      birds: { title: 'Kuşlar', text: 'Kuş sürüleri gökyüzünü boydan boya geçiyor.' },
+      birds: { title: 'Kuşlar', text: 'Gökyüzünde kuş sürüleri.' },
       shaders: {
         title: 'Gölgelendiriciler',
-        text: 'Bir gölgelendirici paketiyle, görüş ve simülasyon mesafesi 12 iken: uzak tepelerde hayvanlar görünüyor.',
+        text: 'Gölgelendirici paketiyle, uzak tepelerdeki hayvanlar. Görüş ve simülasyon mesafesi: 12.',
       },
       vanilla: {
         title: 'Vanilla',
-        text: 'Gölgelendiriciler olmadan, görüş ve simülasyon mesafesi 12 iken: inek ve at sürüleri uzak ovaları dolduruyor.',
+        text: 'Gölgelendiriciler olmadan, uzak ovalardaki inekler ve atlar. Görüş ve simülasyon mesafesi: 12.',
       },
     },
     shotWithout: (text: string) => `Living Horizon olmadan oyun içi ekran görüntüsü. ${text}`,
@@ -271,16 +279,16 @@ export const tr: Messages = {
       "Görüş mesafenizin ötesindeki canlılar, Voxy ya da Distant Horizons'ın çizdiği blokların üzerinde.",
     'village-1500-blocks': '1.500 blok uzakta bir köy ve köylüleri.',
     'pillager-patrol': 'Bir yağmacı devriyesini, o sizi görmeden görün.',
-    'wild-horses-spyglass': 'Dürbünle yüzlerce blok uzakta yabani bir at bulun.',
+    'wild-horses-spyglass': 'Dürbünle 345 blok uzakta bulunan yabani bir at.',
     'distance-is-yours':
-      'Canlıları ne kadar uzaktan göreceğinizi siz seçersiniz: 3.000 blok, daha fazlası ya da tamamen sınırsız.',
-    'nether-ghasts': "Ghastlar Nether'da, görüş mesafenizin çok ötesinde süzülür.",
+      'Canlıların görüş mesafesini siz seçersiniz: 3.000 blok, daha fazlası ya da sınırsız.',
+    'nether-ghasts': "Nether'da, görüş mesafesinin dışında ghastlar.",
     'nether-piglins': 'Lavın öte yanındaki piglinler.',
     'endermen-islands': "End'in uzak adalarında endermanler: gerçek yerleri değil, bir tahmin.",
-    'distant-players': 'Sunucuda da mod varsa arkadaşlarınız her mesafeden görünür.',
+    'distant-players': 'Sunucuda da mod varsa arkadaşlarınız her uzaklıkta çizilir.',
     'offline-players':
       'Oyundan çıkan oyuncular ayrıldıkları yerde kalır: yürür, oturur ve uyurlar.',
-    birds: 'Kuş sürüleri gökyüzünü boydan boya geçer.',
+    birds: 'Gökyüzünde kuş sürüleri.',
     'works-with': 'Voxy, Distant Horizons ve gölgelendirici paketleriyle çalışır.',
   },
 
@@ -288,9 +296,9 @@ export const tr: Messages = {
     eyebrow: 'Çok oyunculu',
     title: 'Sunucunuza kurun,',
     accent: 'oyuncuları her mesafeden görün.',
-    text: 'Aynı dosya sunucuya da kurulur. Böylece sunucu her oyuncuyu, çevrelerindeki canlıları ve çevrim dışı oyuncuları modu olan herkesle paylaşır.',
+    text: 'Aynı dosyayı sunucuya koyun. Sunucu o zaman her oyuncuyu, çevrelerindeki canlıları ve çevrim dışı oyuncuları modu olan herkesle paylaşır.',
     cover: 'Oyuncu ve canlı kafalarından oluşan bir kalabalığın önünde Living Horizon başlığı.',
-    matrixTitle: 'Ne gördüğünüz, nerede oynadığınıza bağlıdır',
+    matrixTitle: 'Nerede oynadığınıza göre neler çalışır',
     matrixText:
       'Tek oyunculuda her şey çalışır. Bir sunucuda bazı özellikler için sunucuda da mod gerekir.',
     matrixLabel: 'Oynanan yere göre özellikler',
@@ -401,8 +409,8 @@ export const tr: Messages = {
 
   help: {
     eyebrow: 'Siz de katılın',
-    title: 'Bir beta,',
-    accent: 'oyuncularıyla birlikte geliştiriliyor.',
+    title: 'Mod beta aşamasında:',
+    accent: 'test etmeye yardım edin.',
     test: {
       title: 'Kendi sisteminizde test edin',
       text: 'Oyun sürümünüzde, yükleyicinizde ve modlarınızla nasıl çalıştığını, iyi ya da kötü, bize anlatın: her rapor yardımcı olur.',
@@ -418,7 +426,7 @@ export const tr: Messages = {
     },
     discord: {
       title: "Discord'a katılın",
-      text: 'Modun yapımcısı ve diğer oyuncularla sorular, haberler, ekran görüntüleri ve yardım.',
+      text: 'Soru sorun, yardım isteyin ve yenilikleri takip edin.',
       join: "Discord'a katılın",
     },
   },
@@ -448,9 +456,9 @@ export const tr: Messages = {
 
   faq: {
     eyebrow: 'Sık sorulan sorular',
-    title: 'Sorularınız mı var?',
-    accent: 'Yanıtlar burada.',
-    text: "Oyuncuların en sık sorduğu sorular. Başka bir şey için Discord'da sorun.",
+    title: 'Oyuncuların',
+    accent: 'en çok sorduğu sorular.',
+    text: "Başka bir sorunuz mu var? Discord'da sorun.",
     groups: {
       how: 'Nasıl çalışır',
       compatibility: 'Uyumluluk',
@@ -464,7 +472,7 @@ export const tr: Messages = {
         q: 'Yalnızca görsel mi? Canlı çiftliklerini bozar mı?',
         a: [
           [
-            'Yalnızca görsel: uzaktaki canlıların yapay zekâsı yoktur ve onlara vuramazsınız. Çiftlikler, canlıların doğması ve canlı sınırı mod yokmuş gibi çalışır.',
+            'Yalnızca görsel: uzaktaki canlıların yapay zekâsı yoktur ve onlara vuramazsınız. Canlı çiftlikleri, canlıların doğması ve canlı sınırı değişmez.',
           ],
         ],
       },
@@ -480,7 +488,7 @@ export const tr: Messages = {
         q: 'Simülasyon ya da varlık mesafesini artırmaktan farkı ne?',
         a: [
           [
-            'Mod hiçbir gerçek canlı çalıştırmaz. Daha yüksek bir simülasyon mesafesinde sunucu daha fazla gerçek canlı çalıştırır; bu onu çok yorar ve sunucu onları yine de ancak belli bir mesafeye kadar gönderir. Living Horizon bunun yerine kopyalar gösterir: bunlar basit animasyonlar oynatır ve uzakta basit resimlere dönüşür (',
+            'Daha yüksek bir simülasyon mesafesinde sunucu daha fazla gerçek canlı çalıştırır; bu onu çok yorar ve sunucu onları yine de ancak belli bir mesafeye kadar gönderir. Living Horizon hiçbir gerçek canlı çalıştırmaz: basit animasyonlu, uzakta ise basit resim olan kopyalar çizer (',
             { em: 'Basit Varlıklar' },
             ').',
           ],
@@ -747,9 +755,9 @@ export const tr: Messages = {
 
   modpacks: {
     eyebrow: 'Mod paketleri',
-    title: 'Şimdiden',
-    accent: 'mod paketlerinde.',
-    text: 'Bu paketler Living Horizon içerir. Onunla bir paket mi yaptınız? Kendiliğinden burada görünecek.',
+    title: 'Living Horizon içeren',
+    accent: 'mod paketleri.',
+    text: 'Onunla bir paket mi yaptınız? Kendiliğinden burada görünecek.',
     by: (authors: string) => `${authors} tarafından`,
     /** A button to the modpack's own page on CurseForge or Modrinth. */
     get: (platform: string) => `${platform} üzerinden indir`,
@@ -819,9 +827,9 @@ export const tr: Messages = {
   /** The support page: donations first, then the other ways to help. */
   support: {
     eyebrow: 'Projeyi destekleyin',
-    title: "Living Horizon'ın",
-    accent: 'büyümesine yardım edin.',
-    text: 'Living Horizon ücretsizdir ve boş zamanlarda yapılır. Her yardım, bir bağış ya da birkaç dakika, onu ileri taşır.',
+    title: "Living Horizon'a",
+    accent: 'destek olun.',
+    text: 'Mod ücretsizdir ve boş zamanlarda yapılır. Bağışla ya da aşağıdaki yollarla ücretsiz olarak yardım edebilirsiniz.',
     donate: {
       title: 'Bağış yapın',
       text: 'Bağış, moda harcanan zamanı karşılar: yeni özellikler, düzeltmeler ve daha fazla sürüm desteği.',

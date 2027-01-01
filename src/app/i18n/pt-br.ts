@@ -6,7 +6,7 @@ const p = plural('pt-BR');
 
 export const ptBR: Messages = {
   meta: {
-    title: 'Living Horizon – Mod de Minecraft para criaturas e jogadores distantes',
+    title: 'Living Horizon – Distância de renderização ilimitada para criaturas no Minecraft',
     description:
       'Living Horizon é um mod de Minecraft com distância de renderização ilimitada para criaturas: todas as criaturas e todos os jogadores renderizados a qualquer distância, de forma otimizada, fora da sua distância de renderização e de simulação. Funciona com o Voxy e o Distant Horizons, no modo um jogador e em servidores. Para Fabric, Quilt, NeoForge e Forge. Agora em beta.',
   },
@@ -119,7 +119,7 @@ export const ptBR: Messages = {
       { value: '0', label: 'mudanças no seu mundo' },
       { value: '14', label: 'idiomas' },
     ],
-    near: 'De perto: a criatura completa',
+    near: 'De perto: a criatura em 3D',
     far: 'De longe: uma imagem simplificada',
     /** Each card: its title, short lines as the changelog writes them, and where it works. */
     items: {
@@ -127,39 +127,38 @@ export const ptBR: Messages = {
         title: 'Criaturas distantes',
         lines: bullets([
           [
-            'Você vê criaturas muito além da sua distância de renderização, inclusive as de outros mods: 512 blocos por padrão, até ',
+            'Todas as criaturas são renderizadas fora da sua distância de renderização, inclusive as de outros mods: 512 blocos por padrão, até ',
             { em: 'Ilimitada' },
             ' com ',
             { em: 'Distância das criaturas' },
             '.',
           ],
           [
-            'Cada uma aparece onde o seu jogo ou o servidor a viu pela última vez. A criatura real assume o lugar dela quando você chega perto.',
+            'Cada criatura aparece onde o seu jogo ou o servidor a viu pela última vez. Quando você chega perto, a real toma o lugar dela.',
           ],
           [
-            'Elas também andam nos blocos renderizados pelo Voxy, pelo Distant Horizons e por mods parecidos (veja ',
+            'Também funciona nos blocos renderizados pelo Voxy, pelo Distant Horizons e por mods parecidos (veja ',
             { link: 'compatibilitySection', text: 'Compatibilidade' },
             ').',
           ],
           [
-            'As terras que ninguém explorou também têm criaturas, adivinhadas a partir da semente (',
+            'Os chunks que ninguém explorou também têm criaturas, adivinhadas a partir da semente (',
             { em: 'Criaturas adivinhadas' },
             '). Elas podem ser diferentes, ou não estar mais lá, quando você chegar.',
           ],
-          [
-            'Elas são só visuais: as farms, a geração de criaturas e o limite de criaturas funcionam como sem o mod.',
-          ],
+          ['Só visual: as farms de criaturas, a geração e o limite delas não mudam.'],
         ]),
-        where: 'Em todo lugar. Em um servidor com o mod, até criaturas que você nunca encontrou.',
+        where:
+          'No modo um jogador e em qualquer servidor. Com o mod no servidor, até criaturas que você nunca encontrou.',
       },
       players: {
         title: 'Jogadores distantes',
         lines: bullets([
           [
-            'Você vê os outros jogadores de longe, com a skin, o equipamento e a montaria: 4.000 blocos por padrão, até ',
-            { em: 'Ilimitada' },
-            ' com ',
+            'Os jogadores são renderizados até 4.000 blocos por padrão, ou a qualquer distância com ',
             { em: 'Distância dos jogadores' },
+            ' em ',
+            { em: 'Ilimitada' },
             '.',
           ],
           [
@@ -167,9 +166,8 @@ export const ptBR: Messages = {
             { link: 'serverSettings', text: 'configurações do servidor' },
             ').',
           ],
-          [
-            'Jogadores no modo espectador e jogadores invisíveis nunca aparecem. Jogadores sem o mod ainda podem entrar.',
-          ],
+          ['Jogadores no modo espectador e jogadores invisíveis nunca são renderizados.'],
+          ['Jogadores sem o mod ainda podem entrar no servidor.'],
         ]),
         where: 'Em LAN e em servidores com o mod.',
       },
@@ -177,51 +175,56 @@ export const ptBR: Messages = {
         title: 'Jogadores offline',
         lines: bullets([
           [
-            'Os jogadores que saem do jogo ficam onde estavam, com o nome, ',
+            'Os jogadores que saem do jogo continuam renderizados onde estavam, com o nome, ',
             { em: '(offline)' },
             ' e quando foram vistos pela última vez.',
           ],
-          ['Eles passeiam, sentam, pescam, se abrigam da chuva e dormem à noite.'],
+          ['Perto de você, eles andam, sentam, pescam e dormem à noite.'],
           [
-            'Eles olham de volta para você, se agacham quando você se agacha e erguem o escudo quando monstros chegam perto.',
+            'Eles reagem: olham para você, se agacham quando você se agacha e erguem o escudo quando monstros chegam perto.',
           ],
-          [
-            'Eles são só visuais: as criaturas os ignoram, e você os tira do seu caminho andando contra eles.',
-          ],
+          ['Só visual: as criaturas os ignoram, e você pode empurrá-los.'],
         ]),
-        where: 'Em todo lugar. Em um servidor com o mod, até os que saíram antes de você entrar.',
+        where:
+          'No modo um jogador e em qualquer servidor. Com o mod no servidor, até os que saíram antes de você entrar.',
       },
       birds: {
         title: 'Aves',
         lines: bullets([
           [
-            'Aves de todo tipo voam sobre a paisagem, dos gansos em V às gaivotas no litoral. À noite, aparecem os morcegos.',
+            'Adiciona aves ao céu: bandos, gansos, aves de rapina, gaivotas, patos, e morcegos à noite.',
           ],
-          [
-            'Elas pousam em árvores, telhados, campos, praias e lagos, e se espalham quando você chega perto.',
-          ],
-          ['Só você as vê: nada é adicionado ao seu mundo.'],
-          ['Em ', { em: 'Tipos de aves...' }, ', você escolhe quais voam.'],
+          ['Renderizadas até 800 blocos por padrão. ', { em: 'Distância das aves' }, ' muda isso.'],
+          ['Em ', { em: 'Tipos de aves...' }, ', você escolhe quais aparecem.'],
+          ['Só visual: ninguém mais as vê, e nada é adicionado ao seu mundo.'],
         ]),
-        where: 'Em todo lugar, nada para configurar.',
+        where: 'No modo um jogador e em qualquer servidor.',
       },
       light: {
-        title: 'Imagens simplificadas e desempenho',
+        title: 'Renderização otimizada',
         lines: bullets([
           [
-            'De longe, criaturas, veículos, jogadores e aves viram imagens simplificadas. Elas custam muito menos para desenhar, então você pode ver muitas mais.',
+            'De longe, criaturas, jogadores, veículos e aves são renderizados como imagens simplificadas em vez de modelos 3D. Custa muito menos, então você pode ver muitos mais.',
           ],
           [
             'As criaturas distantes não têm IA, só animações simples: você pode diminuir a distância de simulação e ainda ver criaturas ao longe.',
           ],
           [
-            'Uma ',
+            'Com ',
+            { em: 'FPS desejado' },
+            ', desligado por padrão, você escolhe uma taxa de FPS: o mod renderiza mais criaturas enquanto o jogo dá conta, e menos quando ele fica lento.',
+          ],
+          [
+            'Quanto mais criaturas você renderiza, mais FPS custa. Uma ',
             { em: 'Predefinição' },
             ', de ',
             { em: 'Batata' },
             ' a ',
             { em: 'Ultra' },
-            ', ajusta tudo de uma vez. Cuidado: ',
+            ', ajusta tudo de uma vez.',
+          ],
+          [
+            'Cuidado: ',
             { em: 'Máx. de criaturas' },
             ' e ',
             { em: 'Distância das criaturas' },
@@ -239,32 +242,32 @@ export const ptBR: Messages = {
     title: 'Antes / depois',
     tabs: 'Cenas',
     shots: {
-      valley: { title: 'Vale', text: 'Rebanhos de ovelhas, vacas e porcos enchem o vale.' },
+      valley: { title: 'Vale', text: 'Ovelhas, vacas e porcos por todo o vale.' },
       village: {
         title: 'Vila',
         text: 'Uma vila a 1.500 blocos, com seus aldeões e o golem de ferro deles.',
       },
       pillagers: {
         title: 'Saqueadores',
-        text: 'Uma patrulha de saqueadores em uma crista, a 250 blocos.',
+        text: 'Uma patrulha de saqueadores, a 250 blocos.',
       },
       ghasts: {
         title: 'Nether',
-        text: 'Ghasts flutuam sobre a lava, muito além da sua distância de renderização.',
+        text: 'Ghasts sobre a lava, fora da distância de renderização.',
       },
-      endermen: { title: 'End', text: 'Endermen vagam por uma ilha do End.' },
+      endermen: { title: 'End', text: 'Endermen em uma ilha do End.' },
       'offline-players': {
         title: 'Jogadores offline',
         text: 'Um acampamento cujos jogadores saíram do jogo: eles ainda aparecem onde estavam.',
       },
-      birds: { title: 'Aves', text: 'Bandos de aves cruzam o céu.' },
+      birds: { title: 'Aves', text: 'Bandos de aves no céu.' },
       shaders: {
         title: 'Shaders',
-        text: 'Com um pacote de shaders e as distâncias de renderização e de simulação em 12: animais aparecem nas colinas distantes.',
+        text: 'Animais nas colinas distantes, com um pacote de shaders. Distância de renderização e de simulação: 12.',
       },
       vanilla: {
         title: 'Vanilla',
-        text: 'Sem shaders e com as distâncias de renderização e de simulação em 12: rebanhos de vacas e cavalos enchem as planícies distantes.',
+        text: 'Vacas e cavalos nas planícies distantes, sem shaders. Distância de renderização e de simulação: 12.',
       },
     },
     shotWithout: (text: string) => `Captura de tela do jogo sem o Living Horizon. ${text}`,
@@ -279,17 +282,17 @@ export const ptBR: Messages = {
       'Criaturas além da sua distância de renderização, nos blocos renderizados pelo Voxy ou pelo Distant Horizons.',
     'village-1500-blocks': 'Uma vila e seus aldeões, a 1.500 blocos.',
     'pillager-patrol': 'Veja uma patrulha de saqueadores antes que ela veja você.',
-    'wild-horses-spyglass': 'Encontre um cavalo selvagem com a luneta, a centenas de blocos.',
+    'wild-horses-spyglass': 'Um cavalo selvagem, encontrado com a luneta a 345 blocos.',
     'distance-is-yours':
-      'Você escolhe até onde vê as criaturas: 3.000 blocos, mais ou sem limite nenhum.',
-    'nether-ghasts': 'Ghasts flutuam pelo Nether, muito além da sua distância de renderização.',
+      'Você escolhe a distância de renderização das criaturas: 3.000 blocos, mais, ou sem limite.',
+    'nether-ghasts': 'Ghasts no Nether, fora da distância de renderização.',
     'nether-piglins': 'Piglins do outro lado da lava.',
     'endermen-islands':
       'Endermen nas ilhas distantes do End: uma suposição, não a posição real deles.',
     'distant-players':
-      'Seus amigos continuam à vista a qualquer distância, se o servidor também tiver o mod.',
+      'Seus amigos renderizados a qualquer distância, se o servidor também tiver o mod.',
     'offline-players': 'Quem saiu do jogo fica onde estava: anda, senta e dorme.',
-    birds: 'Bandos de aves cruzam o céu.',
+    birds: 'Bandos de aves no céu.',
     'works-with': 'Funciona com Voxy, Distant Horizons e pacotes de shaders.',
   },
 
@@ -297,9 +300,9 @@ export const ptBR: Messages = {
     eyebrow: 'Multijogador',
     title: 'Instale no seu servidor',
     accent: 'para ver os jogadores a qualquer distância.',
-    text: 'O mesmo arquivo vai no servidor. O servidor então compartilha todos os jogadores, as criaturas ao redor deles e os jogadores offline com todos que têm o mod.',
+    text: 'Coloque o mesmo arquivo no servidor. Ele então compartilha todos os jogadores, as criaturas ao redor deles e os jogadores offline com todos que têm o mod.',
     cover: 'O título do Living Horizon diante de uma multidão de cabeças de jogadores e criaturas.',
-    matrixTitle: 'O que você vê depende de onde você joga',
+    matrixTitle: 'O que funciona, dependendo de onde você joga',
     matrixText:
       'Tudo funciona no modo um jogador. Em um servidor, alguns recursos precisam do mod no servidor.',
     matrixLabel: 'Recursos por lugar de jogo',
@@ -420,8 +423,8 @@ export const ptBR: Messages = {
   /** Testing, contributing and the Discord, in one section. */
   help: {
     eyebrow: 'Participe',
-    title: 'Um beta,',
-    accent: 'feito com os jogadores.',
+    title: 'O mod está em beta:',
+    accent: 'ajude a testar.',
     test: {
       title: 'Teste na sua configuração',
       text: 'Conte para a gente como ele roda na sua versão do jogo, no seu loader e com os seus mods, bem ou mal: cada relato ajuda.',
@@ -443,7 +446,7 @@ export const ptBR: Messages = {
     },
     discord: {
       title: 'Entre no Discord',
-      text: 'Perguntas, novidades, capturas de tela e ajuda, com o autor e outros jogadores.',
+      text: 'Faça uma pergunta, peça ajuda e acompanhe as novidades.',
       join: 'Entre no Discord',
     },
   },
@@ -473,9 +476,9 @@ export const ptBR: Messages = {
 
   faq: {
     eyebrow: 'Perguntas frequentes',
-    title: 'Dúvidas?',
-    accent: 'Respostas.',
-    text: 'O que os jogadores mais perguntam. Para qualquer outra coisa, pergunte no Discord.',
+    title: 'As perguntas',
+    accent: 'que os jogadores mais fazem.',
+    text: 'Outra pergunta? Pergunte no Discord.',
     groups: {
       how: 'Como funciona',
       compatibility: 'Compatibilidade',
@@ -489,7 +492,7 @@ export const ptBR: Messages = {
         q: 'É só visual? Quebra as farms de criaturas?',
         a: [
           [
-            'Só visual: as criaturas distantes não têm IA, e você não pode bater nelas. As farms, a geração de criaturas e o limite de criaturas funcionam como sem o mod.',
+            'Só visual: as criaturas distantes não têm IA, e você não pode bater nelas. As farms de criaturas, a geração e o limite delas não mudam.',
           ],
         ],
       },
@@ -505,7 +508,7 @@ export const ptBR: Messages = {
         q: 'Qual a diferença para uma distância de simulação ou de entidades maior?',
         a: [
           [
-            'O mod não roda nenhuma criatura real. Uma distância de simulação maior faz o servidor rodar mais delas, o que custa muito, e mesmo assim ele só as envia até certo ponto. Já o Living Horizon mostra cópias: elas fazem animações simples e, de longe, viram imagens simplificadas (',
+            'Uma distância de simulação maior faz o servidor rodar mais criaturas reais, o que custa muito, e mesmo assim ele só as envia até certo ponto. O Living Horizon não roda nenhuma criatura real: ele renderiza cópias com animações simples e, de longe, como imagens simplificadas (',
             { em: 'Entidades simplificadas' },
             ').',
           ],
@@ -775,9 +778,9 @@ export const ptBR: Messages = {
 
   modpacks: {
     eyebrow: 'Modpacks',
-    title: 'Já está em',
-    accent: 'modpacks.',
-    text: 'Estes pacotes incluem o Living Horizon. Fez um com ele? Ele vai aparecer aqui sozinho.',
+    title: 'Modpacks',
+    accent: 'com o Living Horizon.',
+    text: 'Fez um com ele? Ele vai aparecer aqui sozinho.',
     by: (authors: string) => `por ${authors}`,
     /** A button to the modpack's own page on CurseForge or Modrinth. */
     get: (platform: string) => `Baixar no ${platform}`,
@@ -851,9 +854,9 @@ export const ptBR: Messages = {
   /** The support page: donations first, then the other ways to help. */
   support: {
     eyebrow: 'Apoie o projeto',
-    title: 'Ajude o Living Horizon',
-    accent: 'a continuar crescendo.',
-    text: 'O Living Horizon é gratuito e feito no tempo livre. Toda ajuda, uma doação ou alguns minutos, faz ele seguir em frente.',
+    title: 'Apoie o',
+    accent: 'Living Horizon.',
+    text: 'O mod é gratuito e feito no tempo livre. Você pode ajudar com uma doação, ou de graça das formas abaixo.',
     donate: {
       title: 'Faça uma doação',
       text: 'Uma doação paga o tempo dedicado ao mod: novos recursos, correções e suporte a mais versões.',

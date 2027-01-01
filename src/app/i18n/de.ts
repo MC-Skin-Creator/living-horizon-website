@@ -6,7 +6,7 @@ const p = plural('de');
 
 export const de: Messages = {
   meta: {
-    title: 'Living Horizon – Minecraft-Mod für ferne Kreaturen und Spieler',
+    title: 'Living Horizon – Unbegrenzte Sichtweite für Kreaturen in Minecraft',
     description:
       'Living Horizon ist eine Minecraft-Mod für unbegrenzte Kreaturen-Sichtweite: alle Kreaturen und Spieler in jeder Entfernung gerendert, optimiert, außerhalb deiner Sichtweite und Simulationsdistanz. Funktioniert mit Voxy und Distant Horizons, im Einzelspieler und auf Servern. Für Fabric, Quilt, NeoForge und Forge. Jetzt als Beta.',
   },
@@ -116,56 +116,54 @@ export const de: Messages = {
       { value: '0', label: 'Änderungen an deiner Welt' },
       { value: '14', label: 'Sprachen' },
     ],
-    near: 'Aus der Nähe: die ganze Kreatur',
+    near: 'Aus der Nähe: die Kreatur in 3D',
     far: 'Aus der Ferne: ein vereinfachtes Bild',
     items: {
       mobs: {
         title: 'Ferne Kreaturen',
         lines: bullets([
           [
-            'Du siehst Kreaturen weit über deine Sichtweite hinaus, auch die aus anderen Mods: standardmäßig 512 Blöcke weit, mit ',
+            'Alle Kreaturen werden außerhalb deiner Sichtweite gerendert, auch die aus anderen Mods: standardmäßig 512 Blöcke weit, mit ',
             { em: 'Kreaturen‐Sichtweite' },
             ' bis ',
             { em: 'Unbegrenzt' },
             '.',
           ],
           [
-            'Jede erscheint dort, wo dein Spiel oder der Server sie zuletzt gesehen hat. Kommst du näher, übernimmt die echte Kreatur.',
+            'Jede Kreatur erscheint dort, wo dein Spiel oder der Server sie zuletzt gesehen hat. Kommst du näher, ersetzt sie die echte.',
           ],
           [
-            'Sie laufen auch auf den Blöcken, die Voxy, Distant Horizons und ähnliche Mods rendern (siehe ',
+            'Funktioniert auch auf den Blöcken, die Voxy, Distant Horizons und ähnliche Mods rendern (siehe ',
             { link: 'compatibilitySection', text: 'Kompatibilität' },
             ').',
           ],
           [
-            'Auch in Land, das noch niemand erkundet hat, gibt es Kreaturen, erraten aus dem Startwert (',
+            'Auch Chunks, die noch niemand erkundet hat, haben Kreaturen, erraten aus dem Startwert (',
             { em: 'Erratene Kreaturen' },
             '). Sie können abweichen oder verschwunden sein, sobald du dort ankommst.',
           ],
-          [
-            'Das ist nur optisch: Farmen, Spawnen und das Kreaturenlimit funktionieren wie ohne die Mod.',
-          ],
+          ['Nur optisch: Kreaturenfarmen, Spawnen und das Kreaturenlimit ändern sich nicht.'],
         ]),
-        where: 'Überall. Auf einem Server mit der Mod sogar Kreaturen, denen du nie begegnet bist.',
+        where:
+          'Im Einzelspieler und auf jedem Server. Mit der Mod auf dem Server auch Kreaturen, denen du nie begegnet bist.',
       },
       players: {
         title: 'Ferne Spieler',
         lines: bullets([
           [
-            'Du siehst die anderen Spieler aus der Ferne, mit Skin, Ausrüstung und Reittier: standardmäßig 4.000 Blöcke weit, mit ',
+            'Spieler werden standardmäßig bis 4.000 Blöcke weit gerendert, oder in jeder Entfernung, wenn ',
             { em: 'Spieler‐Sichtweite' },
-            ' bis ',
+            ' auf ',
             { em: 'Unbegrenzt' },
-            '.',
+            ' steht.',
           ],
           [
             'Der Serverbetreiber wählt, was geteilt wird: wie weit, ob nur mit Teamkameraden und welche Spieler und Dimensionen verborgen bleiben (siehe die ',
             { link: 'serverSettings', text: 'Servereinstellungen' },
             ').',
           ],
-          [
-            'Spieler im Zuschauermodus und unsichtbare Spieler siehst du nie. Spieler ohne die Mod können trotzdem beitreten.',
-          ],
+          ['Spieler im Zuschauermodus und unsichtbare Spieler werden nie gerendert.'],
+          ['Spieler ohne die Mod können dem Server trotzdem beitreten.'],
         ]),
         where: 'Im LAN und auf Servern mit der Mod.',
       },
@@ -173,52 +171,60 @@ export const de: Messages = {
         title: 'Offline‐Spieler',
         lines: bullets([
           [
-            'Spieler, die sich abmelden, bleiben dort, wo sie gegangen sind, mit ihrem Namen, ',
+            'Spieler, die sich abmelden, werden weiter dort gerendert, wo sie gegangen sind, mit ihrem Namen, ',
             { em: '(offline)' },
             ' und der Angabe, wann sie zuletzt gesehen wurden.',
           ],
-          ['Sie spazieren, sitzen, angeln, stellen sich bei Regen unter und schlafen nachts.'],
+          ['In deiner Nähe laufen, sitzen und angeln sie und schlafen nachts.'],
           [
-            'Sie erwidern deinen Blick, gehen in die Hocke, wenn du es tust, und heben ihren Schild, wenn Monster näher kommen.',
+            'Sie reagieren: Sie schauen dich an, gehen in die Hocke, wenn du es tust, und heben ihren Schild, wenn Monster näher kommen.',
           ],
-          [
-            'Das ist nur optisch: Kreaturen ignorieren sie, und du schiebst sie beiseite, wenn du in sie hineinläufst.',
-          ],
+          ['Nur optisch: Kreaturen ignorieren sie, und du kannst sie wegschieben.'],
         ]),
         where:
-          'Überall. Auf einem Server mit der Mod auch die, die vor deinem Beitritt gegangen sind.',
+          'Im Einzelspieler und auf jedem Server. Mit der Mod auf dem Server auch die, die vor deinem Beitritt gegangen sind.',
       },
       birds: {
         title: 'Vögel',
         lines: bullets([
           [
-            'Vögel aller Art fliegen über das Land, von Gänsen in V-Formation bis zu Möwen an der Küste. Nachts kommen Fledermäuse heraus.',
+            'Fügt Vögel am Himmel hinzu: Schwärme, Gänse, Greifvögel, Möwen, Enten und nachts Fledermäuse.',
           ],
           [
-            'Sie landen auf Bäumen, Dächern, Feldern, Stränden und Teichen und fliegen auseinander, wenn du näher kommst.',
+            'Standardmäßig bis 800 Blöcke weit gerendert. ',
+            { em: 'Vogelreichweite' },
+            ' ändert das.',
           ],
-          ['Nur du siehst sie: Deiner Welt wird nichts hinzugefügt.'],
-          ['In ', { em: 'Vogelarten …' }, ' wählst du, welche Arten fliegen.'],
+          ['In ', { em: 'Vogelarten …' }, ' wählst du, welche erscheinen.'],
+          ['Nur optisch: Niemand sonst sieht sie, und deiner Welt wird nichts hinzugefügt.'],
         ]),
-        where: 'Überall, nichts einzurichten.',
+        where: 'Im Einzelspieler und auf jedem Server.',
       },
       light: {
-        title: 'Vereinfachte Bilder und Leistung',
+        title: 'Optimiertes Rendern',
         lines: bullets([
           [
-            'In der Ferne werden Kreaturen, Fahrzeuge, Spieler und Vögel zu vereinfachten Bildern. Sie kosten viel weniger Leistung, darum kannst du viel mehr davon sehen.',
+            'In der Ferne werden Kreaturen, Spieler, Fahrzeuge und Vögel als vereinfachte Bilder statt als 3D-Modelle gerendert. Das kostet viel weniger, darum kannst du viel mehr davon sehen.',
           ],
           [
             'Ferne Kreaturen haben keine KI, nur einfache Animationen: Du kannst deine Simulationsdistanz senken und siehst trotzdem Kreaturen in der Ferne.',
           ],
           [
-            'Eine ',
+            'Mit ',
+            { em: 'Ziel-FPS' },
+            ', standardmäßig aus, wählst du eine Bildrate: Die Mod rendert mehr Kreaturen, solange dein Spiel mithält, und weniger, wenn es langsamer wird.',
+          ],
+          [
+            'Je mehr Kreaturen du renderst, desto mehr FPS kostet es. Eine ',
             { em: 'Voreinstellung' },
             ', von ',
             { em: 'Kartoffel' },
             ' bis ',
             { em: 'Ultra' },
-            ', stellt alles auf einmal ein. Vorsicht: Stehen ',
+            ', stellt alles auf einmal ein.',
+          ],
+          [
+            'Vorsicht: Stehen ',
             { em: 'Max. Kreaturen' },
             ' und ',
             { em: 'Kreaturen‐Sichtweite' },
@@ -236,32 +242,32 @@ export const de: Messages = {
     title: 'Vorher / nachher',
     tabs: 'Szenen',
     shots: {
-      valley: { title: 'Tal', text: 'Herden von Schafen, Kühen und Schweinen füllen das Tal.' },
+      valley: { title: 'Tal', text: 'Schafe, Kühe und Schweine im ganzen Tal.' },
       village: {
         title: 'Dorf',
         text: 'Ein Dorf in 1.500 Blöcken Entfernung, mit seinen Dorfbewohnern und ihrem Eisengolem.',
       },
       pillagers: {
         title: 'Plünderer',
-        text: 'Eine Plünderer-Patrouille auf einem Kamm, 250 Blöcke entfernt.',
+        text: 'Eine Plünderer-Patrouille, 250 Blöcke entfernt.',
       },
       ghasts: {
         title: 'Nether',
-        text: 'Ghasts schweben über der Lava, weit jenseits deiner Sichtweite.',
+        text: 'Ghasts über der Lava, außerhalb der Sichtweite.',
       },
-      endermen: { title: 'Ende', text: 'Endermen streifen über eine Insel des Endes.' },
+      endermen: { title: 'Ende', text: 'Endermen auf einer Insel des Endes.' },
       'offline-players': {
         title: 'Offline‐Spieler',
         text: 'Ein Lager, dessen Spieler sich abgemeldet haben: Sie sind weiter dort zu sehen, wo sie gegangen sind.',
       },
-      birds: { title: 'Vögel', text: 'Vogelschwärme ziehen über den Himmel.' },
+      birds: { title: 'Vögel', text: 'Vogelschwärme am Himmel.' },
       shaders: {
         title: 'Shader',
-        text: 'Mit Shaderpaket, bei Sichtweite und Simulationsdistanz 12: Auf den fernen Hügeln sind Tiere zu sehen.',
+        text: 'Tiere auf den fernen Hügeln, mit Shaderpaket. Sichtweite und Simulationsdistanz: 12.',
       },
       vanilla: {
         title: 'Vanilla',
-        text: 'Ohne Shader, bei Sichtweite und Simulationsdistanz 12: Herden von Kühen und Pferden füllen die fernen Ebenen.',
+        text: 'Kühe und Pferde in den fernen Ebenen, ohne Shader. Sichtweite und Simulationsdistanz: 12.',
       },
     },
     shotWithout: (text: string) => `Screenshot aus dem Spiel ohne Living Horizon. ${text}`,
@@ -276,18 +282,18 @@ export const de: Messages = {
       'Kreaturen jenseits deiner Sichtweite, auf den Blöcken, die Voxy oder Distant Horizons rendert.',
     'village-1500-blocks': 'Ein Dorf und seine Dorfbewohner, 1.500 Blöcke entfernt.',
     'pillager-patrol': 'Entdecke eine Plünderer-Patrouille, bevor sie dich sieht.',
-    'wild-horses-spyglass': 'Finde mit dem Fernrohr ein wildes Pferd, Hunderte Blöcke entfernt.',
+    'wild-horses-spyglass': 'Ein Wildpferd, mit dem Fernrohr gefunden, 345 Blöcke entfernt.',
     'distance-is-yours':
-      'Du bestimmst, wie weit du Kreaturen siehst: 3.000 Blöcke, mehr oder ganz ohne Grenze.',
-    'nether-ghasts': 'Ghasts schweben durch den Nether, weit jenseits deiner Sichtweite.',
+      'Du wählst die Sichtweite für Kreaturen: 3.000 Blöcke, mehr oder ohne Grenze.',
+    'nether-ghasts': 'Ghasts im Nether, außerhalb der Sichtweite.',
     'nether-piglins': 'Piglins auf der anderen Seite der Lava.',
     'endermen-islands':
       'Endermen auf den fernen Inseln des Endes: eine Vermutung, nicht ihr tatsächlicher Ort.',
     'distant-players':
-      'Deine Freunde bleiben auf jede Entfernung sichtbar, wenn auch der Server die Mod hat.',
+      'Deine Freunde in jeder Entfernung gerendert, wenn auch der Server die Mod hat.',
     'offline-players':
       'Spieler, die sich abgemeldet haben, bleiben, wo sie gegangen sind: Sie laufen, sitzen und schlafen.',
-    birds: 'Vogelschwärme ziehen über den Himmel.',
+    birds: 'Vogelschwärme am Himmel.',
     'works-with': 'Funktioniert mit Voxy, Distant Horizons und Shaderpaketen.',
   },
 
@@ -295,9 +301,9 @@ export const de: Messages = {
     eyebrow: 'Mehrspieler',
     title: 'Installiere sie auf deinem Server,',
     accent: 'um Spieler in jeder Entfernung zu sehen.',
-    text: 'Dieselbe Datei kommt auf den Server. Er teilt dann jeden Spieler, die Kreaturen um ihn herum und die abgemeldeten Spieler mit allen, die die Mod haben.',
+    text: 'Leg dieselbe Datei auf den Server. Er teilt dann jeden Spieler, die Kreaturen um ihn herum und die abgemeldeten Spieler mit allen, die die Mod haben.',
     cover: 'Der Schriftzug von Living Horizon vor einer Menge von Spieler- und Kreaturenköpfen.',
-    matrixTitle: 'Was du siehst, hängt davon ab, wo du spielst',
+    matrixTitle: 'Was funktioniert, je nachdem, wo du spielst',
     matrixText:
       'Im Einzelspieler funktioniert alles. Auf einem Server brauchen einige Funktionen die Mod auf dem Server.',
     matrixLabel: 'Funktionen nach Spielart',
@@ -413,8 +419,8 @@ export const de: Messages = {
 
   help: {
     eyebrow: 'Mitmachen',
-    title: 'Eine Beta,',
-    accent: 'gebaut mit ihren Spielern.',
+    title: 'Die Mod ist in der Beta:',
+    accent: 'Hilf beim Testen.',
     test: {
       title: 'Teste es auf deinem Setup',
       text: 'Sag uns, wie es auf deiner Spielversion, deinem Loader und mit deinen Mods läuft, gut oder schlecht: Jeder Bericht hilft.',
@@ -434,7 +440,7 @@ export const de: Messages = {
     },
     discord: {
       title: 'Discord beitreten',
-      text: 'Fragen, Neuigkeiten, Screenshots und Hilfe, mit dem Autor und anderen Spielern.',
+      text: 'Stell eine Frage, hol dir Hilfe und verfolge die Neuigkeiten.',
       join: 'Discord beitreten',
     },
   },
@@ -465,9 +471,9 @@ export const de: Messages = {
 
   faq: {
     eyebrow: 'FAQ',
-    title: 'Fragen?',
-    accent: 'Antworten.',
-    text: 'Was Spieler am häufigsten fragen. Alles andere frag einfach auf dem Discord.',
+    title: 'Die Fragen,',
+    accent: 'die Spieler am häufigsten stellen.',
+    text: 'Noch eine Frage? Stell sie auf dem Discord.',
     groups: {
       how: 'So funktioniert es',
       compatibility: 'Kompatibilität',
@@ -481,7 +487,7 @@ export const de: Messages = {
         q: 'Ist es nur optisch? Macht es Kreaturenfarmen kaputt?',
         a: [
           [
-            'Nur optisch: Ferne Kreaturen haben keine KI, und du kannst sie nicht schlagen. Farmen, Spawnen und das Kreaturenlimit funktionieren wie ohne die Mod.',
+            'Nur optisch: Ferne Kreaturen haben keine KI, und du kannst sie nicht schlagen. Kreaturenfarmen, Spawnen und das Kreaturenlimit ändern sich nicht.',
           ],
         ],
       },
@@ -497,7 +503,7 @@ export const de: Messages = {
         q: 'Was ist der Unterschied zu einer höheren Simulationsdistanz oder Objektweite?',
         a: [
           [
-            'Es berechnet keine echten Kreaturen. Bei einer höheren Simulationsdistanz berechnet der Server mehr davon, was viel Leistung kostet, und trotzdem schickt er sie nur bis zu einer gewissen Entfernung. Living Horizon zeigt stattdessen Kopien: Sie spielen einfache Animationen ab und werden in der Ferne zu vereinfachten Bildern (',
+            'Bei einer höheren Simulationsdistanz berechnet der Server mehr echte Kreaturen, was viel Leistung kostet, und trotzdem schickt er sie nur bis zu einer gewissen Entfernung. Living Horizon berechnet keine echten Kreaturen: Es rendert Kopien mit einfachen Animationen, in der Ferne als vereinfachte Bilder (',
             { em: 'Vereinfachte Objekte' },
             ').',
           ],
@@ -765,9 +771,9 @@ export const de: Messages = {
 
   modpacks: {
     eyebrow: 'Modpacks',
-    title: 'Schon in',
-    accent: 'Modpacks.',
-    text: 'Diese Packs enthalten Living Horizon. Du hast eins damit gebaut? Es erscheint hier von selbst.',
+    title: 'Modpacks',
+    accent: 'mit Living Horizon.',
+    text: 'Du hast eins damit gebaut? Es erscheint hier von selbst.',
     by: (authors: string) => `von ${authors}`,
     /** A button to the modpack's own page on CurseForge or Modrinth. */
     get: (platform: string) => `Auf ${platform} herunterladen`,
@@ -836,9 +842,9 @@ export const de: Messages = {
   /** The support page: donations first, then the other ways to help. */
   support: {
     eyebrow: 'Projekt unterstützen',
-    title: 'Hilf Living Horizon',
-    accent: 'beim Wachsen.',
-    text: 'Living Horizon ist kostenlos und entsteht in der Freizeit. Jede Hilfe, eine Spende oder ein paar Minuten, bringt es weiter.',
+    title: 'Unterstütze',
+    accent: 'Living Horizon.',
+    text: 'Die Mod ist kostenlos und entsteht in der Freizeit. Du kannst mit einer Spende helfen, oder kostenlos auf den Wegen unten.',
     donate: {
       title: 'Spenden',
       text: 'Eine Spende bezahlt die Zeit für die Mod: neue Funktionen, Fehlerbehebungen und Unterstützung für mehr Versionen.',
