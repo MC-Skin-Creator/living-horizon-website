@@ -9,15 +9,15 @@ picture is made; read it before changing a section or adding a page.
 Everything in the repository (code, comments, docs, commits) is in **English**. The texts
 the visitor reads are the exception: they live in the dictionaries of `src/app/i18n/`.
 
-## Every text of the site: written for players
+## Every text of the site: the author's way of writing
 
-Everything a visitor reads (headings, sentences, buttons, nav, captions, alt texts,
-aria-labels, empty and error states, page titles and meta descriptions, on the home page as on
-the mods, modpacks, changelog, testing and support pages) follows the **`player-writing`** skill
-(`.claude/skills/player-writing/SKILL.md`), the site's version of the mod's `changelog-writing`
-and `readme-writing` skills: what the player sees first, the player's side never the code's,
-concrete over clever, nothing obvious, the limits said plainly, guesses called guesses. Use it for
-every such text, even one word on a button, and whenever a text reads too technical.
+**Load the `player-writing` skill (`.claude/skills/player-writing/SKILL.md`) before writing or
+changing any text a visitor reads**, even one word on a button, on any page: headings, sentences,
+buttons, nav, captions, alt texts, aria-labels, empty and error states, page titles and meta
+descriptions. It holds the author's way of writing, with the sentences they refused. In short: say
+what the mod renders, how far and with what, in the words players search for; delete what a player
+expects anyway; no image of life or the horizon; "blocks rendered by Voxy", never "terrain"; "in an
+optimized way", never "light". Run its check before committing.
 
 ## Localization: every change updates every language
 
@@ -35,8 +35,8 @@ the nav; the browser's language is the default, and `?lang=fr` forces one.
   a changed English sentence does not, so never leave the old translation behind it.
 - Names of the mod's settings (presets, *Mob Render Distance*, *Simplified Entities*,
   *(offline)*…) use the mod's own translation, from `assets/livinghorizon/lang/<lang>.json` in
-  the mod repository; game words use the official Minecraft translation. Keep the mod's register
-  (French "tu", German "du"…).
+  the mod repository; game words use the official Minecraft translation, but French, which says "mobs"
+  outside the settings' names, as the author does. Keep the site's register (French "tu", German "du"…).
 - French puts a narrow no-break space (U+202F), never a plain space, before `? ! : ;` and inside
   `« »`, so the mark never starts a line on its own.
 - A sentence around a link, logo or highlighted word is a `{ before, …, after }` object, so each

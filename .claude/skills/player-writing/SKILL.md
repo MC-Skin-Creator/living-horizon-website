@@ -1,20 +1,77 @@
 ---
 name: player-writing
-description: Write or rewrite any text a visitor of the site reads - headings, sentences, buttons, nav, captions, alt texts, aria-labels, empty and error states, page titles and meta descriptions, the feature cards, multiplayer, compatibility, FAQ, mods, modpacks, changelog, testing and support texts - as short, plain, player-first copy, in the way the mod's own release notes and README are written (its `changelog-writing` and `readme-writing` skills): one plain idea per sentence, what the player sees first, concrete over clever, every condition and limit kept. Use for every text of `src/app/i18n/` and every visible text outside it, even one word on a button, and when the user finds a text unclear, too technical or not user-friendly.
+description: Write, rewrite or review any text a visitor of the site reads, in the author's own way of writing - say what the mod renders, how far and with what, in the words players search for (mob render distance, entities, render and simulation distance, blocks rendered by Voxy, optimized), and cut every sentence a player would expect anyway. Covers headings, sentences, buttons, nav, captions, alt texts, aria-labels, empty and error states, page titles and meta descriptions, the feature cards, multiplayer, compatibility, FAQ, mods, modpacks, changelog, testing and support texts. Use for every text of `src/app/i18n/` and every visible text outside it, even one word on a button, before writing it, and when the user finds a text unclear, empty, too technical or not user-friendly.
 ---
 
 # Writing for players
 
 The site is read by Minecraft players deciding whether to install the mod, looking for a
-download, or wondering why something does not show. Every text they read is short and
-scannable: plain sentences a player runs an eye down, understood at once by someone who has
-never seen the code. It says what the player sees, gets or can do, not what the code does.
+download, or wondering why something does not show. It reads like a mod's page written by a
+player who knows the game: what it does, how far, with what, and nothing else.
 
-This is the site's version of two skills of the mod repository
-(MC-Skin-Creator/living-horizon): `changelog-writing` for the voice, the rules and the
-vocabulary, `readme-writing` for the tone of a presentation. When they disagree with this one
-about the site (register, structure), this one wins; for the mod's own terms, follow the mod,
-and update the table below when it changes a word.
+## The author's way of writing
+
+This is how the author of the mod wants every text of the site. It comes before every other rule
+here, and before the mod repository's own skills.
+
+**Every sentence says something the mod does.** What is rendered, how far, in which conditions,
+with which mods. If a player reads it and learns nothing they can use, it goes.
+
+Ask four questions of each sentence, in this order:
+
+1. **Would a player expect it anyway?** Then delete it. "You see them ride a horse, sail a boat or
+   glide with an elytra", "hidden behind the hills", "the images turn smoothly": of course they do.
+2. **Does it show what the feature brings?** A number, a setting, a distance, a mod's name, a
+   limit. If there is none of these, it is probably empty.
+3. **Is it an image?** Life, the horizon, the distance that wakes up: delete. "Gives life to the
+   distance", "the horizon comes alive", "a living world", "they live on" mean nothing.
+4. **Does it only explain the page?** "Drag the handle to compare": delete. A section whose pictures
+   speak has a title and the description of each picture, nothing more.
+
+**Use the words players search for**: mob render distance, entities, render distance, simulation
+distance, rendered, optimized, chunks, blocks, FPS, Voxy, Distant Horizons.
+
+**Be exact about what is meant.**
+
+- The mod does not change the render distance, it changes the **mobs'** render distance. Say whose.
+- **Entities** means mobs and players together.
+- Mobs and players are drawn on **the blocks rendered by Voxy, Distant Horizons…**, never on their
+  "terrain", which means nothing to a player. (Only the diagram's label says "far terrain".)
+- **Where** is named: "in single player and on any server", "at any distance", "up to 4,000 blocks",
+  never "everywhere".
+
+**Be honest about the cost.** The mod can slow a game down. Never say it is light, free or that you
+can leave it on without a thought: say that it renders *in an optimized way*, how (simplified images,
+no AI far away, a target frame rate), and what can crash the game.
+
+**Catch the player with the feature itself.** The line under the logo is the strongest one: "Unlimited
+mob render distance." Strong because it is exact, not because it is pretty.
+
+**Less text.** When in doubt between a shorter text and a longer one, the shorter one. When in doubt
+between a sentence and nothing, nothing.
+
+**French says "mobs"**, as players do, everywhere but in the names of the mod's settings, which are
+the mod's own ("Distance d'affichage des créatures").
+
+### Never again
+
+| Refused by the author | Why | Instead |
+|---|---|---|
+| Gives life to the distance. | An image | Unlimited mob render distance. |
+| Animals, villagers, birds and other players keep living on the horizon | A list, and an image | All mobs and all players can now be rendered at any distance, in an optimized way, beyond your render and simulation distance. |
+| Break the render distance limit. Mobs as far as you want, light on your game. | Not whose render distance, and a false promise | Break the entity render distance limit. Mobs and players as far as you want. |
+| Same view. One mod. Drag the handle: on the left the far terrain is empty, on the right Living Horizon fills it with life. | Explains the page, and an image | Before / after |
+| Shows them riding a horse, sailing a boat or gliding with an elytra. | Expected | (deleted) |
+| Install it on your server to see every player, everywhere. | "Everywhere" says nothing | Install it on your server to see players at any distance. |
+| Mobs and players on its terrain, behind its hills. | "Terrain" says nothing, the hills are expected | Mobs and players drawn on the blocks rendered by Distant Horizons. |
+| Drop it in the folder and the horizon comes alive. | An image | Put the file in your `mods` folder. |
+
+## Where it comes from
+
+Under the author's way, this skill follows two skills of the mod repository
+(MC-Skin-Creator/living-horizon): `changelog-writing` for the rules and the vocabulary,
+`readme-writing` for the presentation. For the mod's own terms, follow the mod, and update the
+table below when it changes a word.
 
 ## What it covers
 
@@ -34,7 +91,7 @@ are the author's words: change them only when the user asks.
 ## Steps
 
 1. Read the text as it is now, in `src/app/i18n/en.ts`, and where it shows on the page.
-   Rewrite only what breaks a rule below: a text already short, plain and right stays.
+   Ask it the four questions above. A text that passes stays as it is.
 2. Check every fact against the mod: its README, its changelog (`changelog/en.md`) and
    `docs/technical.md`. Where they differ, the changelog's latest word wins, and tell the user.
    Setting and screen names come from `src/main/resources/assets/livinghorizon/lang/<lang>.json`
@@ -49,39 +106,27 @@ are the author's words: change them only when the user asks.
   that needs a comma and a colon and a dash is split or cut.
 - **Shorten the wording, never the facts.** A condition, a version, a limit, an honest caveat
   ("a guess", "off by default") always stays. What goes is filler.
-- **What the player sees or can do comes first**, in the present and in a positive form: "You
-  see the other players from afar", "They stroll, sit and fish". The player ("you"), the mobs or
-  the players are the subject, never a verb alone ("Skips the mobs hidden behind hills").
-- **Concrete over clever.** No images, no metaphors, no slogans, no made-up comparisons. Above
-  all, nothing about life or the horizon: "gives life to the distance", "the horizon comes
-  alive", "a living world", "they live on" say nothing. Say what is rendered, and how far.
-  - Bad: "Shipping often, fixing fast." Good: "See what changed in each version."
-  - Bad: "Drop it in the folder and the horizon comes alive." Good: "Put the file in your
-    `mods` folder."
-- **Never state the obvious.** What a player expects anyway is not said: "hidden behind the
-  hills", "moving smoothly", "you see them ride a horse, sail a boat or glide with an elytra".
-  A line that does not show what the feature brings goes.
+- **The feature comes first**, in the present: "All mobs are rendered beyond your render distance".
+  The mobs, the players or "you" are the subject, never a verb alone ("Skips the mobs hidden behind
+  hills").
 - **Things that just work are not features.** What the mod does on its own (finding Voxy,
   reading the mobs around you) gets a few words where the player wonders about it ("Nothing to
   set up"), never a line in a list of features.
 - **Say the limits a player needs to know**, plainly and where they will look for them: what is
   only visual, what is a guess, what needs the mod on the server, which versions, what can
   crash the game.
-- **Summarise, do not enumerate.** "With their gear and their mount", not cape, elytra and
-  armour; "birds of every kind, from geese to gulls".
+- **Summarise, do not enumerate**: a list only when each item is a thing the mod adds ("flocks, geese,
+  birds of prey, gulls, ducks, and bats at night").
 - **"Living Horizon"** for what the mod does, **"your game"** for what runs on the player's
   computer, **"the server"** for what a server with the mod does.
 - Calm and factual: no exclamation marks, no hype ("amazing", "huge"), no jokes.
-- **Never say the mod weighs nothing.** It can slow a game down: say that it renders *in an
-  optimized way*, and give the real limits where they matter.
 
 ## Patterns
 
-**The hero**: the line under the logo is what a player would type to find the mod, and makes
-them stop: "Unlimited mob render distance." Then what it does, in one sentence with the same
-words (all mobs, all players, any distance, optimized, beyond the render and simulation distance),
-then what it works with, the mods' names in turn. No list of animals. French says "mobs" here,
-the word players search for.
+**The hero**: the line under the logo is what a player would type to find the mod. Then what it
+does, in one sentence with the same words (all mobs, all players, any distance, optimized, beyond the
+render and simulation distance), then "Works with" and the mods' names in turn, "including on the
+blocks it renders".
 
 **A section heading** (`eyebrow`, `title`, `accent`, `text`): the title and its highlighted end
 read as one plain sentence, or a question the player asks ("Does it work with your mods?"). The
@@ -89,9 +134,10 @@ sentence under it adds the next thing to know; it never says the title again. A 
 pictures speak for themselves has a title and nothing else: "Before / after", its scenes and what
 each one shows. Never explain the page itself ("Drag the handle").
 
-**A feature card** (`features.items.<feature>`): the mod's own name for the part, then three to
-five lines (`lines`), each one thing the player sees, the most telling first, the caveat last,
-and where it works (`where`).
+**A feature card** (`features.items.<feature>`): a plain name, then three to five lines (`lines`).
+The first says what is rendered and how far, with the default and the setting that changes it. Then
+what it works with, what it guesses, what it costs. "Only visual: …" comes last. `where` names the
+places: "In single player and on any server."
 
 **A FAQ answer**: the answer in its first words ("Yes.", "No.", "A little:", "4,000 blocks by
 default"), then the one thing to know, then a pointer to the section that says more. The
@@ -108,7 +154,7 @@ compatible mods", "Download the jar"). The same action has the same words everyw
 context: "blocks for mobs by default", not "by default".
 
 **A caption or an alt text**: what is in the picture, and how far away when that is the point:
-"A village and its villagers, 1,500 blocks away." An alt text starts with what kind of picture
+"A village 1,500 blocks away", "Ghasts over the lava, beyond the render distance." An alt text starts with what kind of picture
 it is only when it is not a screenshot ("Illustration:", "Diagram:"). An aria-label says what
 the control does. A caption never contradicts the words shown inside a clip.
 
@@ -145,8 +191,8 @@ what the visitor finds there, the words they would search for first, about 160 c
    shown where they left), guessed mobs (worked out from the world's seed, never seen: *Show
    Guessed Mobs*).
 4. **Never over-promise.** What is guessed is said to be guessed, with its limit: "They may
-   differ, or be gone, once you get there." No "every" or "everywhere" where a setting, a
-   distance or the server limits it.
+   differ, or be gone, once you get there." No "every" or "any" where a setting, a
+   distance or the server limits it, without saying so.
 5. **Most important first**: what you see, then the condition.
 6. **Not documentation.** One how-to sentence at most; no click-by-click procedure. A setting is
    named, in the mod's words, not explained.
@@ -160,15 +206,16 @@ what the visitor finds there, the words they would search for first, about 160 c
 
     | Concept | English | French |
     |---|---|---|
-    | Minecraft mobs | mobs | créatures |
+    | Minecraft mobs | mobs | mobs |
     | Mobs and players together | entities (say "mobs and players" once) | entités |
     | Boats, vehicles | boats, vehicles | bateaux, véhicules |
     | Players | players | joueurs |
     | Players who logged off | offline players / players who logged off | joueurs déconnectés |
     | The mod's own birds | birds | oiseaux |
-    | Mobs worked out from the seed, never seen (*Show Guessed Mobs*) | guessed mobs | créatures devinées |
+    | Mobs worked out from the seed, never seen (*Show Guessed Mobs*) | guessed mobs | mobs devinés |
     | The world seed | seed | seed (players' word, not *graine*) |
-    | Past the render distance | distant, in the distance, from afar | lointain(e)s, au loin |
+    | Past the render distance | beyond your render distance, distant, far away | en dehors de / au-delà de ta distance d'affichage, lointain(e)s, au loin |
+    | Draw on the screen | render, show | afficher, rendre |
     | The game's render distance | render distance | distance d'affichage |
     | Pictures replacing 3D models | simplified images | images simplifiées |
     | What has no effect on the game | only visual | seulement visuel |
@@ -202,23 +249,30 @@ the English word for word, and add nothing.
 
 ## Before and after
 
+More drafts and what they become, besides *Never again*:
+
 | Draft | For players |
 |---|---|
-| Walks them on the ground of Voxy, Distant Horizons and other far-terrain mods, hidden behind their hills and in their fog. | They also walk on the blocks rendered by Voxy, Distant Horizons and similar mods. |
+| Walks them on the ground of Voxy, Distant Horizons and other far-terrain mods, hidden behind their hills and in their fog. | Also works on the blocks rendered by Voxy, Distant Horizons and similar mods. |
 | Skips the mobs hidden behind hills, and plays simple animations instead of their AI: lower your simulation distance and keep a living world. | Distant mobs have no AI, only simple animations: you can lower your simulation distance and still see mobs far away. |
-| Living Horizon complements the far-terrain mods below: mobs and players walk on their ground, hide behind their hills and take on their fog. It finds them on its own. | You see mobs and players on the blocks rendered by these mods, with nothing to set up. |
-| Gives life to the distance. | Unlimited mob render distance. |
-| From 2.3 on. Mobs and players on its terrain, behind its hills. | Mobs and players drawn on the blocks rendered by Distant Horizons. Version 2.3 and later. |
+| They land on trees, roofs, fields, beaches and ponds, and scatter when you come close. | Rendered up to 800 blocks away by default. |
+| A beta, built with its players. | The mod is in beta: help test it. |
 | This build starts in the game but nobody has reported it drawing in a world yet. | The game starts with this file, but nobody has told us yet if it works in a world. |
-| Packs that ship Living Horizon. | These packs include Living Horizon. |
-| **How it guesses** — When the game generates a chunk, it places its first animals with random draws made from the world's seed and the chunk's position. Living Horizon makes the same draws for the chunks not generated yet… | Land nobody has explored has mobs too, guessed from the seed: they may differ, or be gone, once you get there. |
+| Packs that ship Living Horizon. | Modpacks with Living Horizon. |
 
 ## Before you finish
 
-- Does every text start with what the player sees, gets or can do?
+Run this from the root of the site. It looks for the words the author refused. It must print nothing
+but the diagram ("far terrain", "terrain lointain") and the author's own answer on AI:
+
+```bash
+grep -nEi "horizon comes|comes? alive|living world|lives? on|gives life|terrain|everywhere|light on|light enough|behind (its|their|the) hills|drag the" src/app/i18n/en.ts | grep -v "farTerrain: {\|/\*\*"
+grep -nEi "prend vie|monde vivant|de vivre|donne vie|terrain|partout|alourdir|légers? pour|derrière (ses|leurs|les) collines|poignée|créature" src/app/i18n/fr.ts | grep -v "em: \|farTerrain: {"
+```
+
+- Does every sentence pass the four questions?
 - Would each one make sense to a player who reads only that one?
-- No image (life, horizon), slogan, hype or exclamation mark; nothing obvious; no code, key,
-  rate or internal name outside the FAQ?
+- No slogan, hype or exclamation mark; no code, key, rate or internal name outside the FAQ?
 - Is every condition, version, limit and privacy statement still there?
 - Is every guess called a guess, every sensitive server option said to be on or off by default?
 - Same terms as the table and as the mod's language files, the site's register, in every
