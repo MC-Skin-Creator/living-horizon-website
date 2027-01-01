@@ -8,7 +8,7 @@ export const ja: Messages = {
   meta: {
     title: 'Living Horizon – 遠くのMobとプレイヤーを表示するMinecraft MOD',
     description:
-      'Living Horizonは、描画距離のはるか先にいるMob、プレイヤー、鳥を表示するMinecraft MODです。Distant HorizonsやVoxyの地形の上にも表示します。シングルプレイ、LAN、サーバーに対応。Fabric、Quilt、NeoForge、Forge用。現在ベータ版です。',
+      'Living Horizonは、Mobの描画距離を無制限にするMinecraft MODです。すべてのMobとプレイヤーを、描画距離やシミュレーション距離の外でも、どんな距離でも最適化して描画します。VoxyやDistant Horizonsに対応。シングルプレイでもサーバーでも使えます。Fabric、Quilt、NeoForge、Forge用。現在ベータ版です。',
   },
 
   language: {
@@ -45,7 +45,7 @@ export const ja: Messages = {
     mods: {
       title: '対応MOD',
       description:
-        'Living Horizonと一緒に使えるMinecraft MOD、既知の問題があるMOD、まだ誰もテストしていないMODの一覧です。遠方の地形、シェーダー、パフォーマンス、新しいMobのMODを掲載しています。',
+        'Living Horizonと一緒に使えるMinecraft MOD、既知の問題があるMOD、まだ誰もテストしていないMODの一覧です。遠くのブロック、シェーダー、パフォーマンス、新しいMobのMODを掲載しています。',
     },
     modpacks: {
       title: 'Modパック',
@@ -68,13 +68,13 @@ export const ja: Messages = {
   hero: {
     scene:
       'イラスト：夕暮れの丘。遠くに村人、動物、ウマに乗った人、ほかのプレイヤーがいて、空にはガンが飛んでいます。',
-    news: 'Lodistance、Far View、Ecstaticの地形にも対応',
-    tagline: '遠くに',
-    taglineAccent: '命を吹き込む。',
+    news: 'Lodistance、Far View、Ecstaticにも対応',
+    tagline: 'Mobの描画距離が、',
+    taglineAccent: '無制限に。',
     lede: {
       before:
-        'Mob、鳥、ほかのプレイヤーが、描画距離のはるか先でも見えます。ゲーム本来の地形の上でも、',
-      after: 'の遠方の地形の上でも。シングルプレイ、LAN、サーバーで使えます。',
+        'すべてのMobとすべてのプレイヤーを、描画距離やシミュレーション距離の外でも、どんな距離でも最適化して描画できるようになりました。',
+      after: 'に対応し、そのMODが描画するブロックの上にも表示します。',
     },
     facts: 'プロジェクト概要',
     latest: '最新版',
@@ -89,15 +89,14 @@ export const ja: Messages = {
 
   concept: {
     eyebrow: 'できること',
-    title: '描画距離の先のMobが、',
-    accent: '好きなだけ遠くまで見える。',
-    text: 'Minecraftでは、数チャンク先でMobやプレイヤーが表示されなくなります。遠方の地形のMODを入れても、その先の土地は空っぽのままです。Living Horizonは、Mobやプレイヤーを好きな距離まで、ゲームに負担の少ない簡略化画像で表示します。',
+    title: 'エンティティの描画距離の限界を超える。',
+    accent: 'Mobもプレイヤーも、好きなだけ遠くまで。',
+    text: 'Minecraftでは、数チャンク先でエンティティ（Mobとプレイヤー）が描画されなくなります。VoxyやDistant HorizonsなどのMODも、その先に描画するのはブロックだけです。Living Horizonは、エンティティを好きな距離まで、最適化して描画します。遠くでは簡略化画像になります。',
     diagram:
-      '図：Living Horizonなしでは、Mobは描画距離の中でしか見えず、遠方の地形は空っぽです。ありでは、遠方の地形全体に、地平線までMob、プレイヤー、鳥が見えます。',
+      '図：Living Horizonなしでは、Mobは描画距離の中でしか見えず、遠方の地形は空っぽです。ありでは、遠方の地形全体にMob、プレイヤー、鳥が見えます。',
     you: 'あなた',
     renderDistance: '描画距離 / シミュレーション距離',
     farTerrain: '遠方の地形 ·',
-    horizon: '地平線',
     without: { before: 'Living Horizon', mark: 'なし', after: '' },
     with: { before: 'Living Horizon', mark: 'あり', after: '' },
     empty: '空っぽ',
@@ -105,12 +104,12 @@ export const ja: Messages = {
 
   features: {
     eyebrow: '機能',
-    title: '描画距離の先で生きる、',
-    accent: 'すべてのもの。',
-    text: 'Mob、プレイヤー、オフラインのプレイヤー、鳥。いつもオンにしておけるほど軽く動きます。',
+    title: '描画距離の先の',
+    accent: 'エンティティを表示。',
+    text: 'Mob、プレイヤー、オフラインのプレイヤー、鳥を、最適化して描画します。',
     stats: [
       { value: '512', label: 'ブロック（Mobのデフォルト）、最大で無制限' },
-      { value: '6', label: '対応する遠方の地形のMOD' },
+      { value: '6', label: '対応するMOD（VoxyやDistant Horizonsなど）' },
       { value: '0', label: 'ワールドへの変更' },
       { value: '14', label: '言語' },
     ],
@@ -131,7 +130,7 @@ export const ja: Messages = {
             'それぞれのMobは、あなたのゲームかサーバーが最後に見た場所に表示されます。近づくと、本物のMobに入れ替わります。',
           ],
           [
-            'VoxyやDistant Horizonsなど、遠方の地形のMODが表示する地形の上を歩きます（',
+            'VoxyやDistant Horizonsなどの似たMODが描画するブロックの上も歩きます（',
             { link: 'compatibilitySection', text: '互換性' },
             'を参照）。',
           ],
@@ -156,7 +155,6 @@ export const ja: Messages = {
             { em: '無制限' },
             'まで広げられます。',
           ],
-          ['ウマに乗る姿、ボートをこぐ姿、エリトラで滑空する姿も見えます。'],
           [
             '何を共有するかはサーバーの管理者が選びます。どこまで共有するか、チームメイトだけにするか、どのプレイヤーやディメンションを隠すかを決められます（',
             { link: 'serverSettings', text: 'サーバーの設定' },
@@ -203,10 +201,7 @@ export const ja: Messages = {
             '遠くのMob、乗り物、プレイヤー、鳥は簡略化画像になります。描画がずっと軽いので、はるかに多く表示できます。',
           ],
           [
-            '周りを歩くと画像もなめらかに向きを変え、Photonなどのシェーダーパックでは、ワールドのほかの部分と同じように照らされます。',
-          ],
-          [
-            '遠くのMobにAIはなく、シンプルなアニメーションだけで動きます。シミュレーション距離を下げても、生きた世界が見えます。',
+            '遠くのMobにAIはなく、シンプルなアニメーションだけで動きます。シミュレーション距離を下げても、遠くのMobが見えます。',
           ],
           [
             { em: 'ポテト' },
@@ -229,10 +224,7 @@ export const ja: Messages = {
   },
 
   compare: {
-    eyebrow: 'ビフォー/アフター',
-    title: '同じ景色を、',
-    accent: 'MODなしとありで。',
-    text: 'ハンドルをドラッグしてください。左では遠くが空っぽで、右ではMob、プレイヤー、鳥でいっぱいです。',
+    title: 'ビフォー/アフター',
     tabs: 'シーン',
     shots: {
       valley: { title: '谷', text: 'ヒツジ、ウシ、ブタの群れが谷を埋めています。' },
@@ -242,7 +234,7 @@ export const ja: Messages = {
       endermen: { title: 'ジ・エンド', text: 'ジ・エンドの島をエンダーマンが歩き回ります。' },
       'offline-players': {
         title: 'オフラインのプレイヤー',
-        text: 'プレイヤーがログアウトしたキャンプ：去った場所で暮らし続けています。',
+        text: 'プレイヤーがログアウトしたキャンプ：去った場所に表示され続けています。',
       },
       birds: { title: '鳥', text: '鳥の群れが空を渡ります。' },
       shaders: {
@@ -263,7 +255,7 @@ export const ja: Messages = {
 
   clips: {
     'distance-comes-alive':
-      '描画距離の向こうでも、VoxyやDistant Horizonsの地形の上でMobは生き続けます。',
+      '描画距離の先のMob。VoxyやDistant Horizonsが描画するブロックの上にいます。',
     'village-1500-blocks': '1,500ブロック先の村と村人たち。',
     'pillager-patrol': 'ピリジャーの巡回部隊に見つかる前に、こちらが見つけられます。',
     'wild-horses-spyglass': '望遠鏡で、何百ブロックも先の野生のウマを見つけられます。',
@@ -273,7 +265,8 @@ export const ja: Messages = {
     'endermen-islands':
       'ジ・エンドの遠くの島にいるエンダーマン。場所は推測で、実際にいる場所ではありません。',
     'distant-players': 'サーバーにもMODがあれば、友達はどれだけ離れていても見えます。',
-    'offline-players': 'ログアウトしたプレイヤーは去った場所に残り、暮らし続けます。',
+    'offline-players':
+      'ログアウトしたプレイヤーは去った場所に残り、歩いたり、座ったり、眠ったりします。',
     birds: '鳥の群れが空を渡ります。',
     'works-with': 'Voxy、Distant Horizons、シェーダーパックと一緒に使えます。',
   },
@@ -281,7 +274,7 @@ export const ja: Messages = {
   servers: {
     eyebrow: 'マルチプレイ',
     title: 'サーバーにインストールして',
-    accent: '遠くのプレイヤーを見よう。',
+    accent: 'どんな距離のプレイヤーも見よう。',
     text: 'サーバーにも同じファイルを入れます。するとサーバーは、すべてのプレイヤー、その周りのMob、オフラインのプレイヤーを、MODを入れている全員と共有します。',
     cover: 'プレイヤーとMobの頭がずらりと並ぶ前に、Living Horizonのタイトル。',
     matrixTitle: '見えるものは遊ぶ場所で変わる',
@@ -291,7 +284,7 @@ export const ja: Messages = {
     feature: '機能',
     places: ['シングルプレイ', 'LANワールド', 'MOD入りのサーバー', 'MODなしのサーバー'],
     rows: {
-      mobs: '地平線のMob',
+      mobs: '遠くのMob',
       players: '遠くのプレイヤー',
       offline: 'ログアウトしたプレイヤー',
       unexplored: 'シード値から推測したMob',
@@ -328,25 +321,29 @@ export const ja: Messages = {
 
   compatibility: {
     eyebrow: '互換性',
-    title: '一緒に使える',
-    accent: '遠方の地形のMOD。',
-    text: '下のMODの遠方の地形の上に、Mobやプレイヤーが見えます。設定は不要です。どのMODもない場合は、ゲーム本来の地形の上に、描画距離いっぱいまで見えます。',
+    title: 'Voxy、Distant Horizonsなどに',
+    accent: '対応。',
+    text: '下のMODが描画するブロックの上に、Mobやプレイヤーが見えます。設定は不要です。どのMODもない場合は、ゲーム本来のブロックの上に、描画距離いっぱいまで見えます。',
     /** A card per mod; the names are the mods' own. */
     cards: {
-      dh: { text: 'バージョン2.3以降。Mobとプレイヤーがその地形の上に。' },
-      voxy: { text: 'Mobとプレイヤーがその地形の上に。シェーダーパックでも。' },
+      dh: {
+        text: 'Mobとプレイヤーを、Distant Horizonsが描画するブロックの上に表示。バージョン2.3以降。',
+      },
+      voxy: { text: 'Mobとプレイヤーを、Voxyが描画するブロックの上に表示。シェーダーパックでも。' },
       lodistance: {
-        text: 'Fabric、Minecraft 26.3。Mobとプレイヤーがその地形の上に。OpenGLで、シェーダーなし。',
+        text: 'Mobとプレイヤーを、Lodistanceが描画するブロックの上に表示。Fabric、Minecraft 26.3。OpenGLで、シェーダーなし。',
       },
-      farView: { text: 'ForgeとNeoForge、Minecraft 1.20.1〜1.21.4。Mobがその地形の上に。' },
+      farView: {
+        text: 'Mobを、Far Viewが描画するブロックの上に表示。ForgeとNeoForge、Minecraft 1.20.1〜1.21.4。',
+      },
       ecstatic: {
-        text: 'NeoForge、Minecraft 1.21.1、シングルプレイ。Mobがその地形の上に。シェーダーなし。',
+        text: 'Mobを、Ecstaticが描画するブロックの上に表示。NeoForge、Minecraft 1.21.1、シングルプレイ。シェーダーなし。',
       },
-      bobby: { text: 'サーバーの描画距離の先にBobbyが保持する地形の上に、Mobとプレイヤー。' },
+      bobby: { text: 'サーバーの描画距離の先にBobbyが保持するブロックの上に、Mobとプレイヤー。' },
       iris: { text: 'PhotonやComplementary Unboundなどのシェーダーパックが使えます。' },
       vanilla: {
         title: 'バニラ',
-        text: '遠方の地形のMODは不要です。シミュレーション距離を下げても、描画距離いっぱいまで生きた世界が見えます。',
+        text: 'ほかのMODは不要です。シミュレーション距離を下げても、描画距離いっぱいまでMobとプレイヤーが見えます。',
       },
     },
     /** The link to the compatible mods page, under the cards. */
@@ -360,7 +357,7 @@ export const ja: Messages = {
       link: '対応MODを見る',
     },
     request: {
-      title: 'あなたの遠方の地形のMODにも対応してほしい？',
+      title: 'このようなMODをほかにも対応してほしい？',
       text: 'どのMODとゲームバージョンで遊んでいるか教えてください。GitHubに、記入するだけのIssueを用意しています。',
       link: 'リクエストする',
     },
@@ -519,7 +516,7 @@ export const ja: Messages = {
         q: 'Voxy、Distant Horizons、Lodistance、Ecstaticは必要ですか？',
         a: [
           [
-            'いいえ。なくても、遠くのMobやプレイヤーはゲーム本来の地形の上に、描画距離いっぱいまで表示されます。どれかを入れれば、その遠方の地形の上にも表示されます。',
+            'いいえ。なくても、遠くのMobやプレイヤーはゲーム本来のブロックの上に、描画距離いっぱいまで表示されます。どれかを入れれば、そのMODが描画するブロックの上にも表示されます。',
           ],
         ],
       },
@@ -836,7 +833,8 @@ export const ja: Messages = {
   },
 
   footer: {
-    tagline: '遠くに命を吹き込む。Minecraft Java Edition用のMODです。ゲームにも、サーバーにも。',
+    tagline:
+      'Mobの描画距離が無制限に。Minecraft Java Edition用のMODです。ゲームにも、サーバーにも。',
     beta: 'ベータ版：バグがあるかもしれません。見つけたら教えてください。',
     project: 'プロジェクト',
     docs: 'ドキュメント',

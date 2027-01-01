@@ -18,7 +18,7 @@ export const en = {
   meta: {
     title: 'Living Horizon – Minecraft mod for distant mobs and players',
     description:
-      'Living Horizon is a Minecraft mod that shows mobs, players and birds far past your render distance, on Distant Horizons and Voxy terrain too. In single player, on LAN and on servers. For Fabric, Quilt, NeoForge and Forge. Now in beta.',
+      'Living Horizon is a Minecraft mod for unlimited mob render distance: all mobs and players rendered at any distance, in an optimized way, beyond your render and simulation distance. Works with Voxy and Distant Horizons, in single player and on servers. For Fabric, Quilt, NeoForge and Forge. Now in beta.',
   },
 
   language: {
@@ -55,7 +55,7 @@ export const en = {
     mods: {
       title: 'Compatible mods',
       description:
-        'The Minecraft mods that work with Living Horizon, those with a known issue, and those nobody has tested yet: far terrain, shaders, performance and new mobs.',
+        'The Minecraft mods that work with Living Horizon, those with a known issue, and those nobody has tested yet: distant blocks, shaders, performance and new mobs.',
     },
     modpacks: {
       title: 'Modpacks',
@@ -81,14 +81,14 @@ export const en = {
   hero: {
     scene:
       'Illustration: hills at dusk, with villagers, animals, riders and other players far away, and geese in the sky.',
-    news: 'Now on Lodistance, Far View and Ecstatic terrain',
-    tagline: 'Gives life to',
-    taglineAccent: 'the distance.',
+    news: 'Now works with Lodistance, Far View and Ecstatic',
+    tagline: 'Unlimited',
+    taglineAccent: 'mob render distance.',
     /** Around the name of a far-terrain mod and its logo (Voxy, Distant Horizons…, in turn). */
     lede: {
       before:
-        "See mobs, birds and other players from afar, on the game's own terrain or on the far terrain of",
-      after: ', far past your render distance. In single player, on LAN and on servers.',
+        'All mobs and all players can now be rendered at any distance, in an optimized way, beyond your render and simulation distance. Works with',
+      after: ', including on the blocks it renders.',
     },
     facts: 'Project at a glance',
     latest: 'Latest',
@@ -105,15 +105,14 @@ export const en = {
 
   concept: {
     eyebrow: 'What it does',
-    title: 'See mobs past your render distance,',
-    accent: 'as far as you want.',
-    text: 'Minecraft stops showing mobs and players a few chunks away, and far-terrain mods leave the land past that empty. Living Horizon shows them as far as you choose, as simplified images that are light on your game.',
+    title: 'Break the entity render distance limit.',
+    accent: 'Mobs and players as far as you want.',
+    text: 'Minecraft stops rendering entities (mobs and players) a few chunks away, and mods like Voxy and Distant Horizons only render blocks past that. Living Horizon renders entities as far as you choose, in an optimized way: far away, they become simplified images.',
     diagram:
-      'Diagram: without Living Horizon, you only see mobs within your render distance, and the far terrain is empty. With it, you see mobs, players and birds all over the far terrain, up to the horizon.',
+      'Diagram: without Living Horizon, you only see mobs within your render distance, and the far terrain is empty. With it, you see mobs, players and birds all over the far terrain.',
     you: 'You',
     renderDistance: 'Render / simulation distance',
     farTerrain: 'Far terrain ·',
-    horizon: 'Horizon',
     /** `mark` is highlighted. */
     without: { before: '', mark: 'Without', after: 'Living Horizon' },
     with: { before: '', mark: 'With', after: 'Living Horizon' },
@@ -122,13 +121,13 @@ export const en = {
 
   features: {
     eyebrow: 'Features',
-    title: 'Everything that lives',
+    title: 'Entities rendered',
     accent: 'past your render distance.',
-    text: 'Mobs, players, offline players and birds, light enough to leave on all the time.',
+    text: 'Mobs, players, offline players and birds, rendered in an optimized way.',
     /** The figures above the cards: a number, then what it counts. */
     stats: [
       { value: '512', label: 'blocks for mobs by default, up to Unlimited' },
-      { value: '6', label: 'far-terrain mods supported' },
+      { value: '6', label: 'mods like Voxy and Distant Horizons supported' },
       { value: '0', label: 'changes to your world' },
       { value: '14', label: 'languages' },
     ],
@@ -150,7 +149,7 @@ export const en = {
             'Each one shows where your game or the server last saw it. The real mob takes over as you come near.',
           ],
           [
-            'They walk on the terrain of Voxy, Distant Horizons and other far-terrain mods (see ',
+            'They also walk on the blocks rendered by Voxy, Distant Horizons and similar mods (see ',
             { link: 'compatibilitySection', text: 'Compatibility' },
             ').',
           ],
@@ -173,7 +172,6 @@ export const en = {
             { em: 'Player Render Distance' },
             '.',
           ],
-          ['You see them ride a horse, sail a boat or glide with an elytra.'],
           [
             'The server owner chooses what is shared: how far, with teammates only, and which players and dimensions stay hidden (see the ',
             { link: 'serverSettings', text: 'server settings' },
@@ -224,10 +222,7 @@ export const en = {
             'Far away, mobs, vehicles, players and birds become simplified images. They cost much less to draw, so you can see many more.',
           ],
           [
-            'The images turn smoothly as you walk round them, and shader packs such as Photon light them like the rest of the world.',
-          ],
-          [
-            'Distant mobs have no AI, only simple animations: you can lower your simulation distance and still see a living world.',
+            'Distant mobs have no AI, only simple animations: you can lower your simulation distance and still see mobs far away.',
           ],
           [
             'A ',
@@ -251,10 +246,7 @@ export const en = {
   },
 
   compare: {
-    eyebrow: 'Before / after',
-    title: 'The same view,',
-    accent: 'without and with the mod.',
-    text: 'Drag the handle: the distance is empty on the left, and full of mobs, players and birds on the right.',
+    title: 'Before / after',
     tabs: 'Scenes',
     /** The pairs of `SITE.screenshots`, by id: a tab's name, and what the picture shows. */
     shots: {
@@ -271,7 +263,7 @@ export const en = {
       endermen: { title: 'The End', text: 'Endermen roam an island of the End.' },
       'offline-players': {
         title: 'Offline players',
-        text: 'A camp whose players logged off: they live on where they left.',
+        text: 'A camp whose players logged off: they still show where they left.',
       },
       birds: { title: 'Birds', text: 'Flocks of birds cross the sky.' },
       shaders: {
@@ -293,7 +285,7 @@ export const en = {
   /** The clips of `public/media/`, by file name: what each one shows. */
   clips: {
     'distance-comes-alive':
-      'Mobs live on past your render distance, on the terrain of Voxy or Distant Horizons.',
+      'Mobs past your render distance, on the blocks rendered by Voxy or Distant Horizons.',
     'village-1500-blocks': 'A village and its villagers, 1,500 blocks away.',
     'pillager-patrol': 'See a pillager patrol before it sees you.',
     'wild-horses-spyglass': 'Find a wild horse with a spyglass, hundreds of blocks away.',
@@ -304,7 +296,7 @@ export const en = {
       'Endermen on the far islands of the End: a guess, not where they really are.',
     'distant-players':
       'Your friends stay in sight at any distance, with the mod on the server too.',
-    'offline-players': 'Players who logged off stay where they left, and live on.',
+    'offline-players': 'Players who logged off stay where they left: they walk, sit and sleep.',
     birds: 'Flocks of birds cross the sky.',
     'works-with': 'Works with Voxy, Distant Horizons and shader packs.',
   },
@@ -312,7 +304,7 @@ export const en = {
   servers: {
     eyebrow: 'Multiplayer',
     title: 'Install it on your server',
-    accent: 'to see the other players from afar.',
+    accent: 'to see players at any distance.',
     text: 'The same file goes on the server. The server then shares every player, the mobs around them and the offline players with everyone who has the mod.',
     cover: 'The Living Horizon title in front of a crowd of player and mob heads.',
     matrixTitle: 'What you see depends on where you play',
@@ -322,7 +314,7 @@ export const en = {
     feature: 'Feature',
     places: ['Single player', 'LAN world', 'Server with the mod', 'Server without the mod'],
     rows: {
-      mobs: 'Mobs on the horizon',
+      mobs: 'Distant mobs',
       players: 'Players at any distance',
       offline: 'Players who logged off',
       unexplored: 'Mobs guessed from the seed',
@@ -361,24 +353,30 @@ export const en = {
   compatibility: {
     eyebrow: 'Compatibility',
     title: 'Works with',
-    accent: 'these far-terrain mods.',
-    text: "You see mobs and players on the far terrain of the mods below, with nothing to set up. Without one, you see them on the game's own terrain, out to your render distance.",
+    accent: 'Voxy, Distant Horizons and more.',
+    text: "You see mobs and players on the blocks rendered by the mods below, with nothing to set up. Without one, you see them on the game's own blocks, out to your render distance.",
     /** A card per mod; the names are the mods' own. */
     cards: {
-      dh: { text: 'Version 2.3 and later. Mobs and players on its terrain.' },
-      voxy: { text: 'Mobs and players on its terrain, shader packs included.' },
+      dh: {
+        text: 'Mobs and players drawn on the blocks rendered by Distant Horizons. Version 2.3 and later.',
+      },
+      voxy: {
+        text: 'Mobs and players drawn on the blocks rendered by Voxy, shader packs included.',
+      },
       lodistance: {
-        text: 'Fabric, Minecraft 26.3. Mobs and players on its terrain, with OpenGL and without shaders.',
+        text: 'Mobs and players drawn on the blocks rendered by Lodistance. Fabric, Minecraft 26.3, with OpenGL and without shaders.',
       },
-      farView: { text: 'Forge and NeoForge, Minecraft 1.20.1 to 1.21.4. Mobs on its terrain.' },
+      farView: {
+        text: 'Mobs drawn on the blocks rendered by Far View. Forge and NeoForge, Minecraft 1.20.1 to 1.21.4.',
+      },
       ecstatic: {
-        text: 'NeoForge, Minecraft 1.21.1, single player. Mobs on its terrain, without shaders.',
+        text: 'Mobs drawn on the blocks rendered by Ecstatic. NeoForge, Minecraft 1.21.1, single player, without shaders.',
       },
-      bobby: { text: "Mobs and players on the terrain it keeps past the server's view distance." },
+      bobby: { text: "Mobs and players on the blocks it keeps past the server's view distance." },
       iris: { text: 'Shader packs work, such as Photon and Complementary Unbound.' },
       vanilla: {
         title: 'Vanilla',
-        text: 'No far-terrain mod needed: lower your simulation distance and still see a living world, out to your render distance.',
+        text: 'No other mod needed: lower your simulation distance and still see mobs and players out to your render distance.',
       },
     },
     /** The link to the compatible mods page, under the cards. */
@@ -394,7 +392,7 @@ export const en = {
     },
     /** A card under the mods: an issue, ready to fill in, asking for a far-terrain mod's support. */
     request: {
-      title: 'Want your far-terrain mod supported?',
+      title: 'Want another mod like these supported?',
       text: 'Tell us which mod and which game version you play, in a GitHub issue ready to fill in.',
       link: 'Ask for it',
     },
@@ -562,7 +560,7 @@ export const en = {
         q: 'Do I need Voxy, Distant Horizons, Lodistance or Ecstatic?',
         a: [
           [
-            "No. Without them, you see distant mobs and players on the game's own terrain, out to your render distance. With one of them, you also see them on its far terrain.",
+            "No. Without them, you see distant mobs and players on the game's own blocks, out to your render distance. With one of them, you also see them on the blocks it renders.",
           ],
         ],
       },
@@ -883,7 +881,7 @@ export const en = {
 
   footer: {
     tagline:
-      'Gives life to the distance. A mod for Minecraft Java Edition, for your game and your server.',
+      'Unlimited mob render distance. A mod for Minecraft Java Edition, for your game and your server.',
     beta: 'Beta: expect bugs, and tell us about them.',
     project: 'Project',
     docs: 'Documentation',

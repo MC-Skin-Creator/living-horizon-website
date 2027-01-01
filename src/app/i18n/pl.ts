@@ -8,7 +8,7 @@ export const pl: Messages = {
   meta: {
     title: 'Living Horizon – Mod do Minecrafta dla odległych stworzeń i graczy',
     description:
-      'Living Horizon to mod do gry Minecraft, który pokazuje stworzenia, graczy i ptaki daleko poza twoim zasięgiem renderowania, także na terenie Distant Horizons i Voxy. W grze jednoosobowej, w sieci LAN i na serwerach. Dla Fabric, Quilt, NeoForge i Forge. Teraz w fazie beta.',
+      'Living Horizon to mod do gry Minecraft z nieograniczonym zasięgiem renderowania stworzeń: wszystkie stworzenia i wszyscy gracze renderowani z dowolnej odległości, w zoptymalizowany sposób, poza twoim zasięgiem renderowania i symulacji. Działa z Voxy i Distant Horizons, w grze jednoosobowej i na serwerach. Dla Fabric, Quilt, NeoForge i Forge. Teraz w fazie beta.',
   },
 
   language: {
@@ -45,7 +45,7 @@ export const pl: Messages = {
     mods: {
       title: 'Kompatybilne mody',
       description:
-        'Mody do Minecrafta, które działają z Living Horizon, te ze znanym problemem i te, których nikt jeszcze nie przetestował: daleki teren, shadery, wydajność i nowe stworzenia.',
+        'Mody do Minecrafta, które działają z Living Horizon, te ze znanym problemem i te, których nikt jeszcze nie przetestował: dalekie bloki, shadery, wydajność i nowe stworzenia.',
     },
     modpacks: {
       title: 'Modpacki',
@@ -71,14 +71,13 @@ export const pl: Messages = {
   hero: {
     scene:
       'Ilustracja: wzgórza o zmierzchu, z osadnikami, zwierzętami, jeźdźcami i innymi graczami w oddali oraz gęsiami na niebie.',
-    news: 'Teraz na terenie Lodistance, Far View i Ecstatic',
-    tagline: 'Ożywia',
-    taglineAccent: 'dal.',
+    news: 'Działa już z Lodistance, Far View i Ecstatic',
+    tagline: 'Nieograniczony zasięg',
+    taglineAccent: 'renderowania stworzeń.',
     lede: {
       before:
-        'Zobacz z daleka stworzenia, ptaki i innych graczy, na terenie samej gry albo na dalekim terenie',
-      after:
-        ', daleko poza twoim zasięgiem renderowania. W grze jednoosobowej, w sieci LAN i na serwerach.',
+        'Wszystkie stworzenia i wszyscy gracze mogą być teraz renderowani z dowolnej odległości, w zoptymalizowany sposób, poza twoim zasięgiem renderowania i symulacji. Działa z',
+      after: ', także na blokach renderowanych przez ten mod.',
     },
     facts: 'Projekt w skrócie',
     latest: 'Najnowsza',
@@ -93,15 +92,14 @@ export const pl: Messages = {
 
   concept: {
     eyebrow: 'Co robi',
-    title: 'Zobacz stworzenia poza zasięgiem renderowania,',
-    accent: 'tak daleko, jak chcesz.',
-    text: 'Minecraft przestaje pokazywać stworzenia i graczy już kilka chunków dalej, a mody dalekiego terenu zostawiają ląd za tą granicą pusty. Living Horizon pokazuje ich tak daleko, jak wybierzesz, jako uproszczone obrazy, które mało obciążają grę.',
+    title: 'Przekrocz limit zasięgu renderowania bytów.',
+    accent: 'Stworzenia i gracze tak daleko, jak chcesz.',
+    text: 'Minecraft przestaje renderować byty (stworzenia i graczy) już kilka chunków dalej, a mody takie jak Voxy i Distant Horizons renderują za tą granicą tylko bloki. Living Horizon renderuje byty tak daleko, jak wybierzesz, w zoptymalizowany sposób: z daleka zmieniają się w uproszczone obrazy.',
     diagram:
-      'Schemat: bez Living Horizon widzisz stworzenia tylko w swoim zasięgu renderowania, a daleki teren jest pusty. Z nim widzisz stworzenia, graczy i ptaki na całym dalekim terenie, aż po horyzont.',
+      'Schemat: bez Living Horizon widzisz stworzenia tylko w swoim zasięgu renderowania, a daleki teren jest pusty. Z nim widzisz stworzenia, graczy i ptaki na całym dalekim terenie.',
     you: 'Ty',
     renderDistance: 'Zasięg renderowania / symulacji',
     farTerrain: 'Daleki teren ·',
-    horizon: 'Horyzont',
     without: { before: '', mark: 'Bez', after: 'Living Horizon' },
     with: { before: '', mark: 'Z', after: 'Living Horizon' },
     empty: 'pusty',
@@ -109,12 +107,12 @@ export const pl: Messages = {
 
   features: {
     eyebrow: 'Funkcje',
-    title: 'Wszystko, co żyje',
+    title: 'Byty renderowane',
     accent: 'poza twoim zasięgiem renderowania.',
-    text: 'Stworzenia, gracze, wylogowani gracze i ptaki. Obciążają grę tak mało, że możesz mieć je cały czas włączone.',
+    text: 'Stworzenia, gracze, wylogowani gracze i ptaki, renderowani w zoptymalizowany sposób.',
     stats: [
       { value: '512', label: 'bloków dla stworzeń domyślnie, aż do Bez limitu' },
-      { value: '6', label: 'obsługiwanych modów dalekiego terenu' },
+      { value: '6', label: 'obsługiwanych modów takich jak Voxy i Distant Horizons' },
       { value: '0', label: 'zmian w twoim świecie' },
       { value: '14', label: 'języków' },
     ],
@@ -135,7 +133,7 @@ export const pl: Messages = {
             'Każde widać tam, gdzie twoja gra lub serwer ostatnio je widziały. Gdy podchodzisz bliżej, zastępuje je prawdziwe stworzenie.',
           ],
           [
-            'Chodzą po terenie Voxy, Distant Horizons i innych modów dalekiego terenu (zobacz ',
+            'Chodzą też po blokach renderowanych przez Voxy, Distant Horizons i podobne mody (zobacz ',
             { link: 'compatibilitySection', text: 'Kompatybilność' },
             ').',
           ],
@@ -160,7 +158,6 @@ export const pl: Messages = {
             { em: 'Bez limitu' },
             '.',
           ],
-          ['Widzisz, jak jadą na koniu, płyną łódką albo szybują na elytrach.'],
           [
             'Właściciel serwera wybiera, co jest udostępniane: jak daleko, czy tylko członkom drużyny oraz którzy gracze i które wymiary pozostają ukryte (zobacz ',
             { link: 'serverSettings', text: 'ustawienia serwera' },
@@ -211,10 +208,7 @@ export const pl: Messages = {
             'Z daleka stworzenia, pojazdy, gracze i ptaki zmieniają się w uproszczone obrazy. Obciążają one grę znacznie mniej, więc możesz widzieć ich o wiele więcej.',
           ],
           [
-            'Obrazy obracają się płynnie, gdy je obchodzisz, a paczki shaderów, takie jak Photon, oświetlają je jak resztę świata.',
-          ],
-          [
-            'Odległe stworzenia nie mają AI, tylko proste animacje: możesz zmniejszyć zasięg symulacji i nadal widzieć żywy świat.',
+            'Odległe stworzenia nie mają AI, tylko proste animacje: możesz zmniejszyć zasięg symulacji i nadal widzieć stworzenia w oddali.',
           ],
           [
             'Opcja ',
@@ -238,10 +232,7 @@ export const pl: Messages = {
   },
 
   compare: {
-    eyebrow: 'Przed / po',
-    title: 'Ten sam widok,',
-    accent: 'bez moda i z modem.',
-    text: 'Przeciągnij uchwyt: po lewej w oddali jest pusto, a po prawej jest pełno stworzeń, graczy i ptaków.',
+    title: 'Przed / po',
     tabs: 'Sceny',
     shots: {
       valley: { title: 'Dolina', text: 'Stada owiec, krów i świń wypełniają dolinę.' },
@@ -257,7 +248,7 @@ export const pl: Messages = {
       endermen: { title: 'End', text: 'Endermany krążą po wyspie Endu.' },
       'offline-players': {
         title: 'Gracze offline',
-        text: 'Obóz, którego gracze się wylogowali: żyją dalej tam, gdzie skończyli grę.',
+        text: 'Obóz, którego gracze się wylogowali: nadal widać ich tam, gdzie skończyli grę.',
       },
       birds: { title: 'Ptaki', text: 'Stada ptaków przelatują po niebie.' },
       shaders: {
@@ -278,7 +269,7 @@ export const pl: Messages = {
 
   clips: {
     'distance-comes-alive':
-      'Stworzenia żyją dalej poza twoim zasięgiem renderowania, na terenie Voxy lub Distant Horizons.',
+      'Stworzenia poza twoim zasięgiem renderowania, na blokach renderowanych przez Voxy lub Distant Horizons.',
     'village-1500-blocks': 'Wioska i jej osadnicy, 1500 bloków dalej.',
     'pillager-patrol': 'Zobacz patrol rozbójników, zanim on zobaczy ciebie.',
     'wild-horses-spyglass': 'Znajdź dzikiego konia przez lunetę, setki bloków dalej.',
@@ -289,7 +280,8 @@ export const pl: Messages = {
     'endermen-islands':
       'Endermany na odległych wyspach Endu: to przypuszczenie, a nie ich prawdziwe położenie.',
     'distant-players': 'Twoi znajomi są widoczni z każdej odległości, jeśli serwer też ma moda.',
-    'offline-players': 'Wylogowani gracze zostają tam, gdzie skończyli grę, i żyją dalej.',
+    'offline-players':
+      'Wylogowani gracze zostają tam, gdzie skończyli grę: chodzą, siadają i śpią.',
     birds: 'Stada ptaków przelatują po niebie.',
     'works-with': 'Działa z Voxy, Distant Horizons i paczkami shaderów.',
   },
@@ -297,7 +289,7 @@ export const pl: Messages = {
   servers: {
     eyebrow: 'Gra wieloosobowa',
     title: 'Zainstaluj go na swoim serwerze',
-    accent: 'i zobacz innych graczy z daleka.',
+    accent: 'i zobacz graczy z dowolnej odległości.',
     text: 'Ten sam plik trafia na serwer. Serwer udostępnia wtedy każdego gracza, stworzenia wokół niego i wylogowanych graczy wszystkim, którzy mają moda.',
     cover: 'Napis Living Horizon na tle tłumu głów graczy i stworzeń.',
     matrixTitle: 'To, co widzisz, zależy od miejsca gry',
@@ -307,7 +299,7 @@ export const pl: Messages = {
     feature: 'Funkcja',
     places: ['Gra jednoosobowa', 'Świat w sieci LAN', 'Serwer z modem', 'Serwer bez moda'],
     rows: {
-      mobs: 'Stworzenia na horyzoncie',
+      mobs: 'Odległe stworzenia',
       players: 'Gracze w każdej odległości',
       offline: 'Wylogowani gracze',
       unexplored: 'Stworzenia zgadnięte z ziarna',
@@ -345,28 +337,32 @@ export const pl: Messages = {
   compatibility: {
     eyebrow: 'Kompatybilność',
     title: 'Działa z',
-    accent: 'tymi modami dalekiego terenu.',
-    text: 'Widzisz stworzenia i graczy na dalekim terenie poniższych modów, bez żadnej konfiguracji. Bez takiego moda widzisz ich na terenie samej gry, aż do granicy twojego zasięgu renderowania.',
+    accent: 'Voxy, Distant Horizons i innymi.',
+    text: 'Widzisz stworzenia i graczy na blokach renderowanych przez poniższe mody, bez żadnej konfiguracji. Bez takiego moda widzisz ich na blokach samej gry, aż do granicy twojego zasięgu renderowania.',
     /** A card per mod; the names are the mods' own. */
     cards: {
-      dh: { text: 'Wersja 2.3 i nowsze. Stworzenia i gracze na jego terenie.' },
-      voxy: { text: 'Stworzenia i gracze na jego terenie, także z paczkami shaderów.' },
+      dh: {
+        text: 'Stworzenia i gracze rysowani na blokach renderowanych przez Distant Horizons. Wersja 2.3 i nowsze.',
+      },
+      voxy: {
+        text: 'Stworzenia i gracze rysowani na blokach renderowanych przez Voxy, także z paczkami shaderów.',
+      },
       lodistance: {
-        text: 'Fabric, Minecraft 26.3. Stworzenia i gracze na jego terenie, z OpenGL i bez shaderów.',
+        text: 'Stworzenia i gracze rysowani na blokach renderowanych przez Lodistance. Fabric, Minecraft 26.3, z OpenGL i bez shaderów.',
       },
       farView: {
-        text: 'Forge i NeoForge, Minecraft od 1.20.1 do 1.21.4. Stworzenia na jego terenie.',
+        text: 'Stworzenia rysowane na blokach renderowanych przez Far View. Forge i NeoForge, Minecraft od 1.20.1 do 1.21.4.',
       },
       ecstatic: {
-        text: 'NeoForge, Minecraft 1.21.1, gra jednoosobowa. Stworzenia na jego terenie, bez shaderów.',
+        text: 'Stworzenia rysowane na blokach renderowanych przez Ecstatic. NeoForge, Minecraft 1.21.1, gra jednoosobowa, bez shaderów.',
       },
       bobby: {
-        text: 'Stworzenia i gracze na terenie, który przechowuje poza zasięgiem widzenia serwera.',
+        text: 'Stworzenia i gracze na blokach, które przechowuje poza zasięgiem widzenia serwera.',
       },
       iris: { text: 'Paczki shaderów działają, np. Photon i Complementary Unbound.' },
       vanilla: {
         title: 'Vanilla',
-        text: 'Mod dalekiego terenu nie jest potrzebny: zmniejsz zasięg symulacji, a i tak zobaczysz żywy świat, aż do granicy zasięgu renderowania.',
+        text: 'Żaden inny mod nie jest potrzebny: zmniejsz zasięg symulacji, a i tak zobaczysz stworzenia i graczy aż do granicy zasięgu renderowania.',
       },
     },
     /** The link to the compatible mods page, under the cards. */
@@ -383,7 +379,7 @@ export const pl: Messages = {
       link: 'Zobacz kompatybilne mody',
     },
     request: {
-      title: 'Chcesz, by twój mod dalekiego terenu był obsługiwany?',
+      title: 'Chcesz, by kolejny taki mod był obsługiwany?',
       text: 'Napisz nam, jaki to mod i na jakiej wersji gry grasz, w gotowym do wypełnienia zgłoszeniu na GitHubie.',
       link: 'Poproś o to',
     },
@@ -556,7 +552,7 @@ export const pl: Messages = {
         q: 'Czy potrzebuję Voxy, Distant Horizons, Lodistance albo Ecstatic?',
         a: [
           [
-            'Nie. Bez nich widzisz odległe stworzenia i graczy na terenie samej gry, aż do granicy twojego zasięgu renderowania. Z jednym z nich widzisz ich także na jego dalekim terenie.',
+            'Nie. Bez nich widzisz odległe stworzenia i graczy na blokach samej gry, aż do granicy twojego zasięgu renderowania. Z jednym z nich widzisz ich także na blokach, które renderuje.',
           ],
         ],
       },
@@ -892,7 +888,8 @@ export const pl: Messages = {
   },
 
   footer: {
-    tagline: 'Ożywia dal. Mod do Minecraft Java Edition, do twojej gry i na twój serwer.',
+    tagline:
+      'Nieograniczony zasięg renderowania stworzeń. Mod do Minecraft Java Edition, do twojej gry i na twój serwer.',
     beta: 'Beta: spodziewaj się błędów i daj nam o nich znać.',
     project: 'Projekt',
     docs: 'Dokumentacja',

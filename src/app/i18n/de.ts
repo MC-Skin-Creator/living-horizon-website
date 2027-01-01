@@ -8,7 +8,7 @@ export const de: Messages = {
   meta: {
     title: 'Living Horizon – Minecraft-Mod für ferne Kreaturen und Spieler',
     description:
-      'Living Horizon ist eine Minecraft-Mod, die Kreaturen, Spieler und Vögel weit über deine Sichtweite hinaus zeigt, auch auf dem Gelände von Distant Horizons und Voxy. Im Einzelspieler, im LAN und auf Servern. Für Fabric, Quilt, NeoForge und Forge. Jetzt als Beta.',
+      'Living Horizon ist eine Minecraft-Mod für unbegrenzte Kreaturen-Sichtweite: alle Kreaturen und Spieler in jeder Entfernung gerendert, optimiert, außerhalb deiner Sichtweite und Simulationsdistanz. Funktioniert mit Voxy und Distant Horizons, im Einzelspieler und auf Servern. Für Fabric, Quilt, NeoForge und Forge. Jetzt als Beta.',
   },
 
   language: {
@@ -45,7 +45,7 @@ export const de: Messages = {
     mods: {
       title: 'Kompatible Mods',
       description:
-        'Die Minecraft-Mods, die mit Living Horizon funktionieren, die mit einem bekannten Problem und die, die noch niemand getestet hat: fernes Gelände, Shader, Leistung und neue Kreaturen.',
+        'Die Minecraft-Mods, die mit Living Horizon funktionieren, die mit einem bekannten Problem und die, die noch niemand getestet hat: ferne Blöcke, Shader, Leistung und neue Kreaturen.',
     },
     modpacks: {
       title: 'Modpacks',
@@ -71,13 +71,13 @@ export const de: Messages = {
   hero: {
     scene:
       'Illustration: Hügel in der Abenddämmerung, mit Dorfbewohnern, Tieren, Reitern und anderen Spielern in der Ferne und Gänsen am Himmel.',
-    news: 'Jetzt auf dem Gelände von Lodistance, Far View und Ecstatic',
-    tagline: 'Bringt Leben',
-    taglineAccent: 'in die Ferne.',
+    news: 'Funktioniert jetzt mit Lodistance, Far View und Ecstatic',
+    tagline: 'Unbegrenzte Sichtweite',
+    taglineAccent: 'für Kreaturen.',
     lede: {
       before:
-        'Sieh Kreaturen, Vögel und andere Spieler aus der Ferne, auf dem Gelände des Spiels selbst oder auf dem fernen Gelände von',
-      after: ', weit über deine Sichtweite hinaus. Im Einzelspieler, im LAN und auf Servern.',
+        'Alle Kreaturen und alle Spieler können jetzt in jeder Entfernung gerendert werden, optimiert und außerhalb deiner Sichtweite und Simulationsdistanz. Funktioniert mit',
+      after: ', auch auf den Blöcken, die diese Mod rendert.',
     },
     facts: 'Das Projekt auf einen Blick',
     latest: 'Aktuell',
@@ -92,15 +92,14 @@ export const de: Messages = {
 
   concept: {
     eyebrow: 'Worum es geht',
-    title: 'Sieh Kreaturen jenseits deiner Sichtweite,',
-    accent: 'so weit du willst.',
-    text: 'Minecraft zeigt Kreaturen und Spieler schon nach wenigen Chunks nicht mehr, und Mods für fernes Gelände lassen das Land dahinter leer. Living Horizon zeigt sie so weit, wie du willst, als vereinfachte Bilder, die dein Spiel wenig belasten.',
+    title: 'Sprenge die Grenze der Objekt-Sichtweite.',
+    accent: 'Kreaturen und Spieler, so weit du willst.',
+    text: 'Minecraft rendert Objekte (Kreaturen und Spieler) schon nach wenigen Chunks nicht mehr, und Mods wie Voxy und Distant Horizons rendern dahinter nur Blöcke. Living Horizon rendert Objekte so weit, wie du willst, und das optimiert: In der Ferne werden sie zu vereinfachten Bildern.',
     diagram:
-      'Diagramm: Ohne Living Horizon siehst du Kreaturen nur innerhalb deiner Sichtweite, und das ferne Gelände ist leer. Mit der Mod siehst du Kreaturen, Spieler und Vögel auf dem ganzen fernen Gelände, bis zum Horizont.',
+      'Diagramm: Ohne Living Horizon siehst du Kreaturen nur innerhalb deiner Sichtweite, und das ferne Gelände ist leer. Mit der Mod siehst du Kreaturen, Spieler und Vögel auf dem ganzen fernen Gelände.',
     you: 'Du',
     renderDistance: 'Sichtweite / Simulationsdistanz',
     farTerrain: 'Fernes Gelände ·',
-    horizon: 'Horizont',
     without: { before: '', mark: 'Ohne', after: 'Living Horizon' },
     with: { before: '', mark: 'Mit', after: 'Living Horizon' },
     empty: 'leer',
@@ -108,12 +107,12 @@ export const de: Messages = {
 
   features: {
     eyebrow: 'Funktionen',
-    title: 'Alles, was lebt,',
-    accent: 'auch jenseits deiner Sichtweite.',
-    text: 'Kreaturen, Spieler, abgemeldete Spieler und Vögel. Sie belasten dein Spiel so wenig, dass du sie immer anlassen kannst.',
+    title: 'Objekte gerendert',
+    accent: 'jenseits deiner Sichtweite.',
+    text: 'Kreaturen, Spieler, abgemeldete Spieler und Vögel, optimiert gerendert.',
     stats: [
       { value: '512', label: 'Blöcke für Kreaturen als Standard, bis Unbegrenzt' },
-      { value: '6', label: 'unterstützte Mods für fernes Gelände' },
+      { value: '6', label: 'unterstützte Mods wie Voxy und Distant Horizons' },
       { value: '0', label: 'Änderungen an deiner Welt' },
       { value: '14', label: 'Sprachen' },
     ],
@@ -134,7 +133,7 @@ export const de: Messages = {
             'Jede erscheint dort, wo dein Spiel oder der Server sie zuletzt gesehen hat. Kommst du näher, übernimmt die echte Kreatur.',
           ],
           [
-            'Sie laufen auf dem Gelände von Voxy, Distant Horizons und anderen Mods für fernes Gelände (siehe ',
+            'Sie laufen auch auf den Blöcken, die Voxy, Distant Horizons und ähnliche Mods rendern (siehe ',
             { link: 'compatibilitySection', text: 'Kompatibilität' },
             ').',
           ],
@@ -159,7 +158,6 @@ export const de: Messages = {
             { em: 'Unbegrenzt' },
             '.',
           ],
-          ['Du siehst, wie sie auf einem Pferd reiten, Boot fahren oder mit Elytren gleiten.'],
           [
             'Der Serverbetreiber wählt, was geteilt wird: wie weit, ob nur mit Teamkameraden und welche Spieler und Dimensionen verborgen bleiben (siehe die ',
             { link: 'serverSettings', text: 'Servereinstellungen' },
@@ -211,10 +209,7 @@ export const de: Messages = {
             'In der Ferne werden Kreaturen, Fahrzeuge, Spieler und Vögel zu vereinfachten Bildern. Sie kosten viel weniger Leistung, darum kannst du viel mehr davon sehen.',
           ],
           [
-            'Die Bilder drehen sich flüssig, wenn du um sie herumgehst, und Shaderpakete wie Photon beleuchten sie wie den Rest der Welt.',
-          ],
-          [
-            'Ferne Kreaturen haben keine KI, nur einfache Animationen: Du kannst deine Simulationsdistanz senken und siehst trotzdem eine lebendige Welt.',
+            'Ferne Kreaturen haben keine KI, nur einfache Animationen: Du kannst deine Simulationsdistanz senken und siehst trotzdem Kreaturen in der Ferne.',
           ],
           [
             'Eine ',
@@ -238,10 +233,7 @@ export const de: Messages = {
   },
 
   compare: {
-    eyebrow: 'Vorher / nachher',
-    title: 'Dieselbe Aussicht,',
-    accent: 'ohne und mit der Mod.',
-    text: 'Zieh am Regler: Links ist die Ferne leer, rechts ist sie voller Kreaturen, Spieler und Vögel.',
+    title: 'Vorher / nachher',
     tabs: 'Szenen',
     shots: {
       valley: { title: 'Tal', text: 'Herden von Schafen, Kühen und Schweinen füllen das Tal.' },
@@ -260,7 +252,7 @@ export const de: Messages = {
       endermen: { title: 'Ende', text: 'Endermen streifen über eine Insel des Endes.' },
       'offline-players': {
         title: 'Offline‐Spieler',
-        text: 'Ein Lager, dessen Spieler sich abgemeldet haben: Sie leben weiter, wo sie gegangen sind.',
+        text: 'Ein Lager, dessen Spieler sich abgemeldet haben: Sie sind weiter dort zu sehen, wo sie gegangen sind.',
       },
       birds: { title: 'Vögel', text: 'Vogelschwärme ziehen über den Himmel.' },
       shaders: {
@@ -281,7 +273,7 @@ export const de: Messages = {
 
   clips: {
     'distance-comes-alive':
-      'Kreaturen leben auch jenseits deiner Sichtweite, auf dem Gelände von Voxy oder Distant Horizons.',
+      'Kreaturen jenseits deiner Sichtweite, auf den Blöcken, die Voxy oder Distant Horizons rendert.',
     'village-1500-blocks': 'Ein Dorf und seine Dorfbewohner, 1.500 Blöcke entfernt.',
     'pillager-patrol': 'Entdecke eine Plünderer-Patrouille, bevor sie dich sieht.',
     'wild-horses-spyglass': 'Finde mit dem Fernrohr ein wildes Pferd, Hunderte Blöcke entfernt.',
@@ -294,7 +286,7 @@ export const de: Messages = {
     'distant-players':
       'Deine Freunde bleiben auf jede Entfernung sichtbar, wenn auch der Server die Mod hat.',
     'offline-players':
-      'Spieler, die sich abgemeldet haben, bleiben, wo sie gegangen sind, und leben weiter.',
+      'Spieler, die sich abgemeldet haben, bleiben, wo sie gegangen sind: Sie laufen, sitzen und schlafen.',
     birds: 'Vogelschwärme ziehen über den Himmel.',
     'works-with': 'Funktioniert mit Voxy, Distant Horizons und Shaderpaketen.',
   },
@@ -302,7 +294,7 @@ export const de: Messages = {
   servers: {
     eyebrow: 'Mehrspieler',
     title: 'Installiere sie auf deinem Server,',
-    accent: 'um die anderen Spieler aus der Ferne zu sehen.',
+    accent: 'um Spieler in jeder Entfernung zu sehen.',
     text: 'Dieselbe Datei kommt auf den Server. Er teilt dann jeden Spieler, die Kreaturen um ihn herum und die abgemeldeten Spieler mit allen, die die Mod haben.',
     cover: 'Der Schriftzug von Living Horizon vor einer Menge von Spieler- und Kreaturenköpfen.',
     matrixTitle: 'Was du siehst, hängt davon ab, wo du spielst',
@@ -312,7 +304,7 @@ export const de: Messages = {
     feature: 'Funktion',
     places: ['Einzelspieler', 'LAN-Welt', 'Server mit der Mod', 'Server ohne die Mod'],
     rows: {
-      mobs: 'Kreaturen am Horizont',
+      mobs: 'Ferne Kreaturen',
       players: 'Spieler in jeder Entfernung',
       offline: 'Abgemeldete Spieler',
       unexplored: 'Aus dem Startwert erratene Kreaturen',
@@ -350,27 +342,31 @@ export const de: Messages = {
   compatibility: {
     eyebrow: 'Kompatibilität',
     title: 'Funktioniert mit',
-    accent: 'diesen Mods für fernes Gelände.',
-    text: 'Auf dem fernen Gelände der Mods unten siehst du Kreaturen und Spieler, ohne etwas einzurichten. Ohne eine solche Mod siehst du sie auf dem Gelände des Spiels selbst, bis zu deiner Sichtweite.',
+    accent: 'Voxy, Distant Horizons und mehr.',
+    text: 'Auf den Blöcken, die die Mods unten rendern, siehst du Kreaturen und Spieler, ohne etwas einzurichten. Ohne eine solche Mod siehst du sie auf den Blöcken des Spiels selbst, bis zu deiner Sichtweite.',
     cards: {
-      dh: { text: 'Ab Version 2.3. Kreaturen und Spieler auf seinem Gelände.' },
-      voxy: { text: 'Kreaturen und Spieler auf seinem Gelände, auch mit Shaderpaketen.' },
+      dh: {
+        text: 'Kreaturen und Spieler auf den Blöcken, die Distant Horizons rendert. Ab Version 2.3.',
+      },
+      voxy: {
+        text: 'Kreaturen und Spieler auf den Blöcken, die Voxy rendert, auch mit Shaderpaketen.',
+      },
       lodistance: {
-        text: 'Fabric, Minecraft 26.3. Kreaturen und Spieler auf seinem Gelände, mit OpenGL und ohne Shader.',
+        text: 'Kreaturen und Spieler auf den Blöcken, die Lodistance rendert. Fabric, Minecraft 26.3, mit OpenGL und ohne Shader.',
       },
       farView: {
-        text: 'Forge und NeoForge, Minecraft 1.20.1 bis 1.21.4. Kreaturen auf seinem Gelände.',
+        text: 'Kreaturen auf den Blöcken, die Far View rendert. Forge und NeoForge, Minecraft 1.20.1 bis 1.21.4.',
       },
       ecstatic: {
-        text: 'NeoForge, Minecraft 1.21.1, Einzelspieler. Kreaturen auf seinem Gelände, ohne Shader.',
+        text: 'Kreaturen auf den Blöcken, die Ecstatic rendert. NeoForge, Minecraft 1.21.1, Einzelspieler, ohne Shader.',
       },
       bobby: {
-        text: 'Kreaturen und Spieler auf dem Gelände, das es über die Sichtweite des Servers hinaus behält.',
+        text: 'Kreaturen und Spieler auf den Blöcken, die es über die Sichtweite des Servers hinaus behält.',
       },
       iris: { text: 'Shaderpakete funktionieren, etwa Photon und Complementary Unbound.' },
       vanilla: {
         title: 'Vanilla',
-        text: 'Keine Mod für fernes Gelände nötig: Senk deine Simulationsdistanz und sieh trotzdem eine lebendige Welt, bis zu deiner Sichtweite.',
+        text: 'Keine andere Mod nötig: Senk deine Simulationsdistanz und sieh trotzdem Kreaturen und Spieler bis zu deiner Sichtweite.',
       },
     },
     /** The link to the compatible mods page, under the cards. */
@@ -385,7 +381,7 @@ export const de: Messages = {
       link: 'Kompatible Mods ansehen',
     },
     request: {
-      title: 'Soll deine Mod für fernes Gelände unterstützt werden?',
+      title: 'Soll noch eine Mod dieser Art unterstützt werden?',
       text: 'Nenn uns die Mod und deine Spielversion in einem GitHub-Issue, das schon zum Ausfüllen vorbereitet ist.',
       link: 'Anfragen',
     },
@@ -553,7 +549,7 @@ export const de: Messages = {
         q: 'Brauche ich Voxy, Distant Horizons, Lodistance oder Ecstatic?',
         a: [
           [
-            'Nein. Ohne sie siehst du ferne Kreaturen und Spieler auf dem Gelände des Spiels selbst, bis zu deiner Sichtweite. Mit einer davon siehst du sie auch auf deren fernem Gelände.',
+            'Nein. Ohne sie siehst du ferne Kreaturen und Spieler auf den Blöcken des Spiels selbst, bis zu deiner Sichtweite. Mit einer davon siehst du sie auch auf den Blöcken, die sie rendert.',
           ],
         ],
       },
@@ -873,7 +869,7 @@ export const de: Messages = {
 
   footer: {
     tagline:
-      'Bringt Leben in die Ferne. Eine Mod für Minecraft Java Edition, für dein Spiel und deinen Server.',
+      'Unbegrenzte Sichtweite für Kreaturen. Eine Mod für Minecraft Java Edition, für dein Spiel und deinen Server.',
     beta: 'Beta: Rechne mit Bugs und erzähl uns davon.',
     project: 'Projekt',
     docs: 'Dokumentation',

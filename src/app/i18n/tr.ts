@@ -8,7 +8,7 @@ export const tr: Messages = {
   meta: {
     title: 'Living Horizon – Uzaktaki canlılar ve oyuncular için Minecraft modu',
     description:
-      "Living Horizon; canlıları, oyuncuları ve kuşları görüş mesafenizin çok ötesinde, Distant Horizons ve Voxy arazisinde de gösteren bir Minecraft modudur. Tek oyunculuda, LAN'da ve sunucularda. Fabric, Quilt, NeoForge ve Forge için. Şu anda beta aşamasında.",
+      'Living Horizon, canlılar için sınırsız görüş mesafesi sunan bir Minecraft modudur: tüm canlılar ve tüm oyuncular görüş ve simülasyon mesafenizin dışında, her uzaklıkta, optimize edilmiş şekilde çizilir. Voxy ve Distant Horizons ile, tek oyunculuda ve sunucularda çalışır. Fabric, Quilt, NeoForge ve Forge için. Şu anda beta aşamasında.',
   },
 
   language: {
@@ -45,7 +45,7 @@ export const tr: Messages = {
     mods: {
       title: 'Uyumlu modlar',
       description:
-        'Living Horizon ile çalışan, bilinen bir sorunu olan ve henüz kimsenin test etmediği Minecraft modları: uzak arazi, gölgelendiriciler, performans ve yeni canlılar.',
+        'Living Horizon ile çalışan, bilinen bir sorunu olan ve henüz kimsenin test etmediği Minecraft modları: uzak bloklar, gölgelendiriciler, performans ve yeni canlılar.',
     },
     modpacks: {
       title: 'Mod paketleri',
@@ -71,13 +71,13 @@ export const tr: Messages = {
   hero: {
     scene:
       'Çizim: alacakaranlıkta tepeler; uzakta köylüler, hayvanlar, biniciler ve diğer oyuncular, gökyüzünde kazlar.',
-    news: 'Artık Lodistance, Far View ve Ecstatic arazisinde',
-    tagline: 'Uzaklara',
-    taglineAccent: 'hayat verir.',
+    news: 'Artık Lodistance, Far View ve Ecstatic ile çalışır',
+    tagline: 'Canlılar için sınırsız',
+    taglineAccent: 'görüş mesafesi.',
     lede: {
       before:
-        'Canlıları, kuşları ve diğer oyuncuları uzaktan görün: oyunun kendi arazisinde ya da görüş mesafenizin çok ötesinde,',
-      after: " ile gelen uzak arazide. Tek oyunculuda, LAN'da ve sunucularda.",
+        'Artık tüm canlılar ve tüm oyuncular görüş ve simülasyon mesafenizin dışında, her uzaklıkta, optimize edilmiş şekilde çizilebilir.',
+      after: ' ile çalışır; o modun çizdiği blokların üzerinde de.',
     },
     facts: 'Bir bakışta proje',
     latest: 'Son sürüm',
@@ -92,15 +92,14 @@ export const tr: Messages = {
 
   concept: {
     eyebrow: 'Ne yapar',
-    title: 'Canlıları görüş mesafenizin ötesinde,',
-    accent: 'istediğiniz kadar uzakta görün.',
-    text: 'Minecraft, canlıları ve oyuncuları birkaç yığın öteden sonra göstermez; uzak arazi modları da daha ötedeki araziyi boş bırakır. Living Horizon onları seçtiğiniz mesafeye kadar, oyununuzu yormayan basit resimler olarak gösterir.',
+    title: 'Varlık görüş mesafesi sınırını aşın.',
+    accent: 'Canlılar ve oyuncular, istediğiniz kadar uzakta.',
+    text: 'Minecraft, varlıkları (canlıları ve oyuncuları) birkaç yığın öteden sonra çizmez; Voxy ve Distant Horizons gibi modlar da daha ötede yalnızca blokları çizer. Living Horizon varlıkları seçtiğiniz mesafeye kadar, optimize edilmiş şekilde çizer: uzakta basit resimlere dönüşürler.',
     diagram:
-      'Şema: Living Horizon olmadan canlıları yalnızca görüş mesafeniz içinde görürsünüz ve uzak arazi boştur. Onunla canlıları, oyuncuları ve kuşları ufka kadar tüm uzak arazide görürsünüz.',
+      'Şema: Living Horizon olmadan canlıları yalnızca görüş mesafeniz içinde görürsünüz ve uzak arazi boştur. Onunla canlıları, oyuncuları ve kuşları tüm uzak arazide görürsünüz.',
     you: 'Siz',
     renderDistance: 'Görüş / Simülasyon Mesafesi',
     farTerrain: 'Uzak arazi ·',
-    horizon: 'Ufuk',
     without: { before: 'Living Horizon', mark: 'olmadan', after: '' },
     with: { before: 'Living Horizon', mark: 'ile', after: '' },
     empty: 'boş',
@@ -109,11 +108,11 @@ export const tr: Messages = {
   features: {
     eyebrow: 'Özellikler',
     title: 'Görüş mesafenizin ötesinde',
-    accent: 'yaşayan her şey.',
-    text: 'Canlılar, oyuncular, çevrim dışı oyuncular ve kuşlar: hepsi sürekli açık bırakabileceğiniz kadar hafif.',
+    accent: 'çizilen varlıklar.',
+    text: 'Canlılar, oyuncular, çevrim dışı oyuncular ve kuşlar, optimize edilmiş şekilde çizilir.',
     stats: [
       { value: '512', label: "blok, canlılar için varsayılan; Sınırsız'a kadar" },
-      { value: '6', label: 'desteklenen uzak arazi modu' },
+      { value: '6', label: 'desteklenen, Voxy ve Distant Horizons gibi mod' },
       { value: '0', label: 'dünyanızda değişiklik' },
       { value: '14', label: 'dil' },
     ],
@@ -134,7 +133,7 @@ export const tr: Messages = {
             'Her biri, oyununuzun ya da sunucunun onu en son gördüğü yerde görünür. Yaklaştığınızda yerini gerçek canlı alır.',
           ],
           [
-            'Voxy, Distant Horizons ve diğer uzak arazi modlarının arazisinde yürürler (bkz. ',
+            'Voxy, Distant Horizons ve benzeri modların çizdiği blokların üzerinde de yürürler (bkz. ',
             { link: 'compatibilitySection', text: 'Uyumluluk' },
             ').',
           ],
@@ -159,7 +158,6 @@ export const tr: Messages = {
             { em: 'Sınırsız' },
             ' seçeneğine kadar.',
           ],
-          ['Onları at sürerken, tekneyle giderken ya da elitrayla süzülürken görürsünüz.'],
           [
             'Neyin paylaşılacağını sunucunun sahibi seçer: ne kadar uzağa kadar, yalnızca takım arkadaşlarıyla mı, hangi oyuncuların ve boyutların gizli kalacağı (bkz. ',
             { link: 'serverSettings', text: 'sunucu ayarları' },
@@ -210,10 +208,7 @@ export const tr: Messages = {
             'Uzakta canlılar, araçlar, oyuncular ve kuşlar basit resimlere dönüşür. Bunları çizmek oyunu çok daha az yorar, böylece çok daha fazlasını görebilirsiniz.',
           ],
           [
-            'Etraflarında yürüdükçe resimler akıcı biçimde döner; Photon gibi gölgelendirici paketleri de onları dünyanın geri kalanı gibi aydınlatır.',
-          ],
-          [
-            'Uzaktaki canlıların yapay zekâsı yoktur, yalnızca basit animasyonları vardır: simülasyon mesafenizi düşürebilir ve yine de yaşayan bir dünya görebilirsiniz.',
+            'Uzaktaki canlıların yapay zekâsı yoktur, yalnızca basit animasyonları vardır: simülasyon mesafenizi düşürebilir ve yine de uzaktaki canlıları görebilirsiniz.',
           ],
           [
             { em: 'Patates' },
@@ -236,10 +231,7 @@ export const tr: Messages = {
   },
 
   compare: {
-    eyebrow: 'Önce / sonra',
-    title: 'Aynı manzara,',
-    accent: 'mod olmadan ve modla.',
-    text: 'Tutamacı sürükleyin: uzaklar solda boş, sağda canlılar, oyuncular ve kuşlarla dolu.',
+    title: 'Önce / sonra',
     tabs: 'Sahneler',
     shots: {
       valley: { title: 'Vadi', text: 'Koyun, inek ve domuz sürüleri vadiyi dolduruyor.' },
@@ -255,7 +247,7 @@ export const tr: Messages = {
       endermen: { title: 'End', text: "Endermanler End'in bir adasında dolaşıyor." },
       'offline-players': {
         title: 'Çevrim dışı oyuncular',
-        text: 'Oyuncuları oyundan çıkmış bir kamp: ayrıldıkları yerde yaşamaya devam ediyorlar.',
+        text: 'Oyuncuları oyundan çıkmış bir kamp: ayrıldıkları yerde görünmeye devam ediyorlar.',
       },
       birds: { title: 'Kuşlar', text: 'Kuş sürüleri gökyüzünü boydan boya geçiyor.' },
       shaders: {
@@ -276,7 +268,7 @@ export const tr: Messages = {
 
   clips: {
     'distance-comes-alive':
-      'Canlılar, görüş mesafenizin ötesinde, Voxy veya Distant Horizons arazisinde yaşamaya devam eder.',
+      "Görüş mesafenizin ötesindeki canlılar, Voxy ya da Distant Horizons'ın çizdiği blokların üzerinde.",
     'village-1500-blocks': '1.500 blok uzakta bir köy ve köylüleri.',
     'pillager-patrol': 'Bir yağmacı devriyesini, o sizi görmeden görün.',
     'wild-horses-spyglass': 'Dürbünle yüzlerce blok uzakta yabani bir at bulun.',
@@ -286,7 +278,8 @@ export const tr: Messages = {
     'nether-piglins': 'Lavın öte yanındaki piglinler.',
     'endermen-islands': "End'in uzak adalarında endermanler: gerçek yerleri değil, bir tahmin.",
     'distant-players': 'Sunucuda da mod varsa arkadaşlarınız her mesafeden görünür.',
-    'offline-players': 'Oyundan çıkan oyuncular ayrıldıkları yerde kalır ve yaşamaya devam eder.',
+    'offline-players':
+      'Oyundan çıkan oyuncular ayrıldıkları yerde kalır: yürür, oturur ve uyurlar.',
     birds: 'Kuş sürüleri gökyüzünü boydan boya geçer.',
     'works-with': 'Voxy, Distant Horizons ve gölgelendirici paketleriyle çalışır.',
   },
@@ -294,7 +287,7 @@ export const tr: Messages = {
   servers: {
     eyebrow: 'Çok oyunculu',
     title: 'Sunucunuza kurun,',
-    accent: 'diğer oyuncuları uzaktan görün.',
+    accent: 'oyuncuları her mesafeden görün.',
     text: 'Aynı dosya sunucuya da kurulur. Böylece sunucu her oyuncuyu, çevrelerindeki canlıları ve çevrim dışı oyuncuları modu olan herkesle paylaşır.',
     cover: 'Oyuncu ve canlı kafalarından oluşan bir kalabalığın önünde Living Horizon başlığı.',
     matrixTitle: 'Ne gördüğünüz, nerede oynadığınıza bağlıdır',
@@ -304,7 +297,7 @@ export const tr: Messages = {
     feature: 'Özellik',
     places: ['Tek oyunculu', 'LAN dünyası', 'Modlu sunucu', 'Modsuz sunucu'],
     rows: {
-      mobs: 'Ufuktaki canlılar',
+      mobs: 'Uzaktaki canlılar',
       players: 'Her mesafede oyuncular',
       offline: 'Oyundan çıkan oyuncular',
       unexplored: 'Tohumdan tahmin edilen canlılar',
@@ -341,28 +334,32 @@ export const tr: Messages = {
 
   compatibility: {
     eyebrow: 'Uyumluluk',
-    title: 'Bu uzak arazi modlarıyla',
-    accent: 'birlikte çalışır.',
-    text: 'Canlıları ve oyuncuları aşağıdaki modların uzak arazisinde görürsünüz; ayarlanacak bir şey yok. Bu modlardan hiçbiri yoksa onları oyunun kendi arazisinde, görüş mesafenize kadar görürsünüz.',
+    title: 'Voxy, Distant Horizons ve daha fazlasıyla',
+    accent: 'çalışır.',
+    text: 'Canlıları ve oyuncuları aşağıdaki modların çizdiği blokların üzerinde görürsünüz; ayarlanacak bir şey yok. Bu modlardan hiçbiri yoksa onları oyunun kendi bloklarının üzerinde, görüş mesafenize kadar görürsünüz.',
     cards: {
-      dh: { text: '2.3 sürümü ve sonrası. Canlılar ve oyuncular onun arazisinde.' },
-      voxy: { text: 'Canlılar ve oyuncular onun arazisinde, gölgelendirici paketleriyle de.' },
+      dh: {
+        text: 'Canlılar ve oyuncular, Distant Horizons modunun çizdiği blokların üzerinde. 2.3 sürümü ve sonrası.',
+      },
+      voxy: {
+        text: 'Canlılar ve oyuncular, Voxy modunun çizdiği blokların üzerinde, gölgelendirici paketleriyle de.',
+      },
       lodistance: {
-        text: 'Fabric, Minecraft 26.3. Canlılar ve oyuncular onun arazisinde; OpenGL ile ve gölgelendiriciler olmadan.',
+        text: 'Canlılar ve oyuncular, Lodistance modunun çizdiği blokların üzerinde. Fabric, Minecraft 26.3; OpenGL ile ve gölgelendiriciler olmadan.',
       },
       farView: {
-        text: 'Forge ve NeoForge, Minecraft 1.20.1 ile 1.21.4 arası. Canlılar onun arazisinde.',
+        text: 'Canlılar, Far View modunun çizdiği blokların üzerinde. Forge ve NeoForge, Minecraft 1.20.1 ile 1.21.4 arası.',
       },
       ecstatic: {
-        text: 'NeoForge, Minecraft 1.21.1, tek oyunculu. Canlılar onun arazisinde, gölgelendiriciler olmadan.',
+        text: 'Canlılar, Ecstatic modunun çizdiği blokların üzerinde. NeoForge, Minecraft 1.21.1, tek oyunculu, gölgelendiriciler olmadan.',
       },
       bobby: {
-        text: 'Canlılar ve oyuncular, onun sunucunun görüş mesafesinin ötesinde sakladığı arazide.',
+        text: 'Canlılar ve oyuncular, onun sunucunun görüş mesafesinin ötesinde sakladığı blokların üzerinde.',
       },
       iris: { text: 'Photon ve Complementary Unbound gibi gölgelendirici paketleri çalışır.' },
       vanilla: {
         title: 'Vanilla',
-        text: 'Uzak arazi modu gerekmez: simülasyon mesafenizi düşürün, yine de görüş mesafenize kadar yaşayan bir dünya görün.',
+        text: 'Başka bir mod gerekmez: simülasyon mesafenizi düşürün, canlıları ve oyuncuları yine de görüş mesafenize kadar görün.',
       },
     },
     /** The link to the compatible mods page, under the cards. */
@@ -376,7 +373,7 @@ export const tr: Messages = {
       link: 'Uyumlu modları görün',
     },
     request: {
-      title: 'Uzak arazi modunuzun desteklenmesini mi istiyorsunuz?',
+      title: 'Bu tür başka bir modun desteklenmesini mi istiyorsunuz?',
       text: "Hangi mod olduğunu ve hangi oyun sürümünde oynadığınızı, GitHub'da doldurulmaya hazır bir sorun kaydıyla bize söyleyin.",
       link: 'Talep edin',
     },
@@ -535,7 +532,7 @@ export const tr: Messages = {
         q: 'Voxy, Distant Horizons, Lodistance ya da Ecstatic gerekli mi?',
         a: [
           [
-            'Hayır. Onlar olmadan, uzaktaki canlıları ve oyuncuları oyunun kendi arazisinde, görüş mesafenize kadar görürsünüz. Biri yüklüyse, onları onun uzak arazisinde de görürsünüz.',
+            'Hayır. Onlar olmadan, uzaktaki canlıları ve oyuncuları oyunun kendi bloklarının üzerinde, görüş mesafenize kadar görürsünüz. Biri yüklüyse, onları onun çizdiği blokların üzerinde de görürsünüz.',
           ],
         ],
       },
@@ -855,7 +852,7 @@ export const tr: Messages = {
 
   footer: {
     tagline:
-      'Uzaklara hayat verir. Minecraft Java Edition için, oyununuz ve sunucunuz için bir mod.',
+      'Canlılar için sınırsız görüş mesafesi. Minecraft Java Edition için, oyununuz ve sunucunuz için bir mod.',
     beta: 'Beta: hatalar olabilir, lütfen bize bildirin.',
     project: 'Proje',
     docs: 'Belgeler',

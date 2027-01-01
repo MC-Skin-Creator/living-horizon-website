@@ -3,18 +3,20 @@ import { SITE } from '../config/site';
 import { I18n } from '../i18n/i18n';
 import { BeforeAfter } from './before-after';
 import { Reveal } from '../shared/reveal';
-import { SectionHead } from '../shared/section-head';
 
 @Component({
   selector: 'lh-compare',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [BeforeAfter, Reveal, SectionHead],
+  imports: [BeforeAfter, Reveal],
   template: `
     @let t = i18n.t().compare;
     <section class="section" id="compare">
       <div class="glow" aria-hidden="true"></div>
       <div class="container">
-        <header lhHead [texts]="t" [text]="t.text" [center]="true" lhReveal></header>
+        <!-- The pictures and what each one shows say it all: only a title. -->
+        <header class="section-head center" lhReveal>
+          <h2>{{ t.title }}</h2>
+        </header>
 
         <div class="tabs" role="tablist" [attr.aria-label]="t.tabs" lhReveal>
           @for (id of shots; track id) {

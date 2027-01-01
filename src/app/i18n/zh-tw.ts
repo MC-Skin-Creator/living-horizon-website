@@ -8,7 +8,7 @@ export const zhTW: Messages = {
   meta: {
     title: 'Living Horizon – 顯示遠處生物與玩家的 Minecraft 模組',
     description:
-      'Living Horizon 是一款 Minecraft 模組，讓您看到遠超顯示距離的生物、玩家與鳥類，在 Distant Horizons 與 Voxy 的遠景地形上也可以。支援單人遊戲、區域網路與伺服器，適用於 Fabric、Quilt、NeoForge 與 Forge。目前為測試版。',
+      'Living Horizon 是一款帶來無限生物顯示距離的 Minecraft 模組：所有生物和所有玩家都能在任意距離顯示，經過最佳化，不受顯示距離和模擬距離的限制。可與 Voxy 和 Distant Horizons 一起使用，支援單人遊戲與伺服器。適用於 Fabric、Quilt、NeoForge 與 Forge。目前為測試版。',
   },
 
   language: {
@@ -45,7 +45,7 @@ export const zhTW: Messages = {
     mods: {
       title: '相容模組',
       description:
-        '哪些 Minecraft 模組能和 Living Horizon 一起使用，哪些有已知問題，哪些還沒有人測試過：遠景地形、光影、效能和新增生物的模組。',
+        '哪些 Minecraft 模組能和 Living Horizon 一起使用，哪些有已知問題，哪些還沒有人測試過：遠處方塊、光影、效能和新增生物的模組。',
     },
     modpacks: {
       title: '模組包',
@@ -67,12 +67,13 @@ export const zhTW: Messages = {
 
   hero: {
     scene: '插圖：黃昏的山丘，遠處有村民、動物、騎手和其他玩家，天上飛著大雁。',
-    news: '現已支援 Lodistance、Far View 和 Ecstatic 地形',
-    tagline: '讓遠方',
-    taglineAccent: '充滿生機。',
+    news: '現已支援 Lodistance、Far View 和 Ecstatic',
+    tagline: '無限的',
+    taglineAccent: '生物顯示距離。',
     lede: {
-      before: '從遠處就能看到生物、鳥類與其他玩家：在遊戲本身的地形上，或在',
-      after: '的遠景地形上，遠超您的顯示距離。單人遊戲、區域網路與伺服器都支援。',
+      before:
+        '現在，所有生物和所有玩家都能在任意距離顯示，經過最佳化，超出顯示距離和模擬距離也可以。支援',
+      after: '，在它繪製的方塊上也能顯示。',
     },
     facts: '專案概覽',
     latest: '最新版本',
@@ -87,15 +88,14 @@ export const zhTW: Messages = {
 
   concept: {
     eyebrow: '它的作用',
-    title: '看見顯示距離之外的生物，',
-    accent: '想看多遠就看多遠。',
-    text: '幾個區塊之外，Minecraft 就不再顯示生物和玩家；即使裝了遠景地形模組，更遠處的大地也空無一物。Living Horizon 會依您選擇的距離顯示牠們，用的是對遊戲負擔很小的簡化圖像。',
+    title: '突破實體顯示距離的限制。',
+    accent: '生物和玩家，想看多遠就看多遠。',
+    text: '幾個區塊之外，Minecraft 就不再顯示實體（生物和玩家），而 Voxy 和 Distant Horizons 這類模組在更遠處只繪製方塊。Living Horizon 會以最佳化的方式，依您選擇的距離顯示實體：到了遠處，它們會變成簡化圖像。',
     diagram:
-      '示意圖：沒有 Living Horizon 時，您只能看到顯示距離之內的生物，遠景地形上空無一物。有了它，您能在整片遠景地形上看到生物、玩家和鳥類，一直到地平線。',
+      '示意圖：沒有 Living Horizon 時，您只能看到顯示距離之內的生物，遠景地形上空無一物。有了它，您能在整片遠景地形上看到生物、玩家和鳥類。',
     you: '您',
     renderDistance: '顯示距離 / 模擬距離',
     farTerrain: '遠景地形 ·',
-    horizon: '地平線',
     without: { before: '', mark: '沒有', after: 'Living Horizon' },
     with: { before: '', mark: '有了', after: 'Living Horizon' },
     empty: '空蕩蕩',
@@ -103,12 +103,12 @@ export const zhTW: Messages = {
 
   features: {
     eyebrow: '功能',
-    title: '生活在',
-    accent: '顯示距離之外的一切。',
-    text: '生物、玩家、離線玩家和鳥類，負擔夠輕，可以一直開著。',
+    title: '顯示',
+    accent: '顯示距離之外的實體。',
+    text: '生物、玩家、離線玩家和鳥類，以最佳化的方式顯示。',
     stats: [
       { value: '512', label: '格（生物預設距離），最高可達無限' },
-      { value: '6', label: '個支援的遠景地形模組' },
+      { value: '6', label: '個支援的模組，如 Voxy 和 Distant Horizons' },
       { value: '0', label: '處對您世界的變更' },
       { value: '14', label: '種語言' },
     ],
@@ -127,7 +127,7 @@ export const zhTW: Messages = {
           ],
           ['每隻生物都在您的遊戲或伺服器最後一次看到牠的地方。您走近時，真正的生物會接手。'],
           [
-            '牠們會在 Voxy、Distant Horizons 等遠景地形模組的地形上行走（見',
+            '牠們也會在 Voxy、Distant Horizons 等同類模組繪製的方塊上行走（見',
             { link: 'compatibilitySection', text: '相容性' },
             '）。',
           ],
@@ -150,7 +150,6 @@ export const zhTW: Messages = {
             { em: '無限' },
             '。',
           ],
-          ['您能看到他們騎馬、搭船或用鞘翅滑翔。'],
           [
             '共享什麼由伺服器擁有者決定：多遠、是否只限隊友，以及哪些玩家和維度保持隱藏（見',
             { link: 'serverSettings', text: '伺服器設定' },
@@ -186,8 +185,7 @@ export const zhTW: Messages = {
           [
             '在遠處，生物、載具、玩家和鳥類會變成簡化圖像。繪製它們的負擔小得多，所以您能看到的也多得多。',
           ],
-          ['您繞著它們走動時，圖像會平順轉動；Photon 這類光影包會像照亮世界其他部分一樣照亮它們。'],
-          ['遠處的生物沒有 AI，只有簡單的動畫：您可以調低模擬距離，依然看得到生氣蓬勃的世界。'],
+          ['遠處的生物沒有 AI，只有簡單的動畫：您可以調低模擬距離，依然看得到遠處的生物。'],
           [
             '用',
             { em: '預設' },
@@ -210,10 +208,7 @@ export const zhTW: Messages = {
   },
 
   compare: {
-    eyebrow: '前後對比',
-    title: '同一片景色，',
-    accent: '沒有模組和有模組的樣子。',
-    text: '拖動滑桿：左邊的遠處空無一物，右邊的遠處滿是生物、玩家和鳥類。',
+    title: '前後對比',
     tabs: '場景',
     shots: {
       valley: { title: '山谷', text: '成群的綿羊、牛和豬布滿山谷。' },
@@ -223,7 +218,7 @@ export const zhTW: Messages = {
       endermen: { title: '終界', text: '終界使者在終界的一座島上遊蕩。' },
       'offline-players': {
         title: '離線玩家',
-        text: '營地裡的玩家都已登出：他們在離開的地方繼續生活。',
+        text: '營地裡的玩家都已登出：他們仍顯示在離開的地方。',
       },
       birds: { title: '鳥類', text: '成群的鳥兒飛過天空。' },
       shaders: {
@@ -243,7 +238,7 @@ export const zhTW: Messages = {
   },
 
   clips: {
-    'distance-comes-alive': '在顯示距離之外，生物依然在 Voxy 或 Distant Horizons 的地形上生活。',
+    'distance-comes-alive': '顯示距離之外的生物，走在 Voxy 或 Distant Horizons 繪製的方塊上。',
     'village-1500-blocks': '1500 格外的村莊和它的村民。',
     'pillager-patrol': '在掠奪者巡邏隊發現您之前，先發現牠們。',
     'wild-horses-spyglass': '用望遠鏡找到數百格外的野馬。',
@@ -252,7 +247,7 @@ export const zhTW: Messages = {
     'nether-piglins': '熔岩對岸的豬布林。',
     'endermen-islands': '終界遠處島嶼上的終界使者：只是推測，並非牠們真正的位置。',
     'distant-players': '伺服器也裝有本模組時，無論多遠都能看到您的朋友。',
-    'offline-players': '登出的玩家留在他們離開的地方，繼續生活。',
+    'offline-players': '登出的玩家留在他們離開的地方：會走動、坐下和睡覺。',
     birds: '成群的鳥兒飛過天空。',
     'works-with': '可與 Voxy、Distant Horizons 和光影包一起使用。',
   },
@@ -260,7 +255,7 @@ export const zhTW: Messages = {
   servers: {
     eyebrow: '多人遊戲',
     title: '把它裝到您的伺服器上，',
-    accent: '從遠處就能看到其他玩家。',
+    accent: '就能在任意距離看到玩家。',
     text: '伺服器上放的也是同一個檔案。裝好後，伺服器會把每位玩家、他們周圍的生物以及離線玩家，共享給所有裝有本模組的人。',
     cover: 'Living Horizon 標題前，是一大群玩家和生物的頭像。',
     matrixTitle: '看得到什麼，取決於在哪裡玩',
@@ -269,7 +264,7 @@ export const zhTW: Messages = {
     feature: '功能',
     places: ['單人遊戲', '區域網路世界', '裝有模組的伺服器', '未裝模組的伺服器'],
     rows: {
-      mobs: '地平線上的生物',
+      mobs: '遠處的生物',
       players: '任何距離的玩家',
       offline: '已登出的玩家',
       unexplored: '依據種子推測的生物',
@@ -307,23 +302,25 @@ export const zhTW: Messages = {
   compatibility: {
     eyebrow: '相容性',
     title: '支援',
-    accent: '這些遠景地形模組。',
-    text: '在下列模組的遠景地形上，您能看到生物和玩家，不需要任何設定。沒有這類模組時，您能在遊戲本身的地形上看到牠們，直到您的顯示距離為止。',
+    accent: 'Voxy、Distant Horizons 等模組。',
+    text: '在下列模組繪製的方塊上，您能看到生物和玩家，不需要任何設定。沒有這類模組時，您能在遊戲本身的方塊上看到牠們，直到您的顯示距離為止。',
     cards: {
-      dh: { text: '2.3 及更新版本。生物和玩家顯示在它的地形上。' },
-      voxy: { text: '生物和玩家顯示在它的地形上，使用光影包時也一樣。' },
+      dh: { text: '生物和玩家繪製在 Distant Horizons 繪製的方塊上。2.3 及更新版本。' },
+      voxy: { text: '生物和玩家繪製在 Voxy 繪製的方塊上，使用光影包時也一樣。' },
       lodistance: {
-        text: 'Fabric，Minecraft 26.3。生物和玩家顯示在它的地形上，需使用 OpenGL 並關閉光影。',
+        text: '生物和玩家繪製在 Lodistance 繪製的方塊上。Fabric，Minecraft 26.3，需使用 OpenGL 並關閉光影。',
       },
-      farView: { text: 'Forge 與 NeoForge，Minecraft 1.20.1 至 1.21.4。生物顯示在它的地形上。' },
+      farView: {
+        text: '生物繪製在 Far View 繪製的方塊上。Forge 與 NeoForge，Minecraft 1.20.1 至 1.21.4。',
+      },
       ecstatic: {
-        text: 'NeoForge，Minecraft 1.21.1，單人遊戲。生物顯示在它的地形上，需關閉光影。',
+        text: '生物繪製在 Ecstatic 繪製的方塊上。NeoForge，Minecraft 1.21.1，單人遊戲，需關閉光影。',
       },
-      bobby: { text: '生物和玩家顯示在它保存的、超出伺服器視野距離的地形上。' },
+      bobby: { text: '生物和玩家顯示在它保存的、超出伺服器視野距離的方塊上。' },
       iris: { text: '光影包可以正常使用，例如 Photon 和 Complementary Unbound。' },
       vanilla: {
         title: '原版',
-        text: '不需要遠景地形模組：調低模擬距離，依然看得到生氣蓬勃的世界，直到您的顯示距離為止。',
+        text: '不需要其他模組：調低模擬距離，依然看得到顯示距離之內的生物和玩家。',
       },
     },
     /** The link to the compatible mods page, under the cards. */
@@ -336,7 +333,7 @@ export const zhTW: Messages = {
       link: '查看相容模組',
     },
     request: {
-      title: '想讓您的遠景地形模組獲得支援？',
+      title: '想讓其他同類模組獲得支援？',
       text: '填寫 GitHub 上現成的 Issue 範本，告訴我們是哪個模組，以及您玩的是哪個遊戲版本。',
       link: '提出請求',
     },
@@ -489,7 +486,7 @@ export const zhTW: Messages = {
         q: '我需要 Voxy、Distant Horizons、Lodistance 或 Ecstatic 嗎？',
         a: [
           [
-            '不需要。沒有它們時，您能在遊戲本身的地形上看到遠處的生物和玩家，直到您的顯示距離為止。裝了其中之一後，您還能在它的遠景地形上看到牠們。',
+            '不需要。沒有它們時，您能在遊戲本身的方塊上看到遠處的生物和玩家，直到您的顯示距離為止。裝了其中之一後，您還能在它繪製的方塊上看到牠們。',
           ],
         ],
       },
@@ -805,7 +802,7 @@ export const zhTW: Messages = {
   },
 
   footer: {
-    tagline: '讓遠方充滿生機。一款 Minecraft Java Edition 模組，適用於您的遊戲和您的伺服器。',
+    tagline: '無限的生物顯示距離。一款 Minecraft Java Edition 模組，適用於您的遊戲和您的伺服器。',
     beta: '測試版：難免有錯誤，遇到了請告訴我們。',
     project: '專案',
     docs: '說明文件',

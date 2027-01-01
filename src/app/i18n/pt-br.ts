@@ -8,7 +8,7 @@ export const ptBR: Messages = {
   meta: {
     title: 'Living Horizon – Mod de Minecraft para criaturas e jogadores distantes',
     description:
-      'Living Horizon é um mod de Minecraft que mostra criaturas, jogadores e aves muito além da sua distância de renderização, inclusive no terreno do Distant Horizons e do Voxy. No modo um jogador, em LAN e em servidores. Para Fabric, Quilt, NeoForge e Forge. Agora em beta.',
+      'Living Horizon é um mod de Minecraft com distância de renderização ilimitada para criaturas: todas as criaturas e todos os jogadores renderizados a qualquer distância, de forma otimizada, fora da sua distância de renderização e de simulação. Funciona com o Voxy e o Distant Horizons, no modo um jogador e em servidores. Para Fabric, Quilt, NeoForge e Forge. Agora em beta.',
   },
 
   language: {
@@ -45,7 +45,7 @@ export const ptBR: Messages = {
     mods: {
       title: 'Mods compatíveis',
       description:
-        'Os mods de Minecraft que funcionam com o Living Horizon, os que têm um problema conhecido e os que ninguém testou ainda: terreno distante, shaders, desempenho e novas criaturas.',
+        'Os mods de Minecraft que funcionam com o Living Horizon, os que têm um problema conhecido e os que ninguém testou ainda: blocos distantes, shaders, desempenho e novas criaturas.',
     },
     modpacks: {
       title: 'Modpacks',
@@ -71,14 +71,13 @@ export const ptBR: Messages = {
   hero: {
     scene:
       'Ilustração: colinas ao entardecer, com aldeões, animais, cavaleiros e outros jogadores ao longe, e gansos no céu.',
-    news: 'Agora no terreno do Lodistance, do Far View e do Ecstatic',
-    tagline: 'Dá vida',
-    taglineAccent: 'à distância.',
+    news: 'Agora funciona com Lodistance, Far View e Ecstatic',
+    tagline: 'Distância de renderização',
+    taglineAccent: 'ilimitada para criaturas.',
     lede: {
       before:
-        'Veja criaturas, aves e outros jogadores de longe, no terreno do próprio jogo ou no terreno distante do',
-      after:
-        ', muito além da sua distância de renderização. No modo um jogador, em LAN e em servidores.',
+        'Agora todas as criaturas e todos os jogadores podem ser renderizados a qualquer distância, de forma otimizada, fora da sua distância de renderização e de simulação. Funciona com',
+      after: ', inclusive nos blocos que esse mod renderiza.',
     },
     facts: 'O projeto em resumo',
     latest: 'Última',
@@ -95,15 +94,14 @@ export const ptBR: Messages = {
 
   concept: {
     eyebrow: 'O que ele faz',
-    title: 'Veja criaturas além da sua distância de renderização,',
-    accent: 'até onde você quiser.',
-    text: 'O Minecraft para de mostrar criaturas e jogadores a poucos chunks de distância, e os mods de terreno distante deixam vazia a paisagem além disso. O Living Horizon os mostra até onde você escolher, como imagens simplificadas que são leves para o seu jogo.',
+    title: 'Passe do limite da distância de renderização de entidades.',
+    accent: 'Criaturas e jogadores até onde você quiser.',
+    text: 'O Minecraft para de renderizar entidades (criaturas e jogadores) a poucos chunks de distância, e mods como o Voxy e o Distant Horizons só renderizam blocos além disso. O Living Horizon renderiza as entidades até onde você escolher, de forma otimizada: de longe, elas viram imagens simplificadas.',
     diagram:
-      'Diagrama: sem o Living Horizon, você só vê criaturas dentro da sua distância de renderização, e o terreno distante fica vazio. Com ele, você vê criaturas, jogadores e aves por todo o terreno distante, até o horizonte.',
+      'Diagrama: sem o Living Horizon, você só vê criaturas dentro da sua distância de renderização, e o terreno distante fica vazio. Com ele, você vê criaturas, jogadores e aves por todo o terreno distante.',
     you: 'Você',
     renderDistance: 'Distância de renderização / de simulação',
     farTerrain: 'Terreno distante ·',
-    horizon: 'Horizonte',
     without: { before: '', mark: 'Sem', after: 'Living Horizon' },
     with: { before: '', mark: 'Com', after: 'Living Horizon' },
     empty: 'vazio',
@@ -111,13 +109,13 @@ export const ptBR: Messages = {
 
   features: {
     eyebrow: 'Recursos',
-    title: 'Tudo o que vive',
+    title: 'Entidades renderizadas',
     accent: 'além da sua distância de renderização.',
-    text: 'Criaturas, jogadores, jogadores offline e aves, leves o bastante para deixar tudo ligado o tempo todo.',
+    text: 'Criaturas, jogadores, jogadores offline e aves, renderizados de forma otimizada.',
     /** The figures above the cards: a number, then what it counts. */
     stats: [
       { value: '512', label: 'blocos para criaturas por padrão, até Ilimitada' },
-      { value: '6', label: 'mods de terreno distante compatíveis' },
+      { value: '6', label: 'mods como Voxy e Distant Horizons compatíveis' },
       { value: '0', label: 'mudanças no seu mundo' },
       { value: '14', label: 'idiomas' },
     ],
@@ -139,7 +137,7 @@ export const ptBR: Messages = {
             'Cada uma aparece onde o seu jogo ou o servidor a viu pela última vez. A criatura real assume o lugar dela quando você chega perto.',
           ],
           [
-            'Elas andam no terreno do Voxy, do Distant Horizons e de outros mods de terreno distante (veja ',
+            'Elas também andam nos blocos renderizados pelo Voxy, pelo Distant Horizons e por mods parecidos (veja ',
             { link: 'compatibilitySection', text: 'Compatibilidade' },
             ').',
           ],
@@ -164,7 +162,6 @@ export const ptBR: Messages = {
             { em: 'Distância dos jogadores' },
             '.',
           ],
-          ['Você os vê a cavalo, de bote ou planando com élitros.'],
           [
             'O dono do servidor escolhe o que é compartilhado: até que distância, só com os colegas de equipe, e quais jogadores e dimensões ficam escondidos (veja as ',
             { link: 'serverSettings', text: 'configurações do servidor' },
@@ -215,10 +212,7 @@ export const ptBR: Messages = {
             'De longe, criaturas, veículos, jogadores e aves viram imagens simplificadas. Elas custam muito menos para desenhar, então você pode ver muitas mais.',
           ],
           [
-            'As imagens giram com suavidade enquanto você anda em volta delas, e pacotes de shaders como o Photon as iluminam como o resto do mundo.',
-          ],
-          [
-            'As criaturas distantes não têm IA, só animações simples: você pode diminuir a distância de simulação e ainda ver um mundo vivo.',
+            'As criaturas distantes não têm IA, só animações simples: você pode diminuir a distância de simulação e ainda ver criaturas ao longe.',
           ],
           [
             'Uma ',
@@ -242,10 +236,7 @@ export const ptBR: Messages = {
   },
 
   compare: {
-    eyebrow: 'Antes / depois',
-    title: 'A mesma vista,',
-    accent: 'sem e com o mod.',
-    text: 'Arraste o controle: ao longe, tudo está vazio à esquerda e cheio de criaturas, jogadores e aves à direita.',
+    title: 'Antes / depois',
     tabs: 'Cenas',
     shots: {
       valley: { title: 'Vale', text: 'Rebanhos de ovelhas, vacas e porcos enchem o vale.' },
@@ -264,7 +255,7 @@ export const ptBR: Messages = {
       endermen: { title: 'End', text: 'Endermen vagam por uma ilha do End.' },
       'offline-players': {
         title: 'Jogadores offline',
-        text: 'Um acampamento cujos jogadores saíram do jogo: eles continuam vivendo onde estavam.',
+        text: 'Um acampamento cujos jogadores saíram do jogo: eles ainda aparecem onde estavam.',
       },
       birds: { title: 'Aves', text: 'Bandos de aves cruzam o céu.' },
       shaders: {
@@ -285,7 +276,7 @@ export const ptBR: Messages = {
 
   clips: {
     'distance-comes-alive':
-      'As criaturas continuam vivendo além da sua distância de renderização, no terreno do Voxy ou do Distant Horizons.',
+      'Criaturas além da sua distância de renderização, nos blocos renderizados pelo Voxy ou pelo Distant Horizons.',
     'village-1500-blocks': 'Uma vila e seus aldeões, a 1.500 blocos.',
     'pillager-patrol': 'Veja uma patrulha de saqueadores antes que ela veja você.',
     'wild-horses-spyglass': 'Encontre um cavalo selvagem com a luneta, a centenas de blocos.',
@@ -297,7 +288,7 @@ export const ptBR: Messages = {
       'Endermen nas ilhas distantes do End: uma suposição, não a posição real deles.',
     'distant-players':
       'Seus amigos continuam à vista a qualquer distância, se o servidor também tiver o mod.',
-    'offline-players': 'Quem saiu do jogo fica onde estava e continua vivendo.',
+    'offline-players': 'Quem saiu do jogo fica onde estava: anda, senta e dorme.',
     birds: 'Bandos de aves cruzam o céu.',
     'works-with': 'Funciona com Voxy, Distant Horizons e pacotes de shaders.',
   },
@@ -305,7 +296,7 @@ export const ptBR: Messages = {
   servers: {
     eyebrow: 'Multijogador',
     title: 'Instale no seu servidor',
-    accent: 'para ver os outros jogadores de longe.',
+    accent: 'para ver os jogadores a qualquer distância.',
     text: 'O mesmo arquivo vai no servidor. O servidor então compartilha todos os jogadores, as criaturas ao redor deles e os jogadores offline com todos que têm o mod.',
     cover: 'O título do Living Horizon diante de uma multidão de cabeças de jogadores e criaturas.',
     matrixTitle: 'O que você vê depende de onde você joga',
@@ -315,7 +306,7 @@ export const ptBR: Messages = {
     feature: 'Recurso',
     places: ['Um jogador', 'Mundo em LAN', 'Servidor com o mod', 'Servidor sem o mod'],
     rows: {
-      mobs: 'Criaturas no horizonte',
+      mobs: 'Criaturas distantes',
       players: 'Jogadores a qualquer distância',
       offline: 'Jogadores que saíram',
       unexplored: 'Criaturas adivinhadas a partir da semente',
@@ -353,28 +344,32 @@ export const ptBR: Messages = {
   compatibility: {
     eyebrow: 'Compatibilidade',
     title: 'Funciona com',
-    accent: 'estes mods de terreno distante.',
-    text: 'Você vê criaturas e jogadores no terreno distante dos mods abaixo, sem precisar configurar nada. Sem nenhum deles, você os vê no terreno do próprio jogo, até a sua distância de renderização.',
+    accent: 'Voxy, Distant Horizons e outros.',
+    text: 'Você vê criaturas e jogadores nos blocos renderizados pelos mods abaixo, sem precisar configurar nada. Sem nenhum deles, você os vê nos blocos do próprio jogo, até a sua distância de renderização.',
     /** A card per mod; the names are the mods' own. */
     cards: {
       dh: {
-        text: 'Versão 2.3 e posteriores. Criaturas e jogadores no terreno dele.',
+        text: 'Criaturas e jogadores desenhados nos blocos renderizados pelo Distant Horizons. Versão 2.3 e posteriores.',
       },
-      voxy: { text: 'Criaturas e jogadores no terreno dele, inclusive com pacotes de shaders.' },
+      voxy: {
+        text: 'Criaturas e jogadores desenhados nos blocos renderizados pelo Voxy, inclusive com pacotes de shaders.',
+      },
       lodistance: {
-        text: 'Fabric, Minecraft 26.3. Criaturas e jogadores no terreno dele, com OpenGL e sem shaders.',
+        text: 'Criaturas e jogadores desenhados nos blocos renderizados pelo Lodistance. Fabric, Minecraft 26.3, com OpenGL e sem shaders.',
       },
-      farView: { text: 'Forge e NeoForge, Minecraft 1.20.1 a 1.21.4. Criaturas no terreno dele.' },
+      farView: {
+        text: 'Criaturas desenhadas nos blocos renderizados pelo Far View. Forge e NeoForge, Minecraft 1.20.1 a 1.21.4.',
+      },
       ecstatic: {
-        text: 'NeoForge, Minecraft 1.21.1, no modo um jogador. Criaturas no terreno dele, sem shaders.',
+        text: 'Criaturas desenhadas nos blocos renderizados pelo Ecstatic. NeoForge, Minecraft 1.21.1, no modo um jogador, sem shaders.',
       },
       bobby: {
-        text: 'Criaturas e jogadores no terreno que ele guarda além da distância de visão do servidor.',
+        text: 'Criaturas e jogadores nos blocos que ele guarda além da distância de visão do servidor.',
       },
       iris: { text: 'Os pacotes de shaders funcionam, como o Photon e o Complementary Unbound.' },
       vanilla: {
         title: 'Vanilla',
-        text: 'Nenhum mod de terreno distante necessário: diminua sua distância de simulação e ainda veja um mundo vivo, até a sua distância de renderização.',
+        text: 'Nenhum outro mod necessário: diminua sua distância de simulação e ainda veja criaturas e jogadores até a sua distância de renderização.',
       },
     },
     /** The link to the compatible mods page, under the cards. */
@@ -391,7 +386,7 @@ export const ptBR: Messages = {
     },
     /** A card under the mods: an issue, ready to fill in, asking for a far-terrain mod's support. */
     request: {
-      title: 'Quer que o seu mod de terreno distante seja compatível?',
+      title: 'Quer que outro mod desse tipo seja compatível?',
       text: 'Conte para a gente qual é o mod e em qual versão do jogo você joga, em uma issue do GitHub pronta para preencher.',
       link: 'Peça',
     },
@@ -562,7 +557,7 @@ export const ptBR: Messages = {
         q: 'Preciso do Voxy, do Distant Horizons, do Lodistance ou do Ecstatic?',
         a: [
           [
-            'Não. Sem eles, você vê criaturas e jogadores distantes no terreno do próprio jogo, até a sua distância de renderização. Com um deles, você também os vê no terreno distante dele.',
+            'Não. Sem eles, você vê criaturas e jogadores distantes nos blocos do próprio jogo, até a sua distância de renderização. Com um deles, você também os vê nos blocos que ele renderiza.',
           ],
         ],
       },
@@ -889,7 +884,7 @@ export const ptBR: Messages = {
 
   footer: {
     tagline:
-      'Dá vida à distância. Um mod para Minecraft Java Edition, para o seu jogo e o seu servidor.',
+      'Distância de renderização ilimitada para criaturas. Um mod para Minecraft Java Edition, para o seu jogo e o seu servidor.',
     beta: 'Beta: espere bugs, e conte para a gente.',
     project: 'Projeto',
     docs: 'Documentação',
