@@ -50,8 +50,12 @@
     font-size: 0.95rem;
   }
 
+  // A label longer than the card, as in French or Russian, goes on two lines.
   .btn {
     margin-top: auto;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 }
 
@@ -75,7 +79,8 @@
   color: var(--muted);
 }
 
-@media (max-width: 1020px) {
+// Four cards side by side are too narrow for their buttons below this.
+@media (max-width: 1180px) {
   .ways {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

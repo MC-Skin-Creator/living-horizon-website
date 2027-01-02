@@ -10,7 +10,9 @@ Minecraft mod that gives life to the distance. Angular, fully static, deployed t
 | `/` | The landing page: what the mod does, download, and a short look at the rest |
 | `/mods` | Compatible mods: what works, what has a known issue, what waits for a tester |
 | `/modpacks` | Every modpack that ships the mod |
-| `/changelog` | Every version of the changelog |
+| `/changelog` | Every version of the changelog, each with its files to download |
+| `/testing` | The builds for the testers: the next version, and single changes |
+| `/support` | Donations and the other ways to help |
 
 The home page keeps what convinces a player to install the mod, read top to bottom, each
 section short: the table of game versions is folded. What grows with time and is looked up (mods, modpacks, versions) has a page of its
@@ -40,7 +42,8 @@ lists them:
 
 | Data | Source |
 |---|---|
-| Latest version, date, release files, GitHub downloads | GitHub releases API (only plain `vX.Y.Z` tags: `-dev.N` and `-pr.N` test builds skipped) |
+| Every version, its date and files, GitHub downloads | GitHub releases API (plain `vX.Y.Z` tags). The files are kept as the end of their names (`1.21.11-neoforge`): their addresses follow from the tag |
+| Test builds | The same answer: the `vX.Y.Z-dev.N` and `vX.Y.Z-pr.<number>.<B>` pre-releases and their notes, and the open pull requests (GitHub API) |
 | Changelog | `changelog/en.md` of the mod repository, or the visitor's language (`changelog/<lang>.md`, `pt_br` for `pt-BR`: the mod writes it in all 14) |
 | Minecraft versions, loaders, tested / needs testers | `stonecutter.properties.toml` of the mod (`mod.release_type = "alpha"` = needs testers) |
 | CurseForge downloads | CurseForge's API through api.curse.tools (no key needed; api.cfwidget.com stopped answering) |
@@ -130,6 +133,16 @@ starts so it never shows English first.
   and Modrinth pages come from ModpackIndex (`/api/v1/mods?name=`), else Modrinth's search
   and api.curse.tools. Notes stay in English, as GitHub has them; to change what the page says,
   change the README or the issue.
+- **Files of a version**: `<lh-jar-picker>` (`src/app/shared/jar-picker.ts`) lets the visitor pick
+  a game version and a loader, and downloads the jar. The changelog opens it under each version's
+  download button, and the testing page shows it on each build. A version GitHub has no release or
+  no jar for has no button.
+- **Test builds**: nothing to edit here (`parseTestBuilds` and `parsePullBuilds` in
+  `src/app/data/parsers.ts`). The general build is the latest `-dev.` pre-release, shown while its
+  version is newer than the latest release. Under it, the latest `-pr.` pre-release of each pull
+  request still open on GitHub, with its title, its own changes (the entries of its notes that end
+  with its number) and the mods they name under Compatibility. Merged or closed, it goes. With
+  neither, the page says so, and the nav, the footer and the home page no longer link to it.
 - **Modpacks**: `src/app/sections/modpacks.ts` lists the modpacks ModpackIndex finds with the
   mod (`SITE.modpackIndexModId`), how many there are, the most downloaded first: three on the
   home page, all of them on `/modpacks`. The download section has a row for them next to the platforms, with how many

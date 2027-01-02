@@ -24,6 +24,13 @@
     margin-top: auto;
   }
 
+  // A label longer than the card goes on two lines.
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+
   .buttons {
     display: flex;
     flex-wrap: wrap;

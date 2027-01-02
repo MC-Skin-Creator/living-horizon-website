@@ -204,13 +204,13 @@ export class Download {
     return row ? jarName(this.data.version(), row, this.loader()) : '';
   });
 
-  private readonly asset = computed(
-    () => this.data.latest()?.assets.find((a) => a.name === this.file()) ?? null,
+  private readonly jar = computed(
+    () => this.data.latest()?.jars.find((j) => j.name === this.file()) ?? null,
   );
 
-  protected readonly jarDirect = computed(() => !!this.asset());
+  protected readonly jarDirect = computed(() => !!this.jar());
   protected readonly jarUrl = computed(
-    () => this.asset()?.browser_download_url ?? this.data.latest()?.url ?? SITE.links.latestRelease,
+    () => this.jar()?.url ?? this.data.latest()?.url ?? SITE.links.latestRelease,
   );
 
   protected readonly platforms = computed(() => {

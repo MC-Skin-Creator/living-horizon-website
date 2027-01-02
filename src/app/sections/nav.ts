@@ -5,6 +5,7 @@ import {
   HostListener,
   Injector,
   afterNextRender,
+  computed,
   effect,
   inject,
   signal,
@@ -46,7 +47,7 @@ import { Icon } from '../shared/icon';
         <span class="visually-hidden">{{ t.nav.menu }}</span>
       </button>
       <div class="links" id="nav-links">
-        @for (link of links; track $index) {
+        @for (link of links(); track link) {
           @if (link.fragment) {
             <a routerLink="/" [fragment]="link.fragment" (click)="open.set(false)">{{
               link.label(t)
@@ -100,22 +101,16 @@ export class Nav {
   private needed = 0;
   private readonly bar = viewChild.required<ElementRef<HTMLElement>>('bar');
   private readonly injector = inject(Injector);
-  /** A section of the home page (`fragment`), or a page of its own (`page`). */
-  protected readonly links: { fragment?: string; page?: string; label: (t: Messages) => string }[] =
-    [
-      { fragment: 'features', label: (t) => t.nav.features },
-      { page: '/mods', label: (t) => t.nav.mods },
-      { page: '/modpacks', label: (t) => t.nav.modpacks },
-      { page: '/changelog', label: (t) => t.common.changelog },
-      { page: '/testing', label: (t) => t.nav.testing },
-      { fragment: 'faq', label: (t) => t.nav.faq },
-      { page: '/support', label: (t) => t.nav.support },
-    ];
+  /** The testing page is only linked while there is something to test. */
+  protected readonly links = computed(() =>
+    LINKS.filter((link) => link.page !== '/testing' || this.data.hasTests()),
+  );
 
   constructor() {
-    // New labels, new width: measure again.
+    // New labels or links, new width: measure again.
     effect(() => {
       this.i18n.lang();
+      this.links();
       untracked(() => {
         this.needed = 0;
         afterNextRender(() => this.fit(), { injector: this.injector });
@@ -149,6 +144,17 @@ export class Nav {
     }
   }
 }
+
+/** A section of the home page (`fragment`), or a page of its own (`page`). */
+const LINKS: { fragment?: string; page?: string; label: (t: Messages) => string }[] = [
+  { fragment: 'features', label: (t) => t.nav.features },
+  { page: '/mods', label: (t) => t.nav.mods },
+  { page: '/modpacks', label: (t) => t.nav.modpacks },
+  { page: '/changelog', label: (t) => t.common.changelog },
+  { page: '/testing', label: (t) => t.nav.testing },
+  { fragment: 'faq', label: (t) => t.nav.faq },
+  { page: '/support', label: (t) => t.nav.support },
+];
 
 /** Below this window width the links never fit, whatever the language. */
 const COMPACT_BELOW = 1140;

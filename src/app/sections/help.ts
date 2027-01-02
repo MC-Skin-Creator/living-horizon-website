@@ -28,10 +28,18 @@ import { SectionHead } from '../shared/section-head';
               <p class="stat"><span class="dot"></span> {{ t.test.untested(n) }}</p>
             }
             <div class="buttons">
-              <a class="btn primary small" routerLink="/testing">
-                <lh-icon name="flask" /> {{ t.test.builds }}
-              </a>
-              <a class="btn small" [href]="reportUrl()" target="_blank" rel="noopener">
+              @if (data.hasTests()) {
+                <a class="btn primary small" routerLink="/testing">
+                  <lh-icon name="flask" /> {{ t.test.builds }}
+                </a>
+              }
+              <a
+                class="btn small"
+                [class.primary]="!data.hasTests()"
+                [href]="reportUrl()"
+                target="_blank"
+                rel="noopener"
+              >
                 <lh-icon name="bug" /> {{ t.test.report }}
               </a>
             </div>

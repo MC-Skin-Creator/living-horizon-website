@@ -7,6 +7,7 @@ import {
   githubDownloads,
   isUpcoming,
   parseChangelog,
+  parsePullBuilds,
   parseReleases,
   parseTestBuilds,
   parseTargets,
@@ -28,6 +29,7 @@ export class ProjectData {
   private readonly raw = signal<RawData>({});
   readonly state = signal<Record<SourceKey, SourceState>>({
     github: 'none',
+    pulls: 'none',
     changelog: 'none',
     targetsToml: 'none',
     curseforge: 'none',
@@ -42,8 +44,16 @@ export class ProjectData {
 
   readonly releases = computed(() => parseReleases(this.raw().github));
   readonly latest = computed<Release | null>(() => this.releases()[0] ?? null);
-  /** The builds of develop published for the testers, newest first. */
+  /** The builds of develop published for the testers of the next version, newest first. */
   readonly testBuilds = computed(() => parseTestBuilds(this.raw().github));
+  /** The latest build of each open pull request published for the testers, newest first. */
+  readonly pullBuilds = computed(() => parsePullBuilds(this.raw().github, this.raw().pulls));
+  /** Whether there is anything to test: the links to the testing page go when there is not. */
+  readonly hasTests = computed(() => this.testBuilds().length + this.pullBuilds().length > 0);
+  /** Whether "nothing to test" is an answer, not a source still asked. */
+  readonly testsKnown = computed(
+    () => this.settled() || (this.state().github !== 'none' && this.state().pulls !== 'none'),
+  );
 
   private readonly i18n = inject(I18n);
   /** The mod's changelog in another language than English, once loaded. */

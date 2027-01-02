@@ -60,7 +60,7 @@ export const es: Messages = {
     testing: {
       title: 'Versiones de prueba',
       description:
-        'Prueba la próxima versión de Living Horizon antes de su lanzamiento: descarga la última versión de prueba para tu versión del juego y tu loader, y mira lo que trae.',
+        'Versiones de prueba de Living Horizon: la próxima versión antes de su lanzamiento y versiones que añaden un solo cambio, como la compatibilidad con otro mod.',
     },
     support: {
       title: 'Apoya el proyecto',
@@ -733,6 +733,7 @@ export const es: Messages = {
     untested:
       'El juego arranca con este archivo, pero nadie nos ha dicho todavía si funciona en un mundo',
     jar: 'Descargar el jar',
+    allFiles: 'Todos los archivos en GitHub',
     releasePage: 'Descárgalo desde la página de la versión',
     sameJar: 'El mismo jar va en tu servidor',
     pick: 'Elige tu archivo en la página de la versión o en CurseForge.',
@@ -792,20 +793,38 @@ export const es: Messages = {
     failedLink: 'Ver la lista en GitHub',
   },
 
-  /** The testing page: the latest build of develop for the testers, what it brings, the ones before. */
+  /** The testing page: the latest build of develop, then the latest of each open pull request. */
   testing: {
     eyebrow: 'Pruebas',
     title: 'Prueba la próxima versión',
     accent: 'antes de su lanzamiento.',
     text: 'Las versiones de prueba salen en cuanto un cambio está listo, para cada versión del juego y cada loader. Cuéntanos lo que encuentres: tus informes deciden cuándo se publica la versión definitiva.',
+    /** The latest build of develop: everything ready for the next version. */
+    general: {
+      title: 'La próxima versión',
+      text: 'Esta versión tiene todos los cambios listos para el próximo lanzamiento.',
+    },
+    /** The builds of a pull request each, still open on GitHub. */
+    single: {
+      title: 'Un cambio cada vez',
+      text: 'Cada una de estas versiones añade un cambio que aún no está en el mod, como la compatibilidad con otro mod.',
+    },
+    /** The mods a pull request's build is for, by name. */
+    compat: (mods: string) => `Compatibilidad con ${mods}`,
+    pull: (n: number) => `Pull request #${n}`,
+    /** What a pull request's build holds besides its own change. */
+    builtOn: {
+      develop: 'Basada en la próxima versión, aún en desarrollo',
+      main: 'Basada en una versión ya publicada',
+      other: (branch: string) => `Basada en la rama ${branch}`,
+    },
+    /** A pull request's build published before the latest release. */
+    older: (version: string) =>
+      `Hecha antes de la v${version}: pueden faltarle cambios de esa versión.`,
     latest: 'Última versión de prueba',
     badge: 'Versión de prueba',
     warning:
       'Esta versión no está terminada: puede romper cosas. Haz una copia de tus mundos antes de probarla.',
-    version: 'Versión de Minecraft',
-    loader: 'Loader',
-    download: 'Descargar el jar',
-    allFiles: 'Todos los archivos en GitHub',
     notes: 'Lo que trae',
     /** Shown in a language other than English: the notes come from GitHub. */
     notesEnglish: 'Directamente de la versión en GitHub, en inglés.',

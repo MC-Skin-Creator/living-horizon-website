@@ -71,7 +71,7 @@ export const en = {
     testing: {
       title: 'Test builds',
       description:
-        'Try the next version of Living Horizon before its release: download the latest test build for your game version and loader, and see what it brings.',
+        'Test builds of Living Horizon: the next version before its release, and versions that add a single change, such as support for another mod.',
     },
     support: {
       title: 'Support the project',
@@ -729,6 +729,7 @@ export const en = {
     needs: { before: '· needs the', after: '' },
     untested: 'The game starts with this file, but nobody has told us yet if it works in a world',
     jar: 'Download the jar',
+    allFiles: 'All files on GitHub',
     releasePage: 'Get it from the release page',
     sameJar: 'The same jar goes on your server',
     pick: 'Pick your file on the release page or on CurseForge.',
@@ -781,20 +782,38 @@ export const en = {
     failedLink: 'Open the list on GitHub',
   },
 
-  /** The testing page: the latest build of develop for the testers, what it brings, the ones before. */
+  /** The testing page: the latest build of develop, then the latest of each open pull request. */
   testing: {
     eyebrow: 'Testing',
     title: 'Try the next version',
     accent: 'before its release.',
     text: 'Test builds come out as soon as a change is ready, for every game version and loader. Tell us what you find: your reports decide when the version is released.',
+    /** The latest build of develop: everything ready for the next version. */
+    general: {
+      title: 'The next version',
+      text: 'This version has all the changes ready for the next release.',
+    },
+    /** The builds of a pull request each, still open on GitHub. */
+    single: {
+      title: 'One change at a time',
+      text: 'Each of these versions adds one change that is not in the mod yet, such as support for another mod.',
+    },
+    /** The mods a pull request's build is for, by name. */
+    compat: (mods: string) => `Compatibility with ${mods}`,
+    pull: (n: number) => `Pull request #${n}`,
+    /** What a pull request's build holds besides its own change. */
+    builtOn: {
+      develop: 'Built on the next version, still in development',
+      main: 'Built on a released version',
+      other: (branch: string) => `Built on the ${branch} branch`,
+    },
+    /** A pull request's build published before the latest release. */
+    older: (version: string) =>
+      `Made before v${version}: some of that version's changes may be missing.`,
     latest: 'Latest test build',
     badge: 'Test build',
     warning:
       'This version is not finished: it may break things. Back up your worlds before you try it.',
-    version: 'Minecraft version',
-    loader: 'Loader',
-    download: 'Download the jar',
-    allFiles: 'All files on GitHub',
     notes: 'What it brings',
     /** Shown in a language other than English: the notes come from GitHub. */
     notesEnglish: 'Straight from the build on GitHub, in English.',

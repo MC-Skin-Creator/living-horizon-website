@@ -2,6 +2,8 @@
 export interface RawData {
   fetchedAt?: string;
   github?: GhRelease[];
+  /** The mod's open pull requests: one that closes takes its test builds with it. */
+  pulls?: OpenPull[];
   changelog?: string;
   targetsToml?: string;
   curseforge?: CfProject;
@@ -32,13 +34,6 @@ export interface CompatMod {
   curseforge: string | null;
 }
 
-export interface GhAsset {
-  name: string;
-  browser_download_url: string;
-  download_count: number;
-  size: number;
-}
-
 export interface GhRelease {
   tag_name: string;
   name: string | null;
@@ -48,10 +43,21 @@ export interface GhRelease {
   draft: boolean;
   /** Downloads of every file of the release. */
   downloads: number;
-  /** Only kept for the latest official releases and the latest test builds. */
-  assets: GhAsset[];
-  /** Its notes, kept for the latest test builds only: the changelog they bring. */
+  /**
+   * Its jars, each by what its name ends with: `1.21.11-neoforge` for
+   * `livinghorizon-0.22.0+mc1.21.11-neoforge.jar`. Empty for the builds the page does not offer.
+   */
+  files: string[];
+  /**
+   * Its notes, kept for the test builds the page offers: the changelog they bring, or for a
+   * pull request's build, only what the pull request changes.
+   */
   body?: string;
+}
+
+export interface OpenPull {
+  number: number;
+  title: string;
 }
 
 export interface CfFile {
@@ -138,7 +144,8 @@ export interface Release {
   title: string;
   url: string;
   date: string | null;
-  assets: GhAsset[];
+  /** Its files, by game version and loader. */
+  jars: Jar[];
 }
 
 /** A build of develop for the testers: a GitHub pre-release `vX.Y.Z-dev.N`. */
@@ -148,12 +155,23 @@ export interface TestBuild {
   date: string | null;
   downloads: number;
   /** Its files, by game version and loader; empty for the older builds. */
-  jars: TestJar[];
+  jars: Jar[];
   /** What it brings, from its notes; null for the older builds. */
   notes: ChangelogVersion | null;
 }
 
-export interface TestJar {
+/** The latest build of a pull request still open: a GitHub pre-release `vX.Y.Z-pr.<number>.<B>`. */
+export interface PullBuild extends TestBuild {
+  number: number;
+  /** The pull request's title, without its `feat(compat):`. */
+  title: string;
+  /** The branch it was built on top of: `develop`, or `main` for a hotfix. */
+  base: string | null;
+  /** The mods its own changes under Compatibility name. */
+  mods: string[];
+}
+
+export interface Jar {
   /** The game version the file names, `1.21.11` or `26.4`. */
   minecraft: string;
   loader: Loader;

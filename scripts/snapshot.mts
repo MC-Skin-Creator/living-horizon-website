@@ -49,10 +49,12 @@ let failures = 0;
 
 for (const key of Object.keys(SOURCES) as SourceKey[]) {
   const source = SOURCES[key];
-  // GitHub's API: the releases, and the issues the compatible mods are read from.
+  // GitHub's API: the releases, the open pull requests, and the issues the compatible mods are
+  // read from.
   // A name of its own: Cloudflare, in front of api.curse.tools, refuses Node's default one.
   const headers: Record<string, string> = { 'User-Agent': 'living-horizon-website (snapshot)' };
-  if ((key === 'github' || key === 'compat') && token) headers['Authorization'] = `Bearer ${token}`;
+  const onGitHub = key === 'github' || key === 'pulls' || key === 'compat';
+  if (onGitHub && token) headers['Authorization'] = `Bearer ${token}`;
   const init = { headers };
   const value = await fetchSource(source as any, SITE, init);
   if (value === undefined) {

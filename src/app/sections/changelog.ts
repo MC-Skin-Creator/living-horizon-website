@@ -2,12 +2,13 @@ import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SITE } from '../config/site';
-import { ChangeGroup, ChangelogVersion, Inline } from '../data/models';
+import { ChangeGroup, ChangelogVersion, Inline, Release } from '../data/models';
 import { ProjectData } from '../data/project-data';
 import { Messages } from '../i18n/en';
 import { I18n } from '../i18n/i18n';
 import { DayPipe } from '../shared/format';
 import { Icon } from '../shared/icon';
+import { JarPicker } from '../shared/jar-picker';
 import { Reveal } from '../shared/reveal';
 import { SectionHead } from '../shared/section-head';
 
@@ -21,7 +22,7 @@ const HOME_ENTRIES = 6;
 @Component({
   selector: 'lh-changelog',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, Reveal, DayPipe, NgTemplateOutlet, RouterLink, SectionHead],
+  imports: [Icon, JarPicker, Reveal, DayPipe, NgTemplateOutlet, RouterLink, SectionHead],
   template: `
     <ng-template #inline let-parts>
       @for (p of asInline(parts); track $index) {
@@ -53,6 +54,8 @@ const HOME_ENTRIES = 6;
         @if (versions().length) {
           <ol class="timeline">
             @for (v of versions(); track v.version; let first = $first) {
+              @let release = releaseOf(v.version);
+              @let picking = picked().has(v.version);
               <li class="card version" [class.latest]="first" lhReveal>
                 <div class="meta">
                   <span class="num">v{{ v.version }}</span>
@@ -64,13 +67,34 @@ const HOME_ENTRIES = 6;
                       ><lh-icon name="calendar" /> {{ v.date | day }}</time
                     >
                   }
-                  @if (releaseUrl(v.version); as url) {
-                    <a class="rel" [href]="url" target="_blank" rel="noopener"
+                  @if (release?.jars?.length) {
+                    <button
+                      type="button"
+                      class="btn get"
+                      [class.primary]="first && !picking"
+                      [class.small]="!first"
+                      [attr.aria-expanded]="picking"
+                      [attr.aria-controls]="picking ? 'files-' + v.version : null"
+                      (click)="togglePicker(v.version)"
+                    >
+                      <lh-icon name="download" /> {{ i18n.t().nav.download(v.version) }}
+                    </button>
+                  }
+                  @if (release; as r) {
+                    <a class="rel" [href]="r.url" target="_blank" rel="noopener"
                       >{{ t.release }} <lh-icon name="external"
                     /></a>
                   }
                 </div>
                 <div class="groups">
+                  @if (picking && release; as r) {
+                    <lh-jar-picker
+                      class="files"
+                      [id]="'files-' + v.version"
+                      [jars]="r.jars"
+                      [page]="r.url"
+                    />
+                  }
                   @if (v.summary.length) {
                     <p class="summary">
                       <ng-container *ngTemplateOutlet="inline; context: { $implicit: v.summary }" />
@@ -151,6 +175,8 @@ export class Changelog {
   protected readonly data = inject(ProjectData);
   protected readonly i18n = inject(I18n);
   private readonly expanded = signal<ReadonlySet<string>>(new Set());
+  /** The versions whose files are shown, to pick one. */
+  protected readonly picked = signal<ReadonlySet<string>>(new Set());
 
   /** The changelog page: every version, and the page's heading. */
   readonly page = input(false);
@@ -168,8 +194,17 @@ export class Changelog {
     return parts as Inline[];
   }
 
-  protected releaseUrl(version: string): string | null {
-    return this.data.releases().find((r) => r.version === version)?.url ?? null;
+  /** Its release on GitHub: none for a version released nowhere, or older than GitHub's list. */
+  protected releaseOf(version: string): Release | undefined {
+    return this.data.releases().find((r) => r.version === version);
+  }
+
+  protected togglePicker(version: string) {
+    this.picked.update((s) => {
+      const next = new Set(s);
+      if (!next.delete(version)) next.add(version);
+      return next;
+    });
   }
 
   /** The changelog page opens its latest version whole; the home page only a preview. */

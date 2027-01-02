@@ -11,6 +11,7 @@ import type {
   ModpackLink,
   MrProject,
   NxMod,
+  OpenPull,
   RawData,
 } from './models';
 
@@ -51,6 +52,56 @@ export function isOfficialTag(tag: string): boolean {
   return /^v?\d+(\.\d+)*$/i.test(tag);
 }
 
+/** Development builds (`v0.5.0-dev.43`) are published for testing, not announced. */
+export function isDevTag(tag: string): boolean {
+  return /-dev\.\d+$/i.test(tag);
+}
+
+/** The pull request a build is made for: 548 for `v0.24.0-pr.548.2`, null for any other tag. */
+export function pullOfTag(tag: string): number | null {
+  const m = /-pr\.(\d+)\.\d+$/i.exec(tag);
+  return m ? Number(m[1]) : null;
+}
+
+/** The start of a jar's name, up to its game version: `livinghorizon-0.22.0+mc`. */
+export function jarPrefix(tag: string): string {
+  return `livinghorizon-${tag.replace(/^v/i, '')}+mc`;
+}
+
+/**
+ * A change and the pull requests or issues it ends with, `(#512, #514)`. Each is a link in the
+ * notes of a build, `([#512](https://…))`, and plain text in the changelog.
+ */
+export function splitRefs(line: string): { text: string; refs: number[] } {
+  const plain = line.replace(/\[(#\d+)\]\([^)]+\)/g, '$1');
+  const m = /\s*\((#\d+(?:,\s*#\d+)*)\)\s*$/.exec(plain);
+  if (!m) return { text: line, refs: [] };
+  return {
+    text: plain.slice(0, m.index),
+    refs: m[1].split(',').map((n) => Number(n.trim().slice(1))),
+  };
+}
+
+/** What a pull request's build was made on: "**title** (link), on top of `develop`." */
+export const BUILT_ON = /^\*\*.*on top of `([^`]+)`.*$/m;
+
+/**
+ * The notes of a pull request's build, which list every change waiting for a release, cut down
+ * to the line above and its own changes: the ones that end with its number.
+ */
+function ownNotes(body: string, pull: number): string {
+  return body
+    .replace(/\r?\n[ \t]+(?![-*]\s)(?=\S)/g, ' ') // An entry cut over several lines.
+    .split(/\r?\n/)
+    .filter((line) =>
+      /^\s*[-*]\s/.test(line)
+        ? splitRefs(line).refs.includes(pull)
+        : !line.trim() || /^#/.test(line) || BUILT_ON.test(line),
+    )
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n');
+}
+
 export interface ProjectRef {
   repo: { owner: string; name: string; branch: string };
   /** The mod's project id on CurseForge. */
@@ -80,6 +131,9 @@ const MPI = 'https://www.modpackindex.com/api/v1';
 /** Modpacks whose authors and game versions are asked for, the most downloaded first. */
 const MODPACK_DETAILS = 30;
 
+/** Builds of develop that keep their files and notes: the page offers the latest. */
+const TEST_BUILDS = 3;
+
 const raw = (p: ProjectRef, path: string) =>
   `https://raw.githubusercontent.com/${p.repo.owner}/${p.repo.name}/${p.repo.branch}/${path}`;
 
@@ -88,17 +142,26 @@ export const SOURCES: { [K in SourceKey]: Source<K> } = {
     key: 'github',
     kind: 'json',
     url: (p) => `https://api.github.com/repos/${p.repo.owner}/${p.repo.name}/releases?per_page=100`,
-    // Every release counts towards the downloads; the files themselves are only kept for
-    // the latest official releases, which is all the download picker offers.
+    // Every release counts towards the downloads. The files are kept for the releases, which
+    // the changelog offers one by one, and for the test builds the testing page may offer: the
+    // latest of develop, and the latest of each pull request, with their notes.
     trim: (list: any[]): GhRelease[] => {
-      let official = 0;
-      let tests = 0;
+      const offered = new Set<any>();
+      const pulls = new Set<number>();
+      let dev = 0;
+      const byDate = list
+        .filter((r) => !r.draft)
+        .sort((a, b) => (b.published_at ?? '').localeCompare(a.published_at ?? ''));
+      for (const r of byDate) {
+        const pull = pullOfTag(r.tag_name);
+        if (pull ? !pulls.has(pull) : isDevTag(r.tag_name) && dev++ < TEST_BUILDS) offered.add(r);
+        if (pull) pulls.add(pull);
+      }
       return list.map((r) => {
         const assets: any[] = r.assets ?? [];
-        const dev = /-dev\./i.test(r.tag_name);
-        // The latest test builds keep their files and notes too: the testing page offers them.
-        const test = !r.draft && dev && tests++ < 3;
-        const keep = (!r.draft && isOfficialTag(r.tag_name) && official++ < 2) || test;
+        const prefix = jarPrefix(r.tag_name);
+        const pull = pullOfTag(r.tag_name);
+        const notes = String(r.body ?? '').replace(/<!--[\s\S]*?-->/g, '');
         return {
           tag_name: r.tag_name,
           name: r.name,
@@ -107,23 +170,27 @@ export const SOURCES: { [K in SourceKey]: Source<K> } = {
           prerelease: !!r.prerelease,
           draft: !!r.draft,
           downloads: assets.reduce((sum, a) => sum + (a.download_count ?? 0), 0),
-          assets: keep
-            ? assets.map((a) => ({
-                name: a.name,
-                browser_download_url: a.browser_download_url,
-                download_count: a.download_count ?? 0,
-                size: a.size ?? 0,
-              }))
-            : [],
-          ...(test &&
-            r.body && {
-              body: String(r.body)
-                .replace(/<!--[\s\S]*?-->/g, '')
-                .trim(),
-            }),
+          files:
+            offered.has(r) || (!r.draft && isOfficialTag(r.tag_name))
+              ? assets
+                  .map((a) => String(a.name))
+                  .filter((name) => name.startsWith(prefix) && name.endsWith('.jar'))
+                  .map((name) => name.slice(prefix.length, -'.jar'.length))
+              : [],
+          ...(offered.has(r) &&
+            notes.trim() && { body: (pull ? ownNotes(notes, pull) : notes).trim() }),
         };
       });
     },
+  },
+  pulls: {
+    key: 'pulls',
+    kind: 'json',
+    // One call: a build published for an open pull request is offered until it is merged or
+    // closed. The latest touched first, should there be more than 100.
+    url: (p) =>
+      `https://api.github.com/repos/${p.repo.owner}/${p.repo.name}/pulls?state=open&sort=updated&direction=desc&per_page=100`,
+    trim: (list: any[]): OpenPull[] => list.map((p) => ({ number: p.number, title: p.title })),
   },
   changelog: {
     key: 'changelog',
