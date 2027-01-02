@@ -83,6 +83,12 @@ export const ja: Messages = {
 
   /** The pages about one far-terrain mod, for those who search by its name. */
   guides: {
+    farfield: 'Farfieldが描画するブロック上にMobとプレイヤーを表示します（シェーダーなし）。',
+    platform: {
+      title: (n: string) => `${n}でダウンロード`,
+      text: (n: string) =>
+        `Living Horizonは${n}で公開中です。Minecraftのバージョンとローダーを選んでください。`,
+    },
     mods: {
       voxy: {
         eyebrow: 'Modの互換性',

@@ -86,6 +86,12 @@ export const tr: Messages = {
 
   /** The pages about one far-terrain mod, for those who search by its name. */
   guides: {
+    farfield: 'Farfield’in çizdiği bloklarda yaratıklar ve oyuncular, gölgelendiriciler olmadan.',
+    platform: {
+      title: (n: string) => `${n} üzerinden indir`,
+      text: (n: string) =>
+        `Living Horizon ${n} üzerinde. Minecraft sürümünü ve yükleyicini orada seç.`,
+    },
     mods: {
       voxy: {
         eyebrow: 'Mod uyumluluğu',

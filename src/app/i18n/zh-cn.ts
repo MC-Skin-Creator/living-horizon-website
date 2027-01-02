@@ -83,6 +83,12 @@ export const zhCN: Messages = {
 
   /** The pages about one far-terrain mod, for those who search by its name. */
   guides: {
+    farfield: '在 Farfield 渲染的方块上显示生物和玩家，不支持光影。',
+    platform: {
+      title: (n: string) => `在 ${n} 下载`,
+      text: (n: string) =>
+        `Living Horizon 已发布到 ${n}。请在那里选择你的 Minecraft 版本和加载器。`,
+    },
     mods: {
       voxy: {
         eyebrow: '模组兼容性',

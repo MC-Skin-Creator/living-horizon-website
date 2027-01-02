@@ -83,6 +83,12 @@ export const ko: Messages = {
 
   /** The pages about one far-terrain mod, for those who search by its name. */
   guides: {
+    farfield: 'Farfield가 렌더링한 블록 위에 몹과 플레이어를 표시합니다(셰이더 없이).',
+    platform: {
+      title: (n: string) => `${n}에서 다운로드`,
+      text: (n: string) =>
+        `Living Horizon은 ${n}에 있습니다. 거기에서 Minecraft 버전과 로더를 고르세요.`,
+    },
     mods: {
       voxy: {
         eyebrow: '모드 호환성',

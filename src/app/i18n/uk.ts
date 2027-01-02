@@ -83,6 +83,12 @@ export const uk: Messages = {
 
   /** The pages about one far-terrain mod, for those who search by its name. */
   guides: {
+    farfield: 'Моби й гравці на блоках, відмальованих Farfield, без шейдерів.',
+    platform: {
+      title: (n: string) => `Завантажити з ${n}`,
+      text: (n: string) =>
+        `Living Horizon є на ${n}. Виберіть там версію Minecraft і завантажувач.`,
+    },
     mods: {
       voxy: {
         eyebrow: 'Сумісність',

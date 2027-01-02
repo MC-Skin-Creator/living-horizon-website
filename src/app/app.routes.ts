@@ -5,6 +5,8 @@ import { GuidePage } from './pages/guide-page';
 import { Home } from './pages/home';
 import { ModpacksPage } from './pages/modpacks-page';
 import { ModsPage } from './pages/mods-page';
+import { GUIDES, PLATFORMS } from './pages/page-list';
+import { PlatformPage } from './pages/platform-page';
 import { SupportPage } from './pages/support-page';
 import { TestingPage } from './pages/testing-page';
 
@@ -16,8 +18,12 @@ import { TestingPage } from './pages/testing-page';
 export const routes: Routes = [
   { path: '', component: Home },
   { path: 'download', component: DownloadPage },
-  { path: 'voxy', component: GuidePage, data: { guide: 'voxy' } },
-  { path: 'distant-horizons', component: GuidePage, data: { guide: 'distantHorizons' } },
+  ...Object.keys(PLATFORMS).map((platform) => ({
+    path: `download/${platform}`,
+    component: PlatformPage,
+    data: { platform },
+  })),
+  ...Object.keys(GUIDES).map((guide) => ({ path: guide, component: GuidePage, data: { guide } })),
   { path: 'mods', component: ModsPage },
   { path: 'modpacks', component: ModpacksPage },
   { path: 'changelog', component: ChangelogPage },

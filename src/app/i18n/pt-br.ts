@@ -86,6 +86,12 @@ export const ptBR: Messages = {
 
   /** The pages about one far-terrain mod, for those who search by its name. */
   guides: {
+    farfield: 'Criaturas e jogadores sobre os blocos renderizados pelo Farfield, sem shaders.',
+    platform: {
+      title: (n: string) => `Baixar no ${n}`,
+      text: (n: string) =>
+        `O Living Horizon está no ${n}. Escolha lá sua versão do Minecraft e seu loader.`,
+    },
     mods: {
       voxy: {
         eyebrow: 'Compatibilidade',

@@ -1,18 +1,16 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { ActivatedRoute, RouterLink } from '@angular/router';
-import { Messages } from '../i18n/en';
 import { I18n } from '../i18n/i18n';
 import { Icon } from '../shared/icon';
 import { SectionHead } from '../shared/section-head';
+import { PageLinks } from './page-links';
+import { GuideSlug, guideTexts, listedMeta } from './page-list';
 import { pageMeta } from './page-meta';
-
-/** The mods a guide is about: each has a page of its own, for those who search by its name. */
-export type Guide = keyof Messages['guides']['mods'];
 
 @Component({
   selector: 'lh-guide-page',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, RouterLink, SectionHead],
+  imports: [Icon, PageLinks, RouterLink, SectionHead],
   template: `
     @let t = i18n.t();
     <section class="section">
@@ -39,6 +37,7 @@ export type Guide = keyof Messages['guides']['mods'];
         </div>
       </div>
     </section>
+    <lh-page-links />
   `,
   styles: `
     .card {
@@ -63,10 +62,10 @@ export type Guide = keyof Messages['guides']['mods'];
 })
 export class GuidePage {
   protected readonly i18n = inject(I18n);
-  private readonly guide = inject(ActivatedRoute).snapshot.data['guide'] as Guide;
-  protected readonly texts = computed(() => this.i18n.t().guides.mods[this.guide]);
+  private readonly guide = inject(ActivatedRoute).snapshot.data['guide'] as GuideSlug;
+  protected readonly texts = computed(() => guideTexts(this.i18n.t(), this.guide));
 
   constructor() {
-    pageMeta(this.guide);
+    pageMeta((t) => listedMeta(t, this.guide));
   }
 }

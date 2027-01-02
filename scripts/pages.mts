@@ -22,11 +22,9 @@ import { fileURLToPath } from 'node:url';
 import type { Messages } from '../src/app/i18n/en.ts';
 import type { Block, Segment } from '../src/app/i18n/rich.ts';
 
-/** Every path of `src/app/app.routes.ts` but the home page, with its key in `pages` of a dictionary. */
-const PAGES = {
+/** The pages of `src/app/app.routes.ts` named in `pages` of a dictionary, by their path. */
+const NAMED = {
   download: 'download',
-  voxy: 'voxy',
-  'distant-horizons': 'distantHorizons',
   mods: 'mods',
   modpacks: 'modpacks',
   changelog: 'changelog',
@@ -45,6 +43,7 @@ const bundle = await build({
     contents: `
       export { LANGUAGES, langFolder } from './src/app/i18n/languages';
       export { LINKS } from './src/app/config/site';
+      export { GUIDES, PLATFORMS, listedMeta } from './src/app/pages/page-list';
       export { FAQ_GROUPS, faqPage, faqSlug } from './src/app/sections/faq-groups';
       export { SHORT_LINKS } from './src/app/config/site';
       import { en } from './src/app/i18n/en';
@@ -81,6 +80,9 @@ const i18n = (await import(
   LANGUAGES: readonly { code: string; mod: string; spaceless?: boolean }[];
   langFolder: (code: string) => string;
   LINKS: Record<string, string>;
+  GUIDES: Record<string, string>;
+  PLATFORMS: Record<string, unknown>;
+  listedMeta: (t: Messages, path: string) => { title: string; description: string };
   FAQ_GROUPS: { questions: string[] }[];
   faqPage: (lang: string, key: string) => string;
   faqSlug: (key: string) => string;
@@ -120,6 +122,12 @@ function cut(text: string, max: number, spaceless: boolean): string {
 }
 
 const en = i18n.DICTIONARIES['en'];
+// Every path of the app but the home page.
+const PAGES = [
+  ...Object.keys(NAMED),
+  ...Object.keys(i18n.PLATFORMS).map((p) => `download/${p}`),
+  ...Object.keys(i18n.GUIDES),
+];
 const folder = i18n.langFolder;
 const full = (path: string) => (SITE_URL ?? '') + path;
 const locale = (mod: string) => mod.replace(/_(.*)/, (_, region) => `_${region.toUpperCase()}`);
@@ -205,16 +213,15 @@ const structured = SITE_URL
 const urls: { path: (code: string) => string }[] = [];
 
 // The pages of the app, in every language. Each starts from the built home page's head.
-for (const page of ['', ...Object.keys(PAGES).map((p) => `${p}/`)]) {
+for (const page of ['', ...PAGES.map((p) => `${p}/`)]) {
   urls.push({ path: (code) => folder(code) + page });
   for (const lang of i18n.LANGUAGES) {
     const t = i18n.DICTIONARIES[lang.code];
-    const name = page.slice(0, -1) as keyof typeof PAGES;
-    const meta = page
-      ? {
-          title: `${t.pages[PAGES[name]].title} · Living Horizon`,
-          description: t.pages[PAGES[name]].description,
-        }
+    const name = page.slice(0, -1);
+    const own =
+      name in NAMED ? t.pages[NAMED[name as keyof typeof NAMED]] : name && i18n.listedMeta(t, name);
+    const meta = own
+      ? { title: `${own.title} · Living Horizon`, description: own.description }
       : t.meta;
     const path = folder(lang.code) + page;
     const up = '../'.repeat(path.split('/').length - 1) || './';
@@ -335,7 +342,7 @@ console.log(`pages: ${count} FAQ pages (faq/<lang>/<question>/index.html)`);
 // Short links: a page that sends on at once, which search engines read as a redirect.
 for (const [name, target] of Object.entries(i18n.SHORT_LINKS)) {
   const folders = i18n.LANGUAGES.map((l) => folder(l.code).slice(0, -1));
-  if (name in PAGES || folders.includes(name) || name === 'faq') {
+  if (PAGES.includes(name) || folders.includes(name) || name === 'faq') {
     throw new Error(`pages: the short link "${name}" is a page of the site`);
   }
   const url = escape(target);

@@ -86,6 +86,12 @@ export const pl: Messages = {
 
   /** The pages about one far-terrain mod, for those who search by its name. */
   guides: {
+    farfield: 'Moby i gracze na blokach renderowanych przez Farfield, bez shaderów.',
+    platform: {
+      title: (n: string) => `Pobierz z ${n}`,
+      text: (n: string) =>
+        `Living Horizon jest na ${n}. Wybierz tam swoją wersję Minecrafta i loader.`,
+    },
     mods: {
       voxy: {
         eyebrow: 'Zgodność',

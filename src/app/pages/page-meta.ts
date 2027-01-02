@@ -4,18 +4,20 @@ import { I18n } from '../i18n/i18n';
 import { LANGUAGES, Lang, addressLang, langFolder, siteRoot } from '../i18n/languages';
 
 export type PageKey = keyof Messages['pages'];
+type Meta = { title: string; description: string };
 
 /**
  * Gives the page its title and description, in the page's language: the site's own for the
  * home page (`null`), "<page> · Living Horizon" for the others. Call it from a page's
  * constructor.
  */
-export function pageMeta(page: PageKey | null) {
+export function pageMeta(page: PageKey | ((t: Messages) => Meta) | null) {
   const i18n = inject(I18n);
   effect(() => {
     const t = i18n.t();
-    const title = page ? `${t.pages[page].title} · Living Horizon` : t.meta.title;
-    const description = page ? t.pages[page].description : t.meta.description;
+    const own = page && (typeof page === 'function' ? page(t) : t.pages[page]);
+    const title = own ? `${own.title} · Living Horizon` : t.meta.title;
+    const description = own ? own.description : t.meta.description;
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
     // The page's own address in the language shown, and in the others: each language has its
