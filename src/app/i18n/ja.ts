@@ -6,9 +6,9 @@ const p = plural('ja');
 
 export const ja: Messages = {
   meta: {
-    title: 'Living Horizon – 遠くのMobとプレイヤーを表示するMinecraft MOD',
+    title: 'Living Horizon – Mobの描画距離を無制限にするMinecraft MOD',
     description:
-      'Living Horizonは、Mob、村人、鳥、ほかのプレイヤーが、描画距離の先やDistant Horizons・Voxyの遠方の地形の上で、地平線まで生き続けるようにするMinecraft MODです。シングルプレイ、LAN、サーバーに対応。Fabric、Quilt、NeoForge、Forge。現在ベータ版です。',
+      'Living Horizonは、Mobの描画距離を無制限にするMinecraft MODです。すべてのMobとプレイヤーを、描画距離やシミュレーション距離の外でも、どんな距離でも最適化して描画します。VoxyやDistant Horizonsに対応。シングルプレイでもサーバーでも使えます。Fabric、Quilt、NeoForge、Forge用。現在ベータ版です。',
   },
 
   language: {
@@ -45,7 +45,7 @@ export const ja: Messages = {
     mods: {
       title: '対応MOD',
       description:
-        'Living HorizonとほかのMinecraft MODとの互換性：遠景地形、シェーダー、パフォーマンス、生き物のMOD。動作するもの、既知の問題があるもの、テスター待ちのもの。',
+        'Living Horizonと一緒に使えるMinecraft MOD、既知の問題があるMOD、まだ誰もテストしていないMODの一覧です。遠くのブロック、シェーダー、パフォーマンス、新しいMobのMODを掲載しています。',
     },
     modpacks: {
       title: 'Modパック',
@@ -56,7 +56,7 @@ export const ja: Messages = {
     testing: {
       title: 'テストビルド',
       description:
-        'リリース前の Living Horizon の最新テストビルド：ゲームバージョンとローダーに合わせてダウンロードし、何が入っているか確かめましょう。',
+        'Living Horizonの次のバージョンを、リリース前に試せます。ゲームバージョンとローダーに合う最新のテストビルドをダウンロードして、変更内容を確かめてください。',
     },
     support: {
       title: 'プロジェクトを支援',
@@ -67,14 +67,14 @@ export const ja: Messages = {
 
   hero: {
     scene:
-      'イラスト：ブロックの丘が連なる夕暮れの地平線。遠くでは村人、動物、ウマに乗った人、ほかのプレイヤーが今も生きていて、空をガンの群れが飛んでいます。',
-    news: 'Lodistance、Far View、Ecstaticの地形にも対応',
-    tagline: '遠くに',
-    taglineAccent: '命を吹き込む。',
+      'イラスト：夕暮れの丘。遠くに村人、動物、ウマに乗った人、ほかのプレイヤーがいて、空にはガンが飛んでいます。',
+    news: 'Lodistance、Far View、Ecstaticにも対応',
+    tagline: 'Mobの描画距離が、',
+    taglineAccent: '無制限に。',
     lede: {
       before:
-        '動物、村人、鳥、ほかのプレイヤーが、描画距離のはるか先の地平線で生き続けます。舞台は',
-      after: 'の遠方の地形の上でも、バニラでも。シングルプレイ、LAN、サーバーで動作します。',
+        'すべてのMobとすべてのプレイヤーを、描画距離やシミュレーション距離の外でも、どんな距離でも最適化して描画できるようになりました。',
+      after: 'に対応し、そのMODが描画するブロックの上にも表示します。',
     },
     facts: 'プロジェクト概要',
     latest: '最新版',
@@ -89,15 +89,14 @@ export const ja: Messages = {
 
   concept: {
     eyebrow: 'できること',
-    title: '描画距離の限界を超えよう。',
-    accent: '好きなだけ遠くまでMobを、軽い負荷で。',
-    text: 'Minecraftは数チャンク先でMobやプレイヤーの描画をやめてしまい、遠方の地形のMODもその先の大地を空っぽのままにします。Living Horizonは、それらを好きな距離まで、負荷の小さい簡略化した画像で表示します。',
+    title: 'エンティティの描画距離の限界を超える。',
+    accent: 'Mobもプレイヤーも、好きなだけ遠くまで。',
+    text: 'Minecraftでは、数チャンク先でエンティティ（Mobとプレイヤー）が描画されなくなります。VoxyやDistant HorizonsなどのMODも、その先に描画するのはブロックだけです。Living Horizonは、エンティティを好きな距離まで、最適化して描画します。遠くでは簡略化画像になります。',
     diagram:
-      '図：Living HorizonなしではMobは描画距離の中にしか存在せず、遠方の地形は空っぽです。ありでは、Mob、プレイヤー、鳥が遠方の地形全体で地平線まで暮らしています。',
+      '図：Living Horizonなしでは、Mobは描画距離の中でしか見えず、遠方の地形は空っぽです。ありでは、遠方の地形全体にMob、プレイヤー、鳥が見えます。',
     you: 'あなた',
     renderDistance: '描画距離 / シミュレーション距離',
     farTerrain: '遠方の地形 ·',
-    horizon: '地平線',
     without: { before: 'Living Horizon', mark: 'なし', after: '' },
     with: { before: 'Living Horizon', mark: 'あり', after: '' },
     empty: '空っぽ',
@@ -105,60 +104,63 @@ export const ja: Messages = {
 
   features: {
     eyebrow: '機能',
-    title: '描画距離の先で生きる、',
-    accent: 'すべてのもの。',
-    text: 'Mob、プレイヤー、オフラインのプレイヤー、そして鳥。すべてあなたのゲーム自身が描画し、オンのままにしておけるほど軽く動きます。',
+    title: '描画距離の先の',
+    accent: 'エンティティを表示。',
+    text: 'Mob、プレイヤー、オフラインのプレイヤー、鳥を、最適化して描画します。',
     stats: [
-      { value: '512', label: 'ブロック（デフォルト）、最大で無制限' },
-      { value: '5', label: '対応する遠方の地形のMOD' },
+      { value: '512', label: 'ブロック（Mobのデフォルト）、最大で無制限' },
+      { value: '6', label: '対応するMOD（VoxyやDistant Horizonsなど）' },
       { value: '0', label: 'ワールドへの変更' },
       { value: '14', label: '言語' },
     ],
-    near: '近く：完全なMob',
-    far: '遠く：簡略化した画像',
+    near: '近く：3DのMob',
+    far: '遠く：簡略化画像',
     items: {
       mobs: {
         title: '遠くのMob',
         lines: bullets([
           [
-            '描画距離の先のMobをすべて表示します。ほかのMODのMobも含め、デフォルトで512ブロック、',
+            'ほかのMODのMobも含めて、すべてのMobを描画距離の外でも描画します。デフォルトは512ブロックで、',
             { em: 'Mobの描画距離' },
             'で最大',
             { em: '無制限' },
-            'まで。',
+            'まで広げられます。',
           ],
           [
-            'それぞれ、あなたのゲームかサーバーが最後に見た場所に表示し、近づくと本物のMobに入れ替わります。',
+            'それぞれのMobは、あなたのゲームかサーバーが最後に見た場所に表示されます。近づくと、本物のMobに入れ替わります。',
           ],
           [
-            'Voxy、Distant Horizonsなど遠方の地形のMODの地面を歩かせ、その丘の裏に隠し、その霧に包みます（',
+            'VoxyやDistant Horizonsなどの似たMODが描画するブロックの上でも機能します（',
             { link: 'compatibilitySection', text: '互換性' },
             'を参照）。',
           ],
           [
-            '誰も探索していない土地を、シード値から割り出した推測したMobで満たします。着いたときには違っていることがあります（',
+            '誰も探索していないチャンクにも、シード値から推測したMobがいます（',
             { em: '推測したMob' },
-            '）。',
+            '）。着いたときには違っていたり、いなくなっていたりすることがあります。',
           ],
-          ['見た目だけ：トラップ、スポーン、Mobの上限はMODなしのときと同じように働きます。'],
+          ['見た目だけです。Mobトラップ、スポーン、Mobの湧き上限は変わりません。'],
         ]),
-        where: 'どこでも。MOD入りのサーバーなら、出会ったことのないMobまで。',
+        where:
+          'シングルプレイでも、どのサーバーでも。サーバーにもMODがあれば、出会ったことのないMobまで。',
       },
       players: {
         title: '遠くのプレイヤー',
         lines: bullets([
           [
-            'ほかのプレイヤー全員を、どこにいても表示します。スキン、装備、乗っているものと一緒に、なめらかに動きます。',
+            'プレイヤーはデフォルトで4,000ブロック先まで描画されます。',
+            { em: 'プレイヤーの描画距離' },
+            'を',
+            { em: '無制限' },
+            'にすると、どんな距離でも描画されます。',
           ],
-          ['ウマに乗っていても、ボートに乗っていても、エリトラで滑空していても表示します。'],
           [
-            'どこまで表示するか、チームメイトだけにするか、どのプレイヤーやディメンションを隠すかは、サーバーの管理者が選べます（',
+            '何を共有するかはサーバーの管理者が選びます。どこまで共有するか、チームメイトだけにするか、どのプレイヤーやディメンションを隠すかを決められます（',
             { link: 'serverSettings', text: 'サーバーの設定' },
             'を参照）。',
           ],
-          [
-            'スペクテイターモードのプレイヤーと透明化したプレイヤーは表示しません。MODを入れていないプレイヤーも参加できます。',
-          ],
+          ['スペクテイターモードのプレイヤーと透明化したプレイヤーは、決して描画されません。'],
+          ['MODを入れていないプレイヤーもサーバーに参加できます。'],
         ]),
         where: 'LANと、MOD入りのサーバーで。',
       },
@@ -166,49 +168,58 @@ export const ja: Messages = {
         title: 'オフラインのプレイヤー',
         lines: bullets([
           [
-            'ログアウトしたプレイヤーを去った場所に残します。名前に',
+            'ログアウトしたプレイヤーは、去った場所に表示され続けます。名前、',
             { em: '（オフライン）' },
-            'と、最後に見かけた日時を添えて。',
+            '、最後に見かけた日時も表示されます。',
           ],
-          ['その一日を暮らさせます：散歩し、座り、釣りをし、雨宿りをして、夜は眠ります。'],
+          ['近くでは、歩き、座り、釣りをし、夜は眠ります。'],
           [
-            'あなたを見つめ返し、あなたがスニークするとスニークし、モンスターが近づくと盾を構えます。',
+            '反応もします。あなたを見つめ、あなたがスニークするとスニークし、モンスターが近づくと盾を構えます。',
           ],
-          ['見た目だけ：Mobは無視し、あなたは押しのけることができます。'],
+          ['見た目だけです。Mobは反応せず、あなたは押すことができます。'],
         ]),
-        where: 'どこでも。MOD入りのサーバーなら、そこで遊んだことのあるすべてのプレイヤーが。',
+        where:
+          'シングルプレイでも、どのサーバーでも。サーバーにもMODがあれば、あなたが参加する前に去ったプレイヤーまで。',
       },
       birds: {
         title: '鳥',
         lines: bullets([
+          ['空に鳥を追加します。鳥の群れ、ガン、猛禽類、カモメ、カモ、夜にはコウモリ。'],
           [
-            '小鳥の群れ、V字に並ぶガン、猛禽類、カモメ、カモで空を満たし、夜にはコウモリも飛びます。',
+            'デフォルトで800ブロック先まで描画されます。',
+            { em: '鳥の表示距離' },
+            'で変更できます。',
           ],
-          ['木、屋根、畑、浜辺、池に降り立たせます。近づくと散らばって飛び立ちます。'],
-          ['あなたの画面にだけ描画します：ワールドには何も追加されません。'],
-          ['飛ばす種類は', { em: '鳥の種類…' }, 'で選べます。'],
+          ['表示する鳥は', { em: '鳥の種類…' }, 'で選べます。'],
+          ['見た目だけです。ほかの人には見えず、ワールドには何も追加されません。'],
         ]),
-        where: 'どこでも。設定は不要です。',
+        where: 'シングルプレイでも、どのサーバーでも。',
       },
       light: {
-        title: '簡略化した画像とパフォーマンス',
+        title: '最適化された描画',
         lines: bullets([
           [
-            '遠くのMob、乗り物、プレイヤー、鳥を簡略化した画像に変えます：遠くでは見た目は同じで、負荷はごくわずかです。',
+            '遠くのMob、プレイヤー、乗り物、鳥は、3Dモデルの代わりに簡略化画像で描画されます。負荷がずっと小さいので、はるかに多く表示できます。',
           ],
           [
-            '周りを歩くとなめらかに向きを変え、Photonなどのシェーダーパックではワールドと同じように照らされます。',
+            '遠くのMobにAIはなく、シンプルなアニメーションだけで動きます。シミュレーション距離を下げても、遠くのMobが見えます。',
           ],
           [
-            '丘の裏に隠れたMobは描画せず、AIの代わりにシンプルなアニメーションを再生します：シミュレーション距離を下げても、生きた世界のままです。',
+            'デフォルトではオフの',
+            { em: '目標FPS' },
+            'でFPSを選ぶと、ゲームに余裕があるうちはMobを多く、重くなると少なく描画します。',
           ],
           [
-            { em: 'プリセット' },
-            'を',
-            { em: '低' },
+            'Mobを多く描画するほど、FPSは下がります。',
+            { em: 'ポテト' },
             'から',
             { em: 'ウルトラ' },
-            'まで選べば、すべてを一度に設定できます。注意：',
+            'までの',
+            { em: 'プリセット' },
+            'で、すべてを一度に設定できます。',
+          ],
+          [
+            '注意：',
             { em: '最大Mob数' },
             'と',
             { em: 'Mobの描画距離' },
@@ -223,29 +234,26 @@ export const ja: Messages = {
   },
 
   compare: {
-    eyebrow: 'ビフォー/アフター',
-    title: '同じ景色。',
-    accent: 'MODひとつで。',
-    text: 'ハンドルをドラッグしてください：左は遠方の地形が空っぽ、右はLiving Horizonが命で満たした景色です。',
+    title: 'ビフォー/アフター',
     tabs: 'シーン',
     shots: {
-      valley: { title: '谷', text: 'ヒツジ、ウシ、ブタの群れが谷を埋めています。' },
+      valley: { title: '谷', text: '谷全体に広がるヒツジ、ウシ、ブタ。' },
       village: { title: '村', text: '1,500ブロック先の村。村人たちとアイアンゴーレムがいます。' },
-      pillagers: { title: 'ピリジャー', text: '250ブロック先の尾根に、ピリジャーの巡回部隊。' },
-      ghasts: { title: 'ネザー', text: '描画距離のはるか向こうで、ガストが溶岩の上を漂います。' },
-      endermen: { title: 'ジ・エンド', text: 'ジ・エンドの島をエンダーマンが歩き回ります。' },
+      pillagers: { title: 'ピリジャー', text: '250ブロック先のピリジャーの巡回部隊。' },
+      ghasts: { title: 'ネザー', text: '描画距離の外、溶岩の上のガスト。' },
+      endermen: { title: 'ジ・エンド', text: 'ジ・エンドの島にいるエンダーマン。' },
       'offline-players': {
         title: 'オフラインのプレイヤー',
-        text: 'プレイヤーがログアウトしたキャンプ：去った場所で暮らし続けています。',
+        text: 'プレイヤーがログアウトしたキャンプ：去った場所に表示され続けています。',
       },
-      birds: { title: '鳥', text: '鳥の群れが空を渡ります。' },
+      birds: { title: '鳥', text: '空を飛ぶ鳥の群れ。' },
       shaders: {
         title: 'シェーダー',
-        text: 'シェーダーパックあり、描画距離とシミュレーション距離は12：遠くの丘に動物たちが戻っています。',
+        text: '遠くの丘にいる動物。シェーダーパックあり。描画距離とシミュレーション距離は12。',
       },
       vanilla: {
         title: 'バニラ',
-        text: 'シェーダーなし、描画距離とシミュレーション距離は12：ウシとウマの群れが遠くの平原を埋めています。',
+        text: '遠くの平原にいるウシとウマ。シェーダーなし。描画距離とシミュレーション距離は12。',
       },
     },
     shotWithout: (text: string) => `Living Horizonなしのゲーム内スクリーンショット。${text}`,
@@ -257,35 +265,36 @@ export const ja: Messages = {
 
   clips: {
     'distance-comes-alive':
-      '描画距離の向こうでも、VoxyやDistant Horizonsの地形の上でMobは生き続けます。',
+      '描画距離の先のMob。VoxyやDistant Horizonsが描画するブロックの上にいます。',
     'village-1500-blocks': '1,500ブロック先の村と村人たち。',
     'pillager-patrol': 'ピリジャーの巡回部隊に見つかる前に、こちらが見つけられます。',
-    'wild-horses-spyglass': '望遠鏡で、何百ブロックも先の野生のウマを見つけられます。',
-    'distance-is-yours': 'Mobをどこまで見るかは自由：3,000ブロックでも、もっと先でも、無制限でも。',
-    'nether-ghasts': '描画距離のはるか向こうで、ガストがネザーを漂います。',
-    'nether-piglins': '溶岩の向こう岸にいるピグリンを、1匹残らず。',
+    'wild-horses-spyglass': '望遠鏡で345ブロック先に見つけた野生のウマ。',
+    'distance-is-yours': 'Mobの描画距離は自分で選べます。3,000ブロック、それ以上、または無制限。',
+    'nether-ghasts': '描画距離の外、ネザーのガスト。',
+    'nether-piglins': '溶岩の向こう岸にいるピグリン。',
     'endermen-islands':
-      'ジ・エンドのどの島にもエンダーマンが。まだ誰も訪れていない場所では、推測したものです。',
-    'distant-players': 'サーバーにもMODがあれば、友達はどれだけ離れていても見えます。',
-    'offline-players': 'ログアウトしたプレイヤーは去った場所に残り、暮らし続けます。',
-    birds: '鳥の群れが空を渡ります。',
+      'ジ・エンドの遠くの島にいるエンダーマン。場所は推測で、実際にいる場所ではありません。',
+    'distant-players': 'サーバーにもMODがあれば、友達をどんな距離でも描画。',
+    'offline-players':
+      'ログアウトしたプレイヤーは去った場所に残り、歩いたり、座ったり、眠ったりします。',
+    birds: '空を飛ぶ鳥の群れ。',
     'works-with': 'Voxy、Distant Horizons、シェーダーパックと一緒に使えます。',
   },
 
   servers: {
     eyebrow: 'マルチプレイ',
     title: 'サーバーにインストールして',
-    accent: 'すべてのプレイヤーを、どこにいても。',
-    text: '同じjarがサーバーでも動きます。すべてのプレイヤー、その周りのMob、オフラインのプレイヤーを、MODを入れている全員と共有します。',
+    accent: 'どんな距離のプレイヤーも見よう。',
+    text: 'サーバーにも同じファイルを入れてください。するとサーバーは、すべてのプレイヤー、その周りのMob、オフラインのプレイヤーを、MODを入れている全員と共有します。',
     cover: 'プレイヤーとMobの頭がずらりと並ぶ前に、Living Horizonのタイトル。',
-    matrixTitle: 'どこで遊ぶと、何が見えるか',
+    matrixTitle: '遊ぶ場所ごとに使える機能',
     matrixText:
-      'シングルプレイではすべて動作します。サーバーでは、サーバー側のMODが残りを担います。',
+      'シングルプレイではすべて使えます。サーバーでは、一部の機能を使うのにサーバー側のMODが必要です。',
     matrixLabel: 'プレイ環境ごとの機能',
     feature: '機能',
     places: ['シングルプレイ', 'LANワールド', 'MOD入りのサーバー', 'MODなしのサーバー'],
     rows: {
-      mobs: '地平線のMob',
+      mobs: '遠くのMob',
       players: '遠くのプレイヤー',
       offline: 'ログアウトしたプレイヤー',
       unexplored: 'シード値から推測したMob',
@@ -311,7 +320,7 @@ export const ja: Messages = {
       },
       join: {
         title: '誰でも参加できる',
-        text: 'MODを入れていないプレイヤーも参加できます。サーバーはそのプレイヤーには何も送りません。',
+        text: 'MODを入れていないプレイヤーも参加できます。MODはそのプレイヤーには何も送りません。',
       },
       tell: {
         title: 'プレイヤーに伝えよう',
@@ -322,21 +331,29 @@ export const ja: Messages = {
 
   compatibility: {
     eyebrow: '互換性',
-    title: 'あなたの遠方の地形のMODと',
-    accent: '一緒に使うために。',
-    text: 'Living Horizonは、下の遠方の地形のMODを補います：Mobとプレイヤーはその地面を歩き、その丘の裏に隠れ、その霧をまといます。MODは自動で見つけ、ひとつもなくても、描画距離の先で世界は生き続けます。',
+    title: 'Voxy、Distant Horizonsなどに',
+    accent: '対応。',
+    text: '下のMODが描画するブロックの上に、Mobやプレイヤーが見えます。設定は不要です。どのMODもない場合は、ゲーム本来のブロックの上に、描画距離いっぱいまで見えます。',
     /** A card per mod; the names are the mods' own. */
     cards: {
-      dh: { text: '2.3以降。Mobとプレイヤーがその地形の上に、その丘の裏に。' },
-      voxy: { text: 'Mobとプレイヤーがその地形の上に。シェーダーパックでも。' },
-      lodistance: { text: 'Fabric、Minecraft 26.3。OpenGLで、シェーダーなし。' },
-      farView: { text: 'ForgeとNeoForge、Minecraft 1.20.1〜1.21.4。Mobがその地形の上に。' },
-      ecstatic: { text: 'NeoForge、Minecraft 1.21.1、シングルプレイ。Mobがその地形の上に。' },
-      bobby: { text: 'サーバーの描画距離の先にBobbyが保持する地形の上に、Mobとプレイヤー。' },
+      dh: {
+        text: 'Mobとプレイヤーを、Distant Horizonsが描画するブロックの上に表示。バージョン2.3以降。',
+      },
+      voxy: { text: 'Mobとプレイヤーを、Voxyが描画するブロックの上に表示。シェーダーパックでも。' },
+      lodistance: {
+        text: 'Mobとプレイヤーを、Lodistanceが描画するブロックの上に表示。Fabric、Minecraft 26.3。OpenGLで、シェーダーなし。',
+      },
+      farView: {
+        text: 'Mobを、Far Viewが描画するブロックの上に表示。ForgeとNeoForge、Minecraft 1.20.1〜1.21.4。',
+      },
+      ecstatic: {
+        text: 'Mobを、Ecstaticが描画するブロックの上に表示。NeoForge、Minecraft 1.21.1、シングルプレイ。シェーダーなし。',
+      },
+      bobby: { text: 'サーバーの描画距離の先にBobbyが保持するブロックの上に、Mobとプレイヤー。' },
       iris: { text: 'PhotonやComplementary Unboundなどのシェーダーパックが使えます。' },
       vanilla: {
         title: 'バニラ',
-        text: '遠方の地形のMODは不要です：描画距離とシミュレーション距離を下げても、生きた世界が見えます。',
+        text: 'ほかのMODは不要です。シミュレーション距離を下げても、描画距離いっぱいまでMobとプレイヤーが見えます。',
       },
     },
     /** The link to the compatible mods page, under the cards. */
@@ -345,24 +362,25 @@ export const ja: Messages = {
       text: (n: number) =>
         p(n, {
           other:
-            '{n}個のMODを掲載中：シェーダー、パフォーマンス、生き物のMOD。動作するものと、まだテスターを待っているもの。',
+            '{n}個のMODを掲載中：シェーダー、パフォーマンス、新しいMob。動作するものと、まだ誰もテストしていないものがわかります。',
         }),
       link: '対応MODを見る',
     },
     request: {
-      title: 'あなたの遠方の地形のMODにも対応してほしい？',
-      text: 'MODとゲームバージョンを書いてissueを開いてください：記入するだけの状態になっています。',
+      title: 'このようなMODをほかにも対応してほしい？',
+      text: 'どのMODとゲームバージョンで遊んでいるか教えてください。GitHubに、記入するだけのIssueを用意しています。',
       link: 'リクエストする',
     },
     matrixTitle: 'Minecraftのバージョンとローダー',
     matrixText: 'ゲームバージョンとローダーごとにjarがひとつ。',
     /** Next to the "?" of the table: a link to report a build. */
     report: '試しましたか？報告してください',
-    builds: (builds: number, range: string) => p(builds, { other: `{n}ビルド（${range}）。` }),
+    builds: (builds: number, range: string) =>
+      p(builds, { other: `Minecraft ${range}用のファイルが{n}個。` }),
     keyUntested: '起動確認済み、テスター募集中',
     table: '互換性表',
-    untested: 'ゲームは起動しますが、ワールドでの描画はまだ確認されていません',
-    noBuild: 'ビルドなし',
+    untested: 'ゲームは起動しますが、ワールドで動作するかどうかの報告はまだありません',
+    noBuild: 'このバージョンのファイルなし',
     notAvailable: '利用不可',
     fallback: (range: string) =>
       `Minecraft ${range}、Fabric、Quilt、NeoForge（1.20.6以降）、Forgeに対応。`,
@@ -378,40 +396,40 @@ export const ja: Messages = {
   /** Testing, contributing and the Discord, in one section. */
   help: {
     eyebrow: '参加しよう',
-    title: 'プレイヤーと一緒に作る、',
-    accent: 'ベータ版。',
+    title: 'MODはベータ版です。',
+    accent: 'テストに協力してください。',
     test: {
       title: 'あなたの環境でテスト',
       text: 'ゲームバージョン、ローダー、MODの組み合わせでどう動いたか、良くても悪くても教えてください：どの報告も役に立ちます。',
       /** Under the text, once the builds are known. */
       untested: (n: number) =>
         p(n, {
-          other: '{n}ビルドが、まだ最初のテスターを待っています',
+          other: '{n}個のファイルが、まだ最初のテスターを待っています',
         }),
-      report: '互換性を報告',
+      report: '報告を送る',
       /** The link to the testing page. */
       builds: 'テストビルドを入手',
     },
     code: {
       title: '開発に参加',
-      text: 'コード、修正、翻訳は、GitHubへのプルリクエストとして集まります。AIも歓迎です。ただし、AIが書いたものを読み、理解し、テストしてください。',
+      text: 'コード、修正、翻訳は、GitHubのプルリクエストで送ってください。AIも歓迎です。ただし、AIが書いたものを読み、理解し、テストしてください。',
       guide: 'コントリビューションガイド',
     },
     discord: {
       title: 'Discordに参加',
-      text: '質問、ニュース、スクリーンショット、サポート。作者やほかのプレイヤーと一緒に。',
+      text: '質問したり、助けを求めたり、最新情報を確認したりできます。',
       join: 'Discordに参加',
     },
   },
 
   changelog: {
     eyebrow: '最新の更新',
-    title: '頻繁にリリース、',
-    accent: '素早く修正。',
-    text: 'GitHubにあるプロジェクトの更新履歴から直接。',
-    textEnglish: 'GitHubにあるプロジェクトの更新履歴から直接（英語）。',
+    title: '各バージョンの',
+    accent: '変更点を見る。',
+    text: 'GitHubにあるMODの更新履歴と同じ内容です。',
+    textEnglish: 'GitHubにあるMODの更新履歴と同じ内容です（英語）。',
     latest: '最新',
-    release: 'リリース',
+    release: 'リリースページ',
     sides: { server: 'サーバー', client: 'クライアント' },
     kinds: { added: '追加', changed: '変更', fixed: '修正', compat: '互換性' },
     more: (n: number) => p(n, { other: 'さらに{n}件の変更を表示' }),
@@ -424,9 +442,9 @@ export const ja: Messages = {
 
   faq: {
     eyebrow: 'よくある質問',
-    title: '気になることは？',
-    accent: 'ここで答えます。',
-    text: 'プレイヤーからよく寄せられる質問です。ほかに聞きたいことは、Discordでどうぞ。',
+    title: 'プレイヤーから',
+    accent: 'いちばん多い質問。',
+    text: 'ほかに質問がありますか？Discordで聞いてください。',
     groups: {
       how: '仕組み',
       compatibility: '互換性',
@@ -440,7 +458,7 @@ export const ja: Messages = {
         q: '見た目だけですか？Mobトラップは壊れませんか？',
         a: [
           [
-            '見た目だけで、AIはありません。本物のMobはMODなしのときと同じように動くので、トラップ、スポーン、Mobの湧き上限は変わりません。遠くのMobを攻撃することはできません。',
+            '見た目だけです。遠くのMobにAIはなく、攻撃することもできません。Mobトラップ、スポーン、Mobの湧き上限は変わりません。',
           ],
         ],
       },
@@ -448,7 +466,7 @@ export const ja: Messages = {
         q: '遠くのMobは本物ですか？それともランダムに置かれていますか？',
         a: [
           [
-            'あなたのゲームかサーバーが最後に見た場所にいる、本物のMobです。その後に死んだり消えたりしたMobも、近づくまでは表示されることがあります。近づくと忘れられます。',
+            'あなたのゲームかサーバーが最後に見た場所にいる、本物のMobです。その後に死んだり消えたりしたMobも、近づくまでは表示されることがあります。誰も探索していない土地のMobは、シード値から推測したものです。着いたときには違っていたり、いなくなっていたりすることがあります。',
           ],
         ],
       },
@@ -456,7 +474,7 @@ export const ja: Messages = {
         q: 'シミュレーション距離やエンティティ表示距離を上げるのと何が違いますか？',
         a: [
           [
-            'シミュレーション距離を上げると、サーバーが動かす本物のMobが増えて負荷が大きくなるうえ、送られるのは結局ある距離までです。Living Horizonは、サーバーが動かさないコピーを描画します：コピーはシンプルなアニメーションを再生し、遠くでは簡略化した画像になります（',
+            'Living Horizonは本物のMobを動かしません。シミュレーション距離を上げると、サーバーが動かすMobが増えて負荷が大きくなるうえ、送られてくるのは結局ある距離までです。Living Horizonは代わりにコピーを表示します。コピーはシンプルなアニメーションで動き、遠くでは簡略化画像になります（',
             { em: '簡略化エンティティ' },
             '）。',
           ],
@@ -468,13 +486,13 @@ export const ja: Messages = {
           [
             'Mobはデフォルトで512ブロック先まで表示され、',
             { em: 'Mobの描画距離' },
-            'で',
+            'で最大',
             { em: '無制限' },
-            'まで広げられます。プレイヤー、ボート、乗り物はデフォルトでどれだけ離れていても表示され、',
+            'まで広げられます。プレイヤー、ボート、乗り物はデフォルトで4,000ブロック先まで表示され、',
             { em: 'プレイヤーの描画距離' },
             'と',
             { em: 'エンティティの描画距離' },
-            'で制限できます。Mobが表示されるのは、あなたのゲームかサーバーが一度見てからです。',
+            'で変更できます。Mobが表示されるのは、あなたのゲームかサーバーが一度見てからです。誰も探索していない土地では、推測したMobが表示されます。',
           ],
         ],
       },
@@ -484,7 +502,7 @@ export const ja: Messages = {
           [
             'おそらく動きます。Voxy、Distant Horizons、Lodistance、Ecstatic、Bobby、Sodium、Iris、シェーダーパックに対応しています（',
             { link: 'compatibilitySection', text: '互換性' },
-            'を参照）。Living Horizonが加えるのは自分で描く姿だけで、ほかのMODがワールドを描く方法は変えません。まだテストされていないMODは、GitHubの',
+            'を参照）。Living Horizonは遠くのMob、プレイヤー、鳥を加えるだけで、ほかのMODがワールドを表示する方法は変えません。まだテストされていないMODは、GitHubの',
             { link: 'modCompatibility', text: 'mod compatibility' },
             'ラベルにまとめてあります。何か問題が起きたら、MODの名前とバージョンを書いて',
             { link: 'issues', text: 'Issue' },
@@ -496,11 +514,11 @@ export const ja: Messages = {
         q: 'ほかのMODのMobも遠くに表示されますか？',
         a: [
           [
-            'はい。Minecraft自体のエンティティの仕組みを使っていれば表示されます。仕組みが違いすぎるMODのエンティティは、',
+            'はい。ただし、Minecraftとは作り方が違いすぎるMODのMobは表示されません。表示されないMobがあれば、',
             { link: 'issues', text: 'Issue' },
             'か',
             { link: 'discord', text: 'Discord' },
-            'で対応をリクエストしてください。',
+            'で、そのMODへの対応をリクエストしてください。',
           ],
         ],
       },
@@ -508,7 +526,7 @@ export const ja: Messages = {
         q: 'Voxy、Distant Horizons、Lodistance、Ecstaticは必要ですか？',
         a: [
           [
-            'いいえ。なくても、遠くのMobやプレイヤーはゲーム自体の地形の上に、描画距離いっぱいまで表示されます。どちらかを入れれば、その遠方の地形の上にも表示されます。',
+            'いいえ。なくても、遠くのMobやプレイヤーはゲーム本来のブロックの上に、描画距離いっぱいまで表示されます。どれかを入れれば、そのMODが描画するブロックの上にも表示されます。',
           ],
         ],
       },
@@ -567,7 +585,7 @@ export const ja: Messages = {
         q: 'サーバーにもMODが必要ですか？',
         a: [
           [
-            'いいえ。ほとんどの機能はシングルプレイで動き、MODを入れたままどのサーバーにも参加できます。ただし、どれだけ離れたプレイヤーも見るにはサーバー側にMODが必要で、その場合はサーバーがさらに多くのMobやログアウトしたプレイヤーも共有します。',
+            'いいえ。ほとんどの機能はシングルプレイで動き、MODを入れたままどのサーバーにも参加できます。ただし、ほかのプレイヤーを遠くから見るには、サーバーにもMODが必要です。その場合は、サーバーがさらに多くのMobやログアウトしたプレイヤーも共有します。',
             { link: 'serversSection', text: 'マルチプレイ' },
             'を参照してください。',
           ],
@@ -577,7 +595,7 @@ export const ja: Messages = {
         q: 'PaperやSpigotのサーバーでも動きますか？',
         a: [
           [
-            'MODのないサーバーと同じように、MODを入れたままプレイできます。サーバー側はFabric、Quilt、NeoForge、Forgeでしか動かないので、PaperやSpigotのサーバーは何も共有しません。Paper用プラグインについては',
+            'MODのないほかのサーバーと同じように、MODを入れたままプレイできます。ただし、MOD自体を入れられるのはFabric、Quilt、NeoForge、Forgeのサーバーだけなので、PaperやSpigotのサーバーは何も共有しません。Paper用プラグインについては',
             { link: 'paperPlugin', text: '#156' },
             'で話し合われています。',
           ],
@@ -589,11 +607,13 @@ export const ja: Messages = {
           {
             list: [
               [
-                '遠くのプレイヤーを見るには、サーバーにMODが必要です。また、サーバーの管理者が共有する相手を制限していることもあります（',
+                '遠くのプレイヤーを見るには、サーバーにもMODが必要です。また、共有するプレイヤーをサーバーの管理者が制限していることもあります（',
                 { link: 'serverSettings', text: 'サーバーの設定' },
                 'を参照）。',
               ],
-              ['MODのないサーバーでは、出会ったMobだけが表示されます。'],
+              [
+                'MODのないサーバーでは、出会ったMobだけが表示されます。VoxyかDistant Horizonsがあれば、推測したMobも表示されます。',
+              ],
             ],
           },
         ],
@@ -629,7 +649,7 @@ export const ja: Messages = {
         ],
       },
       modpack: {
-        q: 'MODパックに入れてもいいですか？',
+        q: 'Modパックに入れてもいいですか？',
         a: [['はい。公式のファイルを使い、クレジットを記載してください。']],
       },
       abandoned: {
@@ -695,14 +715,15 @@ export const ja: Messages = {
     title: 'Living Horizonを',
     accent: '手に入れよう',
     text: {
-      before: '無料。ゲームバージョンとローダーごとにjarがひとつ、ゲームにもサーバーにも。',
-      after: 'フォルダーに入れれば、地平線が動き出します。',
+      before: '無料です。ゲームバージョンとローダーを選び、ファイルを',
+      after: 'フォルダーに入れてください。',
     },
     latest: '最新リリース',
     version: 'Minecraftのバージョン',
     loader: 'ローダー',
     needs: { before: '·', after: 'が必要' },
-    untested: 'このビルドはゲーム内で起動しますが、ワールドでの描画の報告はまだありません',
+    untested:
+      'このファイルでゲームは起動しますが、ワールドで動作するかどうかの報告はまだありません',
     jar: 'jarをダウンロード',
     releasePage: 'リリースページから入手',
     sameJar: '同じjarをサーバーにも',
@@ -719,14 +740,14 @@ export const ja: Messages = {
 
   modpacks: {
     eyebrow: 'Modパック',
-    title: 'すでに',
-    accent: 'Modパックに収録。',
-    text: 'Living Horizonを含むModパックです。あなたも作った？自動でここに表示されます。',
+    title: 'Living Horizon入りの',
+    accent: 'Modパック。',
+    text: 'あなたが作ったModパックも、自動でここに表示されます。',
     by: (authors: string) => `作者: ${authors}`,
     /** A button to the modpack's own page on CurseForge or Modrinth. */
     get: (platform: string) => `${platform}でダウンロード`,
-    none: 'Living Horizonを含むModパックはまだありません。あなたのパックが最初になるかも。',
-    loading: 'Modパックはまもなくここに表示されます。',
+    none: 'Living Horizonを含むModパックはまだありません。あなたのパックが最初になるかもしれません。',
+    loading: 'Modパックを読み込み中…',
     /** The link to the modpacks page, under the home page's cards. */
     all: (n: number) => p(n, { other: 'Modパックを{n}件すべて見る' }),
   },
@@ -734,8 +755,8 @@ export const ja: Messages = {
   mods: {
     eyebrow: '互換性',
     title: 'あなたのMODと',
-    accent: 'うまく動く。',
-    text: 'GitHubのプロジェクトから直接取得し、テストのたびに更新：動作するもの、既知の問題があるもの、まだ誰かが試すのを待っているもの。メモは英語です。',
+    accent: '一緒に使えますか？',
+    text: '動作するMOD、既知の問題があるMOD、まだ誰もテストしていないMODがわかります。一覧はテストのたびに増えます。メモは英語です。',
     search: 'MODを検索',
     filter: 'ステータスで絞り込む',
     all: 'すべて',
@@ -749,7 +770,7 @@ export const ja: Messages = {
     missing: {
       title: '載っていないMODがありますか？',
       text: 'Living Horizonと一緒にどう動くか、良くも悪くも教えてください。どの報告も助けになります。',
-      link: 'MODを報告',
+      link: 'MODについて教える',
     },
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: '一覧を読み込めませんでした。GitHubでいつでも見られます。',
@@ -761,11 +782,11 @@ export const ja: Messages = {
     eyebrow: 'テスト',
     title: '次のバージョンを試そう、',
     accent: 'リリースより先に。',
-    text: 'テストビルドは変更の準備ができるとすぐ、すべてのゲームバージョンとローダー向けに出ます。見つけたことを教えてください：それでリリースの時期が決まります。',
+    text: 'テストビルドは変更の準備ができるとすぐ、すべてのゲームバージョンとローダー向けに出ます。見つけたことを教えてください。みなさんの報告でリリースの時期が決まります。',
     latest: '最新のテストビルド',
     badge: 'テストビルド',
     warning:
-      'リリース版ではありません：不具合が起きるかもしれません。試す前にワールドをバックアップしてください。',
+      'このバージョンは未完成で、不具合が起きるかもしれません。試す前にワールドをバックアップしてください。',
     version: 'Minecraftのバージョン',
     loader: 'ローダー',
     download: 'jarをダウンロード',
@@ -777,8 +798,8 @@ export const ja: Messages = {
     none: '今はテストビルドがありません。次のビルドは公開され次第ここに表示されます。',
     report: {
       title: '問題を見つけましたか？',
-      text: 'ゲームバージョン、ローダー、MOD、そして見たことを書いてIssueを開いてください。',
-      link: 'Issueを開く',
+      text: 'ゲームバージョン、ローダー、MOD、そして見たことを書いてIssueを作成してください。',
+      link: 'Issueを作成',
     },
     discord: {
       title: 'テスターに参加しよう',
@@ -790,9 +811,9 @@ export const ja: Messages = {
   /** The support page: donations first, then the other ways to help. */
   support: {
     eyebrow: 'プロジェクトを支援',
-    title: 'Living Horizonの',
-    accent: '成長を支えてください。',
-    text: 'Living Horizonは無料で、空いた時間に作られています。寄付でも数分の時間でも、どんな助けも開発を続ける力になります。',
+    title: 'Living Horizonを',
+    accent: '支援する。',
+    text: 'このMODは無料で、空いた時間に作られています。寄付で、または下の方法で無料で支援できます。',
     donate: {
       title: '寄付する',
       text: '寄付はMODに費やす時間に充てられます：新機能、修正、そしてより多くのバージョンへの対応です。',
@@ -806,12 +827,12 @@ export const ja: Messages = {
     test: {
       title: '自分の環境でテストする',
       text: 'お使いのゲームバージョン、ローダー、MODでどう動いたか、良くても悪くても教えてください。',
-      link: '互換性を報告する',
+      link: '報告を送る',
     },
     contribute: {
       title: '翻訳や貢献をする',
-      text: 'コード、修正、翻訳は、GitHubへのプルリクエストとして集まります。',
-      link: '貢献ガイド',
+      text: 'コード、修正、翻訳は、GitHubのプルリクエストで送ってください。',
+      link: 'コントリビューションガイド',
     },
     share: {
       title: '紹介する',
@@ -822,7 +843,8 @@ export const ja: Messages = {
   },
 
   footer: {
-    tagline: '遠くに命を吹き込む。Minecraft Java Edition用のMODです。ゲームにも、サーバーにも。',
+    tagline:
+      'Mobの描画距離が無制限に。Minecraft Java Edition用のMODです。ゲームにも、サーバーにも。',
     beta: 'ベータ版：バグがあるかもしれません。見つけたら教えてください。',
     project: 'プロジェクト',
     docs: 'ドキュメント',

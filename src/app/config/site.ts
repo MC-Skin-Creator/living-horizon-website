@@ -98,7 +98,7 @@ export const DONATIONS: {
 
 export const SITE = {
   name: 'Living Horizon',
-  tagline: 'Gives life to the distance.',
+  tagline: 'Unlimited mob render distance.',
   author: 'clixmods',
 
   repo: { owner: 'MC-Skin-Creator', name: 'living-horizon', branch: 'main' },

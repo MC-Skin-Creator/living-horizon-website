@@ -50,7 +50,6 @@ interface Figure {
               <img [src]="'img/logos/' + mod.logo + '.webp'" alt="" width="16" height="16" />
               {{ mod.name }}</span
             >
-            <span class="zone z3">{{ t.horizon }}</span>
           </div>
 
           <div class="row">
@@ -71,9 +70,6 @@ interface Figure {
                 }
               </div>
               <div class="cell z2 empty">
-                <span>{{ t.empty }}</span>
-              </div>
-              <div class="cell z3 empty">
                 <span>{{ t.empty }}</span>
               </div>
             </div>
@@ -110,17 +106,6 @@ interface Figure {
                     name="bird"
                     [scale]="2" /><lh-sprite name="bird" [scale]="2"
                 /></span>
-              </div>
-              <div class="cell z3">
-                @for (f of far; track $index) {
-                  @if (f.skin) {
-                    <lh-figure [skin]="f.skin" [flip]="!!f.flip" [pixel]="1" [fade]="0.5" />
-                  } @else if (f.mob) {
-                    <lh-mob [name]="f.mob" [flip]="!!f.flip" [pixel]="1" [fade]="0.5" />
-                  } @else {
-                    <lh-sprite [name]="f.sprite" [flip]="!!f.flip" [scale]="3" [fade]="0.5" />
-                  }
-                }
               </div>
             </div>
           </div>
@@ -159,8 +144,6 @@ export class Concept {
     { sprite: 'villager', mob: 'villager-librarian' },
     { sprite: 'creeper', mob: 'creeper', flip: true },
     { sprite: 'player', skin: 4, flip: true },
-  ];
-  protected readonly far: Figure[] = [
     { sprite: 'villager', mob: 'villager-cleric' },
     { sprite: 'horse', mob: 'horse-white', flip: true },
     { sprite: 'skeleton', mob: 'skeleton' },

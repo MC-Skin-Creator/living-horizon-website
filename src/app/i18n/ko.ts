@@ -6,9 +6,9 @@ const p = plural('ko');
 
 export const ko: Messages = {
   meta: {
-    title: 'Living Horizon – 먼 곳의 몹과 플레이어를 보여 주는 Minecraft 모드',
+    title: 'Living Horizon – Minecraft 몹 렌더 거리 무제한 모드',
     description:
-      'Living Horizon은 몹, 주민, 새, 다른 플레이어가 렌더 거리 너머, 그리고 Distant Horizons와 Voxy의 원거리 지형 위에서도 지평선까지 계속 살아 있게 해 주는 Minecraft 모드입니다. 싱글플레이, LAN, 서버 지원. Fabric, Quilt, NeoForge, Forge. 현재 베타입니다.',
+      'Living Horizon은 몹 렌더 거리를 무제한으로 만드는 Minecraft 모드입니다. 모든 몹과 모든 플레이어를 렌더 거리와 시뮬레이션 거리 밖에서도, 어떤 거리에서든 최적화된 방식으로 렌더링합니다. Voxy와 Distant Horizons를 지원하며, 싱글플레이와 서버에서 작동합니다. Fabric, Quilt, NeoForge, Forge용. 현재 베타입니다.',
   },
 
   language: {
@@ -45,7 +45,7 @@ export const ko: Messages = {
     mods: {
       title: '호환 모드',
       description:
-        'Living Horizon이 다른 Minecraft 모드와 어떻게 작동하는지: 원거리 지형, 셰이더, 성능, 생물 모드. 작동하는 것, 알려진 문제가 있는 것, 테스터를 기다리는 것.',
+        'Living Horizon과 함께 작동하는 Minecraft 모드, 알려진 문제가 있는 모드, 아직 아무도 테스트하지 않은 모드 목록: 먼 블록, 셰이더, 성능, 새로운 몹.',
     },
     modpacks: {
       title: '모드팩',
@@ -56,7 +56,7 @@ export const ko: Messages = {
     testing: {
       title: '테스트 빌드',
       description:
-        '출시 전 Living Horizon의 최신 테스트 빌드: 내 게임 버전과 로더에 맞게 다운로드하고 무엇이 달라졌는지 확인하세요.',
+        'Living Horizon의 다음 버전을 출시 전에 써 보세요. 내 게임 버전과 로더에 맞는 최신 테스트 빌드를 다운로드하고 무엇이 달라졌는지 확인하세요.',
     },
     support: {
       title: '프로젝트 후원',
@@ -67,14 +67,14 @@ export const ko: Messages = {
 
   hero: {
     scene:
-      '일러스트: 블록 언덕이 이어진 해 질 녘의 지평선. 멀리서 주민, 동물, 말 탄 사람, 다른 플레이어가 여전히 살아 움직이고, 하늘에는 기러기 떼가 날아갑니다.',
-    news: '이제 Lodistance, Far View, Ecstatic 지형에서도',
-    tagline: '먼 곳에',
-    taglineAccent: '생명을 불어넣다.',
+      '일러스트: 해 질 녘의 언덕. 멀리 주민, 동물, 말 탄 사람, 다른 플레이어가 있고, 하늘에는 기러기가 날아갑니다.',
+    news: '이제 Lodistance, Far View, Ecstatic도 지원',
+    tagline: '무제한',
+    taglineAccent: '몹 렌더 거리.',
     lede: {
-      before: '동물, 주민, 새, 다른 플레이어가 렌더 거리 훨씬 너머의 지평선에서 계속 살아갑니다.',
-      after:
-        '의 원거리 지형 위에서도, 바닐라에서도 마찬가지입니다. 싱글플레이, LAN, 서버 모두에서 작동합니다.',
+      before:
+        '이제 모든 몹과 모든 플레이어를 렌더 거리와 시뮬레이션 거리 밖에서도, 어떤 거리에서든 최적화된 방식으로 렌더링할 수 있습니다.',
+      after: ' 지원. 그 모드가 렌더링하는 블록 위에서도 보입니다.',
     },
     facts: '프로젝트 한눈에 보기',
     latest: '최신',
@@ -89,15 +89,14 @@ export const ko: Messages = {
 
   concept: {
     eyebrow: '하는 일',
-    title: '렌더 거리의 한계를 넘어서세요.',
-    accent: '원하는 만큼 멀리 몹을, 가볍게.',
-    text: 'Minecraft는 몇 청크만 떨어져도 몹과 플레이어를 그리지 않고, 원거리 지형 모드도 그 너머의 땅을 비워 둡니다. Living Horizon은 그들을 원하는 거리까지, 부담이 적은 간소화된 그림으로 보여 줍니다.',
+    title: '개체 렌더 거리의 한계를 넘으세요.',
+    accent: '몹과 플레이어를 원하는 만큼 멀리까지.',
+    text: 'Minecraft에서는 몇 청크만 떨어져도 개체(몹과 플레이어)가 렌더링되지 않고, Voxy나 Distant Horizons 같은 모드도 그 너머에는 블록만 렌더링합니다. Living Horizon은 개체를 원하는 거리까지 최적화된 방식으로 렌더링합니다. 멀리서는 간소화된 이미지가 됩니다.',
     diagram:
-      '도표: Living Horizon이 없으면 몹은 렌더 거리 안에만 존재하고 원거리 지형은 비어 있습니다. 있으면 몹, 플레이어, 새가 지평선까지 원거리 지형 전체에서 살아갑니다.',
+      '도표: Living Horizon이 없으면 렌더 거리 안의 몹만 보이고 원거리 지형은 비어 있습니다. 있으면 원거리 지형 전체에서 몹, 플레이어, 새가 보입니다.',
     you: '나',
     renderDistance: '렌더 거리 / 시뮬레이션 거리',
     farTerrain: '원거리 지형 ·',
-    horizon: '지평선',
     without: { before: 'Living Horizon', mark: '없음', after: '' },
     with: { before: 'Living Horizon', mark: '있음', after: '' },
     empty: '비어 있음',
@@ -106,59 +105,61 @@ export const ko: Messages = {
   features: {
     eyebrow: '기능',
     title: '렌더 거리 너머에서',
-    accent: '살아 있는 모든 것.',
-    text: '몹, 플레이어, 오프라인 플레이어, 그리고 새. 모두 내 게임이 직접 그리며, 늘 켜 두어도 될 만큼 가볍습니다.',
+    accent: '렌더링되는 개체.',
+    text: '몹, 플레이어, 오프라인 플레이어, 새를 최적화된 방식으로 렌더링합니다.',
     stats: [
-      { value: '512', label: '블록 기본값, 최대 무제한' },
-      { value: '5', label: '지원하는 원거리 지형 모드' },
+      { value: '512', label: '블록까지 몹 표시(기본값), 최대 무제한' },
+      { value: '6', label: 'Voxy, Distant Horizons 같은 지원 모드' },
       { value: '0', label: '세계에 가하는 변경' },
       { value: '14', label: '지원 언어' },
     ],
-    near: '가까이: 완전한 몹',
-    far: '멀리: 간소화된 그림',
+    near: '가까이: 3D 몹',
+    far: '멀리: 간소화된 이미지',
     items: {
       mobs: {
         title: '멀리 있는 몹',
         lines: bullets([
           [
-            '렌더 거리 너머의 모든 몹을 보여 줍니다. 다른 모드의 몹도 포함하며, 기본 512블록, ',
+            '다른 모드의 몹을 포함해 모든 몹을 렌더 거리 밖에서도 렌더링합니다. 기본 512블록이며, ',
             { em: '몹 렌더 거리' },
             '로 최대 ',
             { em: '무제한' },
-            '까지.',
+            '까지 늘릴 수 있습니다.',
           ],
           [
-            '각 몹을 내 게임이나 서버가 마지막으로 본 곳에 보여 주고, 가까이 가면 진짜 몹이 자리를 이어받습니다.',
+            '각 몹은 내 게임이나 서버가 마지막으로 본 곳에 보입니다. 가까이 가면 진짜 몹으로 바뀝니다.',
           ],
           [
-            'Voxy, Distant Horizons 등 원거리 지형 모드의 지면 위를 걷게 하고, 그 언덕 뒤와 안개 속에 가립니다(',
+            'Voxy, Distant Horizons 및 비슷한 모드가 렌더링하는 블록 위에서도 작동합니다(',
             { link: 'compatibilitySection', text: '호환성' },
             ' 참고).',
           ],
           [
-            '아무도 탐험하지 않은 땅을 시드로 알아낸 추측된 몹으로 채웁니다. 막상 가 보면 다를 수 있습니다(',
+            '아무도 탐험하지 않은 청크에도 시드로 추측된 몹이 있습니다(',
             { em: '추측된 몹' },
-            ').',
+            '). 막상 가 보면 다르거나 없을 수 있습니다.',
           ],
-          ['보여 주기용일 뿐: 농장, 몹 생성, 몹 수 제한은 모드가 없을 때와 똑같이 작동합니다.'],
+          ['보이기만 할 뿐입니다. 몹 농장, 몹 생성, 몹 수 제한은 바뀌지 않습니다.'],
         ]),
-        where: '어디서나. 모드가 있는 서버에서는 만난 적 없는 몹까지.',
+        where: '싱글플레이와 모든 서버에서. 서버에도 모드가 있으면 만난 적 없는 몹까지.',
       },
       players: {
         title: '멀리 있는 플레이어',
         lines: bullets([
           [
-            '다른 모든 플레이어를 어디에 있든 보여 줍니다. 스킨, 장비, 탈것과 함께 부드럽게 움직입니다.',
+            '플레이어는 기본 4,000블록까지 렌더링되며, ',
+            { em: '플레이어 렌더 거리' },
+            '를 ',
+            { em: '무제한' },
+            '으로 하면 어떤 거리에서든 렌더링됩니다.',
           ],
-          ['말을 타도, 보트를 타도, 겉날개로 활공해도 보여 줍니다.'],
           [
-            '얼마나 멀리까지, 팀원끼리만 볼지, 어떤 플레이어와 차원을 숨길지는 서버 주인이 고릅니다(',
+            '무엇을 공유할지는 서버 주인이 고릅니다. 얼마나 멀리까지 공유할지, 팀원끼리만 공유할지, 어떤 플레이어와 차원을 숨길지 정할 수 있습니다(',
             { link: 'serverSettings', text: '서버 설정' },
             ' 참고).',
           ],
-          [
-            '관전 모드인 플레이어와 투명화 상태인 플레이어는 보여 주지 않습니다. 모드가 없는 플레이어도 접속할 수 있습니다.',
-          ],
+          ['관전 모드인 플레이어와 투명화 상태인 플레이어는 절대 렌더링되지 않습니다.'],
+          ['모드가 없는 플레이어도 서버에 접속할 수 있습니다.'],
         ]),
         where: 'LAN과 모드가 있는 서버에서.',
       },
@@ -166,45 +167,56 @@ export const ko: Messages = {
         title: '오프라인 플레이어',
         lines: bullets([
           [
-            '접속을 종료한 플레이어를 떠난 자리에 남깁니다. 이름, ',
+            '접속을 종료한 플레이어는 떠난 자리에 계속 보입니다. 이름, ',
             { em: '(오프라인)' },
-            ', 마지막으로 본 시각과 함께.',
+            ', 마지막으로 본 시각이 함께 표시됩니다.',
           ],
-          ['하루를 살아가게 합니다: 산책하고, 앉고, 낚시하고, 비를 피하고, 밤에는 잠을 잡니다.'],
-          ['나를 바라보고, 내가 웅크리면 따라 웅크리고, 몬스터가 다가오면 방패를 듭니다.'],
-          ['보여 주기용일 뿐: 몹은 무시하고, 나는 옆으로 밀어낼 수 있습니다.'],
+          ['가까이에서는 걷고, 앉고, 낚시하고, 밤에는 잠을 잡니다.'],
+          [
+            '반응도 합니다. 나를 바라보고, 내가 웅크리면 함께 웅크리고, 몬스터가 다가오면 방패를 듭니다.',
+          ],
+          ['보이기만 할 뿐입니다. 몹은 이들을 무시하고, 나는 이들을 밀 수 있습니다.'],
         ]),
-        where: '어디서나. 모드가 있는 서버에서는 그곳에서 플레이한 적 있는 모든 플레이어가.',
+        where:
+          '싱글플레이와 모든 서버에서. 서버에도 모드가 있으면 내가 접속하기 전에 떠난 플레이어까지.',
       },
       birds: {
         title: '새',
         lines: bullets([
-          ['새 떼, V자로 나는 기러기, 맹금류, 갈매기, 오리로 하늘을 채우고, 밤에는 박쥐도 납니다.'],
-          ['나무, 지붕, 밭, 해변, 연못에 내려앉게 합니다. 가까이 가면 흩어집니다.'],
-          ['내 화면에만 그립니다: 세계에는 아무것도 추가되지 않습니다.'],
-          ['날아다닐 종류는 ', { em: '새 종류...' }, '에서 고를 수 있습니다.'],
+          ['하늘에 새를 추가합니다. 새 떼, 기러기, 맹금류, 갈매기, 오리, 그리고 밤에는 박쥐.'],
+          ['기본 800블록까지 렌더링됩니다. ', { em: '새 표시 거리' }, '로 바꿀 수 있습니다.'],
+          ['어떤 새를 표시할지는 ', { em: '새 종류...' }, '에서 고를 수 있습니다.'],
+          [
+            '보이기만 할 뿐입니다. 다른 사람에게는 보이지 않고, 세계에는 아무것도 추가되지 않습니다.',
+          ],
         ]),
-        where: '어디서나, 설정할 것이 없습니다.',
+        where: '싱글플레이와 모든 서버에서.',
       },
       light: {
-        title: '간소화된 그림과 성능',
+        title: '최적화된 렌더링',
         lines: bullets([
           [
-            '멀리 있는 몹, 탈것, 플레이어, 새를 간소화된 그림으로 바꿉니다: 멀리서는 똑같아 보이고, 부담은 아주 적습니다.',
+            '멀리 있는 몹, 플레이어, 탈것, 새는 3D 모델 대신 간소화된 이미지로 렌더링됩니다. 부담이 훨씬 적어 훨씬 더 많이 볼 수 있습니다.',
           ],
           [
-            '주위를 돌면 부드럽게 방향을 바꾸고, Photon 같은 셰이더 팩에서는 세계처럼 조명을 받습니다.',
+            '멀리 있는 몹은 AI 없이 간단한 애니메이션만 재생합니다. 시뮬레이션 거리를 낮춰도 멀리 있는 몹을 볼 수 있습니다.',
           ],
           [
-            '언덕 뒤에 가려진 몹은 건너뛰고, AI 대신 간단한 애니메이션을 재생합니다: 시뮬레이션 거리를 낮춰도 살아 있는 세계 그대로입니다.',
+            '기본으로 꺼져 있는 ',
+            { em: '목표 FPS' },
+            '로 FPS를 정하면, 게임이 따라오는 동안은 몹을 더 많이, 느려지면 더 적게 렌더링합니다.',
           ],
           [
-            { em: '낮음' },
+            '몹을 많이 렌더링할수록 FPS가 더 떨어집니다. ',
+            { em: '감자' },
             '부터 ',
             { em: '울트라' },
-            '까지 ',
+            '까지의 ',
             { em: '사전 설정' },
-            '을 고르면 모든 것이 한 번에 설정됩니다. 주의: ',
+            '으로 모든 것을 한 번에 설정할 수 있습니다.',
+          ],
+          [
+            '주의: ',
             { em: '최대 몹 수' },
             '와 ',
             { em: '몹 렌더 거리' },
@@ -219,29 +231,26 @@ export const ko: Messages = {
   },
 
   compare: {
-    eyebrow: '전/후 비교',
-    title: '같은 풍경.',
-    accent: '모드 하나.',
-    text: '손잡이를 드래그하세요: 왼쪽은 원거리 지형이 텅 비어 있고, 오른쪽은 Living Horizon이 생명으로 채운 모습입니다.',
+    title: '전/후 비교',
     tabs: '장면',
     shots: {
-      valley: { title: '계곡', text: '양, 소, 돼지 떼가 계곡을 채웁니다.' },
+      valley: { title: '계곡', text: '골짜기 전체에 퍼져 있는 양, 소, 돼지.' },
       village: { title: '마을', text: '1,500블록 떨어진 마을과 주민들, 그리고 철 골렘.' },
-      pillagers: { title: '약탈자', text: '250블록 떨어진 능선 위의 약탈자 순찰대.' },
-      ghasts: { title: '네더', text: '렌더 거리 저 너머에서 가스트가 용암 위를 떠다닙니다.' },
-      endermen: { title: '엔드', text: '엔더맨이 엔드의 섬을 돌아다닙니다.' },
+      pillagers: { title: '약탈자', text: '250블록 떨어진 약탈자 순찰대.' },
+      ghasts: { title: '네더', text: '렌더 거리 밖, 용암 위의 가스트.' },
+      endermen: { title: '엔드', text: '엔드의 섬에 있는 엔더맨.' },
       'offline-players': {
         title: '오프라인 플레이어',
-        text: '플레이어들이 접속을 종료한 캠프: 떠난 자리에서 계속 살아갑니다.',
+        text: '플레이어들이 접속을 종료한 캠프: 떠난 자리에 계속 보입니다.',
       },
-      birds: { title: '새', text: '새 떼가 하늘을 가로지릅니다.' },
+      birds: { title: '새', text: '하늘을 나는 새 떼.' },
       shaders: {
         title: '셰이더',
-        text: '셰이더 팩 사용, 렌더 및 시뮬레이션 거리 12: 먼 언덕에 동물들이 돌아왔습니다.',
+        text: '먼 언덕의 동물, 셰이더 팩 사용. 렌더 및 시뮬레이션 거리: 12.',
       },
       vanilla: {
         title: '바닐라',
-        text: '셰이더 없음, 렌더 및 시뮬레이션 거리 12: 소와 말 떼가 먼 평원을 채웁니다.',
+        text: '먼 평원의 소와 말, 셰이더 없음. 렌더 및 시뮬레이션 거리: 12.',
       },
     },
     shotWithout: (text: string) => `Living Horizon 없이 찍은 게임 스크린샷. ${text}`,
@@ -253,39 +262,37 @@ export const ko: Messages = {
 
   clips: {
     'distance-comes-alive':
-      '렌더 거리 너머에서도 Voxy나 Distant Horizons의 지형 위에서 몹이 살아갑니다.',
+      '렌더 거리 너머의 몹. Voxy나 Distant Horizons가 렌더링하는 블록 위에 있습니다.',
     'village-1500-blocks': '1,500블록 떨어진 마을과 주민들.',
     'pillager-patrol': '약탈자 순찰대가 나를 보기 전에 먼저 발견하세요.',
-    'wild-horses-spyglass': '망원경으로 수백 블록 떨어진 야생마를 찾아보세요.',
-    'distance-is-yours':
-      '몹을 얼마나 멀리까지 볼지는 직접 고릅니다: 3,000블록, 그 이상, 또는 완전히 무제한.',
-    'nether-ghasts': '렌더 거리 저 너머에서 가스트가 네더를 떠다닙니다.',
-    'nether-piglins': '용암 건너편의 모든 피글린.',
-    'endermen-islands':
-      '엔드의 모든 섬에 엔더맨이 있습니다. 아무도 가 보지 않은 곳은 추측한 것입니다.',
-    'distant-players': '서버에도 모드가 있으면 친구들이 아무리 멀리 있어도 보입니다.',
-    'offline-players': '접속을 종료한 플레이어는 떠난 자리에 남아 계속 살아갑니다.',
-    birds: '새 떼가 하늘을 가로지릅니다.',
+    'wild-horses-spyglass': '망원경으로 345블록 거리에서 찾은 야생 말.',
+    'distance-is-yours': '몹 렌더 거리는 직접 정합니다. 3,000블록, 그 이상, 또는 제한 없이.',
+    'nether-ghasts': '렌더 거리 밖, 네더의 가스트.',
+    'nether-piglins': '용암 건너편의 피글린.',
+    'endermen-islands': '엔드의 먼 섬에 있는 엔더맨. 위치는 추측이며, 실제로 있는 곳은 아닙니다.',
+    'distant-players': '서버에도 모드가 있으면 친구를 어떤 거리에서든 렌더링합니다.',
+    'offline-players': '접속을 종료한 플레이어는 떠난 자리에 남아 걷고, 앉고, 잠을 잡니다.',
+    birds: '하늘을 나는 새 떼.',
     'works-with': 'Voxy, Distant Horizons, 셰이더 팩과 함께 작동합니다.',
   },
 
   servers: {
     eyebrow: '멀티플레이',
     title: '서버에 설치하고',
-    accent: '모든 플레이어를, 어디서나 보세요.',
-    text: '같은 jar가 서버에서도 작동합니다. 모든 플레이어, 그 주변의 몹, 오프라인 플레이어를 모드가 있는 모든 사람과 공유합니다.',
+    accent: '어떤 거리에서든 플레이어를 보세요.',
+    text: '서버에도 같은 파일을 넣으세요. 그러면 서버가 모든 플레이어, 그 주변의 몹, 오프라인 플레이어를 모드가 있는 모든 사람과 공유합니다.',
     cover: '플레이어와 몹 머리가 가득 모인 앞에 놓인 Living Horizon 타이틀.',
-    matrixTitle: '어디서 플레이하면 무엇이 보이는지',
+    matrixTitle: '플레이하는 곳에 따라 작동하는 기능',
     matrixText:
-      '싱글플레이에서는 모든 것이 작동합니다. 서버에서는 서버의 모드가 나머지를 맡습니다.',
+      '싱글플레이에서는 모든 것이 작동합니다. 서버에서는 일부 기능을 쓰려면 서버에도 모드가 있어야 합니다.',
     matrixLabel: '플레이 장소별 기능',
     feature: '기능',
     places: ['싱글플레이', 'LAN 세계', '모드가 있는 서버', '모드가 없는 서버'],
     rows: {
-      mobs: '지평선의 몹',
+      mobs: '멀리 있는 몹',
       players: '멀리 있는 플레이어',
       offline: '접속을 종료한 플레이어',
-      unexplored: '시드로 추측한 몹',
+      unexplored: '시드로 추측된 몹',
       birds: '새',
     },
     cells: {
@@ -308,7 +315,7 @@ export const ko: Messages = {
       },
       join: {
         title: '누구나 접속 가능',
-        text: '모드가 없는 플레이어도 접속할 수 있습니다. 서버는 그 플레이어에게 아무것도 보내지 않습니다.',
+        text: '모드가 없는 플레이어도 접속할 수 있습니다. 모드는 그 플레이어에게 아무것도 보내지 않습니다.',
       },
       tell: {
         title: '플레이어에게 알리세요',
@@ -319,21 +326,29 @@ export const ko: Messages = {
 
   compatibility: {
     eyebrow: '호환성',
-    title: '내 원거리 지형 모드와',
-    accent: '함께 쓰도록 만들었습니다.',
-    text: 'Living Horizon은 아래의 원거리 지형 모드를 보완합니다: 몹과 플레이어가 그 지형 위를 걷고, 그 언덕 뒤에 숨고, 그 안개를 입습니다. 모드는 스스로 찾으며, 하나도 없어도 렌더 거리 너머의 세계는 살아 있습니다.',
+    title: 'Voxy, Distant Horizons 등을',
+    accent: '지원합니다.',
+    text: '아래 모드가 렌더링하는 블록 위에서 몹과 플레이어가 보입니다. 설정할 것이 없습니다. 이런 모드가 하나도 없으면 게임 자체의 블록 위에서 렌더 거리까지 보입니다.',
     /** A card per mod; the names are the mods' own. */
     cards: {
-      dh: { text: '2.3부터. 몹과 플레이어가 그 지형 위에, 그 언덕 뒤에.' },
-      voxy: { text: '몹과 플레이어가 그 지형 위에, 셰이더 팩을 써도.' },
-      lodistance: { text: 'Fabric, Minecraft 26.3, OpenGL 사용, 셰이더 없이.' },
-      farView: { text: 'Forge와 NeoForge, Minecraft 1.20.1~1.21.4. 몹이 그 지형 위에.' },
-      ecstatic: { text: 'NeoForge, Minecraft 1.21.1, 싱글플레이. 몹이 그 지형 위에.' },
-      bobby: { text: '서버의 렌더 거리 너머로 Bobby가 보관하는 지형 위에 몹과 플레이어가.' },
+      dh: {
+        text: '몹과 플레이어를 Distant Horizons 모드가 렌더링하는 블록 위에 표시. 버전 2.3 이상.',
+      },
+      voxy: { text: '몹과 플레이어를 Voxy 모드가 렌더링하는 블록 위에 표시, 셰이더 팩을 써도.' },
+      lodistance: {
+        text: '몹과 플레이어를 Lodistance 모드가 렌더링하는 블록 위에 표시. Fabric, Minecraft 26.3, OpenGL 사용, 셰이더 없이.',
+      },
+      farView: {
+        text: '몹을 Far View 모드가 렌더링하는 블록 위에 표시. Forge와 NeoForge, Minecraft 1.20.1~1.21.4.',
+      },
+      ecstatic: {
+        text: '몹을 Ecstatic 모드가 렌더링하는 블록 위에 표시. NeoForge, Minecraft 1.21.1, 싱글플레이, 셰이더 없이.',
+      },
+      bobby: { text: '서버의 렌더 거리 너머로 Bobby가 보관하는 블록 위에 몹과 플레이어가.' },
       iris: { text: 'Photon, Complementary Unbound 같은 셰이더 팩이 작동합니다.' },
       vanilla: {
         title: '바닐라',
-        text: '원거리 지형 모드가 필요 없습니다: 렌더 거리와 시뮬레이션 거리를 낮춰도 살아 있는 세계를 볼 수 있습니다.',
+        text: '다른 모드가 필요 없습니다. 시뮬레이션 거리를 낮춰도 렌더 거리까지 몹과 플레이어를 볼 수 있습니다.',
       },
     },
     /** The link to the compatible mods page, under the cards. */
@@ -342,24 +357,25 @@ export const ko: Messages = {
       text: (n: number) =>
         p(n, {
           other:
-            '모드 {n}개 정리: 셰이더, 성능, 생물 모드. 작동하는 것과 아직 테스터를 기다리는 것.',
+            '모드 {n}개 정리: 셰이더, 성능, 새로운 몹. 작동하는 것과 아직 아무도 테스트하지 않은 것을 확인하세요.',
         }),
       link: '호환 모드 보기',
     },
     request: {
-      title: '내 원거리 지형 모드도 지원했으면 하나요?',
-      text: '모드와 게임 버전을 적어 이슈를 열어 주세요: 채우기만 하면 되도록 준비되어 있습니다.',
+      title: '이런 모드를 더 지원했으면 하나요?',
+      text: '어떤 모드와 게임 버전으로 플레이하는지 알려 주세요. GitHub에 채우기만 하면 되는 이슈가 준비되어 있습니다.',
       link: '요청하기',
     },
     matrixTitle: 'Minecraft 버전과 로더',
     matrixText: '게임 버전과 로더마다 jar 하나.',
     /** Next to the "?" of the table: a link to report a build. */
     report: '해 보셨나요? 알려 주세요',
-    builds: (builds: number, range: string) => p(builds, { other: `빌드 {n}개, ${range}.` }),
+    builds: (builds: number, range: string) =>
+      p(builds, { other: `Minecraft ${range}용 파일 {n}개.` }),
     keyUntested: '실행됨, 테스터 필요',
     table: '호환성 표',
-    untested: '게임에서 실행되지만, 세계에서 그려지는 것은 아직 확인되지 않았습니다',
-    noBuild: '빌드 없음',
+    untested: '게임은 실행되지만, 세계에서 작동하는지는 아직 아무도 알려 주지 않았습니다',
+    noBuild: '이 버전용 파일 없음',
     notAvailable: '사용 불가',
     fallback: (range: string) =>
       `Fabric, Quilt, NeoForge(1.20.6 이상), Forge용 Minecraft ${range}.`,
@@ -375,41 +391,40 @@ export const ko: Messages = {
   /** Testing, contributing and the Discord, in one section. */
   help: {
     eyebrow: '참여하기',
-    title: '플레이어와 함께 만드는',
-    accent: '베타.',
+    title: '모드는 베타입니다.',
+    accent: '테스트를 도와주세요.',
     test: {
       title: '내 환경에서 테스트하기',
       text: '내 게임 버전, 로더, 모드에서 어떻게 작동하는지 좋든 나쁘든 알려 주세요: 모든 보고가 도움이 됩니다.',
       /** Under the text, once the builds are known. */
       untested: (n: number) =>
         p(n, {
-          other: '빌드 {n}개가 아직 첫 테스터를 기다리고 있습니다',
+          other: '파일 {n}개가 아직 첫 테스터를 기다리고 있습니다',
         }),
-      report: '호환성 보고',
+      report: '결과 보고하기',
       /** The link to the testing page. */
       builds: '테스트 빌드 받기',
     },
     code: {
       title: '기여하기',
-      text: '코드, 수정, 번역은 GitHub에 풀 리퀘스트로 올라옵니다. AI도 환영합니다. AI가 쓴 것을 읽고, 이해하고, 테스트한다면요.',
+      text: '코드, 수정, 번역을 GitHub에 풀 리퀘스트로 보내 주세요. AI도 환영합니다. 단, AI가 쓴 것을 읽고, 이해하고, 테스트해야 합니다.',
       guide: '기여 가이드',
     },
     discord: {
       title: 'Discord 참여',
-      text: '질문, 소식, 스크린샷, 도움. 제작자, 다른 플레이어와 함께.',
+      text: '질문하고, 도움을 받고, 새 소식을 확인하세요.',
       join: 'Discord 참여',
     },
   },
 
   changelog: {
     eyebrow: '최신 업데이트',
-    title: '자주 출시하고,',
-    accent: '빠르게 고칩니다.',
-    text: 'GitHub에 있는 프로젝트 변경 내역에서 바로 가져왔습니다.',
-    textEnglish:
-      'GitHub에 있는 프로젝트 변경 내역에서 바로 가져왔습니다. 영어로 작성되어 있습니다.',
+    title: '버전마다',
+    accent: '무엇이 바뀌었는지 보세요.',
+    text: 'GitHub에 있는 모드 변경 내역과 같은 내용입니다.',
+    textEnglish: 'GitHub에 있는 모드 변경 내역과 같은 내용입니다. 영어로 작성되어 있습니다.',
     latest: '최신',
-    release: '릴리스',
+    release: '릴리스 페이지',
     sides: { server: '서버', client: '클라이언트' },
     kinds: { added: '추가', changed: '변경', fixed: '수정', compat: '호환성' },
     more: (n: number) => p(n, { other: '변경 사항 {n}개 더 보기' }),
@@ -422,9 +437,9 @@ export const ko: Messages = {
 
   faq: {
     eyebrow: '자주 묻는 질문',
-    title: '궁금한 점이 있나요?',
-    accent: '답이 여기 있습니다.',
-    text: '플레이어들이 가장 많이 묻는 질문입니다. 그 밖의 질문은 Discord에서 물어보세요.',
+    title: '플레이어가',
+    accent: '가장 많이 묻는 질문.',
+    text: '다른 질문이 있나요? Discord에서 물어보세요.',
     groups: {
       how: '작동 방식',
       compatibility: '호환성',
@@ -438,7 +453,7 @@ export const ko: Messages = {
         q: '보이기만 하는 건가요? 몹 농장이 망가지나요?',
         a: [
           [
-            '보이기만 할 뿐이며 AI는 없습니다. 실제 몹은 모드가 없을 때와 똑같이 작동하므로 농장, 몹 생성, 몹 수 상한은 바뀌지 않습니다. 멀리 있는 몹은 때릴 수 없습니다.',
+            '보이기만 할 뿐입니다. 멀리 있는 몹은 AI가 없고, 때릴 수도 없습니다. 몹 농장, 몹 생성, 몹 수 제한은 바뀌지 않습니다.',
           ],
         ],
       },
@@ -446,7 +461,7 @@ export const ko: Messages = {
         q: '멀리 있는 몹은 진짜인가요, 아니면 무작위로 놓인 건가요?',
         a: [
           [
-            '진짜 몹이며, 내 게임이나 서버가 마지막으로 본 곳에 있습니다. 그 뒤로 죽거나 사라진 몹은 가까이 갈 때까지 계속 보일 수 있습니다. 가까이 가면 잊힙니다.',
+            '진짜 몹이며, 내 게임이나 서버가 마지막으로 본 곳에 있습니다. 그 뒤로 죽거나 사라진 몹은 가까이 갈 때까지 계속 보일 수 있습니다. 아무도 탐험하지 않은 땅의 몹은 시드로 추측된 몹입니다. 막상 가 보면 다르거나 없을 수 있습니다.',
           ],
         ],
       },
@@ -454,7 +469,7 @@ export const ko: Messages = {
         q: '시뮬레이션 거리나 개체 거리를 높이는 것과 무엇이 다른가요?',
         a: [
           [
-            '시뮬레이션 거리를 높이면 서버가 더 많은 실제 몹을 실행하므로 부담이 크고, 그래도 일정 거리까지만 몹을 보냅니다. Living Horizon은 서버가 실행하지 않는 복제본을 그립니다: 복제본은 간단한 애니메이션을 재생하고, 멀리서는 간소화된 그림이 됩니다(',
+            'Living Horizon은 진짜 몹을 실행하지 않습니다. 시뮬레이션 거리를 높이면 서버가 진짜 몹을 더 많이 실행하므로 부담이 크고, 그래도 일정 거리까지만 몹을 보냅니다. Living Horizon은 대신 복사본을 보여 줍니다. 복사본은 간단한 애니메이션을 재생하고, 멀리서는 간소화된 이미지가 됩니다(',
             { em: '간소화된 개체' },
             ').',
           ],
@@ -464,15 +479,15 @@ export const ko: Messages = {
         q: '몹과 플레이어를 얼마나 멀리까지 보여 주나요?',
         a: [
           [
-            '몹: 기본 512블록이며, ',
+            '몹은 기본 512블록이며, ',
             { em: '몹 렌더 거리' },
             '로 최대 ',
             { em: '무제한' },
-            '까지 늘릴 수 있습니다. 플레이어, 보트, 탈것: 기본적으로 거리 제한이 없으며, ',
+            '까지 늘릴 수 있습니다. 플레이어, 보트, 탈것은 기본 4,000블록이며, ',
             { em: '플레이어 렌더 거리' },
             '와 ',
             { em: '개체 렌더 거리' },
-            '로 제한할 수 있습니다. 몹은 내 게임이나 서버가 본 적이 있어야 표시됩니다.',
+            '로 바꿀 수 있습니다. 몹은 내 게임이나 서버가 본 적이 있어야 보입니다. 아무도 탐험하지 않은 땅에서는 추측된 몹이 보입니다.',
           ],
         ],
       },
@@ -482,7 +497,7 @@ export const ko: Messages = {
           [
             '아마 그럴 겁니다. Voxy, Distant Horizons, Lodistance, Ecstatic, Bobby, Sodium, Iris, 셰이더 팩과 함께 작동합니다(',
             { link: 'compatibilitySection', text: '호환성' },
-            ' 참고). Living Horizon은 자신의 형상만 추가할 뿐, 다른 모드가 세계를 그리는 방식은 바꾸지 않습니다. 아직 테스트하지 않은 모드는 GitHub의 ',
+            ' 참고). Living Horizon은 멀리 있는 몹, 플레이어, 새만 추가할 뿐, 다른 모드가 세계를 보여 주는 방식은 바꾸지 않습니다. 아직 테스트하지 않은 모드는 GitHub의 ',
             { link: 'modCompatibility', text: 'mod compatibility' },
             ' 라벨에 모여 있습니다. 문제가 생기면 모드 이름과 버전을 적어 ',
             { link: 'issues', text: '이슈' },
@@ -494,11 +509,11 @@ export const ko: Messages = {
         q: '다른 모드의 몹도 멀리서 보이나요?',
         a: [
           [
-            '네, Minecraft 자체의 개체 시스템을 쓴다면 보입니다. 어떤 모드의 개체가 너무 다르게 작동한다면 ',
+            '네. 다만 모드가 Minecraft와 너무 다른 방식으로 만든 몹은 보이지 않습니다. 보이지 않는 몹이 있다면 ',
             { link: 'issues', text: '이슈' },
             '나 ',
             { link: 'discord', text: 'Discord' },
-            '에서 지원을 요청해 주세요.',
+            '에서 그 모드의 지원을 요청해 주세요.',
           ],
         ],
       },
@@ -506,7 +521,7 @@ export const ko: Messages = {
         q: 'Voxy, Distant Horizons, Lodistance, Ecstatic이 필요한가요?',
         a: [
           [
-            '아니요. 없어도 멀리 있는 몹과 플레이어가 렌더 거리까지 게임 자체의 지형 위에 보입니다. 둘 중 하나가 있으면 그 원거리 지형 위에도 보입니다.',
+            '아니요. 없어도 멀리 있는 몹과 플레이어가 렌더 거리까지 게임 자체의 블록 위에 보입니다. 그중 하나가 있으면 그 모드가 렌더링하는 블록 위에도 보입니다.',
           ],
         ],
       },
@@ -565,7 +580,7 @@ export const ko: Messages = {
         q: '서버에도 모드가 필요한가요?',
         a: [
           [
-            '아니요. 거의 모든 기능이 싱글플레이에서 작동하고, 모드를 설치한 채로 어떤 서버에도 접속할 수 있습니다. 하지만 거리와 상관없이 플레이어를 보려면 서버에 모드가 있어야 하며, 그러면 서버가 더 많은 몹과 접속을 종료한 플레이어도 공유합니다. ',
+            '아니요. 거의 모든 기능이 싱글플레이에서 작동하고, 모드를 설치한 채로 어떤 서버에도 접속할 수 있습니다. 하지만 다른 플레이어를 멀리서 보려면 서버에도 모드가 있어야 합니다. 그러면 서버가 더 많은 몹과 접속을 종료한 플레이어도 공유합니다. ',
             { link: 'serversSection', text: '멀티플레이' },
             '를 참고하세요.',
           ],
@@ -575,7 +590,7 @@ export const ko: Messages = {
         q: 'Paper나 Spigot 서버에서도 작동하나요?',
         a: [
           [
-            '모드를 설치한 채로 그런 서버에서 플레이할 수 있습니다. 모드가 없는 여느 서버와 같습니다. 서버 측은 Fabric, Quilt, NeoForge, Forge에서만 작동하므로 Paper나 Spigot 서버는 아무것도 공유하지 않습니다. Paper용 플러그인은 ',
+            '모드를 설치한 채로 그런 서버에서 플레이할 수 있습니다. 모드가 없는 여느 서버와 같습니다. 하지만 모드 자체는 Fabric, Quilt, NeoForge, Forge 서버에만 설치할 수 있으므로 Paper나 Spigot 서버는 아무것도 공유하지 않습니다. Paper용 플러그인은 ',
             { link: 'paperPlugin', text: '#156' },
             '에서 논의하고 있습니다.',
           ],
@@ -587,11 +602,13 @@ export const ko: Messages = {
           {
             list: [
               [
-                '멀리 있는 플레이어를 보려면 서버에 모드가 있어야 합니다. 서버 주인이 공유 대상을 제한했을 수도 있습니다(',
+                '멀리 있는 플레이어를 보려면 서버에도 모드가 있어야 합니다. 서버 주인이 공유할 플레이어를 제한했을 수도 있습니다(',
                 { link: 'serverSettings', text: '서버 설정' },
                 ' 참고).',
               ],
-              ['모드가 없는 서버에서는 내가 만난 몹만 보입니다.'],
+              [
+                '모드가 없는 서버에서는 내가 만난 몹만 보입니다. Voxy나 Distant Horizons가 있으면 추측된 몹도 보입니다.',
+              ],
             ],
           },
         ],
@@ -693,14 +710,14 @@ export const ko: Messages = {
     title: 'Living Horizon',
     accent: '다운로드',
     text: {
-      before: '무료입니다. 게임 버전과 로더마다 jar가 하나이며, 게임과 서버에 모두 쓸 수 있습니다.',
-      after: '폴더에 넣으면 지평선이 살아납니다.',
+      before: '무료입니다. 게임 버전과 로더를 고른 다음, 파일을',
+      after: '폴더에 넣으세요.',
     },
     latest: '최신 릴리스',
     version: 'Minecraft 버전',
     loader: '로더',
     needs: { before: '·', after: '필요' },
-    untested: '이 빌드는 게임에서 실행되지만, 세계에서 그려진다는 보고는 아직 없습니다',
+    untested: '이 파일로 게임은 실행되지만, 세계에서 작동하는지는 아직 아무도 알려 주지 않았습니다',
     jar: 'jar 다운로드',
     releasePage: '릴리스 페이지에서 받기',
     sameJar: '같은 jar를 서버에도',
@@ -717,23 +734,23 @@ export const ko: Messages = {
 
   modpacks: {
     eyebrow: '모드팩',
-    title: '이미',
-    accent: '모드팩에 들어 있어요.',
-    text: 'Living Horizon이 들어 있는 모드팩입니다. 직접 만들었나요? 여기에 자동으로 표시됩니다.',
+    title: 'Living Horizon이 들어 있는',
+    accent: '모드팩.',
+    text: '직접 만든 모드팩도 여기에 자동으로 표시됩니다.',
     by: (authors: string) => `제작: ${authors}`,
     /** A button to the modpack's own page on CurseForge or Modrinth. */
     get: (platform: string) => `${platform}에서 다운로드`,
-    none: '아직 Living Horizon이 들어 있는 모드팩이 없습니다. 첫 번째 모드팩의 주인공이 되어 보세요.',
-    loading: '잠시 후 여기에 모드팩이 표시됩니다.',
+    none: '아직 Living Horizon이 들어 있는 모드팩이 없습니다. 내 모드팩이 첫 번째가 될 수 있습니다.',
+    loading: '모드팩을 불러오는 중…',
     /** The link to the modpacks page, under the home page's cards. */
     all: (n: number) => p(n, { other: '모드팩 {n}개 모두 보기' }),
   },
 
   mods: {
     eyebrow: '호환성',
-    title: '당신의 모드와',
-    accent: '잘 어울려요.',
-    text: 'GitHub의 프로젝트에서 바로 가져오며 테스트할 때마다 갱신됩니다: 작동하는 것, 알려진 문제가 있는 것, 아직 누군가 시험해 보기를 기다리는 것. 메모는 영어입니다.',
+    title: '내 모드와',
+    accent: '함께 작동하나요?',
+    text: '작동하는 모드, 알려진 문제가 있는 모드, 아직 아무도 테스트하지 않은 모드를 확인하세요. 목록은 테스트할 때마다 늘어납니다. 메모는 영어입니다.',
     search: '모드 검색',
     filter: '상태별 필터',
     all: '전체',
@@ -747,7 +764,7 @@ export const ko: Messages = {
     missing: {
       title: '목록에 없는 모드가 있나요?',
       text: 'Living Horizon이 그 모드와 어떻게 작동하는지 좋든 나쁘든 알려 주세요. 모든 보고가 도움이 됩니다.',
-      link: '모드 제보하기',
+      link: '모드 알려 주기',
     },
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: '지금은 목록을 불러올 수 없습니다. GitHub에서 언제든 볼 수 있습니다.',
@@ -759,10 +776,11 @@ export const ko: Messages = {
     eyebrow: '테스트',
     title: '다음 버전을 먼저 써 보세요,',
     accent: '출시되기 전에.',
-    text: '테스트 빌드는 변경이 준비되는 대로 모든 게임 버전과 로더용으로 나옵니다. 발견한 것을 알려 주세요: 그에 따라 출시 시기가 정해집니다.',
+    text: '테스트 빌드는 변경이 준비되는 대로 모든 게임 버전과 로더용으로 나옵니다. 발견한 것을 알려 주세요. 여러분의 보고에 따라 출시 시기가 정해집니다.',
     latest: '최신 테스트 빌드',
     badge: '테스트 빌드',
-    warning: '정식 출시가 아닙니다: 문제가 생길 수 있습니다. 써 보기 전에 월드를 백업하세요.',
+    warning:
+      '이 버전은 아직 완성되지 않아 문제가 생길 수 있습니다. 써 보기 전에 세계를 백업하세요.',
     version: 'Minecraft 버전',
     loader: '로더',
     download: 'jar 다운로드',
@@ -780,16 +798,16 @@ export const ko: Messages = {
     discord: {
       title: '테스터와 함께하기',
       text: '모든 테스트 빌드는 Discord에서 공지되며, 테스터들이 그곳에서 발견한 것을 나눕니다.',
-      link: 'Discord 참여하기',
+      link: 'Discord 참여',
     },
   },
 
   /** The support page: donations first, then the other ways to help. */
   support: {
     eyebrow: '프로젝트 후원',
-    title: 'Living Horizon이',
-    accent: '계속 자라도록 도와주세요.',
-    text: 'Living Horizon은 무료이며 여가 시간에 만들어집니다. 후원이든 몇 분의 시간이든, 모든 도움이 프로젝트를 이어 가게 합니다.',
+    title: 'Living Horizon을',
+    accent: '후원하세요.',
+    text: '이 모드는 무료이며 여가 시간에 만듭니다. 후원하거나, 아래 방법으로 무료로 도울 수 있습니다.',
     donate: {
       title: '후원하기',
       text: '후원은 모드에 들이는 시간에 쓰입니다: 새 기능, 수정, 더 많은 버전 지원.',
@@ -803,11 +821,11 @@ export const ko: Messages = {
     test: {
       title: '내 환경에서 테스트하기',
       text: '사용하는 게임 버전, 로더, 모드에서 어떻게 작동하는지 좋든 나쁘든 알려 주세요.',
-      link: '호환성 보고하기',
+      link: '결과 보고하기',
     },
     contribute: {
       title: '번역하거나 기여하기',
-      text: '코드, 수정, 번역은 GitHub에 풀 리퀘스트로 올라옵니다.',
+      text: '코드, 수정, 번역을 GitHub에 풀 리퀘스트로 보내 주세요.',
       link: '기여 가이드',
     },
     share: {
@@ -819,7 +837,7 @@ export const ko: Messages = {
   },
 
   footer: {
-    tagline: '먼 곳에 생명을 불어넣다. 게임과 서버를 위한 Minecraft Java Edition 모드.',
+    tagline: '무제한 몹 렌더 거리. 게임과 서버를 위한 Minecraft Java Edition 모드.',
     beta: '베타: 버그가 있을 수 있습니다. 발견하면 알려 주세요.',
     project: '프로젝트',
     docs: '문서',

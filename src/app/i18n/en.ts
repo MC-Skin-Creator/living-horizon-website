@@ -16,9 +16,9 @@ const p = plural('en');
  */
 export const en = {
   meta: {
-    title: 'Living Horizon – Minecraft mod for distant mobs and players',
+    title: 'Living Horizon – Unlimited mob render distance for Minecraft',
     description:
-      'Living Horizon is a Minecraft mod that keeps mobs, villagers, birds and other players alive on the horizon, past your render distance and on the far terrain of Distant Horizons and Voxy. In single player, on LAN and on servers. Fabric, Quilt, NeoForge and Forge. Now in beta.',
+      'Living Horizon is a Minecraft mod for unlimited mob render distance: all mobs and players rendered at any distance, in an optimized way, beyond your render and simulation distance. Works with Voxy and Distant Horizons, in single player and on servers. For Fabric, Quilt, NeoForge and Forge. Now in beta.',
   },
 
   language: {
@@ -55,12 +55,12 @@ export const en = {
     mods: {
       title: 'Compatible mods',
       description:
-        'How Living Horizon runs with other Minecraft mods: far terrain, shaders, performance and creature mods. What works, what has a known issue, and what waits for a tester.',
+        'The Minecraft mods that work with Living Horizon, those with a known issue, and those nobody has tested yet: distant blocks, shaders, performance and new mobs.',
     },
     modpacks: {
       title: 'Modpacks',
       description:
-        'The Minecraft modpacks that ship Living Horizon, with their download links on CurseForge and Modrinth.',
+        'The Minecraft modpacks that include Living Horizon, with their download links on CurseForge and Modrinth.',
     },
     changelog: {
       title: 'Changelog',
@@ -69,7 +69,7 @@ export const en = {
     testing: {
       title: 'Test builds',
       description:
-        'The latest test build of Living Horizon, before its release: download it for your game version and loader, and see what it brings.',
+        'Try the next version of Living Horizon before its release: download the latest test build for your game version and loader, and see what it brings.',
     },
     support: {
       title: 'Support the project',
@@ -80,15 +80,15 @@ export const en = {
 
   hero: {
     scene:
-      'Illustration: a dusk horizon of blocky hills where villagers, animals, riders and other players are still alive far away, under a flight of geese.',
-    news: 'Now on Lodistance, Far View and Ecstatic terrain',
-    tagline: 'Gives life to',
-    taglineAccent: 'the distance.',
+      'Illustration: hills at dusk, with villagers, animals, riders and other players far away, and geese in the sky.',
+    news: 'Now works with Lodistance, Far View and Ecstatic',
+    tagline: 'Unlimited',
+    taglineAccent: 'mob render distance.',
     /** Around the name of a far-terrain mod and its logo (Voxy, Distant Horizons…, in turn). */
     lede: {
       before:
-        'Animals, villagers, birds and other players keep living on the horizon, far past your render distance, right on the far terrain of',
-      after: ', or in vanilla. In single player, on LAN, and on servers.',
+        'All mobs and all players can now be rendered at any distance, in an optimized way, beyond your render and simulation distance. Works with',
+      after: ', including on the blocks it renders.',
     },
     facts: 'Project at a glance',
     latest: 'Latest',
@@ -105,15 +105,14 @@ export const en = {
 
   concept: {
     eyebrow: 'What it does',
-    title: 'Break the render distance limit.',
-    accent: 'Mobs as far as you want, light on your game.',
-    text: 'Minecraft stops drawing mobs and players a few chunks away, and far-terrain mods leave the land past it empty. Living Horizon shows them as far as you choose, as simplified images that cost little.',
+    title: 'Break the entity render distance limit.',
+    accent: 'Mobs and players as far as you want.',
+    text: 'Minecraft stops rendering entities (mobs and players) a few chunks away, and mods like Voxy and Distant Horizons only render blocks past that. Living Horizon renders entities as far as you choose, in an optimized way: far away, they become simplified images.',
     diagram:
-      'Diagram: without Living Horizon, mobs only exist within your render distance and the far terrain is empty. With it, mobs, players and birds live across the far terrain up to the horizon.',
+      'Diagram: without Living Horizon, you only see mobs within your render distance, and the far terrain is empty. With it, you see mobs, players and birds all over the far terrain.',
     you: 'You',
     renderDistance: 'Render / simulation distance',
     farTerrain: 'Far terrain ·',
-    horizon: 'Horizon',
     /** `mark` is highlighted. */
     without: { before: '', mark: 'Without', after: 'Living Horizon' },
     with: { before: '', mark: 'With', after: 'Living Horizon' },
@@ -122,17 +121,17 @@ export const en = {
 
   features: {
     eyebrow: 'Features',
-    title: 'Everything that lives',
+    title: 'Entities rendered',
     accent: 'past your render distance.',
-    text: 'Mobs, players, offline players and birds, drawn by your own game and light enough to leave on.',
+    text: 'Mobs, players, offline players and birds, rendered in an optimized way.',
     /** The figures above the cards: a number, then what it counts. */
     stats: [
-      { value: '512', label: 'blocks by default, up to Unlimited' },
-      { value: '5', label: 'far-terrain mods supported' },
+      { value: '512', label: 'blocks for mobs by default, up to Unlimited' },
+      { value: '6', label: 'mods like Voxy and Distant Horizons supported' },
       { value: '0', label: 'changes to your world' },
       { value: '14', label: 'languages' },
     ],
-    near: 'Up close: the full mob',
+    near: 'Up close: the mob in 3D',
     far: 'Far away: a simplified image',
     /** Each card: its title, short lines as the changelog writes them, and where it works. */
     items: {
@@ -140,44 +139,47 @@ export const en = {
         title: 'Distant mobs',
         lines: bullets([
           [
-            "Shows every mob past your render distance, other mods' mobs included: 512 blocks by default, up to ",
+            "All mobs are rendered beyond your render distance, other mods' mobs included: 512 blocks by default, up to ",
             { em: 'Unlimited' },
             ' with ',
             { em: 'Mob Render Distance' },
             '.',
           ],
           [
-            'Shows each one where your game or the server last saw it; the real mob takes over as you come near.',
+            'Each mob shows where your game or the server last saw it. When you come near, the real one replaces it.',
           ],
           [
-            'Walks them on the ground of Voxy, Distant Horizons and other far-terrain mods, hidden behind their hills and in their fog (see ',
+            'Also works on the blocks rendered by Voxy, Distant Horizons and similar mods (see ',
             { link: 'compatibilitySection', text: 'Compatibility' },
             ').',
           ],
           [
-            'Fills land nobody has explored with guessed mobs, worked out from the seed: they may differ once you get there (',
+            'Chunks nobody has explored have mobs too, guessed from the seed (',
             { em: 'Show Guessed Mobs' },
-            ').',
+            '). They may differ, or be gone, once you get there.',
           ],
-          ['Only for show: farms, spawning and the mob cap work as without the mod.'],
+          ['Only visual: mob farms, spawning and the mob cap do not change.'],
         ]),
-        where: 'Everywhere. On a server with the mod, even mobs you never met.',
+        where:
+          'In single player and on any server. With the mod on the server, even mobs you never met.',
       },
       players: {
         title: 'Distant players',
         lines: bullets([
           [
-            'Shows every other player wherever they are, with their skin, gear and mount, moving smoothly.',
+            'Players are rendered up to 4,000 blocks away by default, or at any distance with ',
+            { em: 'Player Render Distance' },
+            ' on ',
+            { em: 'Unlimited' },
+            '.',
           ],
-          ['Shows them riding a horse, sailing a boat or gliding with an elytra.'],
           [
-            'Lets the server owner choose how far, teammates only, and which players or dimensions stay hidden (see the ',
+            'The server owner chooses what is shared: how far, with teammates only, and which players and dimensions stay hidden (see the ',
             { link: 'serverSettings', text: 'server settings' },
             ').',
           ],
-          [
-            'Never shows players in spectator mode or invisible ones. Players without the mod can still join.',
-          ],
+          ['Players in spectator mode and invisible players are never rendered.'],
+          ['Players without the mod can still join the server.'],
         ]),
         where: 'On LAN, and on servers with the mod.',
       },
@@ -185,54 +187,54 @@ export const en = {
         title: 'Offline players',
         lines: bullets([
           [
-            'Keeps a player who logs off where they left, with their name, ',
+            'Players who log off stay rendered where they left, with their name, ',
             { em: '(offline)' },
             ' and when they were last seen.',
           ],
+          ['Near you, they walk around, sit, fish and sleep at night.'],
           [
-            'Lets them live their day: they stroll, sit, fish, shelter from the rain and sleep at night.',
+            'They react: they look back at you, crouch when you crouch and raise their shield when monsters come near.',
           ],
-          [
-            'Makes them look at you, crouch when you crouch and raise their shield when monsters come near.',
-          ],
-          ['Only for show: mobs ignore them, and you can push them aside.'],
+          ['Only visual: mobs ignore them, and you can push them.'],
         ]),
-        where: 'Everywhere. On a server with the mod, every player who ever played there.',
+        where:
+          'In single player and on any server. With the mod on the server, even those who left before you joined.',
       },
       birds: {
         title: 'Birds',
         lines: bullets([
-          [
-            'Fills the sky with flocks, geese in a V, birds of prey, gulls and ducks, and bats at night.',
-          ],
-          [
-            'Lands them on trees, roofs, fields, beaches and ponds; they scatter as you come close.',
-          ],
-          ['Draws them on your screen only: nothing is added to your world.'],
-          ['Lets you choose which kinds fly in ', { em: 'Bird Types...' }, '.'],
+          ['Adds birds to the sky: flocks, geese, birds of prey, gulls, ducks, and bats at night.'],
+          ['Rendered up to 800 blocks away by default. ', { em: 'Bird Distance' }, ' changes it.'],
+          ['In ', { em: 'Bird Types...' }, ', you choose which ones show.'],
+          ['Only visual: nobody else sees them, and nothing is added to your world.'],
         ]),
-        where: 'Everywhere, nothing to set up.',
+        where: 'In single player and on any server.',
       },
       light: {
-        title: 'Simplified images and performance',
+        title: 'Optimized rendering',
         lines: bullets([
           [
-            'Turns distant mobs, vehicles, players and birds into simplified images: they look the same far away, for a fraction of the cost.',
+            'Far away, mobs, players, vehicles and birds are rendered as simplified images instead of 3D models. They cost much less, so you can see many more.',
           ],
           [
-            'Turns them smoothly as you walk round them, lit like the world by shader packs such as Photon.',
+            'Distant mobs have no AI, only simple animations: you can lower your simulation distance and still see mobs far away.',
           ],
           [
-            'Skips the mobs hidden behind hills, and plays simple animations instead of their AI: lower your simulation distance and keep a living world.',
+            'With ',
+            { em: 'Target FPS' },
+            ', off by default, you choose a frame rate: the mod renders more mobs while your game keeps up, and fewer when it slows down.',
           ],
           [
-            'Sets everything at once with a ',
+            'The more mobs you render, the more FPS it costs. A ',
             { em: 'Preset' },
             ', from ',
-            { em: 'Low' },
+            { em: 'Potato' },
             ' to ',
             { em: 'Ultra' },
-            '. Careful: ',
+            ', sets everything at once.',
+          ],
+          [
+            'Careful: ',
             { em: 'Max Mobs' },
             ' and ',
             { em: 'Mob Render Distance' },
@@ -241,42 +243,39 @@ export const en = {
             ' can crash the game.',
           ],
         ]),
-        where: 'Everything runs on your game. The server only shares positions.',
+        where: 'Everything runs in your game. The server only shares positions.',
       },
     },
   },
 
   compare: {
-    eyebrow: 'Before / after',
-    title: 'Same view.',
-    accent: 'One mod.',
-    text: 'Drag the handle: on the left the far terrain is empty, on the right Living Horizon fills it with life.',
+    title: 'Before / after',
     tabs: 'Scenes',
     /** The pairs of `SITE.screenshots`, by id: a tab's name, and what the picture shows. */
     shots: {
-      valley: { title: 'Valley', text: 'Herds of sheep, cows and pigs fill the valley.' },
+      valley: { title: 'Valley', text: 'Sheep, cows and pigs across the whole valley.' },
       village: {
         title: 'Village',
         text: 'A village 1,500 blocks away, with its villagers and their iron golem.',
       },
-      pillagers: { title: 'Pillagers', text: 'A pillager patrol on a ridge, 250 blocks away.' },
+      pillagers: { title: 'Pillagers', text: 'A pillager patrol, 250 blocks away.' },
       ghasts: {
         title: 'The Nether',
-        text: 'Ghasts drift over the lava, far past your render distance.',
+        text: 'Ghasts over the lava, beyond the render distance.',
       },
-      endermen: { title: 'The End', text: 'Endermen roam an island of the End.' },
+      endermen: { title: 'The End', text: 'Endermen on an island of the End.' },
       'offline-players': {
         title: 'Offline players',
-        text: 'A camp whose players logged off: they live on where they left.',
+        text: 'A camp whose players logged off: they still show where they left.',
       },
-      birds: { title: 'Birds', text: 'Flocks of birds cross the sky.' },
+      birds: { title: 'Birds', text: 'Flocks of birds in the sky.' },
       shaders: {
         title: 'Shaders',
-        text: 'With a shader pack, render and simulation distance 12: the animals on the far hills are back.',
+        text: 'Animals on the far hills, with a shader pack. Render and simulation distance: 12.',
       },
       vanilla: {
         title: 'Vanilla',
-        text: 'No shaders, render and simulation distance 12: herds of cows and horses fill the far plains.',
+        text: 'Cows and horses on the far plains, without shaders. Render and simulation distance: 12.',
       },
     },
     shotWithout: (text: string) => `In-game screenshot without Living Horizon. ${text}`,
@@ -289,35 +288,35 @@ export const en = {
   /** The clips of `public/media/`, by file name: what each one shows. */
   clips: {
     'distance-comes-alive':
-      'Mobs live on past your render distance, on the terrain of Voxy or Distant Horizons.',
+      'Mobs past your render distance, on the blocks rendered by Voxy or Distant Horizons.',
     'village-1500-blocks': 'A village and its villagers, 1,500 blocks away.',
     'pillager-patrol': 'See a pillager patrol before it sees you.',
-    'wild-horses-spyglass': 'Find a wild horse with a spyglass, hundreds of blocks away.',
-    'distance-is-yours': 'You choose how far you see mobs: 3,000 blocks, more, or no limit at all.',
-    'nether-ghasts': 'Ghasts drift over the Nether, far past your render distance.',
-    'nether-piglins': 'Every piglin, across the lava.',
-    'endermen-islands': 'Endermen on every island of the End, guessed where no one has ever been.',
-    'distant-players':
-      'Your friends stay in sight at any distance, with the mod on the server too.',
-    'offline-players': 'Players who logged off stay where they left, and live on.',
-    birds: 'Flocks of birds cross the sky.',
+    'wild-horses-spyglass': 'A wild horse, found with a spyglass 345 blocks away.',
+    'distance-is-yours': 'You choose the mob render distance: 3,000 blocks, more, or no limit.',
+    'nether-ghasts': 'Ghasts in the Nether, beyond the render distance.',
+    'nether-piglins': 'Piglins on the other side of the lava.',
+    'endermen-islands':
+      'Endermen on the far islands of the End: a guess, not where they really are.',
+    'distant-players': 'Your friends rendered at any distance, if the server has the mod too.',
+    'offline-players': 'Players who logged off stay where they left: they walk, sit and sleep.',
+    birds: 'Flocks of birds in the sky.',
     'works-with': 'Works with Voxy, Distant Horizons and shader packs.',
   },
 
   servers: {
     eyebrow: 'Multiplayer',
     title: 'Install it on your server',
-    accent: 'to see every player, everywhere.',
-    text: 'The same jar runs on the server. It shares every player, the mobs around them and the offline players with everyone who has the mod.',
+    accent: 'to see players at any distance.',
+    text: 'Put the same file on the server. It then shares every player, the mobs around them and the offline players with everyone who has the mod.',
     cover: 'The Living Horizon title in front of a crowd of player and mob heads.',
-    matrixTitle: 'What you see, where you play',
+    matrixTitle: 'What works, depending on where you play',
     matrixText:
-      'Everything works in single player. On a server, the mod on the server does the rest.',
+      'Everything works in single player. On a server, some features need the mod on the server.',
     matrixLabel: 'Features by place of play',
     feature: 'Feature',
     places: ['Single player', 'LAN world', 'Server with the mod', 'Server without the mod'],
     rows: {
-      mobs: 'Mobs on the horizon',
+      mobs: 'Distant mobs',
       players: 'Players at any distance',
       offline: 'Players who logged off',
       unexplored: 'Mobs guessed from the seed',
@@ -344,7 +343,7 @@ export const en = {
       },
       join: {
         title: 'Anyone can join',
-        text: 'Players without the mod can still join. The server sends them nothing.',
+        text: 'Players without the mod can still join. The mod sends them nothing.',
       },
       tell: {
         title: 'Tell your players',
@@ -355,21 +354,31 @@ export const en = {
 
   compatibility: {
     eyebrow: 'Compatibility',
-    title: 'Made to work alongside',
-    accent: 'your far-terrain mod.',
-    text: 'Living Horizon complements the far-terrain mods below: mobs and players walk on their ground, hide behind their hills and take on their fog. It finds them on its own, and without one the world still lives past your render distance.',
+    title: 'Works with',
+    accent: 'Voxy, Distant Horizons and more.',
+    text: "You see mobs and players on the blocks rendered by the mods below, with nothing to set up. Without one, you see them on the game's own blocks, out to your render distance.",
     /** A card per mod; the names are the mods' own. */
     cards: {
-      dh: { text: 'From 2.3 on. Mobs and players on its terrain, behind its hills.' },
-      voxy: { text: 'Mobs and players on its terrain, shader packs included.' },
-      lodistance: { text: 'Fabric, Minecraft 26.3, with OpenGL and without shaders.' },
-      farView: { text: 'Forge and NeoForge, Minecraft 1.20.1 to 1.21.4. Mobs on its terrain.' },
-      ecstatic: { text: 'NeoForge, Minecraft 1.21.1, single player. Mobs on its terrain.' },
-      bobby: { text: "Mobs and players on the terrain it keeps past the server's view distance." },
+      dh: {
+        text: 'Mobs and players drawn on the blocks rendered by Distant Horizons. Version 2.3 and later.',
+      },
+      voxy: {
+        text: 'Mobs and players drawn on the blocks rendered by Voxy, shader packs included.',
+      },
+      lodistance: {
+        text: 'Mobs and players drawn on the blocks rendered by Lodistance. Fabric, Minecraft 26.3, with OpenGL and without shaders.',
+      },
+      farView: {
+        text: 'Mobs drawn on the blocks rendered by Far View. Forge and NeoForge, Minecraft 1.20.1 to 1.21.4.',
+      },
+      ecstatic: {
+        text: 'Mobs drawn on the blocks rendered by Ecstatic. NeoForge, Minecraft 1.21.1, single player, without shaders.',
+      },
+      bobby: { text: "Mobs and players on the blocks it keeps past the server's view distance." },
       iris: { text: 'Shader packs work, such as Photon and Complementary Unbound.' },
       vanilla: {
         title: 'Vanilla',
-        text: 'No far-terrain mod needed: lower your render and simulation distance and still see a living world.',
+        text: 'No other mod needed: lower your simulation distance and still see mobs and players out to your render distance.',
       },
     },
     /** The link to the compatible mods page, under the cards. */
@@ -377,16 +386,16 @@ export const en = {
       title: 'And your other mods?',
       text: (n: number) =>
         p(n, {
-          one: '{n} mod listed: shaders, performance, creature mods. What works, and what still waits for a tester.',
+          one: '{n} mod listed: shaders, performance, new mobs. See what works and what nobody has tested yet.',
           other:
-            '{n} mods listed: shaders, performance, creature mods. What works, and what still waits for a tester.',
+            '{n} mods listed: shaders, performance, new mobs. See what works and what nobody has tested yet.',
         }),
       link: 'See compatible mods',
     },
     /** A card under the mods: an issue, ready to fill in, asking for a far-terrain mod's support. */
     request: {
-      title: 'Want your far-terrain mod supported?',
-      text: 'Open an issue with the mod and your game version: it is ready to fill in.',
+      title: 'Want another mod like these supported?',
+      text: 'Tell us which mod and which game version you play, in a GitHub issue ready to fill in.',
       link: 'Ask for it',
     },
     matrixTitle: 'Minecraft versions and loaders',
@@ -394,11 +403,14 @@ export const en = {
     /** Next to the "?" of the table: a link to report a build. */
     report: 'Tried one? Report it',
     builds: (builds: number, range: string) =>
-      p(builds, { one: `{n} build, from ${range}.`, other: `{n} builds, from ${range}.` }),
+      p(builds, {
+        one: `{n} file, for Minecraft ${range}.`,
+        other: `{n} files, for Minecraft ${range}.`,
+      }),
     keyUntested: 'Starts, needs testers',
     table: 'Compatibility table',
-    untested: 'Starts in the game, not yet seen drawing in a world',
-    noBuild: 'No build',
+    untested: 'The game starts with it, but nobody has told us yet if it works in a world',
+    noBuild: 'No file for this version',
     notAvailable: 'Not available',
     fallback: (range: string) =>
       `Minecraft ${range} on Fabric, Quilt, NeoForge (1.20.6 and later) and Forge.`,
@@ -414,42 +426,42 @@ export const en = {
   /** Testing, contributing and the Discord, in one section. */
   help: {
     eyebrow: 'Get involved',
-    title: 'A beta,',
-    accent: 'built with its players.',
+    title: 'The mod is in beta:',
+    accent: 'help test it.',
     test: {
       title: 'Test it on your setup',
       text: 'Tell us how it runs on your game version, loader and mods, good or bad: every report helps.',
       /** Under the text, once the builds are known. */
       untested: (n: number) =>
         p(n, {
-          one: '{n} build still waits for a first tester',
-          other: '{n} builds still wait for a first tester',
+          one: '{n} file still waits for a first tester',
+          other: '{n} files still wait for a first tester',
         }),
-      report: 'Report compatibility',
+      report: 'Send a report',
       /** The link to the testing page. */
       builds: 'Get the test build',
     },
     code: {
       title: 'Contribute',
-      text: 'Code, fixes and translations land as pull requests on GitHub. AI is welcome, as long as you read, understand and test what it writes.',
+      text: 'Send your code, fixes and translations as pull requests on GitHub. AI is welcome, as long as you read, understand and test what it writes.',
       guide: 'Contributing guide',
     },
     discord: {
       title: 'Join the Discord',
-      text: 'Questions, news, screenshots and help, with the author and other players.',
+      text: 'Ask a question, get help and follow the news.',
       join: 'Join the Discord',
     },
   },
 
   changelog: {
     eyebrow: 'Latest updates',
-    title: 'Shipping often,',
-    accent: 'fixing fast.',
-    text: "Straight from the project's changelog on GitHub.",
+    title: 'See what changed',
+    accent: 'in each version.',
+    text: "The mod's changelog, as on GitHub.",
     /** Shown instead of `text` in a language the changelog is not written in. */
-    textEnglish: "Straight from the project's changelog on GitHub, in English.",
+    textEnglish: "The mod's changelog, as on GitHub, in English.",
     latest: 'Latest',
-    release: 'Release',
+    release: 'Release page',
     sides: { server: 'Server', client: 'Client' },
     kinds: { added: 'Added', changed: 'Changed', fixed: 'Fixed', compat: 'Compatibility' },
     more: (n: number) => p(n, { one: 'Show {n} more change', other: 'Show {n} more changes' }),
@@ -466,9 +478,9 @@ export const en = {
    */
   faq: {
     eyebrow: 'FAQ',
-    title: 'Questions?',
-    accent: 'Answers.',
-    text: 'What players ask most often. Anything else, ask on the Discord.',
+    title: 'The questions',
+    accent: 'players ask the most.',
+    text: 'Another question? Ask on the Discord.',
     groups: {
       how: 'How it works',
       compatibility: 'Compatibility',
@@ -482,7 +494,7 @@ export const en = {
         q: 'Is it only visual? Does it break mob farms?',
         a: [
           [
-            'It is only visual, no AI. The real mobs work as without the mod, so farms, spawning and the mob cap do not change. You cannot hit a distant mob.',
+            'Only visual: distant mobs have no AI, and you cannot hit them. Mob farms, spawning and the mob cap do not change.',
           ],
         ],
       },
@@ -490,7 +502,7 @@ export const en = {
         q: 'Are the distant mobs real, or placed at random?',
         a: [
           [
-            'They are real mobs, where your game or the server last saw them. One that died or despawned since can still show until you come near it. Then it is forgotten.',
+            'They are real mobs, where your game or the server last saw them. One that died or despawned since can still show until you come near it. In land nobody has explored, the mobs are guessed from the seed: they may differ, or be gone, once you get there.',
           ],
         ],
       },
@@ -498,7 +510,7 @@ export const en = {
         q: 'How is it different from a higher simulation or entity distance?',
         a: [
           [
-            'A higher simulation distance makes the server run more real mobs, which costs a lot, and it still only sends them so far. Living Horizon draws copies the server does not run: they play simple animations, and far away they become simplified images (',
+            'A higher simulation distance makes the server run more real mobs, which costs a lot, and it still only sends them so far. Living Horizon runs no real mob: it renders copies, with simple animations, then as simplified images far away (',
             { em: 'Simplified Entities' },
             ').',
           ],
@@ -512,11 +524,11 @@ export const en = {
             { em: 'Unlimited' },
             ' with ',
             { em: 'Mob Render Distance' },
-            '. Players, boats and vehicles: any distance by default, which ',
+            '. Players, boats and vehicles: 4,000 blocks by default, which ',
             { em: 'Player Render Distance' },
             ' and ',
             { em: 'Entity Render Distance' },
-            ' can limit. A mob only shows once your game or the server has seen it.',
+            ' can change. A mob only shows once your game or the server has seen it, or as a guess in land nobody has explored.',
           ],
         ],
       },
@@ -526,7 +538,7 @@ export const en = {
           [
             'Most likely. Voxy, Distant Horizons, Lodistance, Ecstatic, Bobby, Sodium, Iris and shader packs work with it (see ',
             { link: 'compatibilitySection', text: 'Compatibility' },
-            '). Living Horizon only adds its own figures: it does not change how other mods draw the world. Mods not tested yet are listed under the ',
+            '). Living Horizon only adds its distant mobs, players and birds: it does not change how other mods show the world. Mods not tested yet are listed under the ',
             { link: 'modCompatibility', text: 'mod compatibility' },
             ' label on GitHub. If something breaks, open an ',
             { link: 'issues', text: 'issue' },
@@ -538,7 +550,7 @@ export const en = {
         q: 'Do mobs from other mods show far away?',
         a: [
           [
-            "Yes, as long as they use Minecraft's own entity system. If a mod's entities work too differently, ask for support for it in an ",
+            'Yes, unless their mod makes them in a way too different from Minecraft. If one does not show, ask for support for its mod in an ',
             { link: 'issues', text: 'issue' },
             ' or on the ',
             { link: 'discord', text: 'Discord' },
@@ -550,7 +562,7 @@ export const en = {
         q: 'Do I need Voxy, Distant Horizons, Lodistance or Ecstatic?',
         a: [
           [
-            "No. Without them, distant mobs and players show on the game's own terrain, out to your render distance. With one of them, they also show on its far terrain.",
+            "No. Without them, you see distant mobs and players on the game's own blocks, out to your render distance. With one of them, you also see them on the blocks it renders.",
           ],
         ],
       },
@@ -609,7 +621,7 @@ export const en = {
         q: 'Does the server need the mod?',
         a: [
           [
-            'No. Almost everything works in single player, and you can join any server with it. But players at any distance need the mod on the server, and the server then shares more mobs and players who logged off. See ',
+            'No: almost everything works in single player, and you can join any server with it. But to see the other players from afar, the server needs the mod too. It then also shares more mobs and players who logged off. See ',
             { link: 'serversSection', text: 'Multiplayer' },
             '.',
           ],
@@ -619,7 +631,7 @@ export const en = {
         q: 'Does it work on Paper or Spigot servers?',
         a: [
           [
-            'You can play on them with the mod, as on any server without it. The server side runs on Fabric, Quilt, NeoForge and Forge only, so a Paper or Spigot server shares nothing. A plugin for Paper is discussed in ',
+            'You can play on them with the mod, as on any server without it. But the mod itself only goes on Fabric, Quilt, NeoForge and Forge servers, so a Paper or Spigot server shares nothing. A plugin for Paper is discussed in ',
             { link: 'paperPlugin', text: '#156' },
             '.',
           ],
@@ -631,11 +643,13 @@ export const en = {
           {
             list: [
               [
-                'Distant players need the mod on the server. Its owner may also limit who is shared (see the ',
+                'To see distant players, the server needs the mod too. Its owner may also limit who is shared (see the ',
                 { link: 'serverSettings', text: 'server settings' },
                 ').',
               ],
-              ['On a server without the mod, only the mobs you met show.'],
+              [
+                'On a server without the mod, you only see the mobs you met. With Voxy or Distant Horizons, you also see guessed ones.',
+              ],
             ],
           },
         ],
@@ -740,23 +754,22 @@ export const en = {
     accent: 'Living Horizon',
     /** Around the `mods` folder's name. */
     text: {
-      before:
-        'Free, one jar per game version and loader, for your game and your server. Drop it in the',
-      after: 'folder and the horizon comes alive.',
+      before: 'It is free. Pick your game version and loader, then put the file in your',
+      after: 'folder.',
     },
     latest: 'Latest release',
     version: 'Minecraft version',
     loader: 'Loader',
     /** Around the link to the Fabric API. */
     needs: { before: '· needs the', after: '' },
-    untested: 'This build starts in the game but nobody has reported it drawing in a world yet',
+    untested: 'The game starts with this file, but nobody has told us yet if it works in a world',
     jar: 'Download the jar',
     releasePage: 'Get it from the release page',
     sameJar: 'The same jar goes on your server',
     pick: 'Pick your file on the release page or on CurseForge.',
     total: 'Downloads, all platforms',
     count: (n: number) => p(n, { one: '{n} download', other: '{n} downloads' }),
-    noCount: 'Downloads not available',
+    noCount: 'Download count not available',
     soon: 'Coming soon',
     checking: 'Checking…',
     everyFile: 'every file',
@@ -766,24 +779,24 @@ export const en = {
 
   modpacks: {
     eyebrow: 'Modpacks',
-    title: 'Already in',
-    accent: 'modpacks.',
-    text: 'Packs that ship Living Horizon. Made one with it? It shows up here on its own.',
+    title: 'Modpacks',
+    accent: 'with Living Horizon.',
+    text: 'Made one with it? It will show up here on its own.',
     by: (authors: string) => `by ${authors}`,
     /** A button to the modpack's own page on CurseForge or Modrinth. */
     get: (platform: string) => `Download on ${platform}`,
-    none: 'No modpack ships Living Horizon yet. Yours could be the first.',
-    loading: 'The modpacks show up here in a moment.',
+    none: 'No modpack includes Living Horizon yet. Yours could be the first.',
+    loading: 'Loading the modpacks…',
     /** The link to the modpacks page, under the home page's cards. */
     all: (n: number) => p(n, { one: 'See the modpacks page', other: 'See all {n} modpacks' }),
   },
 
   mods: {
     eyebrow: 'Compatibility',
-    title: 'Plays well',
-    accent: 'with your mods.',
-    text: 'Straight from the project on GitHub, updated as tests come in: what works, what has a known issue, and what still waits for someone to try it. Notes are in English.',
-    search: 'Search a mod',
+    title: 'Does it work',
+    accent: 'with your mods?',
+    text: 'See which mods work, which have a known issue and which nobody has tested yet. The list grows with each test.',
+    search: 'Search for a mod',
     filter: 'Filter by status',
     all: 'All',
     status: { works: 'Works', issue: 'Known issue', untested: 'Not tested yet' },
@@ -796,7 +809,7 @@ export const en = {
     missing: {
       title: 'A mod missing from the list?',
       text: 'Tell us how Living Horizon runs with it, good or bad: every report helps.',
-      link: 'Report a mod',
+      link: 'Tell us about a mod',
     },
     /** Shown when GitHub cannot be reached and there is no copy of the list. */
     failed: "The list couldn't be loaded right now. It's always on GitHub.",
@@ -808,10 +821,11 @@ export const en = {
     eyebrow: 'Testing',
     title: 'Try the next version',
     accent: 'before its release.',
-    text: 'Test builds come out as soon as a change is ready, for every game version and loader. Tell us what you find: it decides when the release comes.',
+    text: 'Test builds come out as soon as a change is ready, for every game version and loader. Tell us what you find: your reports decide when the version is released.',
     latest: 'Latest test build',
     badge: 'Test build',
-    warning: 'Not a release: it may break things. Back up your worlds before you try it.',
+    warning:
+      'This version is not finished: it may break things. Back up your worlds before you try it.',
     version: 'Minecraft version',
     loader: 'Loader',
     download: 'Download the jar',
@@ -836,9 +850,9 @@ export const en = {
   /** The support page: donations first, then the other ways to help. */
   support: {
     eyebrow: 'Support the project',
-    title: 'Help Living Horizon',
-    accent: 'keep growing.',
-    text: 'Living Horizon is free and made in spare time. Every bit of help, a donation or a few minutes, keeps it going.',
+    title: 'Support',
+    accent: 'Living Horizon.',
+    text: 'The mod is free and made in spare time. You can help with a donation, or for free in the ways below.',
     donate: {
       title: 'Make a donation',
       text: 'A donation pays for the time spent on the mod: new features, fixes and support for more versions.',
@@ -852,11 +866,11 @@ export const en = {
     test: {
       title: 'Test it on your setup',
       text: 'Tell us how it runs with your game version, loader and mods, good or bad.',
-      link: 'Report compatibility',
+      link: 'Send a report',
     },
     contribute: {
       title: 'Translate or contribute',
-      text: 'Code, fixes and translations land as pull requests on GitHub.',
+      text: 'Send your code, fixes and translations as pull requests on GitHub.',
       link: 'Contributing guide',
     },
     share: {
@@ -869,7 +883,7 @@ export const en = {
 
   footer: {
     tagline:
-      'Gives life to the distance. A mod for Minecraft Java Edition, for your game and your server.',
+      'Unlimited mob render distance. A mod for Minecraft Java Edition, for your game and your server.',
     beta: 'Beta: expect bugs, and tell us about them.',
     project: 'Project',
     docs: 'Documentation',

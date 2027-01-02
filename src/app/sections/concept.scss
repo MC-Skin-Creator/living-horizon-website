@@ -10,7 +10,7 @@
 .axis,
 .cells {
   display: grid;
-  grid-template-columns: 26fr 50fr 24fr;
+  grid-template-columns: 26fr 74fr;
   gap: 8px;
 }
 
@@ -52,11 +52,6 @@
   .z2 {
     color: var(--dusk);
     background: rgb(165 134 255 / 0.1);
-  }
-
-  .z3 {
-    color: var(--sun);
-    background: rgb(255 179 94 / 0.08);
   }
 }
 
@@ -112,12 +107,6 @@
     background: rgb(165 134 255 / 0.08);
     border-bottom-color: #5b4a70;
     box-shadow: inset 0 -5px 0 #6c8e6a;
-  }
-
-  &.z3 {
-    background: rgb(255 179 94 / 0.07);
-    border-bottom-color: #6c5266;
-    box-shadow: inset 0 -5px 0 #8d8a74;
   }
 
   &.empty {
