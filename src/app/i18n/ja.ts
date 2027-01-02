@@ -43,6 +43,21 @@ export const ja: Messages = {
   },
 
   pages: {
+    download: {
+      title: 'ダウンロード',
+      description:
+        'Fabric、Quilt、NeoForge、Forge向けのLiving Horizonをダウンロード。Minecraftのバージョンを選んでファイルを入手できます。',
+    },
+    voxy: {
+      title: 'Voxy',
+      description:
+        'Minecraft用Mod「Living Horizon」で、シミュレーション距離の先、Voxyが描画するブロック上のMobとプレイヤーを表示。',
+    },
+    distantHorizons: {
+      title: 'Distant Horizons',
+      description:
+        'Minecraft用Mod「Living Horizon」で、シミュレーション距離の先、Distant Horizonsが描画するブロック上のMobとプレイヤーを表示。',
+    },
     mods: {
       title: '対応MOD',
       description:
@@ -63,6 +78,38 @@ export const ja: Messages = {
       title: 'プロジェクトを支援',
       description:
         'Living Horizonを支援する方法：寄付、GitHubでスター、自分の環境でテスト、貢献、そして紹介。',
+    },
+  },
+
+  /** The pages about one far-terrain mod, for those who search by its name. */
+  guides: {
+    mods: {
+      voxy: {
+        eyebrow: 'Modの互換性',
+        title: 'Mobとプレイヤーを',
+        accent: 'Voxyのブロック上に。',
+        text: 'Living Horizonは、シミュレーション距離の先、Voxyが描画するブロック上にMobとプレイヤーを表示します。',
+        lines: [
+          'シェーダーパックにも対応。',
+          'シングルプレイとサーバーで動作します。',
+          'Modのないサーバーでは、Voxyがあると推測されたMobを表示できます。実際に行くと異なる場合や、いない場合があります。',
+          '表示するMobが多いほどFPSを消費します。',
+          'Voxyは任意です。なくてもLiving Horizonは動作します。',
+        ],
+      },
+      distantHorizons: {
+        eyebrow: 'Modの互換性',
+        title: 'Mobとプレイヤーを',
+        accent: 'Distant Horizonsのブロック上に。',
+        text: 'Living Horizonは、シミュレーション距離の先、Distant Horizonsが描画するブロック上にMobとプレイヤーを表示します。',
+        lines: [
+          'Distant Horizons 2.3以降。',
+          'シングルプレイとサーバーで動作します。',
+          'Modのないサーバーでは、Distant Horizonsがあると推測されたMobを表示できます。実際に行くと異なる場合や、いない場合があります。',
+          '表示するMobが多いほどFPSを消費します。',
+          'Distant Horizonsは任意です。なくてもLiving Horizonは動作します。',
+        ],
+      },
     },
   },
 

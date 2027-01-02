@@ -43,6 +43,21 @@ export const it: Messages = {
   },
 
   pages: {
+    download: {
+      title: 'Scarica',
+      description:
+        'Scarica Living Horizon per Fabric, Quilt, NeoForge o Forge: scegli la tua versione di Minecraft e prendi il file.',
+    },
+    voxy: {
+      title: 'Voxy',
+      description:
+        'Vedi creature e giocatori sui blocchi renderizzati da Voxy, oltre la tua distanza di simulazione, con la mod Living Horizon per Minecraft.',
+    },
+    distantHorizons: {
+      title: 'Distant Horizons',
+      description:
+        'Vedi creature e giocatori sui blocchi renderizzati da Distant Horizons, oltre la tua distanza di simulazione, con la mod Living Horizon per Minecraft.',
+    },
     mods: {
       title: 'Mod compatibili',
       description:
@@ -66,6 +81,38 @@ export const it: Messages = {
       title: 'Supporta il progetto',
       description:
         'Modi per aiutare Living Horizon: fare una donazione, dargli una stella su GitHub, provarlo sulla tua configurazione, contribuire o parlarne.',
+    },
+  },
+
+  /** The pages about one far-terrain mod, for those who search by its name. */
+  guides: {
+    mods: {
+      voxy: {
+        eyebrow: 'Compatibilità',
+        title: 'Creature e giocatori',
+        accent: 'sui blocchi di Voxy.',
+        text: 'Living Horizon mostra creature e giocatori oltre la tua distanza di simulazione, sui blocchi renderizzati da Voxy.',
+        lines: [
+          'Shader compresi.',
+          'Funziona in giocatore singolo e sui server.',
+          'Su un server senza la mod, Voxy permette al tuo gioco di mostrare creature ipotizzate. Una volta lì possono essere diverse o non esserci.',
+          'Più creature mostri, più FPS costa.',
+          'Voxy è facoltativo: Living Horizon funziona anche senza.',
+        ],
+      },
+      distantHorizons: {
+        eyebrow: 'Compatibilità',
+        title: 'Creature e giocatori',
+        accent: 'sui blocchi di Distant Horizons.',
+        text: 'Living Horizon mostra creature e giocatori oltre la tua distanza di simulazione, sui blocchi renderizzati da Distant Horizons.',
+        lines: [
+          'Distant Horizons 2.3 e successive.',
+          'Funziona in giocatore singolo e sui server.',
+          'Su un server senza la mod, Distant Horizons permette al tuo gioco di mostrare creature ipotizzate. Una volta lì possono essere diverse o non esserci.',
+          'Più creature mostri, più FPS costa.',
+          'Distant Horizons è facoltativo: Living Horizon funziona anche senza.',
+        ],
+      },
     },
   },
 

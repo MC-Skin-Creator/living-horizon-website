@@ -1,6 +1,16 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { Messages, en } from './en';
-import { DEFAULT_LANG, LANGUAGES, Lang, isLang, isSpaceless, matchLang } from './languages';
+import {
+  DEFAULT_LANG,
+  LANGUAGES,
+  Lang,
+  addressLang,
+  isLang,
+  isSpaceless,
+  langFolder,
+  matchLang,
+  siteRoot,
+} from './languages';
 
 const STORAGE_KEY = 'lh-lang';
 
@@ -26,10 +36,12 @@ function load(lang: Lang): Promise<Messages> {
 }
 
 /**
- * The language to show: `?lang=` in the address, else the one picked before, else the
- * browser's, else English.
+ * The language to show: the folder of the address (`/fr/`), else `?lang=`, else the one
+ * picked before, else the browser's, else English.
  */
 function detect(): Lang {
+  const inPath = addressLang();
+  if (inPath) return inPath;
   const asked = new URLSearchParams(location.search).get('lang');
   const fromUrl = asked ? matchLang(asked) : null;
   if (fromUrl) return fromUrl;
@@ -92,19 +104,23 @@ export class I18n {
     }
     // A later pick wins over a slower one.
     if (request !== this.request) return;
-    this.lang.set(lang);
-    this.t.set(messages);
-    applyToDocument(lang, messages);
     try {
       localStorage.setItem(STORAGE_KEY, lang);
     } catch {
       // Not remembered: the page still changes.
     }
-    // A `?lang=` in the address would bring the old language back on reload.
+    // Each language has its own addresses: from one of them, or to one, the page moves there.
     const url = new URL(location.href);
-    if (url.searchParams.has('lang')) {
-      url.searchParams.set('lang', lang);
-      history.replaceState(history.state, '', url);
+    const from = addressLang();
+    if (from || url.searchParams.has('lang')) {
+      const page = url.pathname.slice(siteRoot().length + (from ? langFolder(from).length : 0));
+      url.pathname = siteRoot() + langFolder(lang) + page;
+      url.searchParams.delete('lang');
+      location.assign(url);
+      return;
     }
+    this.lang.set(lang);
+    this.t.set(messages);
+    applyToDocument(lang, messages);
   }
 }

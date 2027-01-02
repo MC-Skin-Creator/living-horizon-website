@@ -54,6 +54,21 @@ export const en = {
   },
 
   pages: {
+    download: {
+      title: 'Download',
+      description:
+        'Download Living Horizon for Fabric, Quilt, NeoForge or Forge: pick your Minecraft version and get the file.',
+    },
+    voxy: {
+      title: 'Voxy',
+      description:
+        'See mobs and players on the blocks rendered by Voxy, beyond your simulation distance, with the Living Horizon mod for Minecraft.',
+    },
+    distantHorizons: {
+      title: 'Distant Horizons',
+      description:
+        'See mobs and players on the blocks rendered by Distant Horizons, beyond your simulation distance, with the Living Horizon mod for Minecraft.',
+    },
     mods: {
       title: 'Compatible mods',
       description:
@@ -77,6 +92,38 @@ export const en = {
       title: 'Support the project',
       description:
         'Ways to help Living Horizon: donate, star it on GitHub, test it on your setup, contribute or talk about it.',
+    },
+  },
+
+  /** The pages about one far-terrain mod, for those who search by its name. */
+  guides: {
+    mods: {
+      voxy: {
+        eyebrow: 'Mod compatibility',
+        title: 'Mobs and players',
+        accent: 'on the blocks rendered by Voxy.',
+        text: 'Living Horizon renders mobs and players beyond your simulation distance, on the blocks rendered by Voxy.',
+        lines: [
+          'Shader packs included.',
+          'Works in single player and on servers.',
+          'On a server without the mod, Voxy lets your game show guessed mobs. They may differ, or be gone, once you get there.',
+          'The more mobs you render, the more FPS it costs.',
+          'Voxy is optional: Living Horizon also works without it.',
+        ],
+      },
+      distantHorizons: {
+        eyebrow: 'Mod compatibility',
+        title: 'Mobs and players',
+        accent: 'on the blocks rendered by Distant Horizons.',
+        text: 'Living Horizon renders mobs and players beyond your simulation distance, on the blocks rendered by Distant Horizons.',
+        lines: [
+          'Distant Horizons 2.3 and later.',
+          'Works in single player and on servers.',
+          'On a server without the mod, Distant Horizons lets your game show guessed mobs. They may differ, or be gone, once you get there.',
+          'The more mobs you render, the more FPS it costs.',
+          'Distant Horizons is optional: Living Horizon also works without it.',
+        ],
+      },
     },
   },
 

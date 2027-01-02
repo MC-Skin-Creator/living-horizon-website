@@ -1,6 +1,7 @@
 import { effect, inject } from '@angular/core';
 import { Messages } from '../i18n/en';
 import { I18n } from '../i18n/i18n';
+import { LANGUAGES, Lang, addressLang, langFolder, siteRoot } from '../i18n/languages';
 
 export type PageKey = keyof Messages['pages'];
 
@@ -17,17 +18,30 @@ export function pageMeta(page: PageKey | null) {
     const description = page ? t.pages[page].description : t.meta.description;
     document.title = title;
     document.querySelector('meta[name="description"]')?.setAttribute('content', description);
-    // The page's own address in the language shown: each language is a page of its own for
-    // search engines, as the hreflang links of the HTML say (scripts/pages.mts).
+    // The page's own address in the language shown, and in the others: each language has its
+    // own folder (`/fr/mods/`), as in the HTML and the sitemap (scripts/pages.mts).
     const lang = i18n.lang();
-    let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
-    if (!canonical) {
-      canonical = document.createElement('link');
-      canonical.rel = 'canonical';
-      document.head.appendChild(canonical);
-    }
-    // With its final slash, as GitHub Pages serves it and the sitemap lists it.
-    const path = location.pathname.endsWith('/') ? location.pathname : location.pathname + '/';
-    canonical.href = location.origin + path + (lang === 'en' ? '' : `?lang=${lang}`);
+    const inPath = addressLang();
+    const route = location.pathname
+      .slice(siteRoot().length + (inPath ? langFolder(inPath).length : 0))
+      .replace(/\/?$/, '/')
+      .replace(/^\/$/, '');
+    const address = (code: Lang) => location.origin + siteRoot() + langFolder(code) + route;
+    setLink('canonical', null, address(lang));
+    for (const { code } of LANGUAGES) setLink('alternate', code, address(code));
+    setLink('alternate', 'x-default', address('en'));
   });
+}
+
+/** A `<link>` of the head, made the first time. */
+function setLink(rel: string, hreflang: string | null, href: string) {
+  const selector = `link[rel="${rel}"]` + (hreflang ? `[hreflang="${hreflang}"]` : '');
+  let link = document.head.querySelector<HTMLLinkElement>(selector);
+  if (!link) {
+    link = document.createElement('link');
+    link.rel = rel;
+    if (hreflang) link.hreflang = hreflang;
+    document.head.append(link);
+  }
+  link.href = href;
 }

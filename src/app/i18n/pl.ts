@@ -43,6 +43,21 @@ export const pl: Messages = {
   },
 
   pages: {
+    download: {
+      title: 'Pobierz',
+      description:
+        'Pobierz Living Horizon na Fabric, Quilt, NeoForge lub Forge: wybierz swoją wersję Minecrafta i weź plik.',
+    },
+    voxy: {
+      title: 'Voxy',
+      description:
+        'Zobacz moby i graczy na blokach renderowanych przez Voxy, poza twoją odległością symulacji, z modem Living Horizon do Minecrafta.',
+    },
+    distantHorizons: {
+      title: 'Distant Horizons',
+      description:
+        'Zobacz moby i graczy na blokach renderowanych przez Distant Horizons, poza twoją odległością symulacji, z modem Living Horizon do Minecrafta.',
+    },
     mods: {
       title: 'Kompatybilne mody',
       description:
@@ -66,6 +81,38 @@ export const pl: Messages = {
       title: 'Wesprzyj projekt',
       description:
         'Sposoby, by pomóc Living Horizon: wpłać darowiznę, daj gwiazdkę na GitHubie, przetestuj na swoim zestawie, pomóż w rozwoju lub opowiedz o nim.',
+    },
+  },
+
+  /** The pages about one far-terrain mod, for those who search by its name. */
+  guides: {
+    mods: {
+      voxy: {
+        eyebrow: 'Zgodność',
+        title: 'Moby i gracze',
+        accent: 'na blokach z Voxy.',
+        text: 'Living Horizon pokazuje moby i graczy poza twoją odległością symulacji, na blokach renderowanych przez Voxy.',
+        lines: [
+          'Także z shaderami.',
+          'Działa w trybie jednoosobowym i na serwerach.',
+          'Na serwerze bez moda Voxy pozwala twojej grze pokazywać przewidywane moby. Na miejscu mogą być inne albo może ich nie być.',
+          'Im więcej mobów wyświetlasz, tym więcej FPS to kosztuje.',
+          'Voxy jest opcjonalny: Living Horizon działa też bez niego.',
+        ],
+      },
+      distantHorizons: {
+        eyebrow: 'Zgodność',
+        title: 'Moby i gracze',
+        accent: 'na blokach z Distant Horizons.',
+        text: 'Living Horizon pokazuje moby i graczy poza twoją odległością symulacji, na blokach renderowanych przez Distant Horizons.',
+        lines: [
+          'Distant Horizons 2.3 i nowsze.',
+          'Działa w trybie jednoosobowym i na serwerach.',
+          'Na serwerze bez moda Distant Horizons pozwala twojej grze pokazywać przewidywane moby. Na miejscu mogą być inne albo może ich nie być.',
+          'Im więcej mobów wyświetlasz, tym więcej FPS to kosztuje.',
+          'Distant Horizons jest opcjonalny: Living Horizon działa też bez niego.',
+        ],
+      },
     },
   },
 

@@ -1,5 +1,7 @@
 import { Routes } from '@angular/router';
 import { ChangelogPage } from './pages/changelog-page';
+import { DownloadPage } from './pages/download-page';
+import { GuidePage } from './pages/guide-page';
 import { Home } from './pages/home';
 import { ModpacksPage } from './pages/modpacks-page';
 import { ModsPage } from './pages/mods-page';
@@ -13,6 +15,9 @@ import { TestingPage } from './pages/testing-page';
  */
 export const routes: Routes = [
   { path: '', component: Home },
+  { path: 'download', component: DownloadPage },
+  { path: 'voxy', component: GuidePage, data: { guide: 'voxy' } },
+  { path: 'distant-horizons', component: GuidePage, data: { guide: 'distantHorizons' } },
   { path: 'mods', component: ModsPage },
   { path: 'modpacks', component: ModpacksPage },
   { path: 'changelog', component: ChangelogPage },

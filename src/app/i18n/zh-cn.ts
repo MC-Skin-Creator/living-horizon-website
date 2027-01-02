@@ -43,6 +43,21 @@ export const zhCN: Messages = {
   },
 
   pages: {
+    download: {
+      title: '下载',
+      description:
+        '下载适用于 Fabric、Quilt、NeoForge 或 Forge 的 Living Horizon：选择你的 Minecraft 版本并获取文件。',
+    },
+    voxy: {
+      title: 'Voxy',
+      description:
+        '使用 Minecraft 模组 Living Horizon，在模拟距离之外、Voxy 渲染的方块上看到生物和玩家。',
+    },
+    distantHorizons: {
+      title: 'Distant Horizons',
+      description:
+        '使用 Minecraft 模组 Living Horizon，在模拟距离之外、Distant Horizons 渲染的方块上看到生物和玩家。',
+    },
     mods: {
       title: '兼容模组',
       description:
@@ -63,6 +78,38 @@ export const zhCN: Messages = {
       title: '支持本项目',
       description:
         '帮助 Living Horizon 的方式：捐赠、在 GitHub 上点星、在你的配置上测试、参与贡献或向别人介绍它。',
+    },
+  },
+
+  /** The pages about one far-terrain mod, for those who search by its name. */
+  guides: {
+    mods: {
+      voxy: {
+        eyebrow: '模组兼容性',
+        title: '生物和玩家',
+        accent: '出现在 Voxy 渲染的方块上。',
+        text: 'Living Horizon 在你的模拟距离之外、Voxy 渲染的方块上显示生物和玩家。',
+        lines: [
+          '支持光影包。',
+          '单人游戏和服务器中均可使用。',
+          '在未安装本模组的服务器上，Voxy 让你的游戏能显示推测生物。等你到达时，它们可能不同或已不存在。',
+          '显示的生物越多，消耗的 FPS 越多。',
+          'Voxy 为可选：没有它 Living Horizon 也能运行。',
+        ],
+      },
+      distantHorizons: {
+        eyebrow: '模组兼容性',
+        title: '生物和玩家',
+        accent: '出现在 Distant Horizons 渲染的方块上。',
+        text: 'Living Horizon 在你的模拟距离之外、Distant Horizons 渲染的方块上显示生物和玩家。',
+        lines: [
+          'Distant Horizons 2.3 及更高版本。',
+          '单人游戏和服务器中均可使用。',
+          '在未安装本模组的服务器上，Distant Horizons 让你的游戏能显示推测生物。等你到达时，它们可能不同或已不存在。',
+          '显示的生物越多，消耗的 FPS 越多。',
+          'Distant Horizons 为可选：没有它 Living Horizon 也能运行。',
+        ],
+      },
     },
   },
 

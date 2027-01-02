@@ -43,6 +43,21 @@ export const ko: Messages = {
   },
 
   pages: {
+    download: {
+      title: '다운로드',
+      description:
+        'Fabric, Quilt, NeoForge, Forge용 Living Horizon을 다운로드하세요. Minecraft 버전을 고르고 파일을 받으세요.',
+    },
+    voxy: {
+      title: 'Voxy',
+      description:
+        'Minecraft 모드 Living Horizon으로 시뮬레이션 거리 너머, Voxy가 렌더링한 블록 위의 몹과 플레이어를 보세요.',
+    },
+    distantHorizons: {
+      title: 'Distant Horizons',
+      description:
+        'Minecraft 모드 Living Horizon으로 시뮬레이션 거리 너머, Distant Horizons가 렌더링한 블록 위의 몹과 플레이어를 보세요.',
+    },
     mods: {
       title: '호환 모드',
       description:
@@ -63,6 +78,38 @@ export const ko: Messages = {
       title: '프로젝트 후원',
       description:
         'Living Horizon을 돕는 방법: 후원, GitHub 스타, 내 환경에서 테스트, 기여, 그리고 소개.',
+    },
+  },
+
+  /** The pages about one far-terrain mod, for those who search by its name. */
+  guides: {
+    mods: {
+      voxy: {
+        eyebrow: '모드 호환성',
+        title: '몹과 플레이어를',
+        accent: 'Voxy 블록 위에.',
+        text: 'Living Horizon은 시뮬레이션 거리 너머, Voxy가 렌더링한 블록 위에 몹과 플레이어를 표시합니다.',
+        lines: [
+          '셰이더 팩도 지원합니다.',
+          '싱글 플레이와 서버에서 작동합니다.',
+          '모드가 없는 서버에서는 Voxy가 있으면 추측된 몹을 표시할 수 있습니다. 막상 가 보면 다르거나 없을 수 있습니다.',
+          '표시하는 몹이 많을수록 FPS가 더 듭니다.',
+          'Voxy는 선택 사항입니다. 없어도 Living Horizon은 작동합니다.',
+        ],
+      },
+      distantHorizons: {
+        eyebrow: '모드 호환성',
+        title: '몹과 플레이어를',
+        accent: 'Distant Horizons 블록 위에.',
+        text: 'Living Horizon은 시뮬레이션 거리 너머, Distant Horizons가 렌더링한 블록 위에 몹과 플레이어를 표시합니다.',
+        lines: [
+          'Distant Horizons 2.3 이상.',
+          '싱글 플레이와 서버에서 작동합니다.',
+          '모드가 없는 서버에서는 Distant Horizons가 있으면 추측된 몹을 표시할 수 있습니다. 막상 가 보면 다르거나 없을 수 있습니다.',
+          '표시하는 몹이 많을수록 FPS가 더 듭니다.',
+          'Distant Horizons는 선택 사항입니다. 없어도 Living Horizon은 작동합니다.',
+        ],
+      },
     },
   },
 

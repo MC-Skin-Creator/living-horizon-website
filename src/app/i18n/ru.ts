@@ -43,6 +43,21 @@ export const ru: Messages = {
   },
 
   pages: {
+    download: {
+      title: 'Скачать',
+      description:
+        'Скачайте Living Horizon для Fabric, Quilt, NeoForge или Forge: выберите версию Minecraft и получите файл.',
+    },
+    voxy: {
+      title: 'Voxy',
+      description:
+        'Мобы и игроки на блоках, отрисованных Voxy, за пределами дальности симуляции — с модом Living Horizon для Minecraft.',
+    },
+    distantHorizons: {
+      title: 'Distant Horizons',
+      description:
+        'Мобы и игроки на блоках, отрисованных Distant Horizons, за пределами дальности симуляции — с модом Living Horizon для Minecraft.',
+    },
     mods: {
       title: 'Совместимые моды',
       description:
@@ -66,6 +81,38 @@ export const ru: Messages = {
       title: 'Поддержать проект',
       description:
         'Как помочь Living Horizon: пожертвовать, поставить звезду на GitHub, протестировать на своей сборке, внести вклад или рассказать о нём.',
+    },
+  },
+
+  /** The pages about one far-terrain mod, for those who search by its name. */
+  guides: {
+    mods: {
+      voxy: {
+        eyebrow: 'Совместимость',
+        title: 'Мобы и игроки',
+        accent: 'на блоках Voxy.',
+        text: 'Living Horizon отображает мобов и игроков за пределами дальности симуляции на блоках, отрисованных Voxy.',
+        lines: [
+          'Шейдеры поддерживаются.',
+          'Работает в одиночной игре и на серверах.',
+          'На сервере без мода Voxy позволяет вашей игре показывать предполагаемых мобов. Когда вы доберётесь туда, их может не быть или они будут другими.',
+          'Чем больше мобов отображается, тем больше FPS это стоит.',
+          'Voxy не обязателен: Living Horizon работает и без него.',
+        ],
+      },
+      distantHorizons: {
+        eyebrow: 'Совместимость',
+        title: 'Мобы и игроки',
+        accent: 'на блоках Distant Horizons.',
+        text: 'Living Horizon отображает мобов и игроков за пределами дальности симуляции на блоках, отрисованных Distant Horizons.',
+        lines: [
+          'Distant Horizons 2.3 и новее.',
+          'Работает в одиночной игре и на серверах.',
+          'На сервере без мода Distant Horizons позволяет вашей игре показывать предполагаемых мобов. Когда вы доберётесь туда, их может не быть или они будут другими.',
+          'Чем больше мобов отображается, тем больше FPS это стоит.',
+          'Distant Horizons не обязателен: Living Horizon работает и без него.',
+        ],
+      },
     },
   },
 

@@ -43,6 +43,21 @@ export const tr: Messages = {
   },
 
   pages: {
+    download: {
+      title: 'İndir',
+      description:
+        'Living Horizon’ı Fabric, Quilt, NeoForge veya Forge için indir: Minecraft sürümünü seç ve dosyayı al.',
+    },
+    voxy: {
+      title: 'Voxy',
+      description:
+        'Minecraft modu Living Horizon ile yaratıkları ve oyuncuları, simülasyon mesafenin ötesinde, Voxy’nin çizdiği bloklarda gör.',
+    },
+    distantHorizons: {
+      title: 'Distant Horizons',
+      description:
+        'Minecraft modu Living Horizon ile yaratıkları ve oyuncuları, simülasyon mesafenin ötesinde, Distant Horizons’ın çizdiği bloklarda gör.',
+    },
     mods: {
       title: 'Uyumlu modlar',
       description:
@@ -66,6 +81,38 @@ export const tr: Messages = {
       title: 'Projeyi destekleyin',
       description:
         "Living Horizon'a yardım etmenin yolları: bağış yapın, GitHub'da yıldız verin, kendi sisteminizde test edin, katkıda bulunun ya da ondan bahsedin.",
+    },
+  },
+
+  /** The pages about one far-terrain mod, for those who search by its name. */
+  guides: {
+    mods: {
+      voxy: {
+        eyebrow: 'Mod uyumluluğu',
+        title: 'Yaratıklar ve oyuncular',
+        accent: 'Voxy bloklarının üzerinde.',
+        text: 'Living Horizon, yaratıkları ve oyuncuları simülasyon mesafenin ötesinde, Voxy’nin çizdiği bloklarda gösterir.',
+        lines: [
+          'Gölgelendirici paketleri dahil.',
+          'Tek oyunculu modda ve sunucularda çalışır.',
+          'Modu olmayan bir sunucuda Voxy, oyununun tahmini yaratıkları göstermesini sağlar. Oraya vardığında farklı olabilir veya bulunmayabilirler.',
+          'Ne kadar çok yaratık gösterirsen o kadar çok FPS harcanır.',
+          'Voxy isteğe bağlıdır: Living Horizon onsuz da çalışır.',
+        ],
+      },
+      distantHorizons: {
+        eyebrow: 'Mod uyumluluğu',
+        title: 'Yaratıklar ve oyuncular',
+        accent: 'Distant Horizons bloklarının üzerinde.',
+        text: 'Living Horizon, yaratıkları ve oyuncuları simülasyon mesafenin ötesinde, Distant Horizons’ın çizdiği bloklarda gösterir.',
+        lines: [
+          'Distant Horizons 2.3 ve sonrası.',
+          'Tek oyunculu modda ve sunucularda çalışır.',
+          'Modu olmayan bir sunucuda Distant Horizons, oyununun tahmini yaratıkları göstermesini sağlar. Oraya vardığında farklı olabilir veya bulunmayabilirler.',
+          'Ne kadar çok yaratık gösterirsen o kadar çok FPS harcanır.',
+          'Distant Horizons isteğe bağlıdır: Living Horizon onsuz da çalışır.',
+        ],
+      },
     },
   },
 
