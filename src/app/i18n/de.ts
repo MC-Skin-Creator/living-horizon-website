@@ -685,22 +685,26 @@ export const de: Messages = {
         ],
       },
       modrinth: {
-        q: 'Warum ist es nicht mehr auf Modrinth?',
+        q: 'Ist es auf Modrinth?',
         a: [
           [
-            'Living Horizon war auf Modrinth, nicht gelistet. Ich habe darum gebeten, es wieder öffentlich zu machen, und nach dieser zweiten Anfrage hat Modrinth das Projekt abgelehnt: Dort ist es überhaupt nicht mehr erreichbar. Ich spreche mit ihnen, um zu versuchen, es zurückzubringen.',
+            'Ja, auf ',
+            { link: 'modrinth', text: 'seiner Modrinth-Seite' },
+            '. Modrinth hatte das Projekt abgelehnt, und jetzt ist es wieder da, aber nicht gelistet: In der Suche von Modrinth erscheint es nicht, du brauchst den Link. ',
+            { link: 'modrinthRules', text: 'Die Regeln von Modrinth' },
+            ' erlauben nicht, dass ein hauptsächlich mit KI erstelltes Projekt öffentlich ist.',
           ],
           [
-            'Bis dahin gibt es dieselben Dateien auf ',
+            'Dieselben Dateien gibt es auf ',
             { link: 'curseforge', text: 'CurseForge' },
             ', ',
             { link: 'nexus', text: 'Nexus Mods' },
             ' und der ',
             { link: 'releases', text: 'Release-Seite auf GitHub' },
-            '. Es tut mir leid für alle, die es von Modrinth hatten: Ich hätte sie nicht noch einmal fragen sollen.',
+            '.',
           ],
           [
-            'Abgelehnt heißt nicht unsicher. Der Code ist öffentlich in seinem ',
+            'Nicht gelistet heißt nicht unsicher. Der Code ist öffentlich in seinem ',
             { link: 'github', text: 'GitHub-Repository' },
             ', GitHub baut jedes Release daraus mit öffentlichen Build-Logs, und die Mod hat keinen eigenen Code, der sich mit dem Internet verbindet.',
           ],

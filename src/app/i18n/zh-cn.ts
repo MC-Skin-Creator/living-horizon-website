@@ -621,22 +621,26 @@ export const zhCN: Messages = {
         ],
       },
       modrinth: {
-        q: '为什么它不在 Modrinth 上了？',
+        q: '它在 Modrinth 上吗？',
         a: [
           [
-            'Living Horizon 曾经在 Modrinth 上，处于未列出状态。我请求让它重新公开，而在这第二次请求之后，Modrinth 驳回了这个项目：现在在那里完全无法访问它了。我正在和他们沟通，努力让它回来。',
+            '在，就在',
+            { link: 'modrinth', text: '它的 Modrinth 页面' },
+            '。Modrinth 曾经驳回这个项目，现在它回来了，但处于未列出状态：在 Modrinth 的搜索中找不到它，需要通过链接访问。',
+            { link: 'modrinthRules', text: 'Modrinth 的规则' },
+            '不允许主要用 AI 制作的项目公开。',
           ],
           [
-            '在此期间，',
+            '相同的文件也在 ',
             { link: 'curseforge', text: 'CurseForge' },
             '、',
             { link: 'nexus', text: 'Nexus Mods' },
             ' 和 ',
             { link: 'releases', text: 'GitHub 发布页面' },
-            '上都有相同的文件。向所有从 Modrinth 获取它的人说声抱歉：我不该再去找他们申请的。',
+            '上。',
           ],
           [
-            '被驳回并不代表不安全。代码公开在它的 ',
+            '未列出并不代表不安全。代码公开在它的 ',
             { link: 'github', text: 'GitHub 仓库' },
             '中，GitHub 根据这些代码构建每一个版本，构建日志也是公开的，而且本模组没有任何自己连接互联网的代码。',
           ],

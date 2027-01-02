@@ -645,22 +645,26 @@ export const ja: Messages = {
         ],
       },
       modrinth: {
-        q: 'なぜModrinthにはもうないのですか？',
+        q: 'Modrinthにはありますか？',
         a: [
           [
-            'Living HorizonはModrinthに限定公開で置かれていました。もう一度公開にしてほしいとお願いしたところ、この二度目の申請のあと、Modrinthはプロジェクトを却下しました：もうModrinthからはまったくアクセスできません。復活できないか、今Modrinthと話し合っています。',
+            'はい、',
+            { link: 'modrinth', text: 'Modrinthのページ' },
+            'にあります。Modrinthはプロジェクトを一度却下しましたが、今は復活しています。ただし限定公開のため、Modrinthの検索には表示されず、リンクが必要です。',
+            { link: 'modrinthRules', text: 'Modrinthのルール' },
+            'では、主にAIで作られたプロジェクトは公開にできません。',
           ],
           [
-            'それまでは、',
+            '同じファイルは',
             { link: 'curseforge', text: 'CurseForge' },
             '、',
             { link: 'nexus', text: 'Nexus Mods' },
             '、',
             { link: 'releases', text: 'GitHubのリリースページ' },
-            'に同じファイルがあります。Modrinthから入手していたみなさん、ごめんなさい：もう一度お願いするべきではありませんでした。',
+            'にもあります。',
           ],
           [
-            '却下は、危険という意味ではありません。コードは',
+            '限定公開は、危険という意味ではありません。コードは',
             { link: 'github', text: 'GitHubリポジトリ' },
             'で公開されていて、GitHubがすべてのリリースをそこからビルドし、そのビルドログも公開されています。このMODには、インターネットに接続する独自のコードはありません。',
           ],

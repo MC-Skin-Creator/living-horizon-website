@@ -621,22 +621,26 @@ export const zhTW: Messages = {
         ],
       },
       modrinth: {
-        q: '為什麼它不在 Modrinth 上了？',
+        q: '它在 Modrinth 上嗎？',
         a: [
           [
-            'Living Horizon 曾經在 Modrinth 上，處於未列出狀態。我請求讓它重新公開，而在這第二次請求之後，Modrinth 駁回了這個專案：現在在那裡完全無法存取它了。我正在和他們溝通，努力讓它回來。',
+            '在，就在',
+            { link: 'modrinth', text: '它的 Modrinth 頁面' },
+            '。Modrinth 曾經駁回這個專案，現在它回來了，但處於未列出狀態：在 Modrinth 的搜尋中找不到它，需要透過連結存取。',
+            { link: 'modrinthRules', text: 'Modrinth 的規則' },
+            '不允許主要用 AI 製作的專案公開。',
           ],
           [
-            '在此期間，',
+            '相同的檔案也在 ',
             { link: 'curseforge', text: 'CurseForge' },
             '、',
             { link: 'nexus', text: 'Nexus Mods' },
             ' 和 ',
             { link: 'releases', text: 'GitHub 發布頁面' },
-            '上都有相同的檔案。向所有從 Modrinth 取得它的人說聲抱歉：我不該再去找他們申請的。',
+            '上。',
           ],
           [
-            '被駁回並不代表不安全。程式碼公開在它的 ',
+            '未列出並不代表不安全。程式碼公開在它的 ',
             { link: 'github', text: 'GitHub 儲存庫' },
             '中，GitHub 根據這些程式碼建置每一個版本，建置記錄也是公開的，而且本模組沒有任何自己連上網路的程式碼。',
           ],

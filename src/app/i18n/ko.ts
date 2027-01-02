@@ -646,22 +646,26 @@ export const ko: Messages = {
         ],
       },
       modrinth: {
-        q: '왜 이제 Modrinth에 없나요?',
+        q: 'Modrinth에 있나요?',
         a: [
           [
-            'Living Horizon은 Modrinth에 목록에서 숨겨진 채로 있었습니다. 다시 공개해 달라고 요청했는데, 이 두 번째 요청 뒤에 Modrinth가 프로젝트를 거절했습니다: 이제 그곳에서는 아예 접근할 수 없습니다. 다시 올릴 수 있도록 Modrinth와 이야기하고 있습니다.',
+            '네, ',
+            { link: 'modrinth', text: 'Modrinth 페이지' },
+            '에 있습니다. Modrinth가 프로젝트를 거절했었지만 지금은 다시 돌아왔습니다. 다만 목록에서 숨겨져 있어 Modrinth 검색에는 나오지 않으며, 링크가 필요합니다. ',
+            { link: 'modrinthRules', text: 'Modrinth 규칙' },
+            '은 주로 AI로 만든 프로젝트의 공개를 허용하지 않습니다.',
           ],
           [
-            '그동안 같은 파일은 ',
+            '같은 파일은 ',
             { link: 'curseforge', text: 'CurseForge' },
             ', ',
             { link: 'nexus', text: 'Nexus Mods' },
             ', ',
             { link: 'releases', text: 'GitHub 릴리스 페이지' },
-            '에 있습니다. Modrinth에서 받아 쓰시던 모든 분께 죄송합니다: 다시 요청하지 말았어야 했습니다.',
+            '에도 있습니다.',
           ],
           [
-            '거절되었다고 해서 위험하다는 뜻은 아닙니다. 코드는 ',
+            '목록에서 숨겨졌다고 해서 위험하다는 뜻은 아닙니다. 코드는 ',
             { link: 'github', text: 'GitHub 저장소' },
             '에 공개되어 있고, GitHub가 모든 릴리스를 그 코드로 빌드하며 빌드 로그도 공개되어 있습니다. 이 모드에는 인터넷에 연결하는 자체 코드가 없습니다.',
           ],
