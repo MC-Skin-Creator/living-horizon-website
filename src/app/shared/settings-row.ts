@@ -1,11 +1,4 @@
-import {
-  ChangeDetectionStrategy,
-  Component,
-  computed,
-  inject,
-  input,
-  viewChildren,
-} from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input } from '@angular/core';
 import { SETTINGS, SettingKey, fill } from '../config/settings';
 import { I18n } from '../i18n/i18n';
 import { Setting } from './setting';
@@ -20,9 +13,7 @@ const size = (text: string) => [...text].reduce((sum, c) => sum + (c > '\u2e00' 
   imports: [Setting],
   template: `
     @for (key of keys(); track key) {
-      @if (key !== 'targetFps' || aims()) {
-        <lh-setting [key]="key" [style.flex-basis.px]="width(key)" />
-      }
+      <lh-setting [key]="key" [style.flex-basis.px]="width(key)" />
     }
   `,
   styles: `
@@ -55,13 +46,4 @@ export class SettingsRow {
     const widest = [...shown, ...Object.values(values ?? {})].map((text) => size(text ?? ''));
     return size(name) + Math.max(0, ...widest) + 56;
   }
-
-  private readonly settings = viewChildren(Setting);
-  /** The frame rate to aim for only shows while Target FPS is on, as in the game. */
-  protected readonly aims = computed(
-    () =>
-      this.settings()
-        .find((s) => s.key() === 'targetFpsOn')
-        ?.value() === 0,
-  );
 }

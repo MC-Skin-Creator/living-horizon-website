@@ -54,6 +54,11 @@ sentence. The sentence says what the player can do, and the setting follows as i
 move and with its tooltip: `{ settings: ['mobMaxDistance'] }` (README, *Settings*). Two settings that
 go together are "these two settings". The tooltip already says the rest: do not repeat it.
 
+**One setting per card, at most**, the one that shows what the feature can do: how far mobs are
+rendered, how far birds fly, the preset. A player does not care for the others there: no ON / OFF, no
+list of kinds, no Target FPS, no Max Mobs, never the same one twice on the page's cards. A card
+without a setting is fine. The FAQ may show several, when the question is about them.
+
 **"Only visual" is in bold** (`{ strong: 'Only visual' }`), at the start of its line.
 
 **Make them want to find out.** What offline players do is not listed: "They have all kinds of
@@ -61,7 +66,7 @@ behaviours, for you to discover." Say that there is something to see, not what.
 
 **Be honest about the cost.** The mod can slow a game down. Never say it is light, free or that you
 can leave it on without a thought: say that it renders *in an optimized way*, how (simplified images,
-no AI far away, a target frame rate), and what can crash the game.
+no AI far away, a preset), and, in the FAQ, what can crash the game.
 
 **Catch the player with the feature itself.** The line under the logo is the strongest one: "Unlimited
 mob render distance." Strong because it is exact, not because it is pretty.
@@ -71,6 +76,26 @@ between a sentence and nothing, nothing.
 
 **French says "mobs"**, as players do, everywhere but in the names of the mod's settings, which are
 the mod's own ("Distance d'affichage des créatures").
+
+### The style to keep
+
+The author read these and called them perfect. Read them before writing, and write the next ones the
+same way: short, plain, spoken, each sentence a fact about the mod.
+
+| French (the author's language) | English |
+|---|---|
+| Living Horizon affiche les entités au-delà de la distance de simulation du jeu, de manière optimisée. | Living Horizon renders entities beyond the simulation distance of the game, in an optimized way. |
+| Attention, ce n'est pas de la simulation en plus. Les mobs lointains sont des copies des vrais mobs : pas d'IA, des animations simples, et des images simplifiées de loin. | This is not extra simulation. Distant mobs are copies of the real mobs: no AI, simple animations, and simplified images far away. |
+| C'est illimité : jusqu'où tu peux aller dépend de la puissance de ta machine. | It is unlimited: how far you can go depends on how powerful your computer is. |
+| Les mobs lointains sont des faux mobs : des copies non simulées des vrais. | Distant mobs are fake mobs: copies of the real ones, not simulated. |
+| Les joueurs sont rendus à n'importe quelle distance. | Players are rendered at any distance. |
+| Les joueurs qui se déconnectent restent sur ton monde et flânent jusqu'au retour du vrai joueur. | Players who log off stay in your world and wander around until the real player comes back. |
+| Ils ont des comportements divers et variés, à toi de les découvrir. | They have all kinds of behaviours, for you to discover. |
+| **Seulement visuel** : ils ne sont simulés que dans ton jeu, et les mobs les ignorent. | **Only visual**: they are simulated in your game only, and mobs ignore them. |
+| Plus tu affiches de mobs, plus ça coûte de FPS. Un préréglage règle tout d'un coup. | The more mobs you render, the more FPS it costs. A preset sets everything at once. |
+
+What they share: the mod, the mobs, the players or "you" as the subject; the present; one idea, then a
+full stop; everyday words ("fake mobs", "wander around"); the honest part said as plainly as the rest.
 
 ### Never again
 
@@ -160,8 +185,8 @@ pictures speak for themselves has a title and nothing else: "Before / after", it
 each one shows. Never explain the page itself ("Drag the handle").
 
 **A feature card** (`features.items.<feature>`): a plain name, then three to five lines (`lines`).
-The first says what is rendered and how far, with the setting drawn under it. Then what it works with,
-what it guesses, what it costs. "**Only visual**: …" comes last. `where` names the places: "In single
+The first says what is rendered and how far. Then what it works with, what it guesses, what it costs,
+with one setting drawn at most. "**Only visual**: …" comes last. `where` names the places: "In single
 player and on any server."
 
 **A FAQ answer**: the answer in its first words ("Yes.", "No, and it is on purpose:", "A little:",

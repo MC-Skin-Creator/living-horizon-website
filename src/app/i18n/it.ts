@@ -144,7 +144,6 @@ export const it: Messages = {
           ],
           [
             'Anche i chunk che nessuno ha esplorato hanno creature, indovinate dal seme. Potrebbero essere diverse, o non esserci, quando arrivi.',
-            { settings: ['seedMobs'] },
           ],
           [
             { strong: 'Solo visivo' },
@@ -157,10 +156,7 @@ export const it: Messages = {
       players: {
         title: 'Giocatori lontani',
         lines: bullets([
-          [
-            'I giocatori sono renderizzati a qualsiasi distanza.',
-            { settings: ['playerMaxDistance'] },
-          ],
+          ['I giocatori sono renderizzati a qualsiasi distanza.'],
           [
             'Il gestore del server sceglie cosa condividere: fino a che distanza, solo con i compagni di squadra, e quali giocatori e dimensioni restano nascosti (vedi le ',
             { link: 'serverSettings', text: 'impostazioni del server' },
@@ -176,7 +172,6 @@ export const it: Messages = {
         lines: bullets([
           [
             'I giocatori che si disconnettono restano nel tuo mondo e vanno a spasso finché il giocatore vero non torna.',
-            { settings: ['offlinePlayers'] },
           ],
           ['Hanno comportamenti di ogni tipo, tutti da scoprire.'],
           [
@@ -192,10 +187,7 @@ export const it: Messages = {
           [
             'Aggiunge uccelli in cielo: stormi, oche, rapaci, gabbiani, anatre, e pipistrelli di notte.',
           ],
-          [
-            'Scegli tu fin dove volano e quali compaiono.',
-            { settings: ['birdMaxDistance', 'chooseBirds'] },
-          ],
+          ['Scegli tu fin dove volano e quali compaiono.', { settings: ['birdMaxDistance'] }],
           [
             { strong: 'Solo visivo' },
             ': nessun altro li vede, e al tuo mondo non viene aggiunto nulla.',
@@ -213,16 +205,8 @@ export const it: Messages = {
             'Le creature lontane non hanno IA, solo animazioni semplici: puoi abbassare la distanza di simulazione e vedere comunque le creature in lontananza.',
           ],
           [
-            'Scegli un numero di FPS: la mod renderizza più creature finché il gioco regge, e meno quando rallenta.',
-            { settings: ['targetFpsOn', 'targetFps'] },
-          ],
-          [
             'Più creature renderizzi, più FPS costa. Un livello di qualità imposta tutto insieme.',
             { settings: ['preset'] },
-          ],
-          [
-            'Attenzione: con queste due impostazioni entrambe senza limite, il gioco può andare in crash.',
-            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: 'Tutto gira nel tuo gioco. Il server condivide solo le posizioni.',

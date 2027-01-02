@@ -2,7 +2,6 @@
   "label": "%s: %s",
   "blocks": "%s Blocks",
   "chunks": "%s Chunks",
-  "fps": "%s FPS",
   "items": {
     "simulationDistance": {
       "name": "Simulation Distance"
@@ -31,18 +30,6 @@
       "tooltip": "How many distant mobs are shown at once, nearest first, guessed mobs included. Lowering it improves performance. Warning: Unlimited here and in Mob Render Distance can crash the game.",
       "last": "Unlimited",
       "first": "None"
-    },
-    "targetFpsOn": {
-      "name": "Target FPS",
-      "tooltip": "The frame rate the mod aims for. It starts from your settings, shows more little by little while the game keeps up, and less when it runs slower.\n\nIt adjusts these, greyed out meanwhile: Max Mobs, Mob Render Distance, Entity Render Distance, Player Render Distance, Max Offline, Bird Density, Bird Distance.\n\nTurned off, your settings are back as they were. When something else slows the game down, they are used as they are.",
-      "values": {
-        "on": "ON",
-        "off": "OFF"
-      }
-    },
-    "targetFps": {
-      "name": "Target",
-      "tooltip": "The frame rate the mod aims for. No higher than the game's Max Framerate or VSync allow."
     },
     "preset": {
       "name": "Preset",
@@ -81,14 +68,6 @@
         "off": "OFF"
       }
     },
-    "seedMobs": {
-      "name": "Show Guessed Mobs",
-      "tooltip": "Guessed mobs are the mobs the world would put in land nobody has explored yet, worked out from the seed: in single player, and on a server with the mod.\n\nElsewhere they are guessed from the biomes Voxy or Distant Horizons recorded: the right kinds of mobs for the land, not those of the server.\n\nA guess, not a sighting: they may not be there when you arrive.",
-      "values": {
-        "on": "ON",
-        "off": "OFF"
-      }
-    },
     "enabled": {
       "name": "Show Players",
       "tooltip": "Keeps showing other players past the distance where the server stops sending them. The \"Toggle Distant Players\" key switches this too.",
@@ -116,10 +95,6 @@
     "chooseMobs": {
       "name": "Mobs & Entities...",
       "tooltip": "Choose one by one which mobs, boats and other entities stay visible far away."
-    },
-    "chooseBirds": {
-      "name": "Bird Types...",
-      "tooltip": "Choose which kinds of birds appear."
     }
   }
 }

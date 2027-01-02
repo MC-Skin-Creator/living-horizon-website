@@ -140,8 +140,8 @@ starts so it never shows English first.
 - **Features and servers**: the feature cards are in `src/app/sections/features.ts`, the
   multiplayer section and its table (what works in single player, on LAN, on a server with or
   without the mod) in `src/app/sections/servers.ts`, their texts under `features` and `servers`
-  in the dictionaries. A `wide` card takes the whole row, its clip beside its text. Keep them
-  in step with the mod's README, changelog and `docs/technical.md`.
+  in the dictionaries. The mobs' card is `wide`: it takes the whole row, its clip beside its
+  text. The four others are all of one size, set by the longest. Keep them in step with the mod's README, changelog and `docs/technical.md`.
 - **Settings**: a setting of the mod is never named in a sentence, it is drawn as in the game's
   menu, and the visitor can move it and read its tooltip: `{ settings: ['mobMaxDistance'] }` at
   the end of a rich sentence, or `<lh-setting key="mobMaxDistance" />`

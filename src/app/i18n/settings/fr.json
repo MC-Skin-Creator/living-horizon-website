@@ -2,7 +2,6 @@
   "label": "%s : %s",
   "blocks": "%s blocs",
   "chunks": "%s chunks",
-  "fps": "%s FPS",
   "items": {
     "simulationDistance": {
       "name": "Distance de simulation"
@@ -31,18 +30,6 @@
       "tooltip": "Combien de créatures lointaines sont affichées en même temps, les plus proches d'abord, créatures devinées comprises. Baisser améliore les performances. Attention : Illimité ici et dans Distance d'affichage des créatures peut faire planter le jeu.",
       "last": "Illimité",
       "first": "Aucune"
-    },
-    "targetFpsOn": {
-      "name": "FPS cible",
-      "tooltip": "Le nombre de FPS que le mod vise. Il part de vos réglages, en montre plus petit à petit tant que le jeu suit, et moins quand il est plus lent.\n\nIl ajuste ceux-ci, grisés pendant ce temps : Créatures max, Distance d'affichage des créatures, Distance d'affichage des entités, Distance d'affichage des joueurs, Déconnectés max, Densité des oiseaux, Distance des oiseaux.\n\nUne fois désactivé, vos réglages reviennent tels qu'ils étaient. Quand autre chose ralentit le jeu, ils sont utilisés tels quels.",
-      "values": {
-        "on": "Oui",
-        "off": "Non"
-      }
-    },
-    "targetFps": {
-      "name": "Cible",
-      "tooltip": "Le nombre de FPS que le mod vise. Jamais au-delà de ce que permettent les FPS max du jeu ou la synchro verticale."
     },
     "preset": {
       "name": "Préréglage",
@@ -81,14 +68,6 @@
         "off": "Non"
       }
     },
-    "seedMobs": {
-      "name": "Créatures devinées",
-      "tooltip": "Les créatures devinées sont celles que le monde placerait dans les terres que personne n'a encore explorées, calculées à partir de la graine : en solo, et sur un serveur avec le mod.\n\nAilleurs, elles sont devinées d'après les biomes enregistrés par Voxy ou Distant Horizons : les bonnes sortes de créatures pour l'endroit, pas celles du serveur.\n\nC'est une supposition, pas une observation : elles peuvent ne pas y être à votre arrivée.",
-      "values": {
-        "on": "Oui",
-        "off": "Non"
-      }
-    },
     "enabled": {
       "name": "Afficher les joueurs",
       "tooltip": "Continue d'afficher les autres joueurs au-delà de la distance où le serveur cesse de les envoyer. La touche « Afficher/masquer les joueurs lointains » l'active aussi.",
@@ -116,10 +95,6 @@
     "chooseMobs": {
       "name": "Créatures et entités...",
       "tooltip": "Choisit une par une les créatures, bateaux et autres entités qui restent visibles au loin."
-    },
-    "chooseBirds": {
-      "name": "Types d'oiseaux...",
-      "tooltip": "Choisit les espèces d'oiseaux qui apparaissent."
     }
   }
 }

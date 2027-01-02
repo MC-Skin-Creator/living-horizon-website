@@ -144,7 +144,6 @@ export const fr: Messages = {
           ],
           [
             "Les chunks que personne n'a explorés ont aussi des mobs, devinés à partir de la seed. Ils peuvent être différents, ou absents, une fois sur place.",
-            { settings: ['seedMobs'] },
           ],
           [
             { strong: 'Seulement visuel' },
@@ -157,10 +156,7 @@ export const fr: Messages = {
       players: {
         title: 'Joueurs lointains',
         lines: bullets([
-          [
-            "Les joueurs sont rendus à n'importe quelle distance.",
-            { settings: ['playerMaxDistance'] },
-          ],
+          ["Les joueurs sont rendus à n'importe quelle distance."],
           [
             "Le propriétaire du serveur choisit ce qui est partagé : jusqu'où, avec les coéquipiers seulement, et quels joueurs et dimensions restent cachés (voir les ",
             { link: 'serverSettings', text: 'réglages du serveur' },
@@ -176,7 +172,6 @@ export const fr: Messages = {
         lines: bullets([
           [
             "Les joueurs qui se déconnectent restent sur ton monde et flânent jusqu'au retour du vrai joueur.",
-            { settings: ['offlinePlayers'] },
           ],
           ['Ils ont des comportements divers et variés, à toi de les découvrir.'],
           [
@@ -194,7 +189,7 @@ export const fr: Messages = {
           ],
           [
             "Tu choisis jusqu'où ils volent, et lesquels s'affichent.",
-            { settings: ['birdMaxDistance', 'chooseBirds'] },
+            { settings: ['birdMaxDistance'] },
           ],
           [
             { strong: 'Seulement visuel' },
@@ -213,16 +208,8 @@ export const fr: Messages = {
             "Les mobs lointains n'ont pas d'IA, seulement des animations simples : tu peux baisser ta distance de simulation et voir quand même des mobs au loin.",
           ],
           [
-            'Choisis un nombre de FPS : le mod affiche plus de mobs tant que ton jeu suit, et moins quand il ralentit.',
-            { settings: ['targetFpsOn', 'targetFps'] },
-          ],
-          [
             "Plus tu affiches de mobs, plus ça coûte de FPS. Un préréglage règle tout d'un coup.",
             { settings: ['preset'] },
-          ],
-          [
-            'Attention : ces deux réglages sur illimité en même temps peuvent faire planter le jeu.',
-            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: 'Tout tourne dans ton jeu. Le serveur ne partage que des positions.',

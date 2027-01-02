@@ -134,7 +134,6 @@ export const ja: Messages = {
           ],
           [
             '誰も探索していないチャンクにも、シード値から推測したMobがいます。着いたときには違っていたり、いなくなっていたりすることがあります。',
-            { settings: ['seedMobs'] },
           ],
           [
             { strong: '見た目だけです。' },
@@ -147,7 +146,7 @@ export const ja: Messages = {
       players: {
         title: '遠くのプレイヤー',
         lines: bullets([
-          ['プレイヤーはどんな距離でも描画されます。', { settings: ['playerMaxDistance'] }],
+          ['プレイヤーはどんな距離でも描画されます。'],
           [
             '何を共有するかはサーバーの管理者が選びます。どこまで共有するか、チームメイトだけにするか、どのプレイヤーやディメンションを隠すかを決められます（',
             { link: 'serverSettings', text: 'サーバーの設定' },
@@ -163,7 +162,6 @@ export const ja: Messages = {
         lines: bullets([
           [
             'ログアウトしたプレイヤーは、本物のプレイヤーが戻るまで、あなたのワールドに残って歩き回ります。',
-            { settings: ['offlinePlayers'] },
           ],
           ['行動はさまざまです。ぜひ自分で見つけてください。'],
           [
@@ -179,7 +177,7 @@ export const ja: Messages = {
           ['空に鳥を追加します。鳥の群れ、ガン、猛禽類、カモメ、カモ、夜にはコウモリ。'],
           [
             'どこまで遠くを飛ぶか、どの鳥を表示するかを選べます。',
-            { settings: ['birdMaxDistance', 'chooseBirds'] },
+            { settings: ['birdMaxDistance'] },
           ],
           [{ strong: '見た目だけです。' }, 'ほかの人には見えず、ワールドには何も追加されません。'],
         ]),
@@ -195,16 +193,8 @@ export const ja: Messages = {
             '遠くのMobにAIはなく、シンプルなアニメーションだけで動きます。シミュレーション距離を下げても、遠くのMobが見えます。',
           ],
           [
-            'FPSを選ぶと、ゲームに余裕があるうちはMobを多く、重くなると少なく描画します。',
-            { settings: ['targetFpsOn', 'targetFps'] },
-          ],
-          [
             'Mobを多く描画するほど、FPSは下がります。プリセットで、すべてを一度に設定できます。',
             { settings: ['preset'] },
-          ],
-          [
-            '注意：この2つの設定を両方とも無制限にすると、ゲームがクラッシュすることがあります。',
-            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: 'すべてあなたのゲーム側で動きます。サーバーは位置を共有するだけです。',

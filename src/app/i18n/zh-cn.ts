@@ -133,7 +133,6 @@ export const zhCN: Messages = {
           ],
           [
             '无人探索过的区块里也有生物，根据种子推测得出。当你到达时，它们可能有所不同，或已经不在。',
-            { settings: ['seedMobs'] },
           ],
           [
             { strong: '只是视觉效果' },
@@ -146,7 +145,7 @@ export const zhCN: Messages = {
       players: {
         title: '远处的玩家',
         lines: bullets([
-          ['玩家在任意距离都能渲染。', { settings: ['playerMaxDistance'] }],
+          ['玩家在任意距离都能渲染。'],
           [
             '共享什么由服主决定：多远、是否只限队友，以及哪些玩家和维度保持隐藏（见',
             { link: 'serverSettings', text: '服务器设置' },
@@ -160,10 +159,7 @@ export const zhCN: Messages = {
       offline: {
         title: '离线玩家',
         lines: bullets([
-          [
-            '下线的玩家会留在你的世界里四处闲逛，直到真正的玩家回来。',
-            { settings: ['offlinePlayers'] },
-          ],
+          ['下线的玩家会留在你的世界里四处闲逛，直到真正的玩家回来。'],
           ['他们的行为多种多样，等你来发现。'],
           [{ strong: '只是视觉效果' }, '：他们只在你的游戏中模拟，生物会无视他们。'],
         ]),
@@ -173,10 +169,7 @@ export const zhCN: Messages = {
         title: '鸟类',
         lines: bullets([
           ['在天空中添加鸟类：鸟群、大雁、猛禽、海鸥、鸭子，夜里还有蝙蝠。'],
-          [
-            '它们飞多远、显示哪些鸟，都由你选择。',
-            { settings: ['birdMaxDistance', 'chooseBirds'] },
-          ],
+          ['它们飞多远、显示哪些鸟，都由你选择。', { settings: ['birdMaxDistance'] }],
           [{ strong: '只是视觉效果' }, '：别人看不到它们，也不会往你的世界里添加任何东西。'],
         ]),
         where: '单人游戏和任何服务器。',
@@ -186,16 +179,6 @@ export const zhCN: Messages = {
         lines: bullets([
           [
             '在远处，生物、玩家、载具和鸟类会渲染成简化图像，而不是 3D 模型。开销小得多，所以你能看到的也多得多。',
-          ],
-          ['远处的生物没有 AI，只有简单的动画：你可以调低模拟距离，依然能看到远处的生物。'],
-          [
-            '选定一个帧率：游戏跟得上时模组会渲染更多生物，变慢时则减少。',
-            { settings: ['targetFpsOn', 'targetFps'] },
-          ],
-          ['渲染的生物越多，帧率开销越大。用预设可以一次调好所有设置。', { settings: ['preset'] }],
-          [
-            '注意：这两项设置同时不设限制时，游戏可能会崩溃。',
-            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: '一切都在你的游戏中运行。服务器只共享位置。',

@@ -2,7 +2,6 @@
   "label": "%s: %s",
   "blocks": "%s Blok",
   "chunks": "%s Yığın",
-  "fps": "%s FPS",
   "items": {
     "simulationDistance": {
       "name": "Simülasyon Mesafesi"
@@ -31,18 +30,6 @@
       "tooltip": "Aynı anda kaç uzak canlının gösterileceği, önce en yakınlar, tahmini canlılar dahil. Düşürmek performansı arttırır. Uyarı: Burada ve Canlı Görüş Mesafesi'nde Sınırsız seçmek oyunu çökertebilir.",
       "last": "Sınırsız",
       "first": "Hiçbiri"
-    },
-    "targetFpsOn": {
-      "name": "Hedef FPS",
-      "tooltip": "Modun hedeflediği FPS. Ayarlarınızdan başlar, oyun yetiştiği sürece azar azar daha fazlasını, oyun yavaşladığında daha azını gösterir.\n\nBu sırada gri görünen şu ayarları değiştirir: En Fazla Canlı, Canlı Görüş Mesafesi, Varlık Görüş Mesafesi, Oyuncu Görüş Mesafesi, En Fazla Çevrim Dışı, Kuş Yoğunluğu, Kuş Mesafesi.\n\nKapatıldığında ayarlarınız eski hâline döner. Oyunu başka bir şey yavaşlatıyorsa oldukları gibi kullanılır.",
-      "values": {
-        "on": "AÇIK",
-        "off": "KAPALI"
-      }
-    },
-    "targetFps": {
-      "name": "Hedef",
-      "tooltip": "Modun hedeflediği FPS. Oyunun En Fazla Kare Hızı veya Dikey Senkronizasyon ayarının izin verdiğini aşmaz."
     },
     "preset": {
       "name": "Hazır Ayar",
@@ -81,14 +68,6 @@
         "off": "KAPALI"
       }
     },
-    "seedMobs": {
-      "name": "Tahmini Canlılar",
-      "tooltip": "Tahmini canlılar, dünyanın henüz kimsenin keşfetmediği topraklara koyacağı canlılardır ve tohumdan hesaplanır: tek oyunculuda ve modlu bir sunucuda.\n\nBaşka yerlerde Voxy veya Distant Horizons'ın kaydettiği biyomlardan tahmin edilir: o yere uygun canlı türleri, sunucudaki canlılar değil.\n\nBu bir tahmindir, görülmüş değildir: vardığında orada olmayabilirler.",
-      "values": {
-        "on": "AÇIK",
-        "off": "KAPALI"
-      }
-    },
     "enabled": {
       "name": "Oyuncuları Göster",
       "tooltip": "Diğer oyuncuları, sunucunun onları göndermeyi bıraktığı mesafenin ötesinde de göstermeye devam eder. \"Uzaktaki Oyuncuları Aç/Kapa\" tuşu da bunu açıp kapatır.",
@@ -116,10 +95,6 @@
     "chooseMobs": {
       "name": "Canlılar ve Varlıklar...",
       "tooltip": "Hangi canlıların, teknelerin ve diğer varlıkların uzaktan görünür kalacağını tek tek seçin."
-    },
-    "chooseBirds": {
-      "name": "Kuş Türleri...",
-      "tooltip": "Hangi kuş türlerinin görüneceğini seçin."
     }
   }
 }

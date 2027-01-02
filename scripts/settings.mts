@@ -112,7 +112,6 @@ for (const { code, mod } of LANGUAGES) {
     label: need(vanilla['options.generic_value'], 'label'),
     blocks: need(option('blocks'), 'blocks'),
     chunks: need(vanilla['options.chunks'], 'chunks'),
-    fps: need(vanilla['options.framerate'], 'fps'),
     items: Object.fromEntries((Object.keys(SETTINGS) as SettingKey[]).map((k) => [k, text(k)])),
   };
   await writeFile(
