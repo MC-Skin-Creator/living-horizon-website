@@ -1,0 +1,125 @@
+{
+  "label": "%s: %s",
+  "blocks": "%s Blöcke",
+  "chunks": "%s Chunks",
+  "fps": "%s FPS",
+  "items": {
+    "simulationDistance": {
+      "name": "Simulationsweite"
+    },
+    "mobMaxDistance": {
+      "name": "Kreaturen‐Sichtweite",
+      "tooltip": "Wie weit entfernt ferne Kreaturen angezeigt werden, erratene Kreaturen eingeschlossen. Unbegrenzt: so weit, wie Kreaturen gespeichert sind. Achtung: Unbegrenzt hier und bei „Max. Kreaturen“ kann das Spiel zum Absturz bringen.",
+      "last": "Unbegrenzt"
+    },
+    "playerMaxDistance": {
+      "name": "Spieler‐Sichtweite",
+      "tooltip": "Wie weit entfernt ferne Spieler angezeigt werden.",
+      "last": "Unbegrenzt"
+    },
+    "entityMaxDistance": {
+      "name": "Objekt‐Sichtweite",
+      "tooltip": "Wie weit entfernt ferne Boote, Fahrzeuge und Spielerpuppen angezeigt werden, unabhängig von Kreaturen. Unbegrenzt: so weit, wie sie gespeichert sind.",
+      "last": "Unbegrenzt"
+    },
+    "birdMaxDistance": {
+      "name": "Vogelreichweite",
+      "tooltip": "Wie weit entfernt Vögel fliegen können. Ferne Vögel sind nur ein paar Pixel groß, wie echte. Ohne Voxy, Distant Horizons oder einen anderen Mod für fernes Gelände nicht weiter als die Sichtweite, hinter der der Nebel sie verbirgt."
+    },
+    "maxDistantMobs": {
+      "name": "Max. Kreaturen",
+      "tooltip": "Wie viele ferne Kreaturen gleichzeitig angezeigt werden, die nächsten zuerst, erratene Kreaturen eingeschlossen. Ein niedrigerer Wert verbessert die Leistung. Achtung: Unbegrenzt hier und bei „Kreaturen‐Sichtweite“ kann das Spiel zum Absturz bringen.",
+      "last": "Unbegrenzt",
+      "first": "Keine"
+    },
+    "targetFpsOn": {
+      "name": "Ziel-FPS",
+      "tooltip": "Die Bildrate, die die Mod anstrebt. Sie geht von Ihren Einstellungen aus, zeigt nach und nach mehr, solange das Spiel mitkommt, und weniger, wenn es langsamer läuft.\n\nSie passt diese an, die solange ausgegraut sind: Max. Kreaturen, Kreaturen‐Sichtweite, Objekt‐Sichtweite, Spieler‐Sichtweite, Max. Offline, Vogeldichte, Vogelreichweite.\n\nAusgeschaltet gelten wieder Ihre Einstellungen wie zuvor. Bremst etwas anderes das Spiel, werden sie unverändert verwendet.",
+      "values": {
+        "on": "An",
+        "off": "Aus"
+      }
+    },
+    "targetFps": {
+      "name": "Ziel",
+      "tooltip": "Die Bildrate, die die Mod anstrebt. Nie mehr, als die maximale Bildrate des Spiels oder VSync zulassen."
+    },
+    "preset": {
+      "name": "Voreinstellung",
+      "tooltip": "Setzt die Einstellungen unten auf sinnvolle Werte für die gewünschte Qualität: wie viele ferne Objekte angezeigt werden und wie weit. Hoch und Ultra sind für leistungsstarke Rechner. Kartoffel ist für die schwächsten Rechner: Fast alle fernen Kreaturen werden als vereinfachte Bilder gezeichnet. Wird eine Einstellung von Hand geändert, wechselt die Voreinstellung zu Benutzerdefiniert.",
+      "values": {
+        "potato": "Kartoffel",
+        "low": "Niedrig",
+        "normal": "Normal",
+        "high": "Hoch",
+        "ultra": "Ultra"
+      }
+    },
+    "impostors": {
+      "name": "Vereinfachte Kreaturen",
+      "tooltip": "Ab einer gewissen Entfernung werden Kreaturen als Bilder statt als volle 3D‐Modelle gezeichnet. Der Unterschied ist aus der Ferne kaum zu sehen, und die Leistung ist mit vielen Kreaturen deutlich besser.\n\nLeistungseinfluss: Hoch",
+      "values": {
+        "classic": "Klassisch",
+        "octahedral": "Oktaeder",
+        "off": "Aus"
+      }
+    },
+    "impostorEntities": {
+      "name": "Vereinfachte Objekte",
+      "tooltip": "Boote, Fahrzeuge und Spielerpuppen werden ebenfalls vereinfacht, wie Kreaturen. Aus: Sie behalten in jeder Entfernung ihr volles Modell.\n\nLeistungseinfluss: Mittel",
+      "values": {
+        "classic": "Klassisch",
+        "octahedral": "Oktaeder",
+        "off": "Aus"
+      }
+    },
+    "distantMobs": {
+      "name": "Kreaturen anzeigen",
+      "tooltip": "Tiere, Dorfbewohner und Golems bleiben außer Reichweite sichtbar, wo sie waren: Sie wandern umher, schauen sich um und grasen.",
+      "values": {
+        "on": "An",
+        "off": "Aus"
+      }
+    },
+    "seedMobs": {
+      "name": "Erratene Kreaturen",
+      "tooltip": "Erratene Kreaturen sind die, die die Welt in Land setzen würde, das noch niemand erkundet hat, berechnet aus dem Startwert: im Einzelspielermodus und auf einem Server mit der Mod.\n\nAnderswo werden sie aus den Biomen erraten, die Voxy oder Distant Horizons aufgezeichnet hat: die passenden Arten für das Land, nicht die des Servers.\n\nEine Vermutung, keine Sichtung: Sie sind vielleicht nicht da, wenn du ankommst.",
+      "values": {
+        "on": "An",
+        "off": "Aus"
+      }
+    },
+    "enabled": {
+      "name": "Spieler anzeigen",
+      "tooltip": "Zeigt andere Spieler weiterhin an, auch jenseits der Entfernung, ab der der Server sie nicht mehr sendet. Die Taste „Ferne Spieler umschalten“ schaltet dies ebenfalls um.",
+      "values": {
+        "on": "An",
+        "off": "Aus"
+      }
+    },
+    "offlinePlayers": {
+      "name": "Offline‐Spieler",
+      "tooltip": "Spieler, die sich abgemeldet haben, bleiben, wo sie waren, bis sie zurückkommen. Aus: Sie werden weder angezeigt noch gespeichert.",
+      "values": {
+        "on": "An",
+        "off": "Aus"
+      }
+    },
+    "skyBirds": {
+      "name": "Vögel anzeigen",
+      "tooltip": "Vögel und Fledermäuse ringsum: Schwärme, Gänse, Greifvögel, Möwen, Tauben, Rotkehlchen, Meisen, Enten, nachts Fledermäuse. Niemand sonst sieht sie.",
+      "values": {
+        "on": "An",
+        "off": "Aus"
+      }
+    },
+    "chooseMobs": {
+      "name": "Kreaturen & Objekte …",
+      "tooltip": "Einzeln auswählen, welche Kreaturen, Boote und anderen Objekte aus der Ferne sichtbar bleiben."
+    },
+    "chooseBirds": {
+      "name": "Vogelarten …",
+      "tooltip": "Auswählen, welche Vogelarten erscheinen."
+    }
+  }
+}

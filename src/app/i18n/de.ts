@@ -1,6 +1,7 @@
 import { Messages } from './en';
 import { plural } from './plural';
 import { bullets, questions } from './rich';
+import settings from './settings/de.json';
 
 const p = plural('de');
 
@@ -74,10 +75,11 @@ export const de: Messages = {
     news: 'Funktioniert jetzt mit Lodistance, Far View und Ecstatic',
     tagline: 'Unbegrenzte Sichtweite',
     taglineAccent: 'für Kreaturen.',
-    lede: {
-      before:
-        'Alle Kreaturen und alle Spieler können jetzt in jeder Entfernung gerendert werden, optimiert und außerhalb deiner Sichtweite und Simulationsdistanz. Funktioniert mit',
-      after: ', auch auf den Blöcken, die diese Mod rendert.',
+    lede: 'Alle Kreaturen und alle Spieler können jetzt in jeder Entfernung gerendert werden, optimiert und außerhalb deiner Sichtweite und Simulationsdistanz.',
+    works: {
+      before: 'Funktioniert mit',
+      after: ',',
+      more: 'auch auf den Blöcken, die diese Mod rendert.',
     },
     facts: 'Das Projekt auf einen Blick',
     latest: 'Aktuell',
@@ -85,7 +87,6 @@ export const de: Messages = {
     downloads: 'Downloads',
     minecraft: 'Minecraft',
     loaders: 'Loader',
-    sourceCode: 'Quellcode',
     whatsNew: 'Was ist neu',
     platforms: 'Erhältlich auf',
   },
@@ -94,11 +95,15 @@ export const de: Messages = {
     eyebrow: 'Worum es geht',
     title: 'Sprenge die Grenze der Objekt-Sichtweite.',
     accent: 'Kreaturen und Spieler, so weit du willst.',
-    text: 'Minecraft rendert Objekte (Kreaturen und Spieler) schon nach wenigen Chunks nicht mehr, und Mods wie Voxy und Distant Horizons rendern dahinter nur Blöcke. Living Horizon rendert Objekte so weit, wie du willst, und das optimiert: In der Ferne werden sie zu vereinfachten Bildern.',
+    text: 'Living Horizon rendert Objekte jenseits der Simulationsdistanz des Spiels, und das optimiert.',
+    note: {
+      mark: 'Achtung, das ist keine zusätzliche Simulation.',
+      text: 'Ferne Kreaturen sind Kopien der echten: keine KI, einfache Animationen und in der Ferne vereinfachte Bilder.',
+    },
     diagram:
-      'Diagramm: Ohne Living Horizon siehst du Kreaturen nur innerhalb deiner Sichtweite, und das ferne Gelände ist leer. Mit der Mod siehst du Kreaturen, Spieler und Vögel auf dem ganzen fernen Gelände.',
+      'Diagramm: Ohne Living Horizon siehst du Kreaturen nur innerhalb deiner Simulationsdistanz, und das ferne Gelände ist leer. Mit der Mod siehst du Kreaturen, Spieler und Vögel auf dem ganzen fernen Gelände.',
     you: 'Du',
-    renderDistance: 'Sichtweite / Simulationsdistanz',
+    simulationDistance: 'Simulationsdistanz',
     farTerrain: 'Fernes Gelände ·',
     without: { before: '', mark: 'Ohne', after: 'Living Horizon' },
     with: { before: '', mark: 'Mit', after: 'Living Horizon' },
@@ -109,9 +114,12 @@ export const de: Messages = {
     eyebrow: 'Funktionen',
     title: 'Objekte gerendert',
     accent: 'jenseits deiner Sichtweite.',
-    text: 'Kreaturen, Spieler, abgemeldete Spieler und Vögel, optimiert gerendert.',
+    text: 'Kreaturen, Spieler und sogar Vögel können in deiner Welt gerendert werden, und das optimiert.',
     stats: [
-      { value: '512', label: 'Blöcke für Kreaturen als Standard, bis Unbegrenzt' },
+      {
+        value: '∞',
+        label: 'Sichtweite für Kreaturen: Sie hängt nur davon ab, wie stark dein PC ist',
+      },
       { value: '6', label: 'unterstützte Mods wie Voxy und Distant Horizons' },
       { value: '0', label: 'Änderungen an deiner Welt' },
       { value: '14', label: 'Sprachen' },
@@ -123,14 +131,11 @@ export const de: Messages = {
         title: 'Ferne Kreaturen',
         lines: bullets([
           [
-            'Alle Kreaturen werden außerhalb deiner Sichtweite gerendert, auch die aus anderen Mods: standardmäßig 512 Blöcke weit, mit ',
-            { em: 'Kreaturen‐Sichtweite' },
-            ' bis ',
-            { em: 'Unbegrenzt' },
-            '.',
+            'Alle Kreaturen werden außerhalb deiner Simulationsdistanz gerendert, auch die aus anderen Mods. Das geht unbegrenzt: Wie weit du kommst, hängt davon ab, wie stark dein PC ist.',
+            { settings: ['mobMaxDistance'] },
           ],
           [
-            'Jede Kreatur erscheint dort, wo dein Spiel oder der Server sie zuletzt gesehen hat. Kommst du näher, ersetzt sie die echte.',
+            'Ferne Kreaturen sind keine echten Kreaturen, sondern nicht simulierte Kopien davon. Jede erscheint dort, wo dein Spiel oder der Server die echte zuletzt simuliert oder geladen hat. Kommst du näher, nimmt die echte ihren Platz ein.',
           ],
           [
             'Funktioniert auch auf den Blöcken, die Voxy, Distant Horizons und ähnliche Mods rendern (siehe ',
@@ -138,25 +143,21 @@ export const de: Messages = {
             ').',
           ],
           [
-            'Auch Chunks, die noch niemand erkundet hat, haben Kreaturen, erraten aus dem Startwert (',
-            { em: 'Erratene Kreaturen' },
-            '). Sie können abweichen oder verschwunden sein, sobald du dort ankommst.',
+            'Auch Chunks, die noch niemand erkundet hat, haben Kreaturen, erraten aus dem Startwert. Sie können abweichen oder verschwunden sein, sobald du dort ankommst.',
+            { settings: ['seedMobs'] },
           ],
-          ['Nur optisch: Kreaturenfarmen, Spawnen und das Kreaturenlimit ändern sich nicht.'],
+          [
+            { strong: 'Nur optisch' },
+            ': Kreaturenfarmen, Spawnen und das Kreaturenlimit ändern sich nicht. ',
+            { link: 'faqSimulated', text: 'Werden ferne Kreaturen simuliert?' },
+          ],
         ]),
-        where:
-          'Im Einzelspieler und auf jedem Server. Mit der Mod auf dem Server auch Kreaturen, denen du nie begegnet bist.',
+        where: 'Im Einzelspieler und auf jedem Server.',
       },
       players: {
         title: 'Ferne Spieler',
         lines: bullets([
-          [
-            'Spieler werden standardmäßig bis 4.000 Blöcke weit gerendert, oder in jeder Entfernung, wenn ',
-            { em: 'Spieler‐Sichtweite' },
-            ' auf ',
-            { em: 'Unbegrenzt' },
-            ' steht.',
-          ],
+          ['Spieler werden in jeder Entfernung gerendert.', { settings: ['playerMaxDistance'] }],
           [
             'Der Serverbetreiber wählt, was geteilt wird: wie weit, ob nur mit Teamkameraden und welche Spieler und Dimensionen verborgen bleiben (siehe die ',
             { link: 'serverSettings', text: 'Servereinstellungen' },
@@ -171,18 +172,16 @@ export const de: Messages = {
         title: 'Offline‐Spieler',
         lines: bullets([
           [
-            'Spieler, die sich abmelden, werden weiter dort gerendert, wo sie gegangen sind, mit ihrem Namen, ',
-            { em: '(offline)' },
-            ' und der Angabe, wann sie zuletzt gesehen wurden.',
+            'Spieler, die sich abmelden, bleiben in deiner Welt und schlendern umher, bis der echte Spieler zurückkommt.',
+            { settings: ['offlinePlayers'] },
           ],
-          ['In deiner Nähe laufen, sitzen und angeln sie und schlafen nachts.'],
+          ['Sie verhalten sich ganz unterschiedlich: Wie, das entdeckst du selbst.'],
           [
-            'Sie reagieren: Sie schauen dich an, gehen in die Hocke, wenn du es tust, und heben ihren Schild, wenn Monster näher kommen.',
+            { strong: 'Nur optisch' },
+            ': Sie werden nur in deinem Spiel simuliert, und Kreaturen ignorieren sie.',
           ],
-          ['Nur optisch: Kreaturen ignorieren sie, und du kannst sie wegschieben.'],
         ]),
-        where:
-          'Im Einzelspieler und auf jedem Server. Mit der Mod auf dem Server auch die, die vor deinem Beitritt gegangen sind.',
+        where: 'Im Einzelspieler und auf jedem Server.',
       },
       birds: {
         title: 'Vögel',
@@ -191,12 +190,13 @@ export const de: Messages = {
             'Fügt Vögel am Himmel hinzu: Schwärme, Gänse, Greifvögel, Möwen, Enten und nachts Fledermäuse.',
           ],
           [
-            'Standardmäßig bis 800 Blöcke weit gerendert. ',
-            { em: 'Vogelreichweite' },
-            ' ändert das.',
+            'Du wählst, wie weit sie fliegen und welche erscheinen.',
+            { settings: ['birdMaxDistance', 'chooseBirds'] },
           ],
-          ['In ', { em: 'Vogelarten …' }, ' wählst du, welche erscheinen.'],
-          ['Nur optisch: Niemand sonst sieht sie, und deiner Welt wird nichts hinzugefügt.'],
+          [
+            { strong: 'Nur optisch' },
+            ': Niemand sonst sieht sie, und deiner Welt wird nichts hinzugefügt.',
+          ],
         ]),
         where: 'Im Einzelspieler und auf jedem Server.',
       },
@@ -210,27 +210,16 @@ export const de: Messages = {
             'Ferne Kreaturen haben keine KI, nur einfache Animationen: Du kannst deine Simulationsdistanz senken und siehst trotzdem Kreaturen in der Ferne.',
           ],
           [
-            'Mit ',
-            { em: 'Ziel-FPS' },
-            ', standardmäßig aus, wählst du eine Bildrate: Die Mod rendert mehr Kreaturen, solange dein Spiel mithält, und weniger, wenn es langsamer wird.',
+            'Wähl eine Bildrate: Die Mod rendert mehr Kreaturen, solange dein Spiel mithält, und weniger, wenn es langsamer wird.',
+            { settings: ['targetFpsOn', 'targetFps'] },
           ],
           [
-            'Je mehr Kreaturen du renderst, desto mehr FPS kostet es. Eine ',
-            { em: 'Voreinstellung' },
-            ', von ',
-            { em: 'Kartoffel' },
-            ' bis ',
-            { em: 'Ultra' },
-            ', stellt alles auf einmal ein.',
+            'Je mehr Kreaturen du renderst, desto mehr FPS kostet es. Eine Voreinstellung stellt alles auf einmal ein.',
+            { settings: ['preset'] },
           ],
           [
-            'Vorsicht: Stehen ',
-            { em: 'Max. Kreaturen' },
-            ' und ',
-            { em: 'Kreaturen‐Sichtweite' },
-            ' beide auf ',
-            { em: 'Unbegrenzt' },
-            ', kann das Spiel abstürzen.',
+            'Vorsicht: Sind diese beiden Einstellungen gleichzeitig unbegrenzt, kann das Spiel abstürzen.',
+            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: 'Alles läuft in deinem Spiel. Der Server teilt nur Positionen.',
@@ -253,7 +242,7 @@ export const de: Messages = {
       },
       ghasts: {
         title: 'Nether',
-        text: 'Ghasts über der Lava, außerhalb der Sichtweite.',
+        text: 'Ghasts über der Lava, außerhalb der Simulationsdistanz.',
       },
       endermen: { title: 'Ende', text: 'Endermen auf einer Insel des Endes.' },
       'offline-players': {
@@ -261,14 +250,6 @@ export const de: Messages = {
         text: 'Ein Lager, dessen Spieler sich abgemeldet haben: Sie sind weiter dort zu sehen, wo sie gegangen sind.',
       },
       birds: { title: 'Vögel', text: 'Vogelschwärme am Himmel.' },
-      shaders: {
-        title: 'Shader',
-        text: 'Tiere auf den fernen Hügeln, mit Shaderpaket. Sichtweite und Simulationsdistanz: 12.',
-      },
-      vanilla: {
-        title: 'Vanilla',
-        text: 'Kühe und Pferde in den fernen Ebenen, ohne Shader. Sichtweite und Simulationsdistanz: 12.',
-      },
     },
     shotWithout: (text: string) => `Screenshot aus dem Spiel ohne Living Horizon. ${text}`,
     shotWith: (text: string) => `Screenshot aus dem Spiel mit Living Horizon. ${text}`,
@@ -279,13 +260,13 @@ export const de: Messages = {
 
   clips: {
     'distance-comes-alive':
-      'Kreaturen jenseits deiner Sichtweite, auf den Blöcken, die Voxy oder Distant Horizons rendert.',
+      'Kreaturen jenseits deiner Simulationsdistanz, auf den Blöcken, die Voxy oder Distant Horizons rendert.',
     'village-1500-blocks': 'Ein Dorf und seine Dorfbewohner, 1.500 Blöcke entfernt.',
     'pillager-patrol': 'Entdecke eine Plünderer-Patrouille, bevor sie dich sieht.',
     'wild-horses-spyglass': 'Ein Wildpferd, mit dem Fernrohr gefunden, 345 Blöcke entfernt.',
     'distance-is-yours':
       'Du wählst die Sichtweite für Kreaturen: 3.000 Blöcke, mehr oder ohne Grenze.',
-    'nether-ghasts': 'Ghasts im Nether, außerhalb der Sichtweite.',
+    'nether-ghasts': 'Ghasts im Nether, außerhalb der Simulationsdistanz.',
     'nether-piglins': 'Piglins auf der anderen Seite der Lava.',
     'endermen-islands':
       'Endermen auf den fernen Inseln des Endes: eine Vermutung, nicht ihr tatsächlicher Ort.',
@@ -483,11 +464,23 @@ export const de: Messages = {
       ai: 'KI',
     },
     questions: questions({
+      simulated: {
+        q: 'Werden ferne Kreaturen simuliert?',
+        a: [
+          [
+            'Nein, und das ist Absicht: Genau das macht die Mod so optimiert. Minecraft simuliert Objekte nur bis zu einer bestimmten Entfernung, der Simulationsdistanz. Living Horizon geht darüber hinaus, simuliert aber nicht: Die Mod rendert Kopien der Kreaturen, die nachahmen, was dort passieren könnte.',
+          ],
+          [
+            'Die Mod ändert deine Simulationsdistanz nicht. Auch Kreaturenfarmen, Spawnen und das Kreaturenlimit ändern sich nicht.',
+          ],
+        ],
+      },
       visual: {
         q: 'Ist es nur optisch? Macht es Kreaturenfarmen kaputt?',
         a: [
           [
-            'Nur optisch: Ferne Kreaturen haben keine KI, und du kannst sie nicht schlagen. Kreaturenfarmen, Spawnen und das Kreaturenlimit ändern sich nicht.',
+            { strong: 'Nur optisch' },
+            ': Ferne Kreaturen haben keine KI, und du kannst sie nicht schlagen. Kreaturenfarmen, Spawnen und das Kreaturenlimit ändern sich nicht.',
           ],
         ],
       },
@@ -495,7 +488,7 @@ export const de: Messages = {
         q: 'Sind die fernen Kreaturen echt oder zufällig platziert?',
         a: [
           [
-            'Es sind echte Kreaturen, dort, wo dein Spiel oder der Server sie zuletzt gesehen hat. Eine, die seitdem gestorben oder verschwunden ist, kann noch zu sehen sein, bis du in ihre Nähe kommst. In Land, das noch niemand erkundet hat, sind die Kreaturen aus dem Startwert erraten: Sie können abweichen oder verschwunden sein, sobald du dort ankommst.',
+            'Es sind Kopien echter Kreaturen, dort, wo dein Spiel oder der Server sie zuletzt simuliert oder geladen hat. Eine, die seitdem gestorben oder verschwunden ist, kann noch zu sehen sein, bis du in ihre Nähe kommst. In Land, das noch niemand erkundet hat, sind die Kreaturen aus dem Startwert erraten: Sie können abweichen oder verschwunden sein, sobald du dort ankommst.',
           ],
         ],
       },
@@ -503,9 +496,8 @@ export const de: Messages = {
         q: 'Was ist der Unterschied zu einer höheren Simulationsdistanz oder Objektweite?',
         a: [
           [
-            'Bei einer höheren Simulationsdistanz berechnet der Server mehr echte Kreaturen, was viel Leistung kostet, und trotzdem schickt er sie nur bis zu einer gewissen Entfernung. Living Horizon berechnet keine echten Kreaturen: Es rendert Kopien mit einfachen Animationen, in der Ferne als vereinfachte Bilder (',
-            { em: 'Vereinfachte Objekte' },
-            ').',
+            'Bei einer höheren Simulationsdistanz berechnet der Server mehr echte Kreaturen, was viel Leistung kostet, und trotzdem schickt er sie nur bis zu einer gewissen Entfernung. Living Horizon berechnet keine echten Kreaturen: Es rendert Kopien mit einfachen Animationen, in der Ferne als vereinfachte Bilder.',
+            { settings: ['impostors'] },
           ],
         ],
       },
@@ -513,15 +505,11 @@ export const de: Messages = {
         q: 'Wie weit zeigt es Kreaturen und Spieler?',
         a: [
           [
-            'Kreaturen: standardmäßig 512 Blöcke, mit ',
-            { em: 'Kreaturen‐Sichtweite' },
-            ' bis zu ',
-            { em: 'Unbegrenzt' },
-            '. Spieler, Boote und Fahrzeuge: standardmäßig 4.000 Blöcke, was ',
-            { em: 'Spieler‐Sichtweite' },
-            ' und ',
-            { em: 'Objekt‐Sichtweite' },
-            ' ändern können. Eine Kreatur erscheint erst, wenn dein Spiel oder der Server sie gesehen hat, oder als Vermutung in Land, das noch niemand erkundet hat.',
+            'So weit du willst. Es geht unbegrenzt und hängt davon ab, wie stark dein PC ist.',
+            { settings: ['mobMaxDistance', 'playerMaxDistance', 'entityMaxDistance'] },
+          ],
+          [
+            'Eine Kreatur erscheint erst, wenn dein Spiel oder der Server sie simuliert oder geladen hat, oder als Vermutung in Land, das noch niemand erkundet hat.',
           ],
         ],
       },
@@ -563,19 +551,12 @@ export const de: Messages = {
         q: 'Kostet es mich FPS?',
         a: [
           [
-            'Ein wenig: Mehr Kreaturen zu zeichnen kostet FPS. Wird dein Spiel langsamer, lass ',
-            { em: 'Vereinfachte Kreaturen' },
-            ' und ',
-            { em: 'Vereinfachte Objekte' },
-            ' an und wähl eine niedrigere ',
-            { em: 'Voreinstellung' },
-            '. Stehen ',
-            { em: 'Max. Kreaturen' },
-            ' und ',
-            { em: 'Kreaturen‐Sichtweite' },
-            ' beide auf ',
-            { em: 'Unbegrenzt' },
-            ', kann das Spiel abstürzen.',
+            'Ein wenig: Mehr Kreaturen zu zeichnen kostet FPS. Wird dein Spiel langsamer, lass die vereinfachten Bilder an und wähl eine niedrigere Voreinstellung.',
+            { settings: ['impostors', 'impostorEntities', 'preset'] },
+          ],
+          [
+            'Sind diese beiden Einstellungen gleichzeitig unbegrenzt, kann das Spiel abstürzen.',
+            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ],
       },
@@ -583,18 +564,10 @@ export const de: Messages = {
         q: 'Kann ich wählen, was angezeigt wird?',
         a: [
           [
-            'Ja. ',
-            { em: 'Kreaturen anzeigen' },
-            ', ',
-            { em: 'Spieler anzeigen' },
-            ', ',
-            { em: 'Offline‐Spieler' },
-            ' und ',
-            { em: 'Vögel anzeigen' },
-            ' schalten jeden Teil ein oder aus. Mit ',
-            { em: 'Kreaturen & Objekte …' },
-            ' wählst du Kreatur für Kreatur.',
+            'Ja. Jeder Teil lässt sich ein- oder ausschalten.',
+            { settings: ['distantMobs', 'enabled', 'offlinePlayers', 'skyBirds'] },
           ],
+          ['Du kannst auch Kreatur für Kreatur wählen.', { settings: ['chooseMobs'] }],
         ],
       },
       world: {
@@ -872,6 +845,8 @@ export const de: Messages = {
     },
     thanks: 'Danke, dass du mit Living Horizon spielst.',
   },
+
+  settings,
 
   footer: {
     tagline:

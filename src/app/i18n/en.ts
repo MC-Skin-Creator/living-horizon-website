@@ -1,5 +1,7 @@
+import type { SettingTexts } from '../config/settings';
 import { plural } from './plural';
 import { bullets, questions } from './rich';
+import settings from './settings/en.json';
 
 const p = plural('en');
 
@@ -85,11 +87,8 @@ export const en = {
     tagline: 'Unlimited',
     taglineAccent: 'mob render distance.',
     /** Around the name of a far-terrain mod and its logo (Voxy, Distant Horizons…, in turn). */
-    lede: {
-      before:
-        'All mobs and all players can now be rendered at any distance, in an optimized way, beyond your render and simulation distance. Works with',
-      after: ', including on the blocks it renders.',
-    },
+    lede: 'All mobs and all players can now be rendered at any distance, in an optimized way, beyond your render and simulation distance.',
+    works: { before: 'Works with', after: ',', more: 'including on the blocks it renders.' },
     facts: 'Project at a glance',
     latest: 'Latest',
     updated: 'Updated',
@@ -97,7 +96,6 @@ export const en = {
     minecraft: 'Minecraft',
     loaders: 'Loaders',
     /** The hero's buttons, after Download: the GitHub repository and the changelog page. */
-    sourceCode: 'Source code',
     whatsNew: "What's new",
     /** Beside the facts: the platforms the mod can be downloaded from. */
     platforms: 'Available on',
@@ -107,11 +105,15 @@ export const en = {
     eyebrow: 'What it does',
     title: 'Break the entity render distance limit.',
     accent: 'Mobs and players as far as you want.',
-    text: 'Minecraft stops rendering entities (mobs and players) a few chunks away, and mods like Voxy and Distant Horizons only render blocks past that. Living Horizon renders entities as far as you choose, in an optimized way: far away, they become simplified images.',
+    text: 'Living Horizon renders entities beyond the simulation distance of the game, in an optimized way.',
+    note: {
+      mark: 'This is not extra simulation.',
+      text: 'Distant mobs are copies of the real mobs: no AI, simple animations, and simplified images far away.',
+    },
     diagram:
-      'Diagram: without Living Horizon, you only see mobs within your render distance, and the far terrain is empty. With it, you see mobs, players and birds all over the far terrain.',
+      'Diagram: without Living Horizon, you only see mobs within your simulation distance, and the far terrain is empty. With it, you see mobs, players and birds all over the far terrain.',
     you: 'You',
-    renderDistance: 'Render / simulation distance',
+    simulationDistance: 'Simulation distance',
     farTerrain: 'Far terrain ·',
     /** `mark` is highlighted. */
     without: { before: '', mark: 'Without', after: 'Living Horizon' },
@@ -123,10 +125,13 @@ export const en = {
     eyebrow: 'Features',
     title: 'Entities rendered',
     accent: 'past your render distance.',
-    text: 'Mobs, players, offline players and birds, rendered in an optimized way.',
+    text: 'Mobs, players and even birds can be rendered in your world, in an optimized way.',
     /** The figures above the cards: a number, then what it counts. */
     stats: [
-      { value: '512', label: 'blocks for mobs by default, up to Unlimited' },
+      {
+        value: '∞',
+        label: 'mob render distance: it only depends on how powerful your computer is',
+      },
       { value: '6', label: 'mods like Voxy and Distant Horizons supported' },
       { value: '0', label: 'changes to your world' },
       { value: '14', label: 'languages' },
@@ -139,14 +144,11 @@ export const en = {
         title: 'Distant mobs',
         lines: bullets([
           [
-            "All mobs are rendered beyond your render distance, other mods' mobs included: 512 blocks by default, up to ",
-            { em: 'Unlimited' },
-            ' with ',
-            { em: 'Mob Render Distance' },
-            '.',
+            "All mobs are rendered beyond your simulation distance, other mods' mobs included. It is unlimited: how far you can go depends on how powerful your computer is.",
+            { settings: ['mobMaxDistance'] },
           ],
           [
-            'Each mob shows where your game or the server last saw it. When you come near, the real one replaces it.',
+            'Distant mobs are fake mobs: copies of the real ones, not simulated. Each shows where your game or the server last simulated or loaded the real mob, which takes its place when you come near.',
           ],
           [
             'Also works on the blocks rendered by Voxy, Distant Horizons and similar mods (see ',
@@ -154,25 +156,21 @@ export const en = {
             ').',
           ],
           [
-            'Chunks nobody has explored have mobs too, guessed from the seed (',
-            { em: 'Show Guessed Mobs' },
-            '). They may differ, or be gone, once you get there.',
+            'Chunks nobody has explored have mobs too, guessed from the seed. They may differ, or be gone, once you get there.',
+            { settings: ['seedMobs'] },
           ],
-          ['Only visual: mob farms, spawning and the mob cap do not change.'],
+          [
+            { strong: 'Only visual' },
+            ': mob farms, spawning and the mob cap do not change. ',
+            { link: 'faqSimulated', text: 'Are distant mobs simulated?' },
+          ],
         ]),
-        where:
-          'In single player and on any server. With the mod on the server, even mobs you never met.',
+        where: 'In single player and on any server.',
       },
       players: {
         title: 'Distant players',
         lines: bullets([
-          [
-            'Players are rendered up to 4,000 blocks away by default, or at any distance with ',
-            { em: 'Player Render Distance' },
-            ' on ',
-            { em: 'Unlimited' },
-            '.',
-          ],
+          ['Players are rendered at any distance.', { settings: ['playerMaxDistance'] }],
           [
             'The server owner chooses what is shared: how far, with teammates only, and which players and dimensions stay hidden (see the ',
             { link: 'serverSettings', text: 'server settings' },
@@ -187,26 +185,29 @@ export const en = {
         title: 'Offline players',
         lines: bullets([
           [
-            'Players who log off stay rendered where they left, with their name, ',
-            { em: '(offline)' },
-            ' and when they were last seen.',
+            'Players who log off stay in your world and wander around until the real player comes back.',
+            { settings: ['offlinePlayers'] },
           ],
-          ['Near you, they walk around, sit, fish and sleep at night.'],
+          ['They have all kinds of behaviours, for you to discover.'],
           [
-            'They react: they look back at you, crouch when you crouch and raise their shield when monsters come near.',
+            { strong: 'Only visual' },
+            ': they are simulated in your game only, and mobs ignore them.',
           ],
-          ['Only visual: mobs ignore them, and you can push them.'],
         ]),
-        where:
-          'In single player and on any server. With the mod on the server, even those who left before you joined.',
+        where: 'In single player and on any server.',
       },
       birds: {
         title: 'Birds',
         lines: bullets([
           ['Adds birds to the sky: flocks, geese, birds of prey, gulls, ducks, and bats at night.'],
-          ['Rendered up to 800 blocks away by default. ', { em: 'Bird Distance' }, ' changes it.'],
-          ['In ', { em: 'Bird Types...' }, ', you choose which ones show.'],
-          ['Only visual: nobody else sees them, and nothing is added to your world.'],
+          [
+            'You choose how far they fly, and which ones show.',
+            { settings: ['birdMaxDistance', 'chooseBirds'] },
+          ],
+          [
+            { strong: 'Only visual' },
+            ': nobody else sees them, and nothing is added to your world.',
+          ],
         ]),
         where: 'In single player and on any server.',
       },
@@ -220,27 +221,16 @@ export const en = {
             'Distant mobs have no AI, only simple animations: you can lower your simulation distance and still see mobs far away.',
           ],
           [
-            'With ',
-            { em: 'Target FPS' },
-            ', off by default, you choose a frame rate: the mod renders more mobs while your game keeps up, and fewer when it slows down.',
+            'Choose a frame rate: the mod renders more mobs while your game keeps up, and fewer when it slows down.',
+            { settings: ['targetFpsOn', 'targetFps'] },
           ],
           [
-            'The more mobs you render, the more FPS it costs. A ',
-            { em: 'Preset' },
-            ', from ',
-            { em: 'Potato' },
-            ' to ',
-            { em: 'Ultra' },
-            ', sets everything at once.',
+            'The more mobs you render, the more FPS it costs. A preset sets everything at once.',
+            { settings: ['preset'] },
           ],
           [
-            'Careful: ',
-            { em: 'Max Mobs' },
-            ' and ',
-            { em: 'Mob Render Distance' },
-            ' both on ',
-            { em: 'Unlimited' },
-            ' can crash the game.',
+            'Careful: with no limit on both of these settings, the game can crash.',
+            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: 'Everything runs in your game. The server only shares positions.',
@@ -261,7 +251,7 @@ export const en = {
       pillagers: { title: 'Pillagers', text: 'A pillager patrol, 250 blocks away.' },
       ghasts: {
         title: 'The Nether',
-        text: 'Ghasts over the lava, beyond the render distance.',
+        text: 'Ghasts over the lava, beyond the simulation distance.',
       },
       endermen: { title: 'The End', text: 'Endermen on an island of the End.' },
       'offline-players': {
@@ -269,14 +259,6 @@ export const en = {
         text: 'A camp whose players logged off: they still show where they left.',
       },
       birds: { title: 'Birds', text: 'Flocks of birds in the sky.' },
-      shaders: {
-        title: 'Shaders',
-        text: 'Animals on the far hills, with a shader pack. Render and simulation distance: 12.',
-      },
-      vanilla: {
-        title: 'Vanilla',
-        text: 'Cows and horses on the far plains, without shaders. Render and simulation distance: 12.',
-      },
     },
     shotWithout: (text: string) => `In-game screenshot without Living Horizon. ${text}`,
     shotWith: (text: string) => `In-game screenshot with Living Horizon. ${text}`,
@@ -288,12 +270,12 @@ export const en = {
   /** The clips of `public/media/`, by file name: what each one shows. */
   clips: {
     'distance-comes-alive':
-      'Mobs past your render distance, on the blocks rendered by Voxy or Distant Horizons.',
+      'Mobs past your simulation distance, on the blocks rendered by Voxy or Distant Horizons.',
     'village-1500-blocks': 'A village and its villagers, 1,500 blocks away.',
     'pillager-patrol': 'See a pillager patrol before it sees you.',
     'wild-horses-spyglass': 'A wild horse, found with a spyglass 345 blocks away.',
     'distance-is-yours': 'You choose the mob render distance: 3,000 blocks, more, or no limit.',
-    'nether-ghasts': 'Ghasts in the Nether, beyond the render distance.',
+    'nether-ghasts': 'Ghasts in the Nether, beyond the simulation distance.',
     'nether-piglins': 'Piglins on the other side of the lava.',
     'endermen-islands':
       'Endermen on the far islands of the End: a guess, not where they really are.',
@@ -490,11 +472,23 @@ export const en = {
       ai: 'AI',
     },
     questions: questions({
+      simulated: {
+        q: 'Are distant mobs simulated?',
+        a: [
+          [
+            'No, and it is on purpose: that is what makes the mod optimized. Minecraft stops simulating entities past a certain distance, the simulation distance. Living Horizon goes beyond that distance, but it does not simulate: it renders copies of the mobs, which imitate what could happen there.',
+          ],
+          [
+            'The mod does not change your simulation distance. Mob farms, spawning and the mob cap do not change either.',
+          ],
+        ],
+      },
       visual: {
         q: 'Is it only visual? Does it break mob farms?',
         a: [
           [
-            'Only visual: distant mobs have no AI, and you cannot hit them. Mob farms, spawning and the mob cap do not change.',
+            { strong: 'Only visual' },
+            ': distant mobs have no AI, and you cannot hit them. Mob farms, spawning and the mob cap do not change.',
           ],
         ],
       },
@@ -502,7 +496,7 @@ export const en = {
         q: 'Are the distant mobs real, or placed at random?',
         a: [
           [
-            'They are real mobs, where your game or the server last saw them. One that died or despawned since can still show until you come near it. In land nobody has explored, the mobs are guessed from the seed: they may differ, or be gone, once you get there.',
+            'They are copies of real mobs, where your game or the server last simulated or loaded them. One that died or despawned since can still show until you come near it. In land nobody has explored, the mobs are guessed from the seed: they may differ, or be gone, once you get there.',
           ],
         ],
       },
@@ -510,9 +504,8 @@ export const en = {
         q: 'How is it different from a higher simulation or entity distance?',
         a: [
           [
-            'A higher simulation distance makes the server run more real mobs, which costs a lot, and it still only sends them so far. Living Horizon runs no real mob: it renders copies, with simple animations, then as simplified images far away (',
-            { em: 'Simplified Entities' },
-            ').',
+            'A higher simulation distance makes the server run more real mobs, which costs a lot, and it still only sends them so far. Living Horizon runs no real mob: it renders copies, with simple animations, then as simplified images far away.',
+            { settings: ['impostors'] },
           ],
         ],
       },
@@ -520,15 +513,11 @@ export const en = {
         q: 'How far does it show mobs and players?',
         a: [
           [
-            'Mobs: 512 blocks by default, up to ',
-            { em: 'Unlimited' },
-            ' with ',
-            { em: 'Mob Render Distance' },
-            '. Players, boats and vehicles: 4,000 blocks by default, which ',
-            { em: 'Player Render Distance' },
-            ' and ',
-            { em: 'Entity Render Distance' },
-            ' can change. A mob only shows once your game or the server has seen it, or as a guess in land nobody has explored.',
+            'As far as you want. It is unlimited, and depends on how powerful your computer is.',
+            { settings: ['mobMaxDistance', 'playerMaxDistance', 'entityMaxDistance'] },
+          ],
+          [
+            'A mob only shows once your game or the server has simulated or loaded it, or as a guess in land nobody has explored.',
           ],
         ],
       },
@@ -570,19 +559,12 @@ export const en = {
         q: 'Will it lower my frame rate?',
         a: [
           [
-            'A little: drawing more mobs costs frames. If your game slows down, keep ',
-            { em: 'Simplified Mobs' },
-            ' and ',
-            { em: 'Simplified Entities' },
-            ' on and pick a lower ',
-            { em: 'Preset' },
-            '. ',
-            { em: 'Max Mobs' },
-            ' and ',
-            { em: 'Mob Render Distance' },
-            ' both on ',
-            { em: 'Unlimited' },
-            ' can crash the game.',
+            'A little: drawing more mobs costs frames. If your game slows down, keep the simplified images on and pick a lower preset.',
+            { settings: ['impostors', 'impostorEntities', 'preset'] },
+          ],
+          [
+            'With no limit on both of these settings, the game can crash.',
+            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ],
       },
@@ -590,18 +572,10 @@ export const en = {
         q: 'Can I choose what is shown?',
         a: [
           [
-            'Yes. ',
-            { em: 'Show Mobs' },
-            ', ',
-            { em: 'Show Players' },
-            ', ',
-            { em: 'Offline Players' },
-            ' and ',
-            { em: 'Show Birds' },
-            ' turn each part on or off. ',
-            { em: 'Mobs & Entities...' },
-            ' chooses mob by mob.',
+            'Yes. Each part can be turned on or off.',
+            { settings: ['distantMobs', 'enabled', 'offlinePlayers', 'skyBirds'] },
           ],
+          ['You can also choose mob by mob.', { settings: ['chooseMobs'] }],
         ],
       },
       world: {
@@ -880,6 +854,12 @@ export const en = {
     },
     thanks: 'Thank you for playing with Living Horizon.',
   },
+
+  /**
+   * The settings drawn as in the game, with their tooltips: the words of the mod and of the game,
+   * written by `npm run settings`.
+   */
+  settings: settings as SettingTexts,
 
   footer: {
     tagline:

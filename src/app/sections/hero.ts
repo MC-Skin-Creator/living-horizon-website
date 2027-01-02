@@ -32,7 +32,7 @@ const TURN = FAR_MOD_TURN;
       <div class="shade" aria-hidden="true"></div>
 
       <div class="container inner">
-        <a class="pill news" href="#compatibility">
+        <a class="pill news" routerLink="/" fragment="compatibility">
           <span class="tag">{{ t.common.new }}</span>
           {{ t.hero.news }}
           <lh-icon name="arrow-right" />
@@ -55,34 +55,39 @@ const TURN = FAR_MOD_TURN;
           >
         </h1>
 
-        <p class="lede">
-          {{ t.hero.lede.before }}
-          <span class="visually-hidden">{{ farModList() }}</span>
-          <!-- One far-terrain mod after the other, its logo with it. -->
-          <span
-            class="rotator"
-            aria-hidden="true"
-            [style.width.px]="width()"
-            (mouseenter)="paused.set(true)"
-            (mouseleave)="paused.set(false)"
-          >
-            @for (mod of farMods; track mod.name; let i = $index) {
-              <strong class="mod" [class.current]="i === current()" [class.gone]="i === previous()">
-                <img [src]="'img/logos/' + mod.logo + '.webp'" alt="" width="20" height="20" />{{
-                  mod.name
-                }}
-              </strong>
-            }</span
-          >{{ t.hero.lede.after }}
+        <p class="lede">{{ t.hero.lede }}</p>
+        <!-- On a line of its own: nothing moves as one far-terrain mod takes another's place. -->
+        <p class="lede works">
+          <span>
+            {{ t.hero.works.before }}
+            <span class="visually-hidden">{{ farModList() }}</span>
+            <span
+              class="rotator"
+              aria-hidden="true"
+              [style.width.px]="width()"
+              (mouseenter)="paused.set(true)"
+              (mouseleave)="paused.set(false)"
+            >
+              @for (mod of farMods; track mod.name; let i = $index) {
+                <strong
+                  class="mod"
+                  [class.current]="i === current()"
+                  [class.gone]="i === previous()"
+                >
+                  <img [src]="'img/logos/' + mod.logo + '.webp'" alt="" width="20" height="20" />{{
+                    mod.name
+                  }}
+                </strong>
+              }</span
+            >{{ t.hero.works.after }}
+          </span>
+          <span>{{ t.hero.works.more }}</span>
         </p>
 
         <div class="ctas">
-          <a class="btn primary" href="#download"
+          <a class="btn primary" routerLink="/" fragment="download"
             ><lh-icon name="download" /> {{ t.common.download }}</a
           >
-          <a class="btn" [href]="site.links.github" target="_blank" rel="noopener">
-            <lh-icon name="github" /> {{ t.hero.sourceCode }}
-          </a>
           <a class="btn" routerLink="/changelog">
             <lh-icon name="sparkles" /> {{ t.hero.whatsNew }}
           </a>
@@ -154,7 +159,7 @@ export class Hero {
   protected readonly current = signal(0);
   /** The mod sliding out, while the next slides in. */
   protected readonly previous = signal<number | null>(null);
-  /** The width of the mod shown, so the sentence closes up around it. */
+  /** The width of the mod shown, so the line closes up around it. */
   protected readonly width = signal<number | null>(null);
   protected readonly paused = signal(false);
 

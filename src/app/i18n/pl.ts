@@ -1,6 +1,7 @@
 import { Messages } from './en';
 import { plural } from './plural';
 import { bullets, questions } from './rich';
+import settings from './settings/pl.json';
 
 const p = plural('pl');
 
@@ -74,10 +75,11 @@ export const pl: Messages = {
     news: 'Działa już z Lodistance, Far View i Ecstatic',
     tagline: 'Nieograniczony zasięg',
     taglineAccent: 'renderowania stworzeń.',
-    lede: {
-      before:
-        'Wszystkie stworzenia i wszyscy gracze mogą być teraz renderowani z dowolnej odległości, w zoptymalizowany sposób, poza twoim zasięgiem renderowania i symulacji. Działa z',
-      after: ', także na blokach renderowanych przez ten mod.',
+    lede: 'Wszystkie stworzenia i wszyscy gracze mogą być teraz renderowani z dowolnej odległości, w zoptymalizowany sposób, poza twoim zasięgiem renderowania i symulacji.',
+    works: {
+      before: 'Działa z',
+      after: ',',
+      more: 'także na blokach renderowanych przez ten mod.',
     },
     facts: 'Projekt w skrócie',
     latest: 'Najnowsza',
@@ -85,7 +87,6 @@ export const pl: Messages = {
     downloads: 'Pobrania',
     minecraft: 'Minecraft',
     loaders: 'Loadery',
-    sourceCode: 'Kod źródłowy',
     whatsNew: 'Co nowego',
     platforms: 'Dostępny na',
   },
@@ -94,11 +95,15 @@ export const pl: Messages = {
     eyebrow: 'Co robi',
     title: 'Przekrocz limit zasięgu renderowania bytów.',
     accent: 'Stworzenia i gracze tak daleko, jak chcesz.',
-    text: 'Minecraft przestaje renderować byty (stworzenia i graczy) już kilka chunków dalej, a mody takie jak Voxy i Distant Horizons renderują za tą granicą tylko bloki. Living Horizon renderuje byty tak daleko, jak wybierzesz, w zoptymalizowany sposób: z daleka zmieniają się w uproszczone obrazy.',
+    text: 'Living Horizon renderuje byty poza zasięgiem symulacji gry, w zoptymalizowany sposób.',
+    note: {
+      mark: 'Uwaga, to nie jest dodatkowa symulacja.',
+      text: 'Odległe stworzenia to kopie prawdziwych: bez AI, z prostymi animacjami, a z daleka jako uproszczone obrazy.',
+    },
     diagram:
-      'Schemat: bez Living Horizon widzisz stworzenia tylko w swoim zasięgu renderowania, a daleki teren jest pusty. Z nim widzisz stworzenia, graczy i ptaki na całym dalekim terenie.',
+      'Schemat: bez Living Horizon widzisz stworzenia tylko w swoim zasięgu symulacji, a daleki teren jest pusty. Z nim widzisz stworzenia, graczy i ptaki na całym dalekim terenie.',
     you: 'Ty',
-    renderDistance: 'Zasięg renderowania / symulacji',
+    simulationDistance: 'Zasięg symulacji',
     farTerrain: 'Daleki teren ·',
     without: { before: '', mark: 'Bez', after: 'Living Horizon' },
     with: { before: '', mark: 'Z', after: 'Living Horizon' },
@@ -109,9 +114,9 @@ export const pl: Messages = {
     eyebrow: 'Funkcje',
     title: 'Byty renderowane',
     accent: 'poza twoim zasięgiem renderowania.',
-    text: 'Stworzenia, gracze, wylogowani gracze i ptaki, renderowani w zoptymalizowany sposób.',
+    text: 'Stworzenia, gracze, a nawet ptaki mogą być renderowane w twoim świecie, w zoptymalizowany sposób.',
     stats: [
-      { value: '512', label: 'bloków dla stworzeń domyślnie, aż do Bez limitu' },
+      { value: '∞', label: 'zasięg renderowania stworzeń: zależy tylko od mocy twojego komputera' },
       { value: '6', label: 'obsługiwanych modów takich jak Voxy i Distant Horizons' },
       { value: '0', label: 'zmian w twoim świecie' },
       { value: '14', label: 'języków' },
@@ -123,14 +128,11 @@ export const pl: Messages = {
         title: 'Odległe stworzenia',
         lines: bullets([
           [
-            'Wszystkie stworzenia są renderowane poza twoim zasięgiem renderowania, także te z innych modów: domyślnie na 512 bloków, a z opcją ',
-            { em: 'Zasięg render. stworzeń' },
-            ' aż do ',
-            { em: 'Bez limitu' },
-            '.',
+            'Wszystkie stworzenia są renderowane poza twoim zasięgiem symulacji, także te z innych modów. Nie ma limitu: to, jak daleko możesz pójść, zależy od mocy twojego komputera.',
+            { settings: ['mobMaxDistance'] },
           ],
           [
-            'Każde stworzenie widać tam, gdzie twoja gra lub serwer ostatnio je widziały. Gdy podchodzisz bliżej, zastępuje je prawdziwe.',
+            'Odległe stworzenia nie są prawdziwe: to niesymulowane kopie prawdziwych. Każde widać tam, gdzie twoja gra lub serwer ostatnio symulowały lub wczytały to prawdziwe. Gdy podchodzisz bliżej, prawdziwe zastępuje kopię.',
           ],
           [
             'Działa też na blokach renderowanych przez Voxy, Distant Horizons i podobne mody (zobacz ',
@@ -138,25 +140,21 @@ export const pl: Messages = {
             ').',
           ],
           [
-            'Chunki, których nikt jeszcze nie zbadał, też mają stworzenia, zgadnięte z ziarna (',
-            { em: 'Zgadnięte stworzenia' },
-            '). Gdy tam dotrzesz, mogą być inne albo może ich nie być.',
+            'Chunki, których nikt jeszcze nie zbadał, też mają stworzenia, zgadnięte z ziarna. Gdy tam dotrzesz, mogą być inne albo może ich nie być.',
+            { settings: ['seedMobs'] },
           ],
-          ['Tylko efekt wizualny: farmy stworzeń, ich pojawianie się i limit się nie zmieniają.'],
+          [
+            { strong: 'Tylko efekt wizualny' },
+            ': farmy stworzeń, ich pojawianie się i limit się nie zmieniają. ',
+            { link: 'faqSimulated', text: 'Czy odległe stworzenia są symulowane?' },
+          ],
         ]),
-        where:
-          'W grze jednoosobowej i na każdym serwerze. Z modem na serwerze nawet stworzenia, których nigdy nie spotkałeś.',
+        where: 'W grze jednoosobowej i na każdym serwerze.',
       },
       players: {
         title: 'Odlegli gracze',
         lines: bullets([
-          [
-            'Gracze są renderowani domyślnie do 4000 bloków albo z dowolnej odległości, gdy ',
-            { em: 'Zasięg render. graczy' },
-            ' jest ustawiony na ',
-            { em: 'Bez limitu' },
-            '.',
-          ],
+          ['Gracze są renderowani z dowolnej odległości.', { settings: ['playerMaxDistance'] }],
           [
             'Właściciel serwera wybiera, co jest udostępniane: jak daleko, czy tylko członkom drużyny oraz którzy gracze i które wymiary pozostają ukryte (zobacz ',
             { link: 'serverSettings', text: 'ustawienia serwera' },
@@ -171,18 +169,16 @@ export const pl: Messages = {
         title: 'Gracze offline',
         lines: bullets([
           [
-            'Gracze, którzy się wylogują, są nadal renderowani tam, gdzie skończyli grę, ze swoją nazwą, dopiskiem ',
-            { em: '(offline)' },
-            ' i informacją, kiedy ostatnio ich widziano.',
+            'Gracze, którzy się wylogują, zostają w twoim świecie i spacerują po nim, aż wróci prawdziwy gracz.',
+            { settings: ['offlinePlayers'] },
           ],
-          ['Blisko ciebie chodzą, siadają, łowią ryby i śpią nocą.'],
+          ['Zachowują się na wiele różnych sposobów: odkryj je w grze.'],
           [
-            'Reagują: patrzą na ciebie, kucają, gdy ty kucasz, i unoszą tarczę, gdy zbliżają się potwory.',
+            { strong: 'Tylko efekt wizualny' },
+            ': są symulowani tylko w twojej grze, a stworzenia ich ignorują.',
           ],
-          ['Tylko efekt wizualny: stworzenia ich ignorują, a ty możesz ich popychać.'],
         ]),
-        where:
-          'W grze jednoosobowej i na każdym serwerze. Z modem na serwerze nawet ci, którzy wyszli przed twoim dołączeniem.',
+        where: 'W grze jednoosobowej i na każdym serwerze.',
       },
       birds: {
         title: 'Ptaki',
@@ -190,10 +186,13 @@ export const pl: Messages = {
           [
             'Dodaje ptaki na niebie: stada, gęsi, ptaki drapieżne, mewy, kaczki, a nocą nietoperze.',
           ],
-          ['Renderowane domyślnie do 800 bloków. Zmienia to ', { em: 'Zasięg ptaków' }, '.'],
-          ['W ', { em: 'Rodzaje ptaków…' }, ' wybierasz, które się pojawiają.'],
           [
-            'Tylko efekt wizualny: nikt inny ich nie widzi, a do twojego świata nic nie jest dodawane.',
+            'Wybierasz, jak daleko latają i które się pojawiają.',
+            { settings: ['birdMaxDistance', 'chooseBirds'] },
+          ],
+          [
+            { strong: 'Tylko efekt wizualny' },
+            ': nikt inny ich nie widzi, a do twojego świata nic nie jest dodawane.',
           ],
         ]),
         where: 'W grze jednoosobowej i na każdym serwerze.',
@@ -208,27 +207,16 @@ export const pl: Messages = {
             'Odległe stworzenia nie mają AI, tylko proste animacje: możesz zmniejszyć zasięg symulacji i nadal widzieć stworzenia w oddali.',
           ],
           [
-            'Z opcją ',
-            { em: 'Docelowe FPS' },
-            ', domyślnie wyłączoną, wybierasz liczbę FPS: mod renderuje więcej stworzeń, dopóki gra nadąża, a mniej, gdy zwalnia.',
+            'Wybierz liczbę FPS: mod renderuje więcej stworzeń, dopóki gra nadąża, a mniej, gdy zwalnia.',
+            { settings: ['targetFpsOn', 'targetFps'] },
           ],
           [
-            'Im więcej stworzeń renderujesz, tym więcej FPS to kosztuje. Opcja ',
-            { em: 'Domyślne' },
-            ', od ',
-            { em: 'Ziemniak' },
-            ' do ',
-            { em: 'Ultra' },
-            ', ustawia wszystko naraz.',
+            'Im więcej stworzeń renderujesz, tym więcej FPS to kosztuje. Jedna opcja ustawia wszystko naraz.',
+            { settings: ['preset'] },
           ],
           [
-            'Uwaga: ',
-            { em: 'Maks. stworzeń' },
-            ' i ',
-            { em: 'Zasięg render. stworzeń' },
-            ' ustawione naraz na ',
-            { em: 'Bez limitu' },
-            ' mogą spowodować awarię gry.',
+            'Uwaga: te dwa ustawienia naraz bez limitu mogą spowodować awarię gry.',
+            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: 'Wszystko działa w twojej grze. Serwer udostępnia tylko pozycje.',
@@ -248,7 +236,7 @@ export const pl: Messages = {
       pillagers: { title: 'Rozbójnicy', text: 'Patrol rozbójników, 250 bloków stąd.' },
       ghasts: {
         title: 'Nether',
-        text: 'Ghasty nad lawą, poza zasięgiem renderowania.',
+        text: 'Ghasty nad lawą, poza zasięgiem symulacji.',
       },
       endermen: { title: 'End', text: 'Endermany na wyspie Endu.' },
       'offline-players': {
@@ -256,14 +244,6 @@ export const pl: Messages = {
         text: 'Obóz, którego gracze się wylogowali: nadal widać ich tam, gdzie skończyli grę.',
       },
       birds: { title: 'Ptaki', text: 'Stada ptaków na niebie.' },
-      shaders: {
-        title: 'Shadery',
-        text: 'Zwierzęta na dalekich wzgórzach, z paczką shaderów. Zasięg renderowania i symulacji: 12.',
-      },
-      vanilla: {
-        title: 'Vanilla',
-        text: 'Krowy i konie na dalekich równinach, bez shaderów. Zasięg renderowania i symulacji: 12.',
-      },
     },
     shotWithout: (text: string) => `Zrzut ekranu z gry bez Living Horizon. ${text}`,
     shotWith: (text: string) => `Zrzut ekranu z gry z Living Horizon. ${text}`,
@@ -274,13 +254,13 @@ export const pl: Messages = {
 
   clips: {
     'distance-comes-alive':
-      'Stworzenia poza twoim zasięgiem renderowania, na blokach renderowanych przez Voxy lub Distant Horizons.',
+      'Stworzenia poza twoim zasięgiem symulacji, na blokach renderowanych przez Voxy lub Distant Horizons.',
     'village-1500-blocks': 'Wioska i jej osadnicy, 1500 bloków dalej.',
     'pillager-patrol': 'Zobacz patrol rozbójników, zanim on zobaczy ciebie.',
     'wild-horses-spyglass': 'Dziki koń, znaleziony przez lunetę 345 bloków dalej.',
     'distance-is-yours':
       'Ty wybierasz zasięg renderowania stworzeń: 3000 bloków, więcej albo bez limitu.',
-    'nether-ghasts': 'Ghasty w Netherze, poza zasięgiem renderowania.',
+    'nether-ghasts': 'Ghasty w Netherze, poza zasięgiem symulacji.',
     'nether-piglins': 'Pigliny po drugiej stronie lawy.',
     'endermen-islands':
       'Endermany na odległych wyspach Endu: to przypuszczenie, a nie ich prawdziwe położenie.',
@@ -485,11 +465,23 @@ export const pl: Messages = {
       ai: 'AI',
     },
     questions: questions({
+      simulated: {
+        q: 'Czy odległe stworzenia są symulowane?',
+        a: [
+          [
+            'Nie, i to celowo: właśnie dlatego mod jest zoptymalizowany. Minecraft przestaje symulować byty od pewnej odległości, czyli poza zasięgiem symulacji. Living Horizon sięga dalej, ale nie symuluje: renderuje kopie stworzeń, które naśladują to, co mogłoby się tam dziać.',
+          ],
+          [
+            'Mod nie zmienia twojego zasięgu symulacji. Farmy stworzeń, ich pojawianie się i limit też się nie zmieniają.',
+          ],
+        ],
+      },
       visual: {
         q: 'Czy to tylko efekt wizualny? Czy psuje farmy stworzeń?',
         a: [
           [
-            'Tylko efekt wizualny: odległe stworzenia nie mają AI i nie da się ich uderzyć. Farmy stworzeń, ich pojawianie się i limit się nie zmieniają.',
+            { strong: 'Tylko efekt wizualny' },
+            ': odległe stworzenia nie mają AI i nie da się ich uderzyć. Farmy stworzeń, ich pojawianie się i limit się nie zmieniają.',
           ],
         ],
       },
@@ -497,7 +489,7 @@ export const pl: Messages = {
         q: 'Czy odległe stworzenia są prawdziwe, czy rozmieszczone losowo?',
         a: [
           [
-            'To prawdziwe stworzenia, tam, gdzie twoja gra lub serwer ostatnio je widziały. Takie, które od tego czasu zginęło lub zniknęło, może być nadal widoczne, dopóki się do niego nie zbliżysz. Na ziemiach, których nikt jeszcze nie zbadał, stworzenia są zgadnięte z ziarna: gdy tam dotrzesz, mogą być inne albo może ich nie być.',
+            'To kopie prawdziwych stworzeń, tam, gdzie twoja gra lub serwer ostatnio je symulowały lub wczytały. Takie, które od tego czasu zginęło lub zniknęło, może być nadal widoczne, dopóki się do niego nie zbliżysz. Na ziemiach, których nikt jeszcze nie zbadał, stworzenia są zgadnięte z ziarna: gdy tam dotrzesz, mogą być inne albo może ich nie być.',
           ],
         ],
       },
@@ -505,9 +497,8 @@ export const pl: Messages = {
         q: 'Czym to się różni od większego zasięgu symulacji lub odległości renderowania bytów?',
         a: [
           [
-            'Przy większym zasięgu symulacji serwer symuluje więcej prawdziwych stworzeń, co mocno go obciąża, a i tak wysyła je tylko do pewnej odległości. Living Horizon nie symuluje żadnych prawdziwych stworzeń: renderuje kopie z prostymi animacjami, a z daleka jako uproszczone obrazy (',
-            { em: 'Uproszczone byty' },
-            ').',
+            'Przy większym zasięgu symulacji serwer symuluje więcej prawdziwych stworzeń, co mocno go obciąża, a i tak wysyła je tylko do pewnej odległości. Living Horizon nie symuluje żadnych prawdziwych stworzeń: renderuje kopie z prostymi animacjami, a z daleka jako uproszczone obrazy.',
+            { settings: ['impostors'] },
           ],
         ],
       },
@@ -515,15 +506,11 @@ export const pl: Messages = {
         q: 'Jak daleko widać stworzenia i graczy?',
         a: [
           [
-            'Stworzenia: domyślnie 512 bloków, a ',
-            { em: 'Zasięg render. stworzeń' },
-            ' można ustawić aż na ',
-            { em: 'Bez limitu' },
-            '. Gracze, łódki i pojazdy: domyślnie 4000 bloków, co mogą zmienić ',
-            { em: 'Zasięg render. graczy' },
-            ' i ',
-            { em: 'Zasięg render. bytów' },
-            '. Stworzenie pojawia się dopiero wtedy, gdy twoja gra lub serwer je zobaczy, albo jako zgadnięte na ziemiach, których nikt jeszcze nie zbadał.',
+            'Tak daleko, jak chcesz. Nie ma limitu, a wszystko zależy od mocy twojego komputera.',
+            { settings: ['mobMaxDistance', 'playerMaxDistance', 'entityMaxDistance'] },
+          ],
+          [
+            'Stworzenie pojawia się dopiero wtedy, gdy twoja gra lub serwer je zasymuluje lub wczyta, albo jako zgadnięte na ziemiach, których nikt jeszcze nie zbadał.',
           ],
         ],
       },
@@ -565,19 +552,12 @@ export const pl: Messages = {
         q: 'Czy obniży mi liczbę FPS?',
         a: [
           [
-            'Trochę: rysowanie większej liczby stworzeń kosztuje klatki. Jeśli gra zwalnia, zostaw włączone ',
-            { em: 'Uproszczone stworzenia' },
-            ' oraz ',
-            { em: 'Uproszczone byty' },
-            ' i wybierz niższą jakość w opcji ',
-            { em: 'Domyślne' },
-            '. Ustawienie zarówno ',
-            { em: 'Maks. stworzeń' },
-            ', jak i ',
-            { em: 'Zasięg render. stworzeń' },
-            ' na ',
-            { em: 'Bez limitu' },
-            ' może spowodować awarię gry.',
+            'Trochę: rysowanie większej liczby stworzeń kosztuje klatki. Jeśli gra zwalnia, zostaw włączone uproszczone obrazy i wybierz niższą jakość.',
+            { settings: ['impostors', 'impostorEntities', 'preset'] },
+          ],
+          [
+            'Te dwa ustawienia naraz bez limitu mogą spowodować awarię gry.',
+            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ],
       },
@@ -585,18 +565,10 @@ export const pl: Messages = {
         q: 'Czy mogę wybrać, co jest pokazywane?',
         a: [
           [
-            'Tak. ',
-            { em: 'Pokazuj stworzenia' },
-            ', ',
-            { em: 'Pokazuj graczy' },
-            ', ',
-            { em: 'Gracze offline' },
-            ' i ',
-            { em: 'Pokazuj ptaki' },
-            ' włączają lub wyłączają każdą z części. W ',
-            { em: 'Stworzenia i byty…' },
-            ' wybierasz stworzenie po stworzeniu.',
+            'Tak. Każdą część można włączyć lub wyłączyć.',
+            { settings: ['distantMobs', 'enabled', 'offlinePlayers', 'skyBirds'] },
           ],
+          ['Możesz też wybierać stworzenie po stworzeniu.', { settings: ['chooseMobs'] }],
         ],
       },
       world: {
@@ -891,6 +863,8 @@ export const pl: Messages = {
     },
     thanks: 'Dziękujemy, że grasz z Living Horizon.',
   },
+
+  settings,
 
   footer: {
     tagline:

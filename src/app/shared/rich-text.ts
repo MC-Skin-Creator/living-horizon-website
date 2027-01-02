@@ -1,28 +1,32 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, input } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { SITE } from '../config/site';
 import { Block, LinkKey, Segment } from '../i18n/rich';
+import { SettingsRow } from './settings-row';
 
 /**
- * Paragraphs and lists made of pieces (`src/app/i18n/rich.ts`): text, a setting's name, code,
- * or a link of `LINKS`. The FAQ's answers and the features' details.
+ * Paragraphs and lists made of pieces (`src/app/i18n/rich.ts`): text, bold text, code, a link
+ * of `LINKS`, or settings of the mod to move. The FAQ's answers and the features' details.
  */
 @Component({
   selector: 'lh-rich',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [NgTemplateOutlet],
+  imports: [NgTemplateOutlet, RouterLink, SettingsRow],
   template: `
     <ng-template #rich let-parts>
       @for (p of asSegments(parts); track $index) {
         @if (isText(p)) {
           <!-- In a container: no space is added around the text, it carries its own. -->
           <ng-container>{{ p }}</ng-container>
-        } @else if ('em' in p) {
-          <em>{{ p.em }}</em>
+        } @else if ('strong' in p) {
+          <strong>{{ p.strong }}</strong>
+        } @else if ('settings' in p) {
+          <lh-settings [keys]="p.settings" />
         } @else if ('code' in p) {
           <code>{{ p.code }}</code>
         } @else if (isAnchor(p.link)) {
-          <a [href]="site.links[p.link]">{{ p.text }}</a>
+          <a routerLink="/" [fragment]="site.links[p.link].slice(1)">{{ p.text }}</a>
         } @else {
           <a [href]="site.links[p.link]" target="_blank" rel="noopener">{{ p.text }}</a>
         }
@@ -63,8 +67,7 @@ import { Block, LinkKey, Segment } from '../i18n/rich';
       gap: 6px;
     }
 
-    em {
-      font-style: normal;
+    strong {
       color: var(--text);
     }
 

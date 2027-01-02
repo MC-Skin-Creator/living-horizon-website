@@ -33,12 +33,31 @@ distance, rendered, optimized, chunks, blocks, FPS, Voxy, Distant Horizons.
 
 **Be exact about what is meant.**
 
-- The mod does not change the render distance, it changes the **mobs'** render distance. Say whose.
+- **The mod never touches the game's render distance**: it is not a LOD mod, it has nothing to do
+  with how far chunks and blocks are drawn. It plays on the **simulation distance**: Minecraft stops
+  simulating entities past it, the mod renders them beyond. So the limit a text names, a label shows
+  or a picture carries is the simulation distance, never the render distance in chunks. The only
+  render distances that are ours are the **mobs'** and the **players'**: say whose. (The hero's
+  sentence and the features' heading still say "render distance", in the author's own words.)
+- **Distant mobs are not simulated.** They are fake mobs: copies of the real ones, with no AI,
+  which imitate what could happen there. Never let a text suggest more simulation. They show where
+  the game or the server last **simulated or loaded** the real mob, not where it "saw" it.
 - **Entities** means mobs and players together.
 - Mobs and players are drawn on **the blocks rendered by Voxy, Distant Horizons…**, never on their
   "terrain", which means nothing to a player. (Only the diagram's label says "far terrain".)
-- **Where** is named: "in single player and on any server", "at any distance", "up to 4,000 blocks",
-  never "everywhere".
+- **Where** is named: "in single player and on any server", "at any distance", never "everywhere".
+- **No distance "by default"**: 512, 800 or 4,000 blocks say nothing, since it is a setting. Say that
+  it is unlimited, and that it depends on how powerful the player's computer is.
+
+**Settings are drawn, never named.** "With *Mob Render Distance* on *Unlimited*" is ugly in a
+sentence. The sentence says what the player can do, and the setting follows as in the game's menu, to
+move and with its tooltip: `{ settings: ['mobMaxDistance'] }` (README, *Settings*). Two settings that
+go together are "these two settings". The tooltip already says the rest: do not repeat it.
+
+**"Only visual" is in bold** (`{ strong: 'Only visual' }`), at the start of its line.
+
+**Make them want to find out.** What offline players do is not listed: "They have all kinds of
+behaviours, for you to discover." Say that there is something to see, not what.
 
 **Be honest about the cost.** The mod can slow a game down. Never say it is light, free or that you
 can leave it on without a thought: say that it renders *in an optimized way*, how (simplified images,
@@ -65,6 +84,12 @@ the mod's own ("Distance d'affichage des créatures").
 | Install it on your server to see every player, everywhere. | "Everywhere" says nothing | Install it on your server to see players at any distance. |
 | Mobs and players on its terrain, behind its hills. | "Terrain" says nothing, the hills are expected | Mobs and players drawn on the blocks rendered by Distant Horizons. |
 | Drop it in the folder and the horizon comes alive. | An image | Put the file in your `mods` folder. |
+| Minecraft stops rendering entities (mobs and players) a few chunks away. | Makes no sense | Living Horizon renders entities beyond the simulation distance of the game, in an optimized way. This is not extra simulation. |
+| A "Render Distance: 2 chunks" slider on the pictures, "Render / simulation distance" on the diagram | The mod does not touch the chunks | Simulation distance |
+| 512 blocks by default, up to *Unlimited* with *Mob Render Distance*. | There is no default, and a setting named in the text | It is unlimited: how far you can go depends on how powerful your computer is. (then the slider) |
+| Each mob shows where your game or the server last saw it. | Not "saw" | …where your game or the server last simulated or loaded the real mob. |
+| With the mod on the server, even mobs you never met. | Useless there | In single player and on any server. |
+| Players who log off stay rendered where they left. Near you, they walk around, sit, fish and sleep at night. | Flat, and a list | Players who log off stay in your world and wander around until the real player comes back. |
 
 ## Where it comes from
 
@@ -106,7 +131,7 @@ are the author's words: change them only when the user asks.
   that needs a comma and a colon and a dash is split or cut.
 - **Shorten the wording, never the facts.** A condition, a version, a limit, an honest caveat
   ("a guess", "off by default") always stays. What goes is filler.
-- **The feature comes first**, in the present: "All mobs are rendered beyond your render distance".
+- **The feature comes first**, in the present: "All mobs are rendered beyond your simulation distance".
   The mobs, the players or "you" are the subject, never a verb alone ("Skips the mobs hidden behind
   hills").
 - **Things that just work are not features.** What the mod does on its own (finding Voxy,
@@ -135,12 +160,12 @@ pictures speak for themselves has a title and nothing else: "Before / after", it
 each one shows. Never explain the page itself ("Drag the handle").
 
 **A feature card** (`features.items.<feature>`): a plain name, then three to five lines (`lines`).
-The first says what is rendered and how far, with the default and the setting that changes it. Then
-what it works with, what it guesses, what it costs. "Only visual: …" comes last. `where` names the
-places: "In single player and on any server."
+The first says what is rendered and how far, with the setting drawn under it. Then what it works with,
+what it guesses, what it costs. "**Only visual**: …" comes last. `where` names the places: "In single
+player and on any server."
 
-**A FAQ answer**: the answer in its first words ("Yes.", "No.", "A little:", "4,000 blocks by
-default"), then the one thing to know, then a pointer to the section that says more. The
+**A FAQ answer**: the answer in its first words ("Yes.", "No, and it is on purpose:", "A little:",
+"As far as you want."), then the one thing to know, then a pointer to the section that says more. The
 question is what a player would type. Its address comes from its key, not its words
 (`faq-groups.ts`): reword it freely, never rename the key.
 
@@ -151,10 +176,10 @@ sentence what it brings, the button the action.
 compatible mods", "Download the jar"). The same action has the same words everywhere.
 
 **A label, a table cell, a stat**: the fewest words that make sense on their own, out of
-context: "blocks for mobs by default", not "by default".
+context: "mods like Voxy supported", not "supported".
 
 **A caption or an alt text**: what is in the picture, and how far away when that is the point:
-"A village 1,500 blocks away", "Ghasts over the lava, beyond the render distance." An alt text starts with what kind of picture
+"A village 1,500 blocks away", "Ghasts over the lava, beyond the simulation distance." An alt text starts with what kind of picture
 it is only when it is not a screenshot ("Illustration:", "Diagram:"). An aria-label says what
 the control does. A caption never contradicts the words shown inside a clip.
 
@@ -188,17 +213,17 @@ what the visitor finds there, the words they would search for first, about 160 c
    (`serverSettings`).
 3. **Explain the mod's own terms** when the context does not: simplified images (the light
    pictures that replace distant 3D models), offline players (players who logged off, still
-   shown where they left), guessed mobs (worked out from the world's seed, never seen: *Show
-   Guessed Mobs*).
+   in your world), guessed mobs (worked out from the world's seed, never seen).
 4. **Never over-promise.** What is guessed is said to be guessed, with its limit: "They may
    differ, or be gone, once you get there." No "every" or "any" where a setting, a
    distance or the server limits it, without saying so.
 5. **Most important first**: what you see, then the condition.
 6. **Not documentation.** One how-to sentence at most; no click-by-click procedure. A setting is
-   named, in the mod's words, not explained.
+   drawn, and its own tooltip explains it.
 7. **Where it applies goes last**: "(Fabric, Minecraft 26.3.)", or "Minecraft 1.20.6 and later".
    What needs the mod on the server is a full sentence.
-8. **Keep only the numbers that give the scale**: 512 blocks, 4,000 blocks, 14 languages, versions.
+8. **Keep only the numbers that give the scale**: how far a picture's village is, 14 languages,
+   versions. Never a setting's default.
 9. **Server and privacy.** When the server shares something sensitive (player positions, the
    world seed), say plainly what it allows, who receives it and whether it is on by default.
    Neither minimise nor dramatise, and never soften such a sentence to make it shorter.
@@ -214,9 +239,10 @@ what the visitor finds there, the words they would search for first, about 160 c
     | The mod's own birds | birds | oiseaux |
     | Mobs worked out from the seed, never seen (*Show Guessed Mobs*) | guessed mobs | mobs devinés |
     | The world seed | seed | seed (players' word, not *graine*) |
-    | Past the render distance | beyond your render distance, distant, far away | en dehors de / au-delà de ta distance d'affichage, lointain(e)s, au loin |
+    | Past the simulation distance | beyond your simulation distance, distant, far away | en dehors de / au-delà de ta distance de simulation, lointain(e)s, au loin |
+    | A distant mob | a copy of the real mob, not simulated | une copie non simulée du vrai mob |
     | Draw on the screen | render, show | afficher, rendre |
-    | The game's render distance | render distance | distance d'affichage |
+    | The mod's own distance | mob render distance, entity render distance | distance d'affichage des mobs, des entités |
     | Pictures replacing 3D models | simplified images | images simplifiées |
     | What has no effect on the game | only visual | seulement visuel |
     | Mods that render blocks past the render distance | mods like Voxy and Distant Horizons | mods comme Voxy et Distant Horizons |
@@ -255,7 +281,7 @@ More drafts and what they become, besides *Never again*:
 |---|---|
 | Walks them on the ground of Voxy, Distant Horizons and other far-terrain mods, hidden behind their hills and in their fog. | Also works on the blocks rendered by Voxy, Distant Horizons and similar mods. |
 | Skips the mobs hidden behind hills, and plays simple animations instead of their AI: lower your simulation distance and keep a living world. | Distant mobs have no AI, only simple animations: you can lower your simulation distance and still see mobs far away. |
-| They land on trees, roofs, fields, beaches and ponds, and scatter when you come close. | Rendered up to 800 blocks away by default. |
+| They land on trees, roofs, fields, beaches and ponds, and scatter when you come close. | You choose how far they fly, and which ones show. (then the two settings) |
 | A beta, built with its players. | The mod is in beta: help test it. |
 | This build starts in the game but nobody has reported it drawing in a world yet. | The game starts with this file, but nobody has told us yet if it works in a world. |
 | Packs that ship Living Horizon. | Modpacks with Living Horizon. |
@@ -266,8 +292,8 @@ Run this from the root of the site. It looks for the words the author refused. I
 but the diagram ("far terrain", "terrain lointain") and the author's own answer on AI:
 
 ```bash
-grep -nEi "horizon comes|comes? alive|living world|lives? on|gives life|terrain|everywhere|light on|light enough|behind (its|their|the) hills|drag the" src/app/i18n/en.ts | grep -v "farTerrain: {\|/\*\*"
-grep -nEi "prend vie|monde vivant|de vivre|donne vie|terrain|partout|alourdir|légers? pour|derrière (ses|leurs|les) collines|poignée|créature" src/app/i18n/fr.ts | grep -v "em: \|farTerrain: {"
+grep -nEi "horizon comes|comes? alive|living world|lives? on|gives life|terrain|everywhere|light on|light enough|behind (its|their|the) hills|drag the|by default|last saw|[0-9]+ blocks by|em: " src/app/i18n/en.ts | grep -v "farTerrain: {\|/\*\*"
+grep -nEi "prend vie|monde vivant|de vivre|donne vie|terrain|partout|alourdir|légers? pour|derrière (ses|leurs|les) collines|poignée|créature|par défaut|l'a vu|les a vus|em: " src/app/i18n/fr.ts | grep -v "farTerrain: {"
 ```
 
 - Does every sentence pass the four questions?
@@ -277,4 +303,5 @@ grep -nEi "prend vie|monde vivant|de vivre|donne vie|terrain|partout|alourdir|l�
 - Is every guess called a guess, every sensitive server option said to be on or off by default?
 - Same terms as the table and as the mod's language files, the site's register, in every
   language, and every language changed in the same change?
+- Is every setting drawn, none named in a sentence? No chunks' render distance anywhere?
 - Does it still fit: buttons, nav, tables and headings, in German and Japanese, at 390 px?

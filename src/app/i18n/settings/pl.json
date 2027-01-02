@@ -1,0 +1,125 @@
+{
+  "label": "%s: %s",
+  "blocks": "%s bloków",
+  "chunks": "%s chunków",
+  "fps": "%s FPS",
+  "items": {
+    "simulationDistance": {
+      "name": "Zasięg symulacji"
+    },
+    "mobMaxDistance": {
+      "name": "Zasięg render. stworzeń",
+      "tooltip": "Jak daleko widoczne są odległe stworzenia, łącznie ze zgadniętymi. Bez limitu: tak daleko, jak są zapamiętane. Uwaga: Bez limitu tutaj i w „Maks. stworzeń” może spowodować awarię gry.",
+      "last": "Bez limitu"
+    },
+    "playerMaxDistance": {
+      "name": "Zasięg render. graczy",
+      "tooltip": "Jak daleko widoczni są odlegli gracze.",
+      "last": "Bez limitu"
+    },
+    "entityMaxDistance": {
+      "name": "Zasięg render. bytów",
+      "tooltip": "Jak daleko widoczne są odległe łódki, pojazdy i manekiny, niezależnie od stworzeń. Bez limitu: tak daleko, jak są zapamiętane.",
+      "last": "Bez limitu"
+    },
+    "birdMaxDistance": {
+      "name": "Zasięg ptaków",
+      "tooltip": "Jak daleko mogą latać ptaki. Dalekie to tylko kilka pikseli, jak prawdziwe ptaki. Bez Voxy, Distant Horizons lub innego moda dalekiego terenu nie dalej niż zasięg renderowania, za którym mgła je ukrywa."
+    },
+    "maxDistantMobs": {
+      "name": "Maks. stworzeń",
+      "tooltip": "Ile odległych stworzeń jest widocznych naraz, najbliższe najpierw, łącznie ze zgadniętymi. Zmniejszenie poprawia wydajność. Uwaga: Bez limitu tutaj i w „Zasięg render. stworzeń” może spowodować awarię gry.",
+      "last": "Bez limitu",
+      "first": "Brak"
+    },
+    "targetFpsOn": {
+      "name": "Docelowe FPS",
+      "tooltip": "Liczba FPS, do której dąży mod. Zaczyna od twoich opcji, stopniowo pokazuje więcej, dopóki gra nadąża, a mniej, gdy działa wolniej.\n\nDostosowuje te opcje, w tym czasie wyszarzone: Maks. stworzeń, Zasięg render. stworzeń, Zasięg render. bytów, Zasięg render. graczy, Maks. offline, Gęstość ptaków, Zasięg ptaków.\n\nPo wyłączeniu wracają twoje opcje, takie jak były. Gdy grę spowalnia coś innego, są używane bez zmian.",
+      "values": {
+        "on": "Wł.",
+        "off": "Wył."
+      }
+    },
+    "targetFps": {
+      "name": "Cel",
+      "tooltip": "Liczba FPS, do której dąży mod. Nigdy więcej, niż pozwalają maksymalne FPS gry lub synchronizacja pionowa."
+    },
+    "preset": {
+      "name": "Domyślne",
+      "tooltip": "Ustawia poniższe opcje na rozsądne wartości, odpowiadające pożądanej jakości: ile odległych bytów jest widocznych i jak daleko. Wysoki i Ultra są przeznaczone dla mocnych komputerów. Ziemniak jest dla najsłabszych komputerów: prawie wszystkie odległe stworzenia są rysowane jako uproszczone obrazy. Ręczna zmiana którejś opcji przełącza na Niestandardowy.",
+      "values": {
+        "potato": "Ziemniak",
+        "low": "Niski",
+        "normal": "Normalny",
+        "high": "Wysoki",
+        "ultra": "Ultra"
+      }
+    },
+    "impostors": {
+      "name": "Uproszczone stworzenia",
+      "tooltip": "Od pewnej odległości stworzenia są rysowane jako obrazy zamiast pełnych modeli 3D. Z daleka trudno zauważyć różnicę, a wydajność przy wielu stworzeniach jest znacznie lepsza.\n\nWpływ na wydajność: Wysoki",
+      "values": {
+        "classic": "Klasyczny",
+        "octahedral": "Oktaedryczny",
+        "off": "Wył."
+      }
+    },
+    "impostorEntities": {
+      "name": "Uproszczone byty",
+      "tooltip": "Łódki, pojazdy i manekiny też są upraszczane, jak stworzenia. Wyłączone: zachowują pełny model w każdej odległości.\n\nWpływ na wydajność: Średni",
+      "values": {
+        "classic": "Klasyczny",
+        "octahedral": "Oktaedryczny",
+        "off": "Wył."
+      }
+    },
+    "distantMobs": {
+      "name": "Pokazuj stworzenia",
+      "tooltip": "Zwierzęta, osadnicy i golemy pozostają widoczne poza zasięgiem, tam, gdzie były: wędrują, rozglądają się i pasą.",
+      "values": {
+        "on": "Wł.",
+        "off": "Wył."
+      }
+    },
+    "seedMobs": {
+      "name": "Zgadnięte stworzenia",
+      "tooltip": "Zgadnięte stworzenia to te, które świat umieściłby na ziemiach, których nikt jeszcze nie zbadał, wyliczone z ziarna: w trybie jednoosobowym i na serwerze z modem.\n\nGdzie indziej są zgadywane na podstawie biomów zapisanych przez Voxy lub Distant Horizons: gatunki właściwe dla danego miejsca, a nie stworzenia z serwera.\n\nTo przypuszczenie, nie obserwacja: może ich tam nie być, gdy dotrzesz.",
+      "values": {
+        "on": "Wł.",
+        "off": "Wył."
+      }
+    },
+    "enabled": {
+      "name": "Pokazuj graczy",
+      "tooltip": "Nadal pokazuje innych graczy poza odległością, na której serwer przestaje ich wysyłać. Klawisz „Przełącz odległych graczy” również to przełącza.",
+      "values": {
+        "on": "Wł.",
+        "off": "Wył."
+      }
+    },
+    "offlinePlayers": {
+      "name": "Gracze offline",
+      "tooltip": "Gracze, którzy się wylogowali, zostają tam, gdzie byli, aż wrócą. Wyłączone: nie są ani pokazywani, ani zapamiętywani.",
+      "values": {
+        "on": "Wł.",
+        "off": "Wył."
+      }
+    },
+    "skyBirds": {
+      "name": "Pokazuj ptaki",
+      "tooltip": "Ptaki i nietoperze dookoła: stada, gęsi, ptaki drapieżne, mewy, gołębie, rudziki, sikory, kaczki, nocą nietoperze. Nikt inny ich nie widzi.",
+      "values": {
+        "on": "Wł.",
+        "off": "Wył."
+      }
+    },
+    "chooseMobs": {
+      "name": "Stworzenia i byty…",
+      "tooltip": "Wybierz po kolei, które stworzenia, łódki i inne byty pozostają widoczne z daleka."
+    },
+    "chooseBirds": {
+      "name": "Rodzaje ptaków…",
+      "tooltip": "Wybierz, które rodzaje ptaków się pojawiają."
+    }
+  }
+}

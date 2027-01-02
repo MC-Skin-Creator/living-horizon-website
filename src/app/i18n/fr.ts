@@ -1,6 +1,7 @@
 import { Messages } from './en';
 import { plural } from './plural';
 import { bullets, questions } from './rich';
+import settings from './settings/fr.json';
 
 const p = plural('fr');
 
@@ -74,10 +75,11 @@ export const fr: Messages = {
     news: 'Fonctionne désormais avec Lodistance, Far View et Ecstatic',
     tagline: "Distance d'affichage des mobs",
     taglineAccent: 'illimitée.',
-    lede: {
-      before:
-        "Tous les mobs et tous les joueurs peuvent maintenant être rendus à n'importe quelle distance, de manière optimisée, en dehors de ta distance d'affichage et de simulation. Fonctionne avec",
-      after: ', y compris sur les blocs rendus par ce mod.',
+    lede: "Tous les mobs et tous les joueurs peuvent maintenant être rendus à n'importe quelle distance, de manière optimisée, en dehors de ta distance d'affichage et de simulation.",
+    works: {
+      before: 'Fonctionne avec',
+      after: ',',
+      more: 'y compris sur les blocs rendus par ce mod.',
     },
     facts: 'Le projet en bref',
     latest: 'Dernière version',
@@ -85,7 +87,6 @@ export const fr: Messages = {
     downloads: 'Téléchargements',
     minecraft: 'Minecraft',
     loaders: 'Loaders',
-    sourceCode: 'Code source',
     whatsNew: 'Nouveautés',
     platforms: 'Disponible sur',
   },
@@ -94,11 +95,15 @@ export const fr: Messages = {
     eyebrow: 'Le principe',
     title: "Dépasse la limite de la distance d'affichage des entités.",
     accent: 'Mobs et joueurs aussi loin que tu veux.',
-    text: "Minecraft arrête d'afficher les entités (mobs et joueurs) à quelques chunks de toi, et les mods comme Voxy et Distant Horizons n'affichent que des blocs au-delà. Living Horizon affiche les entités aussi loin que tu le choisis, de manière optimisée : de loin, elles deviennent des images simplifiées.",
+    text: 'Living Horizon affiche les entités au-delà de la distance de simulation du jeu, de manière optimisée.',
+    note: {
+      mark: "Attention, ce n'est pas de la simulation en plus.",
+      text: "Les mobs lointains sont des copies des vrais mobs : pas d'IA, des animations simples, et des images simplifiées de loin.",
+    },
     diagram:
-      "Schéma : sans Living Horizon, tu ne vois les mobs que dans ta distance d'affichage, et le terrain lointain est vide. Avec, tu vois les mobs, les joueurs et les oiseaux sur tout le terrain lointain.",
+      'Schéma : sans Living Horizon, tu ne vois les mobs que dans ta distance de simulation, et le terrain lointain est vide. Avec, tu vois les mobs, les joueurs et les oiseaux sur tout le terrain lointain.',
     you: 'Toi',
-    renderDistance: "Distance d'affichage / de simulation",
+    simulationDistance: 'Distance de simulation',
     farTerrain: 'Terrain lointain ·',
     without: { before: '', mark: 'Sans', after: 'Living Horizon' },
     with: { before: '', mark: 'Avec', after: 'Living Horizon' },
@@ -109,9 +114,12 @@ export const fr: Messages = {
     eyebrow: 'Fonctionnalités',
     title: 'Des entités affichées',
     accent: "au-\u2060delà de ta distance d'affichage.",
-    text: 'Mobs, joueurs, joueurs déconnectés et oiseaux, affichés de manière optimisée.',
+    text: 'Les mobs, les joueurs et même des oiseaux peuvent être affichés sur ton monde, de manière optimisée.',
     stats: [
-      { value: '512', label: 'blocs par défaut pour les mobs, ou sans limite' },
+      {
+        value: '∞',
+        label: "distance d'affichage des mobs : ça dépend juste de la puissance de ta machine",
+      },
       { value: '6', label: 'mods comme Voxy et Distant Horizons pris en charge' },
       { value: '0', label: 'modification de ton monde' },
       { value: '14', label: 'langues' },
@@ -123,14 +131,11 @@ export const fr: Messages = {
         title: 'Mobs lointains',
         lines: bullets([
           [
-            "Tous les mobs sont rendus en dehors de ta distance d'affichage, même ceux des autres mods : 512 blocs par défaut, jusqu'à ",
-            { em: 'Illimitée' },
-            ' avec ',
-            { em: "Distance d'affichage des créatures" },
-            '.',
+            "Tous les mobs sont rendus en dehors de ta distance de simulation, même ceux des autres mods. C'est illimité : jusqu'où tu peux aller dépend de la puissance de ta machine.",
+            { settings: ['mobMaxDistance'] },
           ],
           [
-            "Chaque mob s'affiche là où ton jeu ou le serveur l'a vu pour la dernière fois. Quand tu t'approches, le vrai mob le remplace.",
+            "Les mobs lointains sont des faux mobs : des copies non simulées des vrais. Chacun s'affiche là où ton jeu ou le serveur a simulé ou chargé le vrai mob pour la dernière fois. Quand tu t'approches, le vrai mob le remplace.",
           ],
           [
             'Fonctionne aussi sur les blocs rendus par Voxy, Distant Horizons et les mods du même genre (voir ',
@@ -138,24 +143,23 @@ export const fr: Messages = {
             ').',
           ],
           [
-            "Les chunks que personne n'a explorés ont aussi des mobs, devinés à partir de la seed (",
-            { em: 'Créatures devinées' },
-            '). Ils peuvent être différents, ou absents, une fois sur place.',
+            "Les chunks que personne n'a explorés ont aussi des mobs, devinés à partir de la seed. Ils peuvent être différents, ou absents, une fois sur place.",
+            { settings: ['seedMobs'] },
           ],
-          ['Seulement visuel : les fermes à mobs, le spawn et la limite de mobs ne changent pas.'],
+          [
+            { strong: 'Seulement visuel' },
+            ' : les fermes à mobs, le spawn et la limite de mobs ne changent pas. ',
+            { link: 'faqSimulated', text: 'Les mobs lointains sont-ils simulés ?' },
+          ],
         ]),
-        where:
-          "En solo et sur tous les serveurs. Avec le mod sur le serveur, même les mobs que tu n'as jamais croisés.",
+        where: 'En solo et sur tous les serveurs.',
       },
       players: {
         title: 'Joueurs lointains',
         lines: bullets([
           [
-            "Les joueurs sont rendus jusqu'à 4 000 blocs par défaut, ou à n'importe quelle distance avec ",
-            { em: "Distance d'affichage des joueurs" },
-            ' sur ',
-            { em: 'Illimitée' },
-            '.',
+            "Les joueurs sont rendus à n'importe quelle distance.",
+            { settings: ['playerMaxDistance'] },
           ],
           [
             "Le propriétaire du serveur choisit ce qui est partagé : jusqu'où, avec les coéquipiers seulement, et quels joueurs et dimensions restent cachés (voir les ",
@@ -171,18 +175,16 @@ export const fr: Messages = {
         title: 'Joueurs déconnectés',
         lines: bullets([
           [
-            'Les joueurs qui se déconnectent restent affichés là où ils sont partis, avec leur pseudo, ',
-            { em: '(hors ligne)' },
-            ' et la date de leur dernier passage.',
+            "Les joueurs qui se déconnectent restent sur ton monde et flânent jusqu'au retour du vrai joueur.",
+            { settings: ['offlinePlayers'] },
           ],
-          ["Près de toi, ils marchent, s'assoient, pêchent et dorment la nuit."],
+          ['Ils ont des comportements divers et variés, à toi de les découvrir.'],
           [
-            "Ils réagissent : ils te regardent, s'accroupissent quand tu t'accroupis et lèvent leur bouclier quand des monstres approchent.",
+            { strong: 'Seulement visuel' },
+            ' : ils ne sont simulés que dans ton jeu, et les mobs les ignorent.',
           ],
-          ['Seulement visuel : les mobs les ignorent, et tu peux les pousser.'],
         ]),
-        where:
-          'En solo et sur tous les serveurs. Avec le mod sur le serveur, même ceux partis avant ton arrivée.',
+        where: 'En solo et sur tous les serveurs.',
       },
       birds: {
         title: 'Oiseaux',
@@ -191,12 +193,13 @@ export const fr: Messages = {
             'Ajoute des oiseaux dans le ciel : volées, oies, rapaces, mouettes, canards, et chauves-souris la nuit.',
           ],
           [
-            "Rendus jusqu'à 800 blocs par défaut. ",
-            { em: 'Distance des oiseaux' },
-            ' permet de changer.',
+            "Tu choisis jusqu'où ils volent, et lesquels s'affichent.",
+            { settings: ['birdMaxDistance', 'chooseBirds'] },
           ],
-          ['Dans ', { em: "Types d'oiseaux..." }, ", tu choisis lesquels s'affichent."],
-          ["Seulement visuel : personne d'autre ne les voit, et rien n'est ajouté à ton monde."],
+          [
+            { strong: 'Seulement visuel' },
+            " : personne d'autre ne les voit, et rien n'est ajouté à ton monde.",
+          ],
         ]),
         where: 'En solo et sur tous les serveurs.',
       },
@@ -210,27 +213,16 @@ export const fr: Messages = {
             "Les mobs lointains n'ont pas d'IA, seulement des animations simples : tu peux baisser ta distance de simulation et voir quand même des mobs au loin.",
           ],
           [
-            'Avec ',
-            { em: 'FPS cible' },
-            ', désactivé par défaut, tu choisis un nombre de FPS : le mod affiche plus de mobs tant que ton jeu suit, et moins quand il ralentit.',
+            'Choisis un nombre de FPS : le mod affiche plus de mobs tant que ton jeu suit, et moins quand il ralentit.',
+            { settings: ['targetFpsOn', 'targetFps'] },
           ],
           [
-            'Plus tu affiches de mobs, plus ça coûte de FPS. Un ',
-            { em: 'Préréglage' },
-            ', de ',
-            { em: 'Patate' },
-            ' à ',
-            { em: 'Ultra' },
-            ", règle tout d'un coup.",
+            "Plus tu affiches de mobs, plus ça coûte de FPS. Un préréglage règle tout d'un coup.",
+            { settings: ['preset'] },
           ],
           [
-            'Attention : ',
-            { em: 'Créatures max' },
-            ' et ',
-            { em: "Distance d'affichage des créatures" },
-            ' tous les deux sur ',
-            { em: 'Illimité' },
-            ' peuvent faire planter le jeu.',
+            'Attention : ces deux réglages sur illimité en même temps peuvent faire planter le jeu.',
+            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: 'Tout tourne dans ton jeu. Le serveur ne partage que des positions.',
@@ -256,7 +248,7 @@ export const fr: Messages = {
       },
       ghasts: {
         title: 'Nether',
-        text: "Des ghasts au-dessus de la lave, en dehors de la distance d'affichage.",
+        text: 'Des ghasts au-dessus de la lave, en dehors de la distance de simulation.',
       },
       endermen: { title: 'End', text: "Des endermen sur une île de l'End." },
       'offline-players': {
@@ -264,14 +256,6 @@ export const fr: Messages = {
         text: "Un camp dont les joueurs se sont déconnectés : ils s'affichent toujours là où ils sont partis.",
       },
       birds: { title: 'Oiseaux', text: "Des volées d'oiseaux dans le ciel." },
-      shaders: {
-        title: 'Shaders',
-        text: "Des animaux sur les collines au loin, avec un pack de shaders. Distance d'affichage et de simulation : 12.",
-      },
-      vanilla: {
-        title: 'Vanilla',
-        text: "Des vaches et des chevaux dans les plaines au loin, sans shaders. Distance d'affichage et de simulation : 12.",
-      },
     },
     shotWithout: (text: string) => `Capture d'écran en jeu sans Living Horizon. ${text}`,
     shotWith: (text: string) => `Capture d'écran en jeu avec Living Horizon. ${text}`,
@@ -282,13 +266,13 @@ export const fr: Messages = {
 
   clips: {
     'distance-comes-alive':
-      "Des mobs en dehors de la distance d'affichage, sur les blocs rendus par Voxy ou Distant Horizons.",
+      'Des mobs en dehors de la distance de simulation, sur les blocs rendus par Voxy ou Distant Horizons.',
     'village-1500-blocks': 'Un village et ses villageois, à 1 500 blocs.',
     'pillager-patrol': "Repère une patrouille de pillards avant qu'elle ne te voie.",
     'wild-horses-spyglass': 'Un cheval sauvage, trouvé à la longue-vue à 345 blocs.',
     'distance-is-yours':
       "Tu choisis la distance d'affichage des mobs : 3 000 blocs, plus, ou sans limite.",
-    'nether-ghasts': "Des ghasts dans le Nether, en dehors de la distance d'affichage.",
+    'nether-ghasts': 'Des ghasts dans le Nether, en dehors de la distance de simulation.',
     'nether-piglins': "Des piglins, de l'autre côté de la lave.",
     'endermen-islands':
       "Des endermen sur les îles lointaines de l'End : une supposition, pas leur position réelle.",
@@ -492,11 +476,23 @@ export const fr: Messages = {
       ai: 'IA',
     },
     questions: questions({
+      simulated: {
+        q: 'Les mobs lointains sont-ils simulés ?',
+        a: [
+          [
+            "Non, et c'est fait exprès : c'est ce qui rend le mod optimisé. Minecraft arrête de simuler les entités à une certaine distance, la distance de simulation. Living Horizon va au-delà de cette distance, mais il ne simule pas : il affiche des copies des mobs, qui imitent ce qui pourrait s'y passer.",
+          ],
+          [
+            'Le mod ne change pas ta distance de simulation. Les fermes à mobs, le spawn et la limite de mobs ne changent pas non plus.',
+          ],
+        ],
+      },
       visual: {
         q: "C'est seulement visuel ? Ça casse les fermes à mobs ?",
         a: [
           [
-            "Seulement visuel : les mobs lointains n'ont pas d'IA, et tu ne peux pas les frapper. Les fermes à mobs, le spawn et la limite de mobs ne changent pas.",
+            { strong: 'Seulement visuel' },
+            " : les mobs lointains n'ont pas d'IA, et tu ne peux pas les frapper. Les fermes à mobs, le spawn et la limite de mobs ne changent pas.",
           ],
         ],
       },
@@ -504,7 +500,7 @@ export const fr: Messages = {
         q: 'Les mobs lointains sont de vrais mobs, ou placés au hasard ?',
         a: [
           [
-            "Ce sont de vrais mobs, là où ton jeu ou le serveur les a vus pour la dernière fois. Un mob mort ou disparu depuis peut encore s'afficher jusqu'à ce que tu t'en approches. Dans les chunks que personne n'a explorés, ils sont devinés à partir de la seed : ils peuvent être différents, ou absents, une fois sur place.",
+            "Ce sont des copies de vrais mobs, là où ton jeu ou le serveur les a simulés ou chargés pour la dernière fois. Un mob mort ou disparu depuis peut encore s'afficher jusqu'à ce que tu t'en approches. Là où personne n'a exploré, les mobs sont devinés à partir de la seed : ils peuvent être différents, ou absents, une fois sur place.",
           ],
         ],
       },
@@ -512,9 +508,8 @@ export const fr: Messages = {
         q: "Quelle différence avec une distance de simulation ou d'entités plus grande ?",
         a: [
           [
-            "Une distance de simulation plus grande fait tourner plus de vrais mobs au serveur, ce qui coûte cher, et il ne les envoie quand même que jusqu'à une certaine distance. Living Horizon ne fait tourner aucun vrai mob : il affiche des copies, avec des animations simples, puis en images simplifiées de loin (",
-            { em: 'Entités simplifiées' },
-            ').',
+            "Une distance de simulation plus grande fait tourner plus de vrais mobs au serveur, ce qui coûte cher, et il ne les envoie quand même que jusqu'à une certaine distance. Living Horizon ne fait tourner aucun vrai mob : il affiche des copies, avec des animations simples, puis en images simplifiées de loin.",
+            { settings: ['impostors'] },
           ],
         ],
       },
@@ -522,15 +517,11 @@ export const fr: Messages = {
         q: "Jusqu'où il affiche les mobs et les joueurs ?",
         a: [
           [
-            "Les mobs : 512 blocs par défaut, jusqu'à ",
-            { em: 'Illimitée' },
-            ' avec ',
-            { em: "Distance d'affichage des créatures" },
-            '. Les joueurs, les bateaux et les véhicules : 4 000 blocs par défaut, ce que ',
-            { em: "Distance d'affichage des joueurs" },
-            ' et ',
-            { em: "Distance d'affichage des entités" },
-            " peuvent changer. Un mob ne s'affiche qu'une fois que ton jeu ou le serveur l'a vu, ou comme une supposition dans les chunks que personne n'a explorés.",
+            "Aussi loin que tu veux. C'est illimité, et ça dépend de la puissance de ta machine.",
+            { settings: ['mobMaxDistance', 'playerMaxDistance', 'entityMaxDistance'] },
+          ],
+          [
+            "Un mob ne s'affiche qu'une fois simulé ou chargé par ton jeu ou le serveur, ou deviné là où personne n'a exploré.",
           ],
         ],
       },
@@ -572,19 +563,12 @@ export const fr: Messages = {
         q: 'Ça va baisser mes FPS ?',
         a: [
           [
-            'Un peu : afficher plus de mobs coûte des FPS. Si ton jeu ralentit, garde ',
-            { em: 'Créatures simplifiées' },
-            ' et ',
-            { em: 'Entités simplifiées' },
-            ' activés et choisis un ',
-            { em: 'Préréglage' },
-            ' plus bas. ',
-            { em: 'Créatures max' },
-            ' et ',
-            { em: "Distance d'affichage des créatures" },
-            ' tous les deux sur ',
-            { em: 'Illimité' },
-            ' peuvent faire planter le jeu.',
+            'Un peu : afficher plus de mobs coûte des FPS. Si ton jeu ralentit, garde les images simplifiées et prends un préréglage plus bas.',
+            { settings: ['impostors', 'impostorEntities', 'preset'] },
+          ],
+          [
+            'Ces deux réglages sur illimité en même temps peuvent faire planter le jeu.',
+            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ],
       },
@@ -592,18 +576,10 @@ export const fr: Messages = {
         q: "Je peux choisir ce qui s'affiche ?",
         a: [
           [
-            'Oui. ',
-            { em: 'Afficher les créatures' },
-            ', ',
-            { em: 'Afficher les joueurs' },
-            ', ',
-            { em: 'Joueurs déconnectés' },
-            ' et ',
-            { em: 'Afficher les oiseaux' },
-            ' activent ou désactivent chaque partie. ',
-            { em: 'Créatures et entités...' },
-            ' permet de choisir mob par mob.',
+            "Oui. Chaque partie s'active ou se désactive.",
+            { settings: ['distantMobs', 'enabled', 'offlinePlayers', 'skyBirds'] },
           ],
+          ['Tu peux aussi choisir mob par mob.', { settings: ['chooseMobs'] }],
         ],
       },
       world: {
@@ -891,6 +867,8 @@ export const fr: Messages = {
     },
     thanks: 'Merci de jouer avec Living Horizon.',
   },
+
+  settings,
 
   footer: {
     tagline:

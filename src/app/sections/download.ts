@@ -6,6 +6,7 @@ import {
   linkedSignal,
   signal,
 } from '@angular/core';
+import { RouterLink } from '@angular/router';
 import { SITE } from '../config/site';
 import { LOADERS, LOADER_NAMES, Loader } from '../data/models';
 import { jarName } from '../data/parsers';
@@ -31,7 +32,7 @@ interface Platform {
 @Component({
   selector: 'lh-download',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [Icon, Reveal, CountPipe, DayPipe, SectionHead],
+  imports: [Icon, Reveal, CountPipe, DayPipe, RouterLink, SectionHead],
   template: `
     @let t = i18n.t().download;
     <section class="section" id="download">
@@ -123,7 +124,7 @@ interface Platform {
                 {{ jarDirect() ? t.jar : t.releasePage }}
               </a>
               <div class="secondary">
-                <a href="#servers">{{ t.sameJar }}</a>
+                <a routerLink="/" fragment="servers">{{ t.sameJar }}</a>
               </div>
             } @else {
               <p class="muted">{{ t.pick }}</p>

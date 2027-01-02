@@ -72,17 +72,23 @@ const i18n = (await import(
 const escape = (text: string) =>
   text.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 
-const segment = (s: Segment) =>
-  typeof s === 'string' ? s : 'em' in s ? s.em : 'code' in s ? s.code : s.text;
+/** A setting drawn on the page is its name here. */
+const segment = (s: Segment, t: Messages) =>
+  typeof s === 'string'
+    ? s
+    : 'strong' in s
+      ? s.strong
+      : 'code' in s
+        ? s.code
+        : 'settings' in s
+          ? ` (${s.settings.map((key) => t.settings.items[key].name).join(', ')}) `
+          : s.text;
 
 /** An answer as plain text, its paragraphs and list items one after the other. */
-function plain(blocks: Block[], spaceless: boolean): string[] {
+function plain(blocks: Block[], t: Messages, spaceless: boolean): string[] {
+  const text = (parts: Segment[]) => parts.map((part) => segment(part, t)).join('');
   return blocks
-    .flatMap((b) =>
-      Array.isArray(b)
-        ? [b.map(segment).join('')]
-        : b.list.map((item) => item.map(segment).join('')),
-    )
+    .flatMap((b) => (Array.isArray(b) ? [text(b)] : b.list.map(text)))
     .map((t) => t.replace(/\s+/g, spaceless ? '' : ' ').trim());
 }
 
@@ -166,7 +172,7 @@ const structured = SITE_URL
           name: en.faq.questions[key].q,
           acceptedAnswer: {
             '@type': 'Answer',
-            text: plain(en.faq.questions[key].a, false).join(' '),
+            text: plain(en.faq.questions[key].a, en, false).join(' '),
           },
         })),
       },
@@ -229,7 +235,7 @@ for (const lang of i18n.LANGUAGES) {
   for (const key of i18n.FAQ_GROUPS.flatMap((g) => g.questions)) {
     const item = t.faq.questions[key as keyof Messages['faq']['questions']];
     const path = i18n.faqPage(lang.code, key);
-    const paragraphs = plain(item.a, spaceless);
+    const paragraphs = plain(item.a, t, spaceless);
     const description = cut(paragraphs.join(spaceless ? '' : ' '), 300, spaceless);
     // From `faq/<lang>/<question>/`, the home page is three folders up.
     const home = `../../../?lang=${lang.code}#faq-${i18n.faqSlug(key)}`;

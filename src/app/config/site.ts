@@ -46,6 +46,8 @@ export const LINKS = {
   /** Linked from the FAQ. */
   compatibilitySection: '#compatibility',
   serversSection: '#servers',
+  /** The questions a section sends to: `#faq-` and the question's name (`faqSlug`). */
+  faqSimulated: '#faq-simulated',
   serverSettings: `${REPO}#server-settings`,
   modCompatibility: `${REPO}/labels/mod%20compatibility`,
   paperPlugin: `${REPO}/issues/156`,
@@ -136,7 +138,5 @@ export const SITE = {
     'endermen',
     'offline-players',
     'birds',
-    'shaders',
-    'vanilla',
   ] as Screenshot[],
 };

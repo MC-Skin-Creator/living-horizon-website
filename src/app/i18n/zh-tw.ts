@@ -1,6 +1,7 @@
 import { Messages } from './en';
 import { plural } from './plural';
 import { bullets, questions } from './rich';
+import settings from './settings/zh-tw.json';
 
 const p = plural('zh-TW');
 
@@ -70,18 +71,14 @@ export const zhTW: Messages = {
     news: '現已支援 Lodistance、Far View 和 Ecstatic',
     tagline: '無限的',
     taglineAccent: '生物顯示距離。',
-    lede: {
-      before:
-        '現在，所有生物和所有玩家都能在任意距離顯示，經過最佳化，超出顯示距離和模擬距離也可以。支援',
-      after: '，在它繪製的方塊上也能顯示。',
-    },
+    lede: '現在，所有生物和所有玩家都能在任意距離顯示，經過最佳化，超出顯示距離和模擬距離也可以。',
+    works: { before: '支援', after: '，', more: '在它繪製的方塊上也能顯示。' },
     facts: '專案概覽',
     latest: '最新版本',
     updated: '更新時間',
     downloads: '下載次數',
     minecraft: 'Minecraft',
     loaders: '載入器',
-    sourceCode: '原始碼',
     whatsNew: '更新內容',
     platforms: '可在以下平台取得',
   },
@@ -90,11 +87,15 @@ export const zhTW: Messages = {
     eyebrow: '它的作用',
     title: '突破實體顯示距離的限制。',
     accent: '生物和玩家，想看多遠就看多遠。',
-    text: '幾個區塊之外，Minecraft 就不再顯示實體（生物和玩家），而 Voxy 和 Distant Horizons 這類模組在更遠處只繪製方塊。Living Horizon 會以最佳化的方式，依您選擇的距離顯示實體：到了遠處，它們會變成簡化圖像。',
+    text: 'Living Horizon 以最佳化的方式，顯示遊戲模擬距離之外的實體。',
+    note: {
+      mark: '注意，這不是額外的模擬。',
+      text: '遠處的生物是真實生物的副本：沒有 AI，動畫簡單，到了遠處會變成簡化圖像。',
+    },
     diagram:
-      '示意圖：沒有 Living Horizon 時，您只能看到顯示距離之內的生物，遠景地形上空無一物。有了它，您能在整片遠景地形上看到生物、玩家和鳥類。',
+      '示意圖：沒有 Living Horizon 時，您只能看到模擬距離之內的生物，遠景地形上空無一物。有了它，您能在整片遠景地形上看到生物、玩家和鳥類。',
     you: '您',
-    renderDistance: '顯示距離 / 模擬距離',
+    simulationDistance: '模擬距離',
     farTerrain: '遠景地形 ·',
     without: { before: '', mark: '沒有', after: 'Living Horizon' },
     with: { before: '', mark: '有了', after: 'Living Horizon' },
@@ -105,9 +106,9 @@ export const zhTW: Messages = {
     eyebrow: '功能',
     title: '顯示',
     accent: '顯示距離之外的實體。',
-    text: '生物、玩家、離線玩家和鳥類，以最佳化的方式顯示。',
+    text: '生物、玩家，甚至鳥類都能以最佳化的方式顯示在您的世界裡。',
     stats: [
-      { value: '512', label: '格（生物預設距離），最高可達無限' },
+      { value: '∞', label: '生物顯示距離：只取決於您的電腦效能' },
       { value: '6', label: '個支援的模組，如 Voxy 和 Distant Horizons' },
       { value: '0', label: '處對您世界的變更' },
       { value: '14', label: '種語言' },
@@ -119,37 +120,33 @@ export const zhTW: Messages = {
         title: '遠處的生物',
         lines: bullets([
           [
-            '所有生物都會在顯示距離之外顯示，包括其他模組的生物：預設 512 格，用',
-            { em: '生物顯示距離' },
-            '最高可設為',
-            { em: '無限' },
-            '。',
+            '所有生物都會在模擬距離之外顯示，包括其他模組的生物。沒有限制：能看多遠取決於您的電腦效能。',
+            { settings: ['mobMaxDistance'] },
           ],
-          ['每隻生物都顯示在您的遊戲或伺服器最後一次看到牠的地方。您走近時，真正的生物會取代牠。'],
+          [
+            '遠處的生物是假的：牠們是真實生物的副本，不會被模擬。每隻都顯示在您的遊戲或伺服器最後一次模擬或載入真實生物的地方。您走近時，真正的生物會取代牠。',
+          ],
           [
             '在 Voxy、Distant Horizons 等同類模組繪製的方塊上也有效（見',
             { link: 'compatibilitySection', text: '相容性' },
             '）。',
           ],
           [
-            '無人探索過的區塊裡也有生物，依據種子推測得出（',
-            { em: '推測的生物' },
-            '）。當您到達時，牠們可能有所不同，或已經不在。',
+            '無人探索過的區塊裡也有生物，依據種子推測得出。當您到達時，牠們可能有所不同，或已經不在。',
+            { settings: ['seedMobs'] },
           ],
-          ['只是視覺效果：生物農場、生物生成和生物上限都不變。'],
+          [
+            { strong: '只是視覺效果' },
+            '：生物農場、生物生成和生物上限都不變。',
+            { link: 'faqSimulated', text: '遠處的生物會被模擬嗎？' },
+          ],
         ]),
-        where: '單人遊戲和任何伺服器。伺服器裝有本模組時，連您從未遇到過的生物也看得到。',
+        where: '單人遊戲和任何伺服器。',
       },
       players: {
         title: '遠處的玩家',
         lines: bullets([
-          [
-            '玩家預設顯示到 4000 格，把',
-            { em: '玩家顯示距離' },
-            '設為',
-            { em: '無限' },
-            '則沒有距離限制。',
-          ],
+          ['玩家在任意距離都能顯示。', { settings: ['playerMaxDistance'] }],
           [
             '共享什麼由伺服器擁有者決定：多遠、是否只限隊友，以及哪些玩家和維度保持隱藏（見',
             { link: 'serverSettings', text: '伺服器設定' },
@@ -164,23 +161,23 @@ export const zhTW: Messages = {
         title: '離線玩家',
         lines: bullets([
           [
-            '登出的玩家仍會顯示在他們離開的地方，帶著名字、',
-            { em: '（離線）' },
-            '和最後上線的時間。',
+            '登出的玩家會留在您的世界裡四處閒逛，直到真正的玩家回來。',
+            { settings: ['offlinePlayers'] },
           ],
-          ['在您附近，他們會走動、坐下、釣魚，夜裡睡覺。'],
-          ['他們會有反應：看向您，在您潛行時跟著潛行，怪物靠近時舉起盾牌。'],
-          ['只是視覺效果：生物會無視他們，您可以推動他們。'],
+          ['他們的行為多種多樣，等您來發現。'],
+          [{ strong: '只是視覺效果' }, '：他們只在您的遊戲中模擬，生物會無視他們。'],
         ]),
-        where: '單人遊戲和任何伺服器。伺服器裝有本模組時，連您加入前離開的玩家也在。',
+        where: '單人遊戲和任何伺服器。',
       },
       birds: {
         title: '鳥類',
         lines: bullets([
           ['在天空中加入鳥類：鳥群、大雁、猛禽、海鷗、鴨子，夜裡還有蝙蝠。'],
-          ['預設顯示到 800 格，可用', { em: '鳥類距離' }, '變更。'],
-          ['在', { em: '鳥類種類...' }, '中選擇顯示哪些鳥。'],
-          ['只是視覺效果：別人看不到牠們，也不會在您的世界裡加入任何東西。'],
+          [
+            '牠們飛多遠、顯示哪些鳥，都由您選擇。',
+            { settings: ['birdMaxDistance', 'chooseBirds'] },
+          ],
+          [{ strong: '只是視覺效果' }, '：別人看不到牠們，也不會在您的世界裡加入任何東西。'],
         ]),
         where: '單人遊戲和任何伺服器。',
       },
@@ -192,27 +189,13 @@ export const zhTW: Messages = {
           ],
           ['遠處的生物沒有 AI，只有簡單的動畫：您可以調低模擬距離，依然看得到遠處的生物。'],
           [
-            '使用預設關閉的',
-            { em: '目標 FPS' },
-            '，您可以選定一個 FPS：遊戲跟得上時模組會顯示更多生物，變慢時則減少。',
+            '選定一個 FPS：遊戲跟得上時模組會顯示更多生物，變慢時則減少。',
+            { settings: ['targetFpsOn', 'targetFps'] },
           ],
+          ['顯示的生物越多，FPS 開銷越大。用預設可以一次調好所有設定。', { settings: ['preset'] }],
           [
-            '顯示的生物越多，FPS 開銷越大。用',
-            { em: '預設' },
-            '（從',
-            { em: '馬鈴薯' },
-            '到',
-            { em: '極高' },
-            '）可以一次調好所有設定。',
-          ],
-          [
-            '注意：',
-            { em: '最大生物數量' },
-            '和',
-            { em: '生物顯示距離' },
-            '都設為',
-            { em: '無限' },
-            '時，遊戲可能會當機。',
+            '注意：這兩項設定同時不設限制時，遊戲可能會當機。',
+            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: '一切都在您的遊戲中執行。伺服器只共享位置。',
@@ -227,21 +210,13 @@ export const zhTW: Messages = {
       valley: { title: '山谷', text: '羊、牛和豬遍布整個山谷。' },
       village: { title: '村莊', text: '1500 格外的村莊，有村民和他們的鐵魔像。' },
       pillagers: { title: '掠奪者', text: '250 格外的一支掠奪者巡邏隊。' },
-      ghasts: { title: '地獄', text: '顯示距離之外，熔岩上空的地獄幽靈。' },
+      ghasts: { title: '地獄', text: '模擬距離之外，熔岩上空的地獄幽靈。' },
       endermen: { title: '終界', text: '終界島嶼上的終界使者。' },
       'offline-players': {
         title: '離線玩家',
         text: '營地裡的玩家都已登出：他們仍顯示在離開的地方。',
       },
       birds: { title: '鳥類', text: '天空中的鳥群。' },
-      shaders: {
-        title: '光影',
-        text: '遠處山丘上的動物，使用光影包。顯示距離與模擬距離：12。',
-      },
-      vanilla: {
-        title: '原版',
-        text: '遠處平原上的牛和馬，未使用光影。顯示距離與模擬距離：12。',
-      },
     },
     shotWithout: (text: string) => `未安裝 Living Horizon 的遊戲螢幕截圖。${text}`,
     shotWith: (text: string) => `安裝 Living Horizon 後的遊戲螢幕截圖。${text}`,
@@ -251,12 +226,12 @@ export const zhTW: Messages = {
   },
 
   clips: {
-    'distance-comes-alive': '顯示距離之外的生物，走在 Voxy 或 Distant Horizons 繪製的方塊上。',
+    'distance-comes-alive': '模擬距離之外的生物，走在 Voxy 或 Distant Horizons 繪製的方塊上。',
     'village-1500-blocks': '1500 格外的村莊和它的村民。',
     'pillager-patrol': '在掠奪者巡邏隊發現您之前，先發現牠們。',
     'wild-horses-spyglass': '用望遠鏡在 345 格外找到的一匹野馬。',
     'distance-is-yours': '生物顯示距離由您選擇：3000 格、更遠，或沒有限制。',
-    'nether-ghasts': '顯示距離之外，地獄的地獄幽靈。',
+    'nether-ghasts': '模擬距離之外，地獄的地獄幽靈。',
     'nether-piglins': '熔岩對岸的豬布林。',
     'endermen-islands': '終界遠處島嶼上的終界使者：只是推測，並非牠們真正的位置。',
     'distant-players': '只要伺服器也裝有本模組，您的朋友在任意距離都會顯示。',
@@ -427,11 +402,21 @@ export const zhTW: Messages = {
       ai: 'AI',
     },
     questions: questions({
+      simulated: {
+        q: '遠處的生物會被模擬嗎？',
+        a: [
+          [
+            '不會，這是刻意的：模組正是這樣最佳化的。超過一定距離，也就是模擬距離，Minecraft 就不再模擬實體。Living Horizon 能超出這個距離，但並不模擬：它顯示生物的副本，模仿那裡可能發生的事。',
+          ],
+          ['模組不會改變您的模擬距離。生物農場、生物生成和生物上限也都不變。'],
+        ],
+      },
       visual: {
         q: '它只是視覺效果嗎？會影響生物農場嗎？',
         a: [
           [
-            '只是視覺效果：遠處的生物沒有 AI，您也無法攻擊牠們。生物農場、生物生成和生物上限都不變。',
+            { strong: '只是視覺效果' },
+            '：遠處的生物沒有 AI，您也無法攻擊牠們。生物農場、生物生成和生物上限都不變。',
           ],
         ],
       },
@@ -439,7 +424,7 @@ export const zhTW: Messages = {
         q: '遠處的生物是真實的，還是隨機放置的？',
         a: [
           [
-            '牠們是真實的生物，位在您的遊戲或伺服器最後一次看到牠們的地方。之後死亡或消失的生物，在您走近之前可能仍會顯示。在無人探索過的土地上，生物是依據種子推測的：當您到達時，牠們可能有所不同，或已經不在。',
+            '牠們是真實生物的副本，位在您的遊戲或伺服器最後一次模擬或載入牠們的地方。之後死亡或消失的生物，在您走近之前可能仍會顯示。在無人探索過的土地上，生物是依據種子推測的：當您到達時，牠們可能有所不同，或已經不在。',
           ],
         ],
       },
@@ -447,9 +432,8 @@ export const zhTW: Messages = {
         q: '它和調高模擬距離或實體顯示距離有什麼不同？',
         a: [
           [
-            '它不執行任何真實的生物。調高模擬距離會讓伺服器執行更多真實的生物，開銷很大，而且伺服器傳送生物的距離依然有限。Living Horizon 顯示的則是副本：牠們播放簡單的動畫，到了遠處會變成簡化圖像（',
-            { em: '簡化實體' },
-            '）。',
+            '它不執行任何真實的生物。調高模擬距離會讓伺服器執行更多真實的生物，開銷很大，而且伺服器傳送生物的距離依然有限。Living Horizon 顯示的則是副本：牠們播放簡單的動畫，到了遠處會變成簡化圖像。',
+            { settings: ['impostors'] },
           ],
         ],
       },
@@ -457,15 +441,11 @@ export const zhTW: Messages = {
         q: '它能顯示多遠的生物和玩家？',
         a: [
           [
-            '生物：預設 512 格，透過',
-            { em: '生物顯示距離' },
-            '最高可設為',
-            { em: '無限' },
-            '。玩家、船和載具：預設 4000 格，可用',
-            { em: '玩家顯示距離' },
-            '和',
-            { em: '實體顯示距離' },
-            '變更。生物只有在您的遊戲或伺服器看過之後才會顯示，或在無人探索過的土地上作為推測顯示。',
+            '想多遠就多遠。沒有限制，取決於您的電腦效能。',
+            { settings: ['mobMaxDistance', 'playerMaxDistance', 'entityMaxDistance'] },
+          ],
+          [
+            '生物只有在您的遊戲或伺服器模擬或載入過之後才會顯示，或在無人探索過的土地上作為推測顯示。',
           ],
         ],
       },
@@ -507,19 +487,12 @@ export const zhTW: Messages = {
         q: '它會降低我的幀數嗎？',
         a: [
           [
-            '會降低一點：繪製更多生物會消耗幀數。如果遊戲變慢，請保持',
-            { em: '簡化生物' },
-            '和',
-            { em: '簡化實體' },
-            '開啟，並選擇較低的',
-            { em: '預設' },
-            '。',
-            { em: '最大生物數量' },
-            '和',
-            { em: '生物顯示距離' },
-            '都設為',
-            { em: '無限' },
-            '時，遊戲可能會當機。',
+            '會降低一點：繪製更多生物會消耗幀數。如果遊戲變慢，請保持簡化圖像開啟，並選擇較低的預設。',
+            { settings: ['impostors', 'impostorEntities', 'preset'] },
+          ],
+          [
+            '這兩項設定同時不設限制時，遊戲可能會當機。',
+            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ],
       },
@@ -527,18 +500,10 @@ export const zhTW: Messages = {
         q: '我能選擇要顯示哪些內容嗎？',
         a: [
           [
-            '可以。',
-            { em: '顯示生物' },
-            '、',
-            { em: '顯示玩家' },
-            '、',
-            { em: '離線玩家' },
-            '和',
-            { em: '顯示鳥類' },
-            '分別開關各個部分。',
-            { em: '生物與實體...' },
-            '可以逐一選擇生物。',
+            '可以。每個部分都能單獨開關。',
+            { settings: ['distantMobs', 'enabled', 'offlinePlayers', 'skyBirds'] },
           ],
+          ['也可以逐一選擇生物。', { settings: ['chooseMobs'] }],
         ],
       },
       world: {
@@ -813,6 +778,8 @@ export const zhTW: Messages = {
     },
     thanks: '感謝您與 Living Horizon 一起遊玩。',
   },
+
+  settings,
 
   footer: {
     tagline: '無限的生物顯示距離。一款 Minecraft Java Edition 模組，適用於您的遊戲和您的伺服器。',

@@ -1,5 +1,6 @@
 :host {
   display: block;
+  position: relative;
 }
 
 .frame {
@@ -56,6 +57,15 @@
   }
 }
 
+// The game's simulation distance, as its settings show it.
+.distance {
+  position: absolute;
+  inset: auto 14px 14px;
+  max-width: 400px;
+  margin-inline: auto;
+  pointer-events: none;
+}
+
 .handle {
   position: absolute;
   top: 0;
@@ -108,6 +118,15 @@ input[type='range'] {
 .frame:has(input:focus-visible) .knob {
   outline: 3px solid var(--sun);
   outline-offset: 3px;
+}
+
+// No room over the picture: under it.
+@media (max-width: 760px) {
+  .distance {
+    position: static;
+    max-width: none;
+    margin-top: 10px;
+  }
 }
 
 @media (max-width: 560px) {

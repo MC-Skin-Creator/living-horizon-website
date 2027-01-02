@@ -1,6 +1,7 @@
 import { Messages } from './en';
 import { plural } from './plural';
 import { bullets, questions } from './rich';
+import settings from './settings/pt-br.json';
 
 const p = plural('pt-BR');
 
@@ -74,10 +75,11 @@ export const ptBR: Messages = {
     news: 'Agora funciona com Lodistance, Far View e Ecstatic',
     tagline: 'Distância de renderização',
     taglineAccent: 'ilimitada para criaturas.',
-    lede: {
-      before:
-        'Agora todas as criaturas e todos os jogadores podem ser renderizados a qualquer distância, de forma otimizada, fora da sua distância de renderização e de simulação. Funciona com',
-      after: ', inclusive nos blocos que esse mod renderiza.',
+    lede: 'Agora todas as criaturas e todos os jogadores podem ser renderizados a qualquer distância, de forma otimizada, fora da sua distância de renderização e de simulação.',
+    works: {
+      before: 'Funciona com',
+      after: ',',
+      more: 'inclusive nos blocos que esse mod renderiza.',
     },
     facts: 'O projeto em resumo',
     latest: 'Última',
@@ -86,7 +88,6 @@ export const ptBR: Messages = {
     minecraft: 'Minecraft',
     loaders: 'Loaders',
     /** The hero's buttons, after Download: the GitHub repository and the changelog page. */
-    sourceCode: 'Código-fonte',
     whatsNew: 'Novidades',
     /** Beside the facts: the platforms the mod can be downloaded from. */
     platforms: 'Disponível em',
@@ -96,11 +97,15 @@ export const ptBR: Messages = {
     eyebrow: 'O que ele faz',
     title: 'Passe do limite da distância de renderização de entidades.',
     accent: 'Criaturas e jogadores até onde você quiser.',
-    text: 'O Minecraft para de renderizar entidades (criaturas e jogadores) a poucos chunks de distância, e mods como o Voxy e o Distant Horizons só renderizam blocos além disso. O Living Horizon renderiza as entidades até onde você escolher, de forma otimizada: de longe, elas viram imagens simplificadas.',
+    text: 'O Living Horizon renderiza as entidades além da distância de simulação do jogo, de forma otimizada.',
+    note: {
+      mark: 'Atenção, isto não é simulação a mais.',
+      text: 'As criaturas distantes são cópias das reais: sem IA, com animações simples e, de longe, como imagens simplificadas.',
+    },
     diagram:
-      'Diagrama: sem o Living Horizon, você só vê criaturas dentro da sua distância de renderização, e o terreno distante fica vazio. Com ele, você vê criaturas, jogadores e aves por todo o terreno distante.',
+      'Diagrama: sem o Living Horizon, você só vê criaturas dentro da sua distância de simulação, e o terreno distante fica vazio. Com ele, você vê criaturas, jogadores e aves por todo o terreno distante.',
     you: 'Você',
-    renderDistance: 'Distância de renderização / de simulação',
+    simulationDistance: 'Distância de simulação',
     farTerrain: 'Terreno distante ·',
     without: { before: '', mark: 'Sem', after: 'Living Horizon' },
     with: { before: '', mark: 'Com', after: 'Living Horizon' },
@@ -111,10 +116,13 @@ export const ptBR: Messages = {
     eyebrow: 'Recursos',
     title: 'Entidades renderizadas',
     accent: 'além da sua distância de renderização.',
-    text: 'Criaturas, jogadores, jogadores offline e aves, renderizados de forma otimizada.',
+    text: 'Criaturas, jogadores e até aves podem ser renderizados no seu mundo, de forma otimizada.',
     /** The figures above the cards: a number, then what it counts. */
     stats: [
-      { value: '512', label: 'blocos para criaturas por padrão, até Ilimitada' },
+      {
+        value: '∞',
+        label: 'distância de renderização das criaturas: só depende da potência do seu PC',
+      },
       { value: '6', label: 'mods como Voxy e Distant Horizons compatíveis' },
       { value: '0', label: 'mudanças no seu mundo' },
       { value: '14', label: 'idiomas' },
@@ -127,14 +135,11 @@ export const ptBR: Messages = {
         title: 'Criaturas distantes',
         lines: bullets([
           [
-            'Todas as criaturas são renderizadas fora da sua distância de renderização, inclusive as de outros mods: 512 blocos por padrão, até ',
-            { em: 'Ilimitada' },
-            ' com ',
-            { em: 'Distância das criaturas' },
-            '.',
+            'Todas as criaturas são renderizadas fora da sua distância de simulação, inclusive as de outros mods. É ilimitado: até onde você consegue ir depende da potência do seu PC.',
+            { settings: ['mobMaxDistance'] },
           ],
           [
-            'Cada criatura aparece onde o seu jogo ou o servidor a viu pela última vez. Quando você chega perto, a real toma o lugar dela.',
+            'As criaturas distantes são falsas: cópias não simuladas das reais. Cada uma aparece onde o seu jogo ou o servidor simulou ou carregou a real pela última vez. Quando você chega perto, a real toma o lugar dela.',
           ],
           [
             'Também funciona nos blocos renderizados pelo Voxy, pelo Distant Horizons e por mods parecidos (veja ',
@@ -142,24 +147,23 @@ export const ptBR: Messages = {
             ').',
           ],
           [
-            'Os chunks que ninguém explorou também têm criaturas, adivinhadas a partir da semente (',
-            { em: 'Criaturas adivinhadas' },
-            '). Elas podem ser diferentes, ou não estar mais lá, quando você chegar.',
+            'Os chunks que ninguém explorou também têm criaturas, adivinhadas a partir da semente. Elas podem ser diferentes, ou não estar mais lá, quando você chegar.',
+            { settings: ['seedMobs'] },
           ],
-          ['Só visual: as farms de criaturas, a geração e o limite delas não mudam.'],
+          [
+            { strong: 'Só visual' },
+            ': as farms de criaturas, a geração e o limite delas não mudam. ',
+            { link: 'faqSimulated', text: 'As criaturas distantes são simuladas?' },
+          ],
         ]),
-        where:
-          'No modo um jogador e em qualquer servidor. Com o mod no servidor, até criaturas que você nunca encontrou.',
+        where: 'No modo um jogador e em qualquer servidor.',
       },
       players: {
         title: 'Jogadores distantes',
         lines: bullets([
           [
-            'Os jogadores são renderizados até 4.000 blocos por padrão, ou a qualquer distância com ',
-            { em: 'Distância dos jogadores' },
-            ' em ',
-            { em: 'Ilimitada' },
-            '.',
+            'Os jogadores são renderizados a qualquer distância.',
+            { settings: ['playerMaxDistance'] },
           ],
           [
             'O dono do servidor escolhe o que é compartilhado: até que distância, só com os colegas de equipe, e quais jogadores e dimensões ficam escondidos (veja as ',
@@ -175,18 +179,16 @@ export const ptBR: Messages = {
         title: 'Jogadores offline',
         lines: bullets([
           [
-            'Os jogadores que saem do jogo continuam renderizados onde estavam, com o nome, ',
-            { em: '(offline)' },
-            ' e quando foram vistos pela última vez.',
+            'Os jogadores que saem do jogo ficam no seu mundo e passeiam por ele até o jogador real voltar.',
+            { settings: ['offlinePlayers'] },
           ],
-          ['Perto de você, eles andam, sentam, pescam e dormem à noite.'],
+          ['Eles têm comportamentos bem variados, para você descobrir.'],
           [
-            'Eles reagem: olham para você, se agacham quando você se agacha e erguem o escudo quando monstros chegam perto.',
+            { strong: 'Só visual' },
+            ': eles só são simulados no seu jogo, e as criaturas os ignoram.',
           ],
-          ['Só visual: as criaturas os ignoram, e você pode empurrá-los.'],
         ]),
-        where:
-          'No modo um jogador e em qualquer servidor. Com o mod no servidor, até os que saíram antes de você entrar.',
+        where: 'No modo um jogador e em qualquer servidor.',
       },
       birds: {
         title: 'Aves',
@@ -194,9 +196,11 @@ export const ptBR: Messages = {
           [
             'Adiciona aves ao céu: bandos, gansos, aves de rapina, gaivotas, patos, e morcegos à noite.',
           ],
-          ['Renderizadas até 800 blocos por padrão. ', { em: 'Distância das aves' }, ' muda isso.'],
-          ['Em ', { em: 'Tipos de aves...' }, ', você escolhe quais aparecem.'],
-          ['Só visual: ninguém mais as vê, e nada é adicionado ao seu mundo.'],
+          [
+            'Você escolhe até onde elas voam e quais aparecem.',
+            { settings: ['birdMaxDistance', 'chooseBirds'] },
+          ],
+          [{ strong: 'Só visual' }, ': ninguém mais as vê, e nada é adicionado ao seu mundo.'],
         ]),
         where: 'No modo um jogador e em qualquer servidor.',
       },
@@ -210,27 +214,16 @@ export const ptBR: Messages = {
             'As criaturas distantes não têm IA, só animações simples: você pode diminuir a distância de simulação e ainda ver criaturas ao longe.',
           ],
           [
-            'Com ',
-            { em: 'FPS desejado' },
-            ', desligado por padrão, você escolhe uma taxa de FPS: o mod renderiza mais criaturas enquanto o jogo dá conta, e menos quando ele fica lento.',
+            'Escolha uma taxa de FPS: o mod renderiza mais criaturas enquanto o jogo dá conta, e menos quando ele fica lento.',
+            { settings: ['targetFpsOn', 'targetFps'] },
           ],
           [
-            'Quanto mais criaturas você renderiza, mais FPS custa. Uma ',
-            { em: 'Predefinição' },
-            ', de ',
-            { em: 'Batata' },
-            ' a ',
-            { em: 'Ultra' },
-            ', ajusta tudo de uma vez.',
+            'Quanto mais criaturas você renderiza, mais FPS custa. Uma predefinição ajusta tudo de uma vez.',
+            { settings: ['preset'] },
           ],
           [
-            'Cuidado: ',
-            { em: 'Máx. de criaturas' },
-            ' e ',
-            { em: 'Distância das criaturas' },
-            ' os dois em ',
-            { em: 'Ilimitado' },
-            ' podem fazer o jogo travar e fechar.',
+            'Cuidado: estas duas opções ilimitadas ao mesmo tempo podem fazer o jogo travar e fechar.',
+            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: 'Tudo roda no seu jogo. O servidor só compartilha posições.',
@@ -253,7 +246,7 @@ export const ptBR: Messages = {
       },
       ghasts: {
         title: 'Nether',
-        text: 'Ghasts sobre a lava, fora da distância de renderização.',
+        text: 'Ghasts sobre a lava, fora da distância de simulação.',
       },
       endermen: { title: 'End', text: 'Endermen em uma ilha do End.' },
       'offline-players': {
@@ -261,14 +254,6 @@ export const ptBR: Messages = {
         text: 'Um acampamento cujos jogadores saíram do jogo: eles ainda aparecem onde estavam.',
       },
       birds: { title: 'Aves', text: 'Bandos de aves no céu.' },
-      shaders: {
-        title: 'Shaders',
-        text: 'Animais nas colinas distantes, com um pacote de shaders. Distância de renderização e de simulação: 12.',
-      },
-      vanilla: {
-        title: 'Vanilla',
-        text: 'Vacas e cavalos nas planícies distantes, sem shaders. Distância de renderização e de simulação: 12.',
-      },
     },
     shotWithout: (text: string) => `Captura de tela do jogo sem o Living Horizon. ${text}`,
     shotWith: (text: string) => `Captura de tela do jogo com o Living Horizon. ${text}`,
@@ -279,13 +264,13 @@ export const ptBR: Messages = {
 
   clips: {
     'distance-comes-alive':
-      'Criaturas além da sua distância de renderização, nos blocos renderizados pelo Voxy ou pelo Distant Horizons.',
+      'Criaturas além da sua distância de simulação, nos blocos renderizados pelo Voxy ou pelo Distant Horizons.',
     'village-1500-blocks': 'Uma vila e seus aldeões, a 1.500 blocos.',
     'pillager-patrol': 'Veja uma patrulha de saqueadores antes que ela veja você.',
     'wild-horses-spyglass': 'Um cavalo selvagem, encontrado com a luneta a 345 blocos.',
     'distance-is-yours':
       'Você escolhe a distância de renderização das criaturas: 3.000 blocos, mais, ou sem limite.',
-    'nether-ghasts': 'Ghasts no Nether, fora da distância de renderização.',
+    'nether-ghasts': 'Ghasts no Nether, fora da distância de simulação.',
     'nether-piglins': 'Piglins do outro lado da lava.',
     'endermen-islands':
       'Endermen nas ilhas distantes do End: uma suposição, não a posição real deles.',
@@ -488,11 +473,23 @@ export const ptBR: Messages = {
       ai: 'IA',
     },
     questions: questions({
+      simulated: {
+        q: 'As criaturas distantes são simuladas?',
+        a: [
+          [
+            'Não, e é de propósito: é isso que deixa o mod otimizado. O Minecraft para de simular as entidades a partir de uma certa distância, a distância de simulação. O Living Horizon vai além dessa distância, mas não simula: ele renderiza cópias das criaturas, que imitam o que poderia acontecer ali.',
+          ],
+          [
+            'O mod não muda a sua distância de simulação. As farms de criaturas, a geração e o limite delas também não mudam.',
+          ],
+        ],
+      },
       visual: {
         q: 'É só visual? Quebra as farms de criaturas?',
         a: [
           [
-            'Só visual: as criaturas distantes não têm IA, e você não pode bater nelas. As farms de criaturas, a geração e o limite delas não mudam.',
+            { strong: 'Só visual' },
+            ': as criaturas distantes não têm IA, e você não pode bater nelas. As farms de criaturas, a geração e o limite delas não mudam.',
           ],
         ],
       },
@@ -500,7 +497,7 @@ export const ptBR: Messages = {
         q: 'As criaturas distantes são reais ou colocadas ao acaso?',
         a: [
           [
-            'São criaturas reais, onde o seu jogo ou o servidor as viu pela última vez. Uma que morreu ou desapareceu desde então ainda pode aparecer até você chegar perto dela. Nas terras que ninguém explorou, as criaturas são adivinhadas a partir da semente: elas podem ser diferentes, ou não estar mais lá, quando você chegar.',
+            'São cópias de criaturas reais, onde o seu jogo ou o servidor as simulou ou carregou pela última vez. Uma que morreu ou desapareceu desde então ainda pode aparecer até você chegar perto dela. Nas terras que ninguém explorou, as criaturas são adivinhadas a partir da semente: elas podem ser diferentes, ou não estar mais lá, quando você chegar.',
           ],
         ],
       },
@@ -508,9 +505,8 @@ export const ptBR: Messages = {
         q: 'Qual a diferença para uma distância de simulação ou de entidades maior?',
         a: [
           [
-            'Uma distância de simulação maior faz o servidor rodar mais criaturas reais, o que custa muito, e mesmo assim ele só as envia até certo ponto. O Living Horizon não roda nenhuma criatura real: ele renderiza cópias com animações simples e, de longe, como imagens simplificadas (',
-            { em: 'Entidades simplificadas' },
-            ').',
+            'Uma distância de simulação maior faz o servidor rodar mais criaturas reais, o que custa muito, e mesmo assim ele só as envia até certo ponto. O Living Horizon não roda nenhuma criatura real: ele renderiza cópias com animações simples e, de longe, como imagens simplificadas.',
+            { settings: ['impostors'] },
           ],
         ],
       },
@@ -518,15 +514,11 @@ export const ptBR: Messages = {
         q: 'Até que distância ele mostra criaturas e jogadores?',
         a: [
           [
-            'Criaturas: 512 blocos por padrão, até ',
-            { em: 'Ilimitada' },
-            ' com ',
-            { em: 'Distância das criaturas' },
-            '. Jogadores, botes e veículos: 4.000 blocos por padrão, que ',
-            { em: 'Distância dos jogadores' },
-            ' e ',
-            { em: 'Distância das entidades' },
-            ' podem mudar. Uma criatura só aparece depois que o seu jogo ou o servidor a viu, ou como uma suposição nas terras que ninguém explorou.',
+            'Até onde você quiser. É ilimitado, e depende da potência do seu PC.',
+            { settings: ['mobMaxDistance', 'playerMaxDistance', 'entityMaxDistance'] },
+          ],
+          [
+            'Uma criatura só aparece depois que o seu jogo ou o servidor a simulou ou carregou, ou como uma suposição nas terras que ninguém explorou.',
           ],
         ],
       },
@@ -568,19 +560,12 @@ export const ptBR: Messages = {
         q: 'Vai baixar o meu FPS?',
         a: [
           [
-            'Um pouco: desenhar mais criaturas custa FPS. Se o jogo ficar lento, deixe ',
-            { em: 'Criaturas simplificadas' },
-            ' e ',
-            { em: 'Entidades simplificadas' },
-            ' ligados e escolha uma ',
-            { em: 'Predefinição' },
-            ' mais baixa. ',
-            { em: 'Máx. de criaturas' },
-            ' e ',
-            { em: 'Distância das criaturas' },
-            ' os dois em ',
-            { em: 'Ilimitado' },
-            ' podem fazer o jogo travar e fechar.',
+            'Um pouco: desenhar mais criaturas custa FPS. Se o jogo ficar lento, deixe as imagens simplificadas ligadas e escolha uma predefinição mais baixa.',
+            { settings: ['impostors', 'impostorEntities', 'preset'] },
+          ],
+          [
+            'Estas duas opções ilimitadas ao mesmo tempo podem fazer o jogo travar e fechar.',
+            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ],
       },
@@ -588,18 +573,10 @@ export const ptBR: Messages = {
         q: 'Posso escolher o que aparece?',
         a: [
           [
-            'Sim. ',
-            { em: 'Mostrar criaturas' },
-            ', ',
-            { em: 'Mostrar jogadores' },
-            ', ',
-            { em: 'Jogadores offline' },
-            ' e ',
-            { em: 'Mostrar aves' },
-            ' ligam ou desligam cada parte. ',
-            { em: 'Criaturas e entidades...' },
-            ' escolhe criatura por criatura.',
+            'Sim. Cada parte pode ser ligada ou desligada.',
+            { settings: ['distantMobs', 'enabled', 'offlinePlayers', 'skyBirds'] },
           ],
+          ['Você também pode escolher criatura por criatura.', { settings: ['chooseMobs'] }],
         ],
       },
       world: {
@@ -884,6 +861,8 @@ export const ptBR: Messages = {
     },
     thanks: 'Obrigado por jogar com o Living Horizon.',
   },
+
+  settings,
 
   footer: {
     tagline:

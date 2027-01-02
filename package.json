@@ -8,7 +8,8 @@
     "build": "ng build --base-href ./ && node scripts/pages.mts",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "snapshot": "node scripts/snapshot.mts"
+    "snapshot": "node scripts/snapshot.mts",
+    "settings": "node scripts/settings.mts"
   },
   "private": true,
   "packageManager": "npm@11.19.0",
