@@ -35,8 +35,6 @@ import { Icon } from '../shared/icon';
             <h3>{{ t.footer.project }}</h3>
             <a [href]="site.links.github" target="_blank" rel="noopener">GitHub</a>
             <a routerLink="/download">{{ t.common.download }}</a>
-            <a routerLink="/voxy">Voxy</a>
-            <a routerLink="/distant-horizons">Distant Horizons</a>
             <a routerLink="/mods">{{ t.pages.mods.title }}</a>
             <a routerLink="/modpacks">{{ t.pages.modpacks.title }}</a>
             <a routerLink="/changelog">{{ t.common.changelog }}</a>
