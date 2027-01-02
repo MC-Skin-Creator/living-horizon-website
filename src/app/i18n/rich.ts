@@ -1,13 +1,22 @@
+import type { SettingKey } from '../config/settings';
 import type { LINKS } from '../config/site';
 
 /** A link of `LINKS`: an address, or an anchor of this page (`#…`). */
 export type LinkKey = keyof typeof LINKS;
 
 /**
- * A piece of a sentence: plain text, a setting's name (`em`), a file or a value (`code`), or
- * a link. Each language orders the pieces of its own sentence, as with `{ before, after }`.
+ * A piece of a sentence: plain text, bold text (`strong`), a file or a value (`code`), or a
+ * link. Each language orders the pieces of its own sentence, as with `{ before, after }`.
+ *
+ * A setting is never named in a sentence: `settings` draws it under the sentence, as in the
+ * game, in the same order in every language.
  */
-export type Segment = string | { em: string } | { code: string } | { link: LinkKey; text: string };
+export type Segment =
+  | string
+  | { strong: string }
+  | { code: string }
+  | { link: LinkKey; text: string }
+  | { settings: SettingKey[] };
 
 /** A paragraph, or a bulleted list of them. */
 export type Block = Segment[] | { list: Segment[][] };

@@ -1,0 +1,125 @@
+{
+  "label": "%s: %s",
+  "blocks": "%s Blok",
+  "chunks": "%s Yığın",
+  "fps": "%s FPS",
+  "items": {
+    "simulationDistance": {
+      "name": "Simülasyon Mesafesi"
+    },
+    "mobMaxDistance": {
+      "name": "Canlı Görüş Mesafesi",
+      "tooltip": "Uzak canlıların ne kadar uzağa kadar gösterileceği, tahmini canlılar dahil. Sınırsız: hatırlandıkları her yere kadar. Uyarı: Burada ve En Fazla Canlı'da Sınırsız seçmek oyunu çökertebilir.",
+      "last": "Sınırsız"
+    },
+    "playerMaxDistance": {
+      "name": "Oyuncu Görüş Mesafesi",
+      "tooltip": "Uzaktaki oyuncuların ne kadar uzağa kadar gösterileceği.",
+      "last": "Sınırsız"
+    },
+    "entityMaxDistance": {
+      "name": "Varlık Görüş Mesafesi",
+      "tooltip": "Uzaktaki teknelerin, araçların ve mankenlerin canlılardan ayrı olarak ne kadar uzağa kadar gösterileceği. Sınırsız: hatırlandıkları her yere kadar.",
+      "last": "Sınırsız"
+    },
+    "birdMaxDistance": {
+      "name": "Kuş Mesafesi",
+      "tooltip": "Kuşların ne kadar uzağa uçabileceği. Uzaktakiler, gerçek kuşlar gibi yalnızca birkaç pikseldir. Voxy, Distant Horizons ya da başka bir uzak arazi modu olmadan, sisin onları gizlediği görüş mesafesinden daha öteye gitmezler."
+    },
+    "maxDistantMobs": {
+      "name": "En Fazla Canlı",
+      "tooltip": "Aynı anda kaç uzak canlının gösterileceği, önce en yakınlar, tahmini canlılar dahil. Düşürmek performansı arttırır. Uyarı: Burada ve Canlı Görüş Mesafesi'nde Sınırsız seçmek oyunu çökertebilir.",
+      "last": "Sınırsız",
+      "first": "Hiçbiri"
+    },
+    "targetFpsOn": {
+      "name": "Hedef FPS",
+      "tooltip": "Modun hedeflediği FPS. Ayarlarınızdan başlar, oyun yetiştiği sürece azar azar daha fazlasını, oyun yavaşladığında daha azını gösterir.\n\nBu sırada gri görünen şu ayarları değiştirir: En Fazla Canlı, Canlı Görüş Mesafesi, Varlık Görüş Mesafesi, Oyuncu Görüş Mesafesi, En Fazla Çevrim Dışı, Kuş Yoğunluğu, Kuş Mesafesi.\n\nKapatıldığında ayarlarınız eski hâline döner. Oyunu başka bir şey yavaşlatıyorsa oldukları gibi kullanılır.",
+      "values": {
+        "on": "AÇIK",
+        "off": "KAPALI"
+      }
+    },
+    "targetFps": {
+      "name": "Hedef",
+      "tooltip": "Modun hedeflediği FPS. Oyunun En Fazla Kare Hızı veya Dikey Senkronizasyon ayarının izin verdiğini aşmaz."
+    },
+    "preset": {
+      "name": "Hazır Ayar",
+      "tooltip": "Aşağıdaki ayarları istenilen kaliteye göre makul değerlere ayarlar: kaç uzak varlığın ve ne kadar uzağa kadar gösterileceği. Yüksek ve Ultra güçlü bilgisayarlar içindir. Patates en zayıf bilgisayarlar içindir: uzaktaki canlıların neredeyse hepsi basit resimler olarak çizilir. Bir ayarı elle değiştirmek Özel'e geçirir.",
+      "values": {
+        "potato": "Patates",
+        "low": "Düşük",
+        "normal": "Normal",
+        "high": "Yüksek",
+        "ultra": "Ultra"
+      }
+    },
+    "impostors": {
+      "name": "Basit Canlılar",
+      "tooltip": "Belli bir mesafeden sonra canlılar tam 3D modeller yerine resimler olarak çizilir. Fark uzaktan zor görülür ve çok canlı varken performans çok daha iyidir.\n\nPerformans etkisi: Yüksek",
+      "values": {
+        "classic": "Klasik",
+        "octahedral": "Oktahedral",
+        "off": "KAPALI"
+      }
+    },
+    "impostorEntities": {
+      "name": "Basit Varlıklar",
+      "tooltip": "Tekneler, araçlar ve mankenler de canlılar gibi basitleştirilir. KAPALI: her mesafede tam modellerini korurlar.\n\nPerformans etkisi: Orta",
+      "values": {
+        "classic": "Klasik",
+        "octahedral": "Oktahedral",
+        "off": "KAPALI"
+      }
+    },
+    "distantMobs": {
+      "name": "Canlıları Göster",
+      "tooltip": "Hayvanlar, köylüler ve golemler menzil dışına çıktıklarında da oldukları yerde, dolaşarak, etrafa bakarak ve otlayarak görünür kalır.",
+      "values": {
+        "on": "AÇIK",
+        "off": "KAPALI"
+      }
+    },
+    "seedMobs": {
+      "name": "Tahmini Canlılar",
+      "tooltip": "Tahmini canlılar, dünyanın henüz kimsenin keşfetmediği topraklara koyacağı canlılardır ve tohumdan hesaplanır: tek oyunculuda ve modlu bir sunucuda.\n\nBaşka yerlerde Voxy veya Distant Horizons'ın kaydettiği biyomlardan tahmin edilir: o yere uygun canlı türleri, sunucudaki canlılar değil.\n\nBu bir tahmindir, görülmüş değildir: vardığında orada olmayabilirler.",
+      "values": {
+        "on": "AÇIK",
+        "off": "KAPALI"
+      }
+    },
+    "enabled": {
+      "name": "Oyuncuları Göster",
+      "tooltip": "Diğer oyuncuları, sunucunun onları göndermeyi bıraktığı mesafenin ötesinde de göstermeye devam eder. \"Uzaktaki Oyuncuları Aç/Kapa\" tuşu da bunu açıp kapatır.",
+      "values": {
+        "on": "AÇIK",
+        "off": "KAPALI"
+      }
+    },
+    "offlinePlayers": {
+      "name": "Çevrim Dışı Oyuncu",
+      "tooltip": "Oyundan çıkan oyuncular geri gelene kadar oldukları yerde kalır. KAPALI: ne gösterilir ne de hatırlanırlar.",
+      "values": {
+        "on": "AÇIK",
+        "off": "KAPALI"
+      }
+    },
+    "skyBirds": {
+      "name": "Kuşları Göster",
+      "tooltip": "Her yerde kuşlar ve yarasalar: sürüler, kazlar, yırtıcı kuşlar, martılar, güvercinler, kızılgerdanlar, baştankaralar, ördekler, geceleri yarasalar. Başka kimse onları görmez.",
+      "values": {
+        "on": "AÇIK",
+        "off": "KAPALI"
+      }
+    },
+    "chooseMobs": {
+      "name": "Canlılar ve Varlıklar...",
+      "tooltip": "Hangi canlıların, teknelerin ve diğer varlıkların uzaktan görünür kalacağını tek tek seçin."
+    },
+    "chooseBirds": {
+      "name": "Kuş Türleri...",
+      "tooltip": "Hangi kuş türlerinin görüneceğini seçin."
+    }
+  }
+}

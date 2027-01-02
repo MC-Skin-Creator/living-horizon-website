@@ -11,6 +11,7 @@ import {
 } from '@angular/core';
 import { Screenshot } from '../config/site';
 import { I18n } from '../i18n/i18n';
+import { Setting } from '../shared/setting';
 
 /**
  * The same view without and with the mod, split by a handle: the two screenshots of `shot`.
@@ -18,6 +19,7 @@ import { I18n } from '../i18n/i18n';
 @Component({
   selector: 'lh-before-after',
   changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [Setting],
   template: `
     @let t = i18n.t().compare;
     <div class="frame" [style.--pos.%]="pos()">
@@ -52,6 +54,9 @@ import { I18n } from '../i18n/i18n';
         [attr.aria-label]="t.slider"
       />
     </div>
+    <!-- What the game was set to, the same on both sides. Never the render distance of the
+         chunks: the mod has nothing to do with it. -->
+    <lh-setting class="distance" key="simulationDistance" still />
   `,
   styleUrl: './before-after.scss',
 })

@@ -4,12 +4,11 @@
 
 .grid {
   display: grid;
-  // The mobs across the whole row, then two by two.
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
-.f-mobs {
+.wide {
   grid-column: 1 / -1;
 }
 
@@ -24,6 +23,7 @@
 
   li {
     display: grid;
+    align-content: start;
     gap: 2px;
     padding: 14px 18px;
     border: 1px solid var(--line);
@@ -174,13 +174,24 @@ lh-clip,
 
 @media (min-width: 1021px) {
   // The clips beside the text.
-  .f-mobs {
+  .wide {
     display: grid;
     grid-template-columns: 7fr 5fr;
 
-    lh-clip-reel {
+    lh-clip-reel,
+    lh-clip,
+    .swap {
       border-right: 1px solid var(--line);
+      border-bottom: 0;
     }
+
+    .swap {
+      aspect-ratio: auto;
+    }
+  }
+
+  .drawn {
+    grid-template-columns: 5fr 7fr;
   }
 }
 

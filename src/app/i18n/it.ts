@@ -1,6 +1,7 @@
 import { Messages } from './en';
 import { plural } from './plural';
 import { bullets, questions } from './rich';
+import settings from './settings/it.json';
 
 const p = plural('it');
 
@@ -74,10 +75,11 @@ export const it: Messages = {
     news: 'Ora funziona con Lodistance, Far View ed Ecstatic',
     tagline: 'Distanza di visibilità',
     taglineAccent: 'illimitata per le creature.',
-    lede: {
-      before:
-        'Ora tutte le creature e tutti i giocatori possono essere renderizzati a qualsiasi distanza, in modo ottimizzato, fuori dalla tua distanza di visibilità e di simulazione. Funziona con',
-      after: ', anche sui blocchi renderizzati da quella mod.',
+    lede: 'Ora tutte le creature e tutti i giocatori possono essere renderizzati a qualsiasi distanza, in modo ottimizzato, fuori dalla tua distanza di visibilità e di simulazione.',
+    works: {
+      before: 'Funziona con',
+      after: ',',
+      more: 'anche sui blocchi renderizzati da quella mod.',
     },
     facts: 'Il progetto in breve',
     latest: 'Ultima versione',
@@ -85,7 +87,6 @@ export const it: Messages = {
     downloads: 'Download',
     minecraft: 'Minecraft',
     loaders: 'Loader',
-    sourceCode: 'Codice sorgente',
     whatsNew: 'Novità',
     platforms: 'Disponibile su',
   },
@@ -94,11 +95,15 @@ export const it: Messages = {
     eyebrow: 'Cosa fa',
     title: 'Supera il limite della distanza di visibilità delle entità.',
     accent: 'Creature e giocatori fin dove vuoi.',
-    text: 'Minecraft smette di renderizzare le entità (creature e giocatori) a pochi chunk da te, e le mod come Voxy e Distant Horizons più in là renderizzano solo blocchi. Living Horizon renderizza le entità fin dove scegli tu, in modo ottimizzato: da lontano, diventano immagini semplificate.',
+    text: 'Living Horizon renderizza le entità oltre la distanza di simulazione del gioco, in modo ottimizzato.',
+    note: {
+      mark: 'Attenzione, non è simulazione in più.',
+      text: 'Le creature lontane sono copie di quelle vere: niente IA, animazioni semplici e, da lontano, immagini semplificate.',
+    },
     diagram:
-      'Diagramma: senza Living Horizon, vedi le creature solo entro la tua distanza di visibilità, e il terreno lontano è vuoto. Con la mod, vedi creature, giocatori e uccelli su tutto il terreno lontano.',
+      'Diagramma: senza Living Horizon, vedi le creature solo entro la tua distanza di simulazione, e il terreno lontano è vuoto. Con la mod, vedi creature, giocatori e uccelli su tutto il terreno lontano.',
     you: 'Tu',
-    renderDistance: 'Distanza di visibilità / simulazione',
+    simulationDistance: 'Distanza di simulazione',
     farTerrain: 'Terreno lontano ·',
     without: { before: '', mark: 'Senza', after: 'Living Horizon' },
     with: { before: '', mark: 'Con', after: 'Living Horizon' },
@@ -109,9 +114,12 @@ export const it: Messages = {
     eyebrow: 'Funzionalità',
     title: 'Entità renderizzate',
     accent: 'oltre la tua distanza di visibilità.',
-    text: 'Creature, giocatori, giocatori disconnessi e uccelli, renderizzati in modo ottimizzato.',
+    text: 'Creature, giocatori e perfino uccelli possono essere renderizzati nel tuo mondo, in modo ottimizzato.',
     stats: [
-      { value: '512', label: 'blocchi di default per le creature, fino a Illimitata' },
+      {
+        value: '∞',
+        label: 'distanza di visibilità delle creature: dipende solo dalla potenza del tuo PC',
+      },
       { value: '6', label: 'mod come Voxy e Distant Horizons supportate' },
       { value: '0', label: 'modifiche al tuo mondo' },
       { value: '14', label: 'lingue' },
@@ -123,14 +131,11 @@ export const it: Messages = {
         title: 'Creature lontane',
         lines: bullets([
           [
-            'Tutte le creature sono renderizzate fuori dalla tua distanza di visibilità, anche quelle di altre mod: 512 blocchi per impostazione predefinita, fino a ',
-            { em: 'Illimitata' },
-            ' con ',
-            { em: 'Visibilità creature' },
-            '.',
+            "Tutte le creature sono renderizzate fuori dalla tua distanza di simulazione, anche quelle di altre mod. Non c'è limite: fin dove puoi arrivare dipende dalla potenza del tuo PC.",
+            { settings: ['mobMaxDistance'] },
           ],
           [
-            "Ogni creatura compare dove il tuo gioco o il server l'ha vista l'ultima volta. Quando ti avvicini, quella vera la sostituisce.",
+            "Le creature lontane sono finte: copie non simulate di quelle vere. Ognuna compare dove il tuo gioco o il server ha simulato o caricato quella vera l'ultima volta. Quando ti avvicini, quella vera la sostituisce.",
           ],
           [
             'Funziona anche sui blocchi renderizzati da Voxy, Distant Horizons e mod simili (vedi ',
@@ -138,24 +143,23 @@ export const it: Messages = {
             ').',
           ],
           [
-            'Anche i chunk che nessuno ha esplorato hanno creature, indovinate dal seme (',
-            { em: 'Creature indovinate' },
-            '). Potrebbero essere diverse, o non esserci, quando arrivi.',
+            'Anche i chunk che nessuno ha esplorato hanno creature, indovinate dal seme. Potrebbero essere diverse, o non esserci, quando arrivi.',
+            { settings: ['seedMobs'] },
           ],
-          ['Solo visivo: le farm di creature, la loro generazione e il loro limite non cambiano.'],
+          [
+            { strong: 'Solo visivo' },
+            ': le farm di creature, la loro generazione e il loro limite non cambiano. ',
+            { link: 'faqSimulated', text: 'Le creature lontane sono simulate?' },
+          ],
         ]),
-        where:
-          'In giocatore singolo e su qualsiasi server. Con la mod sul server, anche creature che non hai mai incontrato.',
+        where: 'In giocatore singolo e su qualsiasi server.',
       },
       players: {
         title: 'Giocatori lontani',
         lines: bullets([
           [
-            'I giocatori sono renderizzati fino a 4000 blocchi per impostazione predefinita, o a qualsiasi distanza con ',
-            { em: 'Visibilità giocatori' },
-            ' su ',
-            { em: 'Illimitata' },
-            '.',
+            'I giocatori sono renderizzati a qualsiasi distanza.',
+            { settings: ['playerMaxDistance'] },
           ],
           [
             'Il gestore del server sceglie cosa condividere: fino a che distanza, solo con i compagni di squadra, e quali giocatori e dimensioni restano nascosti (vedi le ',
@@ -171,18 +175,16 @@ export const it: Messages = {
         title: 'Giocatori disconnessi',
         lines: bullets([
           [
-            'I giocatori che si disconnettono restano renderizzati dove se ne sono andati, con il loro nome, ',
-            { em: '(non in linea)' },
-            " e quando sono stati visti l'ultima volta.",
+            'I giocatori che si disconnettono restano nel tuo mondo e vanno a spasso finché il giocatore vero non torna.',
+            { settings: ['offlinePlayers'] },
           ],
-          ['Vicino a te camminano, si siedono, pescano e dormono di notte.'],
+          ['Hanno comportamenti di ogni tipo, tutti da scoprire.'],
           [
-            'Reagiscono: ti guardano, si accovacciano quando ti accovacci e alzano lo scudo quando si avvicinano i mostri.',
+            { strong: 'Solo visivo' },
+            ': sono simulati solo nel tuo gioco, e le creature li ignorano.',
           ],
-          ['Solo visivo: le creature li ignorano, e puoi spingerli.'],
         ]),
-        where:
-          'In giocatore singolo e su qualsiasi server. Con la mod sul server, anche chi è uscito prima che tu entrassi.',
+        where: 'In giocatore singolo e su qualsiasi server.',
       },
       birds: {
         title: 'Uccelli',
@@ -191,12 +193,13 @@ export const it: Messages = {
             'Aggiunge uccelli in cielo: stormi, oche, rapaci, gabbiani, anatre, e pipistrelli di notte.',
           ],
           [
-            'Renderizzati fino a 800 blocchi per impostazione predefinita. ',
-            { em: 'Distanza uccelli' },
-            ' la cambia.',
+            'Scegli tu fin dove volano e quali compaiono.',
+            { settings: ['birdMaxDistance', 'chooseBirds'] },
           ],
-          ['In ', { em: 'Tipi di uccelli...' }, ', scegli tu quali compaiono.'],
-          ['Solo visivo: nessun altro li vede, e al tuo mondo non viene aggiunto nulla.'],
+          [
+            { strong: 'Solo visivo' },
+            ': nessun altro li vede, e al tuo mondo non viene aggiunto nulla.',
+          ],
         ]),
         where: 'In giocatore singolo e su qualsiasi server.',
       },
@@ -210,27 +213,16 @@ export const it: Messages = {
             'Le creature lontane non hanno IA, solo animazioni semplici: puoi abbassare la distanza di simulazione e vedere comunque le creature in lontananza.',
           ],
           [
-            'Con ',
-            { em: 'FPS obiettivo' },
-            ', disattivato per impostazione predefinita, scegli un numero di FPS: la mod renderizza più creature finché il gioco regge, e meno quando rallenta.',
+            'Scegli un numero di FPS: la mod renderizza più creature finché il gioco regge, e meno quando rallenta.',
+            { settings: ['targetFpsOn', 'targetFps'] },
           ],
           [
-            'Più creature renderizzi, più FPS costa. Un livello di ',
-            { em: 'Qualità' },
-            ', da ',
-            { em: 'Patata' },
-            ' a ',
-            { em: 'Ultra' },
-            ', imposta tutto insieme.',
+            'Più creature renderizzi, più FPS costa. Un livello di qualità imposta tutto insieme.',
+            { settings: ['preset'] },
           ],
           [
-            'Attenzione: con ',
-            { em: 'Limite creature' },
-            ' e ',
-            { em: 'Visibilità creature' },
-            ' entrambi su ',
-            { em: 'Illimitato' },
-            ', il gioco può andare in crash.',
+            'Attenzione: con queste due impostazioni entrambe senza limite, il gioco può andare in crash.',
+            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: 'Tutto gira nel tuo gioco. Il server condivide solo le posizioni.',
@@ -253,7 +245,7 @@ export const it: Messages = {
       },
       ghasts: {
         title: 'Nether',
-        text: 'Ghast sopra la lava, fuori dalla distanza di visibilità.',
+        text: 'Ghast sopra la lava, fuori dalla distanza di simulazione.',
       },
       endermen: { title: 'End', text: "Enderman su un'isola dell'End." },
       'offline-players': {
@@ -261,14 +253,6 @@ export const it: Messages = {
         text: 'Un accampamento i cui giocatori si sono disconnessi: si vedono ancora dove se ne sono andati.',
       },
       birds: { title: 'Uccelli', text: 'Stormi di uccelli in cielo.' },
-      shaders: {
-        title: 'Shader',
-        text: 'Animali sulle colline lontane, con un pacchetto di shader. Distanza di visibilità e di simulazione: 12.',
-      },
-      vanilla: {
-        title: 'Vanilla',
-        text: 'Mucche e cavalli nelle pianure lontane, senza shader. Distanza di visibilità e di simulazione: 12.',
-      },
     },
     shotWithout: (text: string) => `Schermata di gioco senza Living Horizon. ${text}`,
     shotWith: (text: string) => `Schermata di gioco con Living Horizon. ${text}`,
@@ -279,13 +263,13 @@ export const it: Messages = {
 
   clips: {
     'distance-comes-alive':
-      'Creature oltre la tua distanza di visibilità, sui blocchi renderizzati da Voxy o Distant Horizons.',
+      'Creature oltre la tua distanza di simulazione, sui blocchi renderizzati da Voxy o Distant Horizons.',
     'village-1500-blocks': 'Un villaggio e i suoi villici, a 1500 blocchi.',
     'pillager-patrol': 'Scopri una pattuglia di predoni prima che ti veda.',
     'wild-horses-spyglass': 'Un cavallo selvatico, trovato con il cannocchiale a 345 blocchi.',
     'distance-is-yours':
       'Scegli tu la distanza di visibilità delle creature: 3000 blocchi, di più, o senza limite.',
-    'nether-ghasts': 'Ghast nel Nether, fuori dalla distanza di visibilità.',
+    'nether-ghasts': 'Ghast nel Nether, fuori dalla distanza di simulazione.',
     'nether-piglins': "Piglin dall'altra parte della lava.",
     'endermen-islands':
       "Enderman sulle isole lontane dell'End: un'ipotesi, non la loro posizione reale.",
@@ -487,11 +471,23 @@ export const it: Messages = {
       ai: 'IA',
     },
     questions: questions({
+      simulated: {
+        q: 'Le creature lontane sono simulate?',
+        a: [
+          [
+            'No, ed è voluto: è proprio questo che rende la mod ottimizzata. Minecraft smette di simulare le entità oltre una certa distanza, la distanza di simulazione. Living Horizon va oltre quella distanza, ma non simula: renderizza copie delle creature, che imitano quello che potrebbe succedere lì.',
+          ],
+          [
+            'La mod non cambia la tua distanza di simulazione. Nemmeno le farm di creature, la loro generazione e il loro limite cambiano.',
+          ],
+        ],
+      },
       visual: {
         q: 'È solo visiva? Rompe le farm di creature?',
         a: [
           [
-            'Solo visivo: le creature lontane non hanno IA e non puoi colpirle. Le farm di creature, la loro generazione e il loro limite non cambiano.',
+            { strong: 'Solo visivo' },
+            ': le creature lontane non hanno IA e non puoi colpirle. Le farm di creature, la loro generazione e il loro limite non cambiano.',
           ],
         ],
       },
@@ -499,7 +495,7 @@ export const it: Messages = {
         q: 'Le creature lontane sono vere o messe a caso?',
         a: [
           [
-            "Sono creature vere, dove il tuo gioco o il server le ha viste l'ultima volta. Una che nel frattempo è morta o sparita può ancora comparire finché non ti avvicini. Nelle terre che nessuno ha esplorato, le creature sono indovinate dal seme: potrebbero essere diverse, o non esserci, quando arrivi.",
+            "Sono copie di creature vere, dove il tuo gioco o il server le ha simulate o caricate l'ultima volta. Una che nel frattempo è morta o sparita può ancora comparire finché non ti avvicini. Nelle terre che nessuno ha esplorato, le creature sono indovinate dal seme: potrebbero essere diverse, o non esserci, quando arrivi.",
           ],
         ],
       },
@@ -507,9 +503,8 @@ export const it: Messages = {
         q: 'In cosa è diversa da una distanza di simulazione o delle entità più alta?',
         a: [
           [
-            'Una distanza di simulazione più alta fa girare più creature vere al server, il che costa molto, e il server le invia comunque solo fino a una certa distanza. Living Horizon non fa girare nessuna creatura vera: renderizza copie con animazioni semplici e, da lontano, come immagini semplificate (',
-            { em: 'Entità semplificate' },
-            ').',
+            'Una distanza di simulazione più alta fa girare più creature vere al server, il che costa molto, e il server le invia comunque solo fino a una certa distanza. Living Horizon non fa girare nessuna creatura vera: renderizza copie con animazioni semplici e, da lontano, come immagini semplificate.',
+            { settings: ['impostors'] },
           ],
         ],
       },
@@ -517,15 +512,11 @@ export const it: Messages = {
         q: 'Fino a che distanza mostra creature e giocatori?',
         a: [
           [
-            'Creature: 512 blocchi per impostazione predefinita, fino a ',
-            { em: 'Illimitata' },
-            ' con ',
-            { em: 'Visibilità creature' },
-            '. Giocatori, barche e veicoli: 4000 blocchi per impostazione predefinita, che puoi cambiare con ',
-            { em: 'Visibilità giocatori' },
-            ' e ',
-            { em: 'Visibilità entità' },
-            ". Una creatura compare solo dopo che il tuo gioco o il server l'ha vista, o come ipotesi nelle terre che nessuno ha esplorato.",
+            "Fin dove vuoi. Non c'è limite, e dipende dalla potenza del tuo PC.",
+            { settings: ['mobMaxDistance', 'playerMaxDistance', 'entityMaxDistance'] },
+          ],
+          [
+            "Una creatura compare solo dopo che il tuo gioco o il server l'ha simulata o caricata, o come ipotesi nelle terre che nessuno ha esplorato.",
           ],
         ],
       },
@@ -567,19 +558,12 @@ export const it: Messages = {
         q: 'Abbasserà i miei FPS?',
         a: [
           [
-            "Un po': disegnare più creature costa FPS. Se il gioco rallenta, lascia ",
-            { em: 'Creature semplificate' },
-            ' e ',
-            { em: 'Entità semplificate' },
-            ' su Sì e abbassa la ',
-            { em: 'Qualità' },
-            '. Con ',
-            { em: 'Limite creature' },
-            ' e ',
-            { em: 'Visibilità creature' },
-            ' entrambi su ',
-            { em: 'Illimitato' },
-            ', il gioco può andare in crash.',
+            "Un po': disegnare più creature costa FPS. Se il gioco rallenta, lascia attive le immagini semplificate e abbassa la qualità.",
+            { settings: ['impostors', 'impostorEntities', 'preset'] },
+          ],
+          [
+            'Con queste due impostazioni entrambe senza limite, il gioco può andare in crash.',
+            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ],
       },
@@ -587,18 +571,10 @@ export const it: Messages = {
         q: 'Posso scegliere cosa mostrare?',
         a: [
           [
-            'Sì. ',
-            { em: 'Mostra creature' },
-            ', ',
-            { em: 'Mostra giocatori' },
-            ', ',
-            { em: 'Giocatori disconnessi' },
-            ' e ',
-            { em: 'Mostra uccelli' },
-            ' attivano o disattivano ogni parte. Con ',
-            { em: 'Creature ed entità...' },
-            ' scegli creatura per creatura.',
+            'Sì. Ogni parte si può attivare o disattivare.',
+            { settings: ['distantMobs', 'enabled', 'offlinePlayers', 'skyBirds'] },
           ],
+          ['Puoi anche scegliere creatura per creatura.', { settings: ['chooseMobs'] }],
         ],
       },
       world: {
@@ -882,6 +858,8 @@ export const it: Messages = {
     },
     thanks: 'Grazie di giocare con Living Horizon.',
   },
+
+  settings,
 
   footer: {
     tagline:

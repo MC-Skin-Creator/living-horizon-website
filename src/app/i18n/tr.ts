@@ -1,6 +1,7 @@
 import { Messages } from './en';
 import { plural } from './plural';
 import { bullets, questions } from './rich';
+import settings from './settings/tr.json';
 
 const p = plural('tr');
 
@@ -74,18 +75,14 @@ export const tr: Messages = {
     news: 'Artık Lodistance, Far View ve Ecstatic ile çalışır',
     tagline: 'Canlılar için sınırsız',
     taglineAccent: 'görüş mesafesi.',
-    lede: {
-      before:
-        'Artık tüm canlılar ve tüm oyuncular görüş ve simülasyon mesafenizin dışında, her uzaklıkta, optimize edilmiş şekilde çizilebilir.',
-      after: ' ile çalışır; o modun çizdiği blokların üzerinde de.',
-    },
+    lede: 'Artık tüm canlılar ve tüm oyuncular görüş ve simülasyon mesafenizin dışında, her uzaklıkta, optimize edilmiş şekilde çizilebilir.',
+    works: { before: '', after: ' ile çalışır;', more: 'o modun çizdiği blokların üzerinde de.' },
     facts: 'Bir bakışta proje',
     latest: 'Son sürüm',
     updated: 'Güncelleme',
     downloads: 'İndirmeler',
     minecraft: 'Minecraft',
     loaders: 'Yükleyiciler',
-    sourceCode: 'Kaynak kodu',
     whatsNew: 'Yenilikler',
     platforms: 'Şuralarda mevcut',
   },
@@ -94,11 +91,15 @@ export const tr: Messages = {
     eyebrow: 'Ne yapar',
     title: 'Varlık görüş mesafesi sınırını aşın.',
     accent: 'Canlılar ve oyuncular, istediğiniz kadar uzakta.',
-    text: 'Minecraft, varlıkları (canlıları ve oyuncuları) birkaç yığın öteden sonra çizmez; Voxy ve Distant Horizons gibi modlar da daha ötede yalnızca blokları çizer. Living Horizon varlıkları seçtiğiniz mesafeye kadar, optimize edilmiş şekilde çizer: uzakta basit resimlere dönüşürler.',
+    text: 'Living Horizon, varlıkları oyunun simülasyon mesafesinin ötesinde, optimize edilmiş şekilde çizer.',
+    note: {
+      mark: 'Dikkat, bu fazladan simülasyon değildir.',
+      text: 'Uzaktaki canlılar gerçeklerinin kopyasıdır: yapay zekâları yoktur, animasyonları basittir ve uzakta basit resimler olarak çizilirler.',
+    },
     diagram:
-      'Şema: Living Horizon olmadan canlıları yalnızca görüş mesafeniz içinde görürsünüz ve uzak arazi boştur. Onunla canlıları, oyuncuları ve kuşları tüm uzak arazide görürsünüz.',
+      'Şema: Living Horizon olmadan canlıları yalnızca simülasyon mesafeniz içinde görürsünüz ve uzak arazi boştur. Onunla canlıları, oyuncuları ve kuşları tüm uzak arazide görürsünüz.',
     you: 'Siz',
-    renderDistance: 'Görüş / Simülasyon Mesafesi',
+    simulationDistance: 'Simülasyon mesafesi',
     farTerrain: 'Uzak arazi ·',
     without: { before: 'Living Horizon', mark: 'olmadan', after: '' },
     with: { before: 'Living Horizon', mark: 'ile', after: '' },
@@ -109,9 +110,9 @@ export const tr: Messages = {
     eyebrow: 'Özellikler',
     title: 'Görüş mesafenizin ötesinde',
     accent: 'çizilen varlıklar.',
-    text: 'Canlılar, oyuncular, çevrim dışı oyuncular ve kuşlar, optimize edilmiş şekilde çizilir.',
+    text: 'Canlılar, oyuncular ve hatta kuşlar dünyanızda optimize edilmiş şekilde çizilebilir.',
     stats: [
-      { value: '512', label: "blok, canlılar için varsayılan; Sınırsız'a kadar" },
+      { value: '∞', label: 'canlı görüş mesafesi: yalnızca bilgisayarınızın gücüne bağlıdır' },
       { value: '6', label: 'desteklenen, Voxy ve Distant Horizons gibi mod' },
       { value: '0', label: 'dünyanızda değişiklik' },
       { value: '14', label: 'dil' },
@@ -123,14 +124,11 @@ export const tr: Messages = {
         title: 'Uzaktaki canlılar',
         lines: bullets([
           [
-            'Tüm canlılar, diğer modlarınkiler de dahil, görüş mesafenizin dışında çizilir: varsayılan olarak 512 blok, ',
-            { em: 'Canlı Görüş Mesafesi' },
-            ' ile ',
-            { em: 'Sınırsız' },
-            ' seçeneğine kadar.',
+            'Tüm canlılar, diğer modlarınkiler de dahil, simülasyon mesafenizin dışında çizilir. Sınırı yoktur: ne kadar uzağa gidebileceğiniz bilgisayarınızın gücüne bağlıdır.',
+            { settings: ['mobMaxDistance'] },
           ],
           [
-            'Her canlı, oyununuzun ya da sunucunun onu en son gördüğü yerde görünür. Yaklaştığınızda yerini gerçeği alır.',
+            'Uzaktaki canlılar sahtedir: gerçeklerinin simüle edilmeyen kopyalarıdır. Her biri, oyununuzun ya da sunucunun gerçeğini en son simüle ettiği ya da yüklediği yerde görünür. Yaklaştığınızda yerini gerçeği alır.',
           ],
           [
             'Voxy, Distant Horizons ve benzeri modların çizdiği blokların üzerinde de çalışır (bkz. ',
@@ -138,25 +136,21 @@ export const tr: Messages = {
             ').',
           ],
           [
-            'Kimsenin keşfetmediği yığınlarda da tohumdan tahmin edilen canlılar vardır (',
-            { em: 'Tahmini Canlılar' },
-            '). Oraya vardığınızda farklı olabilir ya da orada olmayabilirler.',
+            'Kimsenin keşfetmediği yığınlarda da tohumdan tahmin edilen canlılar vardır. Oraya vardığınızda farklı olabilir ya da orada olmayabilirler.',
+            { settings: ['seedMobs'] },
           ],
-          ['Yalnızca görsel: canlı çiftlikleri, canlıların doğması ve canlı sınırı değişmez.'],
+          [
+            { strong: 'Yalnızca görsel' },
+            ': canlı çiftlikleri, canlıların doğması ve canlı sınırı değişmez. ',
+            { link: 'faqSimulated', text: 'Uzaktaki canlılar simüle ediliyor mu?' },
+          ],
         ]),
-        where:
-          'Tek oyunculuda ve her sunucuda. Sunucuda mod varsa hiç karşılaşmadığınız canlılar bile.',
+        where: 'Tek oyunculuda ve her sunucuda.',
       },
       players: {
         title: 'Uzaktaki oyuncular',
         lines: bullets([
-          [
-            'Oyuncular varsayılan olarak 4.000 bloğa kadar çizilir; ',
-            { em: 'Oyuncu Görüş Mesafesi' },
-            ' ayarı ',
-            { em: 'Sınırsız' },
-            ' ise her uzaklıkta.',
-          ],
+          ['Oyuncular her uzaklıkta çizilir.', { settings: ['playerMaxDistance'] }],
           [
             'Neyin paylaşılacağını sunucunun sahibi seçer: ne kadar uzağa kadar, yalnızca takım arkadaşlarıyla mı, hangi oyuncuların ve boyutların gizli kalacağı (bkz. ',
             { link: 'serverSettings', text: 'sunucu ayarları' },
@@ -171,18 +165,16 @@ export const tr: Messages = {
         title: 'Çevrim dışı oyuncular',
         lines: bullets([
           [
-            'Oyundan çıkan oyuncular, adları, ',
-            { em: '(çevrim dışı)' },
-            ' işareti ve en son ne zaman görüldükleriyle birlikte ayrıldıkları yerde çizilmeye devam eder.',
+            'Oyundan çıkan oyuncular dünyanızda kalır ve gerçek oyuncu dönene kadar etrafta gezinir.',
+            { settings: ['offlinePlayers'] },
           ],
-          ['Yakınınızdayken yürür, oturur, balık tutar ve gece uyurlar.'],
+          ['Çok çeşitli davranışları vardır; onları keşfetmek size kalmış.'],
           [
-            'Tepki verirler: size bakar, siz eğildiğinizde eğilir ve canavarlar yaklaştığında kalkanlarını kaldırırlar.',
+            { strong: 'Yalnızca görsel' },
+            ': yalnızca sizin oyununuzda simüle edilirler ve canlılar onları yok sayar.',
           ],
-          ['Yalnızca görsel: canlılar onları yok sayar, siz de onları itebilirsiniz.'],
         ]),
-        where:
-          'Tek oyunculuda ve her sunucuda. Sunucuda mod varsa siz katılmadan önce ayrılanlar bile.',
+        where: 'Tek oyunculuda ve her sunucuda.',
       },
       birds: {
         title: 'Kuşlar',
@@ -191,12 +183,13 @@ export const tr: Messages = {
             'Gökyüzüne kuşlar ekler: sürüler, kazlar, yırtıcı kuşlar, martılar, ördekler ve geceleri yarasalar.',
           ],
           [
-            'Varsayılan olarak 800 bloğa kadar çizilir. Bunu ',
-            { em: 'Kuş Mesafesi' },
-            ' değiştirir.',
+            'Ne kadar uzağa uçacaklarını ve hangilerinin görüneceğini siz seçersiniz.',
+            { settings: ['birdMaxDistance', 'chooseBirds'] },
           ],
-          ['Hangilerinin görüneceğini ', { em: 'Kuş Türleri...' }, ' içinde seçersiniz.'],
-          ['Yalnızca görsel: onları başka kimse görmez ve dünyanıza hiçbir şey eklenmez.'],
+          [
+            { strong: 'Yalnızca görsel' },
+            ': onları başka kimse görmez ve dünyanıza hiçbir şey eklenmez.',
+          ],
         ]),
         where: 'Tek oyunculuda ve her sunucuda.',
       },
@@ -210,27 +203,16 @@ export const tr: Messages = {
             'Uzaktaki canlıların yapay zekâsı yoktur, yalnızca basit animasyonları vardır: simülasyon mesafenizi düşürebilir ve yine de uzaktaki canlıları görebilirsiniz.',
           ],
           [
-            'Varsayılan olarak kapalı olan ',
-            { em: 'Hedef FPS' },
-            ' ile bir FPS değeri seçersiniz: mod, oyununuz yetiştikçe daha fazla, yavaşladığında daha az canlı çizer.',
+            'Bir FPS değeri seçin: mod, oyununuz yetiştikçe daha fazla, yavaşladığında daha az canlı çizer.',
+            { settings: ['targetFpsOn', 'targetFps'] },
           ],
           [
-            'Ne kadar çok canlı çizilirse o kadar çok FPS harcanır. ',
-            { em: 'Patates' },
-            ' ile ',
-            { em: 'Ultra' },
-            ' arasından seçtiğiniz bir ',
-            { em: 'Hazır Ayar' },
-            ' her şeyi tek seferde ayarlar.',
+            'Ne kadar çok canlı çizilirse o kadar çok FPS harcanır. Bir hazır ayar her şeyi tek seferde ayarlar.',
+            { settings: ['preset'] },
           ],
           [
-            'Dikkat: ',
-            { em: 'En Fazla Canlı' },
-            ' ve ',
-            { em: 'Canlı Görüş Mesafesi' },
-            ' ikisi birden ',
-            { em: 'Sınırsız' },
-            ' olursa oyun çökebilir.',
+            'Dikkat: bu iki ayar aynı anda sınırsız olursa oyun çökebilir.',
+            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: 'Her şey sizin oyununuzda çalışır. Sunucu yalnızca konumları paylaşır.',
@@ -250,7 +232,7 @@ export const tr: Messages = {
       pillagers: { title: 'Yağmacılar', text: '250 blok uzakta bir yağmacı devriyesi.' },
       ghasts: {
         title: 'Nether',
-        text: 'Lavın üzerinde, görüş mesafesinin dışında ghastlar.',
+        text: 'Lavın üzerinde, simülasyon mesafesinin dışında ghastlar.',
       },
       endermen: { title: 'End', text: "End'in bir adasında endermanler." },
       'offline-players': {
@@ -258,14 +240,6 @@ export const tr: Messages = {
         text: 'Oyuncuları oyundan çıkmış bir kamp: ayrıldıkları yerde görünmeye devam ediyorlar.',
       },
       birds: { title: 'Kuşlar', text: 'Gökyüzünde kuş sürüleri.' },
-      shaders: {
-        title: 'Gölgelendiriciler',
-        text: 'Gölgelendirici paketiyle, uzak tepelerdeki hayvanlar. Görüş ve simülasyon mesafesi: 12.',
-      },
-      vanilla: {
-        title: 'Vanilla',
-        text: 'Gölgelendiriciler olmadan, uzak ovalardaki inekler ve atlar. Görüş ve simülasyon mesafesi: 12.',
-      },
     },
     shotWithout: (text: string) => `Living Horizon olmadan oyun içi ekran görüntüsü. ${text}`,
     shotWith: (text: string) => `Living Horizon ile oyun içi ekran görüntüsü. ${text}`,
@@ -276,13 +250,13 @@ export const tr: Messages = {
 
   clips: {
     'distance-comes-alive':
-      "Görüş mesafenizin ötesindeki canlılar, Voxy ya da Distant Horizons'ın çizdiği blokların üzerinde.",
+      "Simülasyon mesafenizin ötesindeki canlılar, Voxy ya da Distant Horizons'ın çizdiği blokların üzerinde.",
     'village-1500-blocks': '1.500 blok uzakta bir köy ve köylüleri.',
     'pillager-patrol': 'Bir yağmacı devriyesini, o sizi görmeden görün.',
     'wild-horses-spyglass': 'Dürbünle 345 blok uzakta bulunan yabani bir at.',
     'distance-is-yours':
       'Canlıların görüş mesafesini siz seçersiniz: 3.000 blok, daha fazlası ya da sınırsız.',
-    'nether-ghasts': "Nether'da, görüş mesafesinin dışında ghastlar.",
+    'nether-ghasts': "Nether'da, simülasyon mesafesinin dışında ghastlar.",
     'nether-piglins': 'Lavın öte yanındaki piglinler.',
     'endermen-islands': "End'in uzak adalarında endermanler: gerçek yerleri değil, bir tahmin.",
     'distant-players': 'Sunucuda da mod varsa arkadaşlarınız her uzaklıkta çizilir.',
@@ -468,11 +442,23 @@ export const tr: Messages = {
       ai: 'Yapay zekâ',
     },
     questions: questions({
+      simulated: {
+        q: 'Uzaktaki canlılar simüle ediliyor mu?',
+        a: [
+          [
+            'Hayır, bu bilerek böyle: modu optimize yapan da budur. Minecraft belirli bir mesafeden, yani simülasyon mesafesinden sonra varlıkları simüle etmeyi bırakır. Living Horizon bu mesafenin ötesine geçer ama simüle etmez: orada olabilecekleri taklit eden canlı kopyaları çizer.',
+          ],
+          [
+            'Mod, simülasyon mesafenizi değiştirmez. Canlı çiftlikleri, canlıların doğması ve canlı sınırı da değişmez.',
+          ],
+        ],
+      },
       visual: {
         q: 'Yalnızca görsel mi? Canlı çiftliklerini bozar mı?',
         a: [
           [
-            'Yalnızca görsel: uzaktaki canlıların yapay zekâsı yoktur ve onlara vuramazsınız. Canlı çiftlikleri, canlıların doğması ve canlı sınırı değişmez.',
+            { strong: 'Yalnızca görsel' },
+            ': uzaktaki canlıların yapay zekâsı yoktur ve onlara vuramazsınız. Canlı çiftlikleri, canlıların doğması ve canlı sınırı değişmez.',
           ],
         ],
       },
@@ -480,7 +466,7 @@ export const tr: Messages = {
         q: 'Uzaktaki canlılar gerçek mi, yoksa rastgele mi yerleştiriliyor?',
         a: [
           [
-            'Gerçek canlılardır; oyununuzun ya da sunucunun onları en son gördüğü yerdedirler. O zamandan beri ölen ya da kaybolan bir canlı, siz yanına gelene kadar görünmeye devam edebilir. Kimsenin keşfetmediği topraklarda canlılar tohumdan tahmin edilir: oraya vardığınızda farklı olabilir ya da orada olmayabilirler.',
+            'Gerçek canlıların kopyalarıdır; oyununuzun ya da sunucunun onları en son simüle ettiği ya da yüklediği yerdedirler. O zamandan beri ölen ya da kaybolan bir canlı, siz yanına gelene kadar görünmeye devam edebilir. Kimsenin keşfetmediği topraklarda canlılar tohumdan tahmin edilir: oraya vardığınızda farklı olabilir ya da orada olmayabilirler.',
           ],
         ],
       },
@@ -488,9 +474,8 @@ export const tr: Messages = {
         q: 'Simülasyon ya da varlık mesafesini artırmaktan farkı ne?',
         a: [
           [
-            'Daha yüksek bir simülasyon mesafesinde sunucu daha fazla gerçek canlı çalıştırır; bu onu çok yorar ve sunucu onları yine de ancak belli bir mesafeye kadar gönderir. Living Horizon hiçbir gerçek canlı çalıştırmaz: basit animasyonlu, uzakta ise basit resim olan kopyalar çizer (',
-            { em: 'Basit Varlıklar' },
-            ').',
+            'Daha yüksek bir simülasyon mesafesinde sunucu daha fazla gerçek canlı çalıştırır; bu onu çok yorar ve sunucu onları yine de ancak belli bir mesafeye kadar gönderir. Living Horizon hiçbir gerçek canlı çalıştırmaz: basit animasyonlu, uzakta ise basit resim olan kopyalar çizer.',
+            { settings: ['impostors'] },
           ],
         ],
       },
@@ -498,15 +483,11 @@ export const tr: Messages = {
         q: 'Canlıları ve oyuncuları ne kadar uzağa kadar gösterir?',
         a: [
           [
-            'Canlılar: varsayılan olarak 512 blok; ',
-            { em: 'Canlı Görüş Mesafesi' },
-            ' ile ',
-            { em: 'Sınırsız' },
-            ' seçeneğine kadar çıkabilir. Oyuncular, tekneler ve araçlar: varsayılan olarak 4.000 blok; ',
-            { em: 'Oyuncu Görüş Mesafesi' },
-            ' ve ',
-            { em: 'Varlık Görüş Mesafesi' },
-            ' bunu değiştirebilir. Bir canlı ancak oyununuz ya da sunucu onu gördükten sonra veya kimsenin keşfetmediği topraklarda bir tahmin olarak görünür.',
+            'İstediğiniz kadar uzağa. Sınırı yoktur; bilgisayarınızın gücüne bağlıdır.',
+            { settings: ['mobMaxDistance', 'playerMaxDistance', 'entityMaxDistance'] },
+          ],
+          [
+            'Bir canlı ancak oyununuz ya da sunucu onu simüle ettikten ya da yükledikten sonra veya kimsenin keşfetmediği topraklarda bir tahmin olarak görünür.',
           ],
         ],
       },
@@ -548,19 +529,12 @@ export const tr: Messages = {
         q: "FPS'imi düşürür mü?",
         a: [
           [
-            'Biraz: daha fazla canlı çizmek kare kaybettirir. Oyununuz yavaşlarsa ',
-            { em: 'Basit Canlılar' },
-            ' ve ',
-            { em: 'Basit Varlıklar' },
-            ' ayarlarını açık tutun ve daha düşük bir ',
-            { em: 'Hazır Ayar' },
-            ' seçin. ',
-            { em: 'En Fazla Canlı' },
-            ' ve ',
-            { em: 'Canlı Görüş Mesafesi' },
-            ' ikisi birden ',
-            { em: 'Sınırsız' },
-            ' olursa oyun çökebilir.',
+            'Biraz: daha fazla canlı çizmek kare kaybettirir. Oyununuz yavaşlarsa basit resimleri açık tutun ve daha düşük bir hazır ayar seçin.',
+            { settings: ['impostors', 'impostorEntities', 'preset'] },
+          ],
+          [
+            'Bu iki ayar aynı anda sınırsız olursa oyun çökebilir.',
+            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ],
       },
@@ -568,18 +542,10 @@ export const tr: Messages = {
         q: 'Neyin gösterileceğini seçebilir miyim?',
         a: [
           [
-            'Evet. ',
-            { em: 'Canlıları Göster' },
-            ', ',
-            { em: 'Oyuncuları Göster' },
-            ', ',
-            { em: 'Çevrim Dışı Oyuncu' },
-            ' ve ',
-            { em: 'Kuşları Göster' },
-            ' her bir parçayı açar ya da kapatır. ',
-            { em: 'Canlılar ve Varlıklar...' },
-            ' ile canlıları tek tek seçebilirsiniz.',
+            'Evet. Her parça açılıp kapatılabilir.',
+            { settings: ['distantMobs', 'enabled', 'offlinePlayers', 'skyBirds'] },
           ],
+          ['Canlıları tek tek de seçebilirsiniz.', { settings: ['chooseMobs'] }],
         ],
       },
       world: {
@@ -857,6 +823,8 @@ export const tr: Messages = {
     },
     thanks: 'Living Horizon ile oynadığınız için teşekkürler.',
   },
+
+  settings,
 
   footer: {
     tagline:

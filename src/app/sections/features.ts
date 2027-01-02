@@ -17,6 +17,8 @@ interface Feature {
   icon: IconName;
   /** Where it works is shown in the sun colour: the feature needs nothing at all. */
   everywhere?: boolean;
+  /** Across the whole row, what it looks like beside its text. */
+  wide?: boolean;
   /** What it looks like in the game: one clip, or several in a reel; none, a drawing. */
   clips: ClipId[];
 }
@@ -43,7 +45,12 @@ interface Feature {
         <div class="grid">
           @for (f of features; track f.stage; let i = $index) {
             @let item = t.items[f.stage];
-            <article class="card feature" [class]="'f-' + f.stage" [lhReveal]="i % 2 ? 0 : 80">
+            <article
+              class="card feature"
+              [class.wide]="f.wide"
+              [class.drawn]="!f.clips.length"
+              [lhReveal]="i % 2 ? 0 : 80"
+            >
               @if (f.clips.length > 1) {
                 <lh-clip-reel [clips]="f.clips" />
               } @else if (f.clips.length) {
@@ -88,6 +95,7 @@ export class Features {
       stage: 'mobs',
       icon: 'eye',
       everywhere: true,
+      wide: true,
       clips: [
         'distance-comes-alive',
         'village-1500-blocks',
@@ -100,7 +108,7 @@ export class Features {
     },
     { stage: 'players', icon: 'users', clips: ['distant-players'] },
     { stage: 'offline', icon: 'calendar', everywhere: true, clips: ['offline-players'] },
-    { stage: 'birds', icon: 'feather', everywhere: true, clips: ['birds'] },
-    { stage: 'light', icon: 'gauge', everywhere: true, clips: [] },
+    { stage: 'birds', icon: 'feather', everywhere: true, wide: true, clips: ['birds'] },
+    { stage: 'light', icon: 'gauge', everywhere: true, wide: true, clips: [] },
   ];
 }

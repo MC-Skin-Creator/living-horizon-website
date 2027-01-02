@@ -1,0 +1,127 @@
+// The widgets of the game's menu, two screen pixels for one of the game's.
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.widget {
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 40px;
+  margin: 0;
+  padding: 6px 14px;
+  border: 2px solid #000;
+  border-radius: 0;
+  background: #6f6f6f;
+  box-shadow:
+    inset 2px 2px #aaa,
+    inset -2px -4px #565656;
+  color: #fff;
+  font: 16px/20px var(--font-game);
+  text-align: center;
+  text-shadow: 2px 2px #3f3f3f;
+  letter-spacing: 0;
+  user-select: none;
+}
+
+button.widget {
+  cursor: pointer;
+}
+
+.slider {
+  background: #2c2c2c;
+  box-shadow: inset 2px 2px #232323;
+}
+
+.knob {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  left: calc(-2px + var(--at) * (100% - 12px));
+  width: 16px;
+  border: 2px solid #000;
+  background: #6f6f6f;
+  box-shadow:
+    inset 2px 2px #aaa,
+    inset -2px -4px #565656;
+}
+
+.text {
+  position: relative;
+  pointer-events: none;
+
+  // Too long for one line, it breaks before the value first.
+  b {
+    display: inline-block;
+    font-weight: 400;
+  }
+}
+
+input {
+  position: absolute;
+  inset: -2px;
+  width: calc(100% + 4px);
+  height: calc(100% + 4px);
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+  // A finger moves it sideways, and still scrolls the page up and down.
+  touch-action: pan-y;
+  -webkit-appearance: none;
+  appearance: none;
+
+  &::-webkit-slider-runnable-track {
+    height: 100%;
+  }
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 100%;
+  }
+
+  &::-moz-range-thumb {
+    width: 16px;
+    height: 100%;
+    border: 0;
+  }
+}
+
+// The one under the cursor or the keyboard has a white edge.
+.slider:has(input:hover),
+.slider:has(input:focus-visible),
+button.widget:hover,
+button.widget:focus-visible {
+  border-color: #fff;
+  outline: 0;
+}
+
+.slider:has(input:hover) .knob,
+.slider:has(input:focus-visible) .knob {
+  border-color: #fff;
+  background: #767676;
+}
+
+// The game's tooltip: almost black, its edge from violet to dark blue.
+.tip {
+  position: fixed;
+  inset: auto;
+  box-sizing: border-box;
+  width: max-content;
+  max-width: min(360px, calc(100vw - 16px));
+  margin: 0;
+  padding: 8px 10px;
+  border: 2px solid;
+  border-image: linear-gradient(#5000ff80, #28007f80) 1;
+  background: #100010f7;
+  box-shadow: 0 0 0 2px #100010f7;
+  color: #fff;
+  font: 16px/20px var(--font-game);
+  text-align: left;
+  text-shadow: 2px 2px #3f3f3f;
+  white-space: pre-line;
+  pointer-events: none;
+}

@@ -1,0 +1,125 @@
+{
+  "label": "%s: %s",
+  "blocks": "%s Blocks",
+  "chunks": "%s Chunks",
+  "fps": "%s FPS",
+  "items": {
+    "simulationDistance": {
+      "name": "Simulation Distance"
+    },
+    "mobMaxDistance": {
+      "name": "Mob Render Distance",
+      "tooltip": "How far away distant mobs are shown, guessed mobs included. Unlimited: as far as they are remembered. Warning: Unlimited here and in Max Mobs can crash the game.",
+      "last": "Unlimited"
+    },
+    "playerMaxDistance": {
+      "name": "Player Render Distance",
+      "tooltip": "How far away distant players are shown.",
+      "last": "Unlimited"
+    },
+    "entityMaxDistance": {
+      "name": "Entity Render Distance",
+      "tooltip": "How far away distant boats, vehicles and mannequins are shown, apart from mobs. Unlimited: as far as they are remembered.",
+      "last": "Unlimited"
+    },
+    "birdMaxDistance": {
+      "name": "Bird Distance",
+      "tooltip": "How far away birds can fly. Far ones are only a few pixels, like real birds. Without Voxy, Distant Horizons or another far-terrain mod, no farther than the render distance, past which the fog hides them."
+    },
+    "maxDistantMobs": {
+      "name": "Max Mobs",
+      "tooltip": "How many distant mobs are shown at once, nearest first, guessed mobs included. Lowering it improves performance. Warning: Unlimited here and in Mob Render Distance can crash the game.",
+      "last": "Unlimited",
+      "first": "None"
+    },
+    "targetFpsOn": {
+      "name": "Target FPS",
+      "tooltip": "The frame rate the mod aims for. It starts from your settings, shows more little by little while the game keeps up, and less when it runs slower.\n\nIt adjusts these, greyed out meanwhile: Max Mobs, Mob Render Distance, Entity Render Distance, Player Render Distance, Max Offline, Bird Density, Bird Distance.\n\nTurned off, your settings are back as they were. When something else slows the game down, they are used as they are.",
+      "values": {
+        "on": "ON",
+        "off": "OFF"
+      }
+    },
+    "targetFps": {
+      "name": "Target",
+      "tooltip": "The frame rate the mod aims for. No higher than the game's Max Framerate or VSync allow."
+    },
+    "preset": {
+      "name": "Preset",
+      "tooltip": "Sets the settings below to reasonable values for the desired quality: how many distant entities are shown, and how far. High and Ultra are for powerful computers. Potato is for the weakest computers: nearly every distant mob is drawn as a simplified picture. Changing a setting by hand switches to Custom.",
+      "values": {
+        "potato": "Potato",
+        "low": "Low",
+        "normal": "Normal",
+        "high": "High",
+        "ultra": "Ultra"
+      }
+    },
+    "impostors": {
+      "name": "Simplified Mobs",
+      "tooltip": "Past a distance, mobs are drawn as pictures instead of full 3D models. The difference is hard to see from afar, and performance is much better with many mobs.\n\nPerformance impact: High",
+      "values": {
+        "classic": "Classic",
+        "octahedral": "Octahedral",
+        "off": "OFF"
+      }
+    },
+    "impostorEntities": {
+      "name": "Simplified Entities",
+      "tooltip": "Boats, vehicles and mannequins are simplified too, like mobs. OFF: they keep their full model at any distance.\n\nPerformance impact: Medium",
+      "values": {
+        "classic": "Classic",
+        "octahedral": "Octahedral",
+        "off": "OFF"
+      }
+    },
+    "distantMobs": {
+      "name": "Show Mobs",
+      "tooltip": "Animals, villagers and golems stay visible once out of range, where they were, wandering, looking around and grazing.",
+      "values": {
+        "on": "ON",
+        "off": "OFF"
+      }
+    },
+    "seedMobs": {
+      "name": "Show Guessed Mobs",
+      "tooltip": "Guessed mobs are the mobs the world would put in land nobody has explored yet, worked out from the seed: in single player, and on a server with the mod.\n\nElsewhere they are guessed from the biomes Voxy or Distant Horizons recorded: the right kinds of mobs for the land, not those of the server.\n\nA guess, not a sighting: they may not be there when you arrive.",
+      "values": {
+        "on": "ON",
+        "off": "OFF"
+      }
+    },
+    "enabled": {
+      "name": "Show Players",
+      "tooltip": "Keeps showing other players past the distance where the server stops sending them. The \"Toggle Distant Players\" key switches this too.",
+      "values": {
+        "on": "ON",
+        "off": "OFF"
+      }
+    },
+    "offlinePlayers": {
+      "name": "Offline Players",
+      "tooltip": "Players who logged off stay where they were until they come back. OFF: they are neither shown nor remembered.",
+      "values": {
+        "on": "ON",
+        "off": "OFF"
+      }
+    },
+    "skyBirds": {
+      "name": "Show Birds",
+      "tooltip": "Birds and bats all around: flocks, geese, birds of prey, seagulls, pigeons, robins, tits, ducks, bats at night. Nobody else sees them.",
+      "values": {
+        "on": "ON",
+        "off": "OFF"
+      }
+    },
+    "chooseMobs": {
+      "name": "Mobs & Entities...",
+      "tooltip": "Choose one by one which mobs, boats and other entities stay visible far away."
+    },
+    "chooseBirds": {
+      "name": "Bird Types...",
+      "tooltip": "Choose which kinds of birds appear."
+    }
+  }
+}

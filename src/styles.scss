@@ -1,5 +1,12 @@
 /* Living Horizon: global tokens and shared pieces (buttons, cards, section headings). */
 
+/* The game's letters, for its settings: made by scripts/pixel-font.py. */
+@font-face {
+  font-family: 'LH Pixel';
+  src: url('./fonts/pixel.woff2') format('woff2');
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
 
@@ -28,6 +35,8 @@
   --font-display: 'Sora', ui-sans-serif, system-ui, sans-serif;
   --font-body: 'Manrope', ui-sans-serif, system-ui, sans-serif;
   --font-pixel: 'Silkscreen', ui-monospace, monospace;
+  /* Sharp at 16 px and 24 px. Chinese, Japanese and Korean fall back on the page's letters. */
+  --font-game: 'LH Pixel', 'Manrope', ui-sans-serif, system-ui, sans-serif;
 
   --radius: 18px;
   --radius-sm: 12px;

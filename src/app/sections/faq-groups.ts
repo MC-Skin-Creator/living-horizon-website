@@ -6,7 +6,7 @@ type Questions = Messages['faq']['questions'];
 /** The groups and their questions: the AI question first, then the order of the mod's README. */
 export const FAQ_GROUPS: { key: keyof Groups; questions: (keyof Questions)[] }[] = [
   { key: 'ai', questions: ['ai', 'modrinth'] },
-  { key: 'how', questions: ['visual', 'real', 'simulation', 'range'] },
+  { key: 'how', questions: ['simulated', 'visual', 'real', 'simulation', 'range'] },
   { key: 'compatibility', questions: ['mods', 'modMobs', 'farTerrain'] },
   { key: 'performance', questions: ['frameRate', 'choose', 'world'] },
   { key: 'multiplayer', questions: ['server', 'paper', 'nothing', 'cheat'] },

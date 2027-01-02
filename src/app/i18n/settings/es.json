@@ -1,0 +1,125 @@
+{
+  "label": "%s: %s",
+  "blocks": "%s bloques",
+  "chunks": "%s chunks",
+  "fps": "%s FPS",
+  "items": {
+    "simulationDistance": {
+      "name": "Simulación"
+    },
+    "mobMaxDistance": {
+      "name": "Renderizado de criaturas",
+      "tooltip": "Hasta qué distancia se muestran las criaturas lejanas, criaturas adivinadas incluidas. Sin límite: hasta donde se recuerdan. Aviso: Sin límite aquí y en Máx. de criaturas puede hacer que el juego deje de funcionar.",
+      "last": "Sin límite"
+    },
+    "playerMaxDistance": {
+      "name": "Renderizado de jugadores",
+      "tooltip": "Hasta qué distancia se muestran los jugadores lejanos.",
+      "last": "Sin límite"
+    },
+    "entityMaxDistance": {
+      "name": "Renderizado de entidades",
+      "tooltip": "Hasta qué distancia se muestran las barcas, los vehículos y los maniquíes lejanos, aparte de las criaturas. Sin límite: hasta donde se recuerdan.",
+      "last": "Sin límite"
+    },
+    "birdMaxDistance": {
+      "name": "Distancia de aves",
+      "tooltip": "Hasta qué distancia pueden volar las aves. Las lejanas son solo unos pocos píxeles, como las aves de verdad. Sin Voxy, Distant Horizons u otro mod de terreno lejano, no más allá de la distancia de renderizado, tras la cual la niebla las oculta."
+    },
+    "maxDistantMobs": {
+      "name": "Máx. de criaturas",
+      "tooltip": "Cuántas criaturas lejanas se muestran a la vez, las más cercanas primero, criaturas adivinadas incluidas. Bajarlo mejora el rendimiento. Aviso: Sin límite aquí y en Renderizado de criaturas puede hacer que el juego deje de funcionar.",
+      "last": "Sin límite",
+      "first": "Ninguna"
+    },
+    "targetFpsOn": {
+      "name": "FPS objetivo",
+      "tooltip": "Los FPS a los que apunta el mod. Parte de tus opciones, muestra más poco a poco mientras el juego aguanta, y menos cuando va más lento.\n\nAjusta estas, en gris mientras tanto: Máx. de criaturas, Renderizado de criaturas, Renderizado de entidades, Renderizado de jugadores, Máx. desconectados, Densidad de aves, Distancia de aves.\n\nAl desactivarlo, tus opciones vuelven a ser las de antes. Si otra cosa ralentiza el juego, se usan tal cual.",
+      "values": {
+        "on": "SÍ",
+        "off": "NO"
+      }
+    },
+    "targetFps": {
+      "name": "Objetivo",
+      "tooltip": "Los FPS a los que apunta el mod. Nunca más de lo que permitan los FPS máximos del juego o el VSync."
+    },
+    "preset": {
+      "name": "Plantilla",
+      "tooltip": "Ajusta las opciones de abajo en valores razonables para la calidad deseada: cuántas entidades lejanas se muestran y hasta dónde. Alto y Ultra son para ordenadores potentes. Patata es para los ordenadores más modestos: casi todas las criaturas lejanas se dibujan como imágenes simplificadas. Cambiar una opción a mano pasa a Personalizado.",
+      "values": {
+        "potato": "Patata",
+        "low": "Bajo",
+        "normal": "Normal",
+        "high": "Alto",
+        "ultra": "Ultra"
+      }
+    },
+    "impostors": {
+      "name": "Criaturas simplificadas",
+      "tooltip": "A partir de cierta distancia, las criaturas se dibujan como imágenes en lugar de modelos 3D completos. La diferencia apenas se nota de lejos, y el rendimiento mejora mucho con muchas criaturas.\n\nImpacto en el rendimiento: Alto",
+      "values": {
+        "classic": "Clásico",
+        "octahedral": "Octaédrico",
+        "off": "NO"
+      }
+    },
+    "impostorEntities": {
+      "name": "Entidades simplificadas",
+      "tooltip": "Las barcas, los vehículos y los maniquíes también se simplifican, como las criaturas. NO: mantienen su modelo completo a cualquier distancia.\n\nImpacto en el rendimiento: Medio",
+      "values": {
+        "classic": "Clásico",
+        "octahedral": "Octaédrico",
+        "off": "NO"
+      }
+    },
+    "distantMobs": {
+      "name": "Mostrar criaturas",
+      "tooltip": "Los animales, aldeanos y gólems siguen visibles fuera de alcance, donde estaban: deambulan, miran a su alrededor y pastan.",
+      "values": {
+        "on": "SÍ",
+        "off": "NO"
+      }
+    },
+    "seedMobs": {
+      "name": "Criaturas adivinadas",
+      "tooltip": "Las criaturas adivinadas son las que el mundo pondría en las tierras que nadie ha explorado aún, calculadas a partir de la semilla: en un jugador y en un servidor con el mod.\n\nEn los demás casos se adivinan según los biomas que registró Voxy o Distant Horizons: los tipos de criaturas propios del lugar, no las del servidor.\n\nEs una suposición, no un avistamiento: puede que no estén cuando llegues.",
+      "values": {
+        "on": "SÍ",
+        "off": "NO"
+      }
+    },
+    "enabled": {
+      "name": "Mostrar jugadores",
+      "tooltip": "Sigue mostrando a los demás jugadores más allá de la distancia a la que el servidor deja de enviarlos. La tecla «Mostrar/ocultar jugadores lejanos» también lo cambia.",
+      "values": {
+        "on": "SÍ",
+        "off": "NO"
+      }
+    },
+    "offlinePlayers": {
+      "name": "Mostrar desconectados",
+      "tooltip": "Los jugadores que se desconectan se quedan donde estaban hasta que vuelven. NO: ni se muestran ni se recuerdan.",
+      "values": {
+        "on": "SÍ",
+        "off": "NO"
+      }
+    },
+    "skyBirds": {
+      "name": "Mostrar aves",
+      "tooltip": "Aves y murciélagos por todas partes: bandadas, gansos, aves rapaces, gaviotas, palomas, petirrojos, herrerillos, patos, murciélagos de noche. Nadie más los ve.",
+      "values": {
+        "on": "SÍ",
+        "off": "NO"
+      }
+    },
+    "chooseMobs": {
+      "name": "Criaturas y entidades...",
+      "tooltip": "Elige una a una qué criaturas, barcas y otras entidades siguen visibles a lo lejos."
+    },
+    "chooseBirds": {
+      "name": "Tipos de aves...",
+      "tooltip": "Elige qué tipos de aves aparecen."
+    }
+  }
+}

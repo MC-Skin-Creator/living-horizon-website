@@ -1,6 +1,6 @@
 import { APP_BASE_HREF } from '@angular/common';
 import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
-import { provideRouter, withInMemoryScrolling } from '@angular/router';
+import { provideRouter, withInMemoryScrolling, withRouterConfig } from '@angular/router';
 import { routes } from './app.routes';
 
 export const appConfig: ApplicationConfig = {
@@ -10,6 +10,8 @@ export const appConfig: ApplicationConfig = {
     provideRouter(
       routes,
       withInMemoryScrolling({ anchorScrolling: 'enabled', scrollPositionRestoration: 'enabled' }),
+      // A link to the section already in the address scrolls back to it.
+      withRouterConfig({ onSameUrlNavigation: 'reload' }),
     ),
     // The site's folder, as the browser resolved the page's base. Angular would resolve a
     // relative base once more: `../` on `…/mods/` would then point above the site.
