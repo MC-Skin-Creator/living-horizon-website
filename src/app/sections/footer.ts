@@ -2,6 +2,7 @@ import { LangPicker } from '../shared/lang-picker';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { SITE } from '../config/site';
+import { ProjectData } from '../data/project-data';
 import { I18n } from '../i18n/i18n';
 import { Icon } from '../shared/icon';
 
@@ -36,7 +37,9 @@ import { Icon } from '../shared/icon';
             <a routerLink="/mods">{{ t.pages.mods.title }}</a>
             <a routerLink="/modpacks">{{ t.pages.modpacks.title }}</a>
             <a routerLink="/changelog">{{ t.common.changelog }}</a>
-            <a routerLink="/testing">{{ t.nav.testing }}</a>
+            @if (data.hasTests()) {
+              <a routerLink="/testing">{{ t.nav.testing }}</a>
+            }
             <a routerLink="/support">{{ t.nav.support }}</a>
             <a [href]="site.links.readme" target="_blank" rel="noopener">{{ t.footer.docs }}</a>
             <a [href]="site.links.license" target="_blank" rel="noopener">{{ t.footer.license }}</a>
@@ -186,6 +189,7 @@ import { Icon } from '../shared/icon';
 })
 export class Footer {
   protected readonly site = SITE;
+  protected readonly data = inject(ProjectData);
   protected readonly i18n = inject(I18n);
   protected readonly year = new Date().getFullYear();
 }

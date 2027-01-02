@@ -57,7 +57,7 @@ export const zhCN: Messages = {
     testing: {
       title: '测试构建',
       description:
-        '在发布前试玩 Living Horizon 的下一个版本：按你的游戏版本和加载器下载最新测试构建，看看它带来了什么。',
+        'Living Horizon 的测试构建：发布前的下一个版本，以及只加入一项改动的版本，例如对其他模组的支持。',
     },
     support: {
       title: '支持本项目',
@@ -650,6 +650,7 @@ export const zhCN: Messages = {
     needs: { before: '· 需要', after: '' },
     untested: '装上此文件后游戏能启动，但还没有人告诉我们它在世界中是否正常',
     jar: '下载 jar',
+    allFiles: 'GitHub 上的全部文件',
     releasePage: '从发布页面获取',
     sameJar: '服务器上用同一个 jar',
     pick: '在发布页面或 CurseForge 上选择你的文件。',
@@ -702,19 +703,36 @@ export const zhCN: Messages = {
     failedLink: '在 GitHub 上查看列表',
   },
 
-  /** The testing page: the latest build of develop for the testers, what it brings, the ones before. */
+  /** The testing page: the latest build of develop, then the latest of each open pull request. */
   testing: {
     eyebrow: '测试',
     title: '抢先试玩下一个版本，',
     accent: '赶在发布之前。',
     text: '每项改动一准备好就会推出测试构建，覆盖每个游戏版本和加载器。告诉我们你发现了什么：你的反馈决定这个版本何时发布。',
+    /** The latest build of develop: everything ready for the next version. */
+    general: {
+      title: '下一个版本',
+      text: '这个版本包含已为下次发布准备好的全部改动。',
+    },
+    /** The builds of a pull request each, still open on GitHub. */
+    single: {
+      title: '一次一项改动',
+      text: '这些版本各加入一项模组中还没有的改动，例如对其他模组的支持。',
+    },
+    /** The mods a pull request's build is for, by name. */
+    compat: (mods: string) => `${mods} 兼容性`,
+    pull: (n: number) => `拉取请求 #${n}`,
+    /** What a pull request's build holds besides its own change. */
+    builtOn: {
+      develop: '基于仍在开发中的下一个版本',
+      main: '基于已发布的版本',
+      other: (branch: string) => `基于 ${branch} 分支`,
+    },
+    /** A pull request's build published before the latest release. */
+    older: (version: string) => `制作于 v${version} 之前：可能缺少该版本的部分改动。`,
     latest: '最新测试构建',
     badge: '测试构建',
     warning: '这个版本尚未完成：可能会出问题。试用前请先备份你的世界。',
-    version: 'Minecraft 版本',
-    loader: '加载器',
-    download: '下载 jar',
-    allFiles: 'GitHub 上的全部文件',
     notes: '带来了什么',
     /** Shown in a language other than English: the notes come from GitHub. */
     notesEnglish: '直接取自 GitHub 上的构建，为英文。',

@@ -57,7 +57,7 @@ export const ja: Messages = {
     testing: {
       title: 'テストビルド',
       description:
-        'Living Horizonの次のバージョンを、リリース前に試せます。ゲームバージョンとローダーに合う最新のテストビルドをダウンロードして、変更内容を確かめてください。',
+        'Living Horizonのテストビルド。リリース前の次のバージョンと、ほかのMODへの対応など、変更を1つだけ加えたバージョンを試せます。',
     },
     support: {
       title: 'プロジェクトを支援',
@@ -682,6 +682,7 @@ export const ja: Messages = {
     untested:
       'このファイルでゲームは起動しますが、ワールドで動作するかどうかの報告はまだありません',
     jar: 'jarをダウンロード',
+    allFiles: 'GitHubのすべてのファイル',
     releasePage: 'リリースページから入手',
     sameJar: '同じjarをサーバーにも',
     pick: 'リリースページかCurseForgeでファイルを選んでください。',
@@ -734,20 +735,38 @@ export const ja: Messages = {
     failedLink: 'GitHubで一覧を見る',
   },
 
-  /** The testing page: the latest build of develop for the testers, what it brings, the ones before. */
+  /** The testing page: the latest build of develop, then the latest of each open pull request. */
   testing: {
     eyebrow: 'テスト',
     title: '次のバージョンを試そう、',
     accent: 'リリースより先に。',
     text: 'テストビルドは変更の準備ができるとすぐ、すべてのゲームバージョンとローダー向けに出ます。見つけたことを教えてください。みなさんの報告でリリースの時期が決まります。',
+    /** The latest build of develop: everything ready for the next version. */
+    general: {
+      title: '次のバージョン',
+      text: '次のリリースに向けて準備ができた変更が、すべて入っています。',
+    },
+    /** The builds of a pull request each, still open on GitHub. */
+    single: {
+      title: '変更を1つずつ',
+      text: 'それぞれ、ほかのMODへの対応など、MODにまだない変更を1つ加えたバージョンです。',
+    },
+    /** The mods a pull request's build is for, by name. */
+    compat: (mods: string) => `${mods}との互換性`,
+    pull: (n: number) => `プルリクエスト #${n}`,
+    /** What a pull request's build holds besides its own change. */
+    builtOn: {
+      develop: '開発中の次のバージョンがベース',
+      main: 'リリース済みのバージョンがベース',
+      other: (branch: string) => `${branch}ブランチがベース`,
+    },
+    /** A pull request's build published before the latest release. */
+    older: (version: string) =>
+      `v${version}より前に作られたため、そのバージョンの変更の一部が入っていないことがあります。`,
     latest: '最新のテストビルド',
     badge: 'テストビルド',
     warning:
       'このバージョンは未完成で、不具合が起きるかもしれません。試す前にワールドをバックアップしてください。',
-    version: 'Minecraftのバージョン',
-    loader: 'ローダー',
-    download: 'jarをダウンロード',
-    allFiles: 'GitHubのすべてのファイル',
     notes: 'このビルドの内容',
     /** Shown in a language other than English: the notes come from GitHub. */
     notesEnglish: 'GitHubのビルドからそのまま、英語で表示しています。',

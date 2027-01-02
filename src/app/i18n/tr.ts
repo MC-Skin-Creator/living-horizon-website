@@ -60,7 +60,7 @@ export const tr: Messages = {
     testing: {
       title: 'Test sürümleri',
       description:
-        "Living Horizon'ın bir sonraki sürümünü çıkmadan önce deneyin: oyun sürümünüz ve yükleyiciniz için en son test sürümünü indirin, neler getirdiğine bakın.",
+        "Living Horizon'ın test sürümleri: çıkmadan önce bir sonraki sürüm ve başka bir modun desteği gibi tek bir değişiklik ekleyen sürümler.",
     },
     support: {
       title: 'Projeyi destekleyin',
@@ -700,6 +700,7 @@ export const tr: Messages = {
     untested:
       'Oyun bu dosyayla açılıyor, ama bir dünyada çalışıp çalışmadığını henüz kimse bize söylemedi',
     jar: "Jar'ı indirin",
+    allFiles: "GitHub'daki tüm dosyalar",
     releasePage: 'Sürüm sayfasından edinin',
     sameJar: 'Aynı jar sunucunuza da kurulur',
     pick: "Dosyanızı sürüm sayfasından ya da CurseForge'dan seçin.",
@@ -753,20 +754,38 @@ export const tr: Messages = {
     failedLink: "Listeyi GitHub'da görün",
   },
 
-  /** The testing page: the latest build of develop for the testers, what it brings, the ones before. */
+  /** The testing page: the latest build of develop, then the latest of each open pull request. */
   testing: {
     eyebrow: 'Test',
     title: 'Bir sonraki sürümü deneyin',
     accent: 'çıkmadan önce.',
     text: 'Test sürümleri bir değişiklik hazır olur olmaz, her oyun sürümü ve her yükleyici için çıkar. Bulduklarınızı bize söyleyin: sürümün ne zaman çıkacağına raporlarınız karar verir.',
+    /** The latest build of develop: everything ready for the next version. */
+    general: {
+      title: 'Bir sonraki sürüm',
+      text: 'Bu sürümde, bir sonraki çıkış için hazır olan tüm değişiklikler var.',
+    },
+    /** The builds of a pull request each, still open on GitHub. */
+    single: {
+      title: 'Her seferinde tek bir değişiklik',
+      text: 'Bu sürümlerin her biri, başka bir modun desteği gibi, modda henüz olmayan bir değişiklik ekler.',
+    },
+    /** The mods a pull request's build is for, by name. */
+    compat: (mods: string) => `${mods} uyumluluğu`,
+    pull: (n: number) => `Pull request #${n}`,
+    /** What a pull request's build holds besides its own change. */
+    builtOn: {
+      develop: 'Hâlâ geliştirilen bir sonraki sürüme dayanıyor',
+      main: 'Yayımlanmış bir sürüme dayanıyor',
+      other: (branch: string) => `${branch} dalına dayanıyor`,
+    },
+    /** A pull request's build published before the latest release. */
+    older: (version: string) =>
+      `v${version} sürümünden önce yapıldı: o sürümün bazı değişiklikleri eksik olabilir.`,
     latest: 'En son test sürümü',
     badge: 'Test sürümü',
     warning:
       'Bu sürüm henüz tamamlanmadı: bazı şeyleri bozabilir. Denemeden önce dünyalarınızı yedekleyin.',
-    version: 'Minecraft sürümü',
-    loader: 'Yükleyici',
-    download: "Jar'ı indirin",
-    allFiles: "GitHub'daki tüm dosyalar",
     notes: 'Neler getiriyor',
     /** Shown in a language other than English: the notes come from GitHub. */
     notesEnglish: "Doğrudan GitHub'daki sürümden, İngilizce.",

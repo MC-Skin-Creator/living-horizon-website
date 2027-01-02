@@ -57,7 +57,7 @@ export const uk: Messages = {
     testing: {
       title: 'Тестові збірки',
       description:
-        'Спробуйте наступну версію Living Horizon до її виходу: завантажте останню тестову збірку для своєї версії гри й завантажувача та подивіться, що в ній нового.',
+        'Тестові збірки Living Horizon: наступна версія до її виходу та збірки з однією зміною, наприклад із підтримкою іншого мода.',
     },
     support: {
       title: 'Підтримати проєкт',
@@ -719,6 +719,7 @@ export const uk: Messages = {
     needs: { before: '· потрібен', after: '' },
     untested: 'Із цим файлом гра запускається, але нам ще ніхто не сказав, чи працює він у світі',
     jar: 'Завантажити jar',
+    allFiles: 'Усі файли на GitHub',
     releasePage: 'Завантажити на сторінці релізу',
     sameJar: 'Той самий jar ставиться на ваш сервер',
     pick: 'Виберіть свій файл на сторінці релізу або на CurseForge.',
@@ -784,20 +785,37 @@ export const uk: Messages = {
     failedLink: 'Відкрити список на GitHub',
   },
 
-  /** The testing page: the latest build of develop for the testers, what it brings, the ones before. */
+  /** The testing page: the latest build of develop, then the latest of each open pull request. */
   testing: {
     eyebrow: 'Тестування',
     title: 'Спробуйте наступну версію',
     accent: 'до її виходу.',
     text: 'Тестові збірки виходять, щойно зміна готова, для кожної версії гри й завантажувача. Розкажіть, що ви знайшли: від ваших звітів залежить, коли вийде версія.',
+    /** The latest build of develop: everything ready for the next version. */
+    general: {
+      title: 'Наступна версія',
+      text: 'У цій збірці всі зміни, готові до наступного релізу.',
+    },
+    /** The builds of a pull request each, still open on GitHub. */
+    single: {
+      title: 'По одній зміні',
+      text: 'Кожна з цих збірок додає одну зміну, якої ще немає в моді, наприклад підтримку іншого мода.',
+    },
+    /** The mods a pull request's build is for, by name. */
+    compat: (mods: string) => `Сумісність із ${mods}`,
+    pull: (n: number) => `Pull request #${n}`,
+    /** What a pull request's build holds besides its own change. */
+    builtOn: {
+      develop: 'На основі наступної версії, яка ще в розробці',
+      main: 'На основі версії, що вже вийшла',
+      other: (branch: string) => `На основі гілки ${branch}`,
+    },
+    /** A pull request's build published before the latest release. */
+    older: (version: string) => `Зроблена до v${version}: у ній може не бути змін із цієї версії.`,
     latest: 'Остання тестова збірка',
     badge: 'Тестова збірка',
     warning:
       'Ця версія не завершена: щось може зламатися. Зробіть резервну копію світів, перш ніж пробувати.',
-    version: 'Версія Minecraft',
-    loader: 'Завантажувач',
-    download: 'Завантажити jar',
-    allFiles: 'Усі файли на GitHub',
     notes: 'Що нового',
     /** Shown in a language other than English: the notes come from GitHub. */
     notesEnglish: 'Просто зі збірки на GitHub, англійською.',

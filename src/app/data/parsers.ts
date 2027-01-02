@@ -4,21 +4,18 @@ import {
   ChangelogVersion,
   ChangeEntry,
   TestBuild,
-  TestJar,
   GhRelease,
   Inline,
+  Jar,
   LOADERS,
   Loader,
+  OpenPull,
+  PullBuild,
   Release,
   TargetRow,
   TargetStatus,
 } from './models';
-import { isOfficialTag } from './sources';
-
-/** Development builds (`v0.5.0-dev.43`) are published for testing, not announced. */
-export function isDevTag(tag: string): boolean {
-  return /-dev\./i.test(tag);
-}
+import { BUILT_ON, isDevTag, isOfficialTag, jarPrefix, pullOfTag, splitRefs } from './sources';
 
 /** Official releases, newest first: never a build for testing. */
 export function parseReleases(releases: GhRelease[] | undefined): Release[] {
@@ -31,51 +28,89 @@ export function parseReleases(releases: GhRelease[] | undefined): Release[] {
       title: r.name ?? r.tag_name,
       url: r.html_url,
       date: r.published_at,
-      assets: r.assets ?? [],
+      jars: parseJars(r),
     }))
     .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
 }
 
-/** A test build's file: `livinghorizon-0.22.0-dev.1430+mc1.21.11-neoforge.jar`. */
-const TEST_JAR = /^livinghorizon-.+?\+mc(.+?)(?:-(quilt|neoforge|forge))?\.jar$/;
+/** A release's files. Their addresses follow from its page's and their names. */
+function parseJars(r: GhRelease): Jar[] {
+  const folder = r.html_url.replace('/releases/tag/', '/releases/download/');
+  return (r.files ?? []).map((file) => {
+    const [, minecraft, loader] = /^(.+?)(?:-(quilt|neoforge|forge))?$/.exec(file)!;
+    const name = `${jarPrefix(r.tag_name)}${file}.jar`;
+    return {
+      minecraft,
+      loader: (loader as Loader) ?? 'fabric',
+      url: `${folder}/${encodeURIComponent(name)}`,
+      name,
+    };
+  });
+}
+
+/**
+ * A test build. Its notes open with what the page says itself, a warning or what it was built
+ * on, then hold the next version's changelog in the mod's layout.
+ */
+function parseTestBuild(r: GhRelease): TestBuild {
+  const version = r.tag_name.replace(/^v/i, '');
+  const changes = r.body?.replace(/^A build of [\s\S]*?\n\s*\n/, '').replace(BUILT_ON, '');
+  return {
+    version,
+    url: r.html_url,
+    date: r.published_at,
+    downloads: r.downloads ?? 0,
+    jars: parseJars(r),
+    notes: changes ? (parseChangelog(`## ${version}\n\n${changes}`)[0] ?? null) : null,
+  };
+}
+
+const newestFirst = (a: TestBuild, b: TestBuild) => (b.date ?? '').localeCompare(a.date ?? '');
 
 /**
  * The builds of develop published for the testers (`vX.Y.Z-dev.N` pre-releases), newest
- * first, with the files and notes of those the source kept them for. A build's notes open
- * with a warning paragraph, then the next version's changelog in the mod's layout.
+ * first, with the files and notes of those the source kept them for. Only those of a version
+ * that is not released yet: once 0.24.0 is out, its test builds have nothing left to try.
  */
 export function parseTestBuilds(releases: GhRelease[] | undefined): TestBuild[] {
   if (!releases) return [];
+  const latest = parseReleases(releases)[0]?.version;
   return releases
     .filter((r) => !r.draft && isDevTag(r.tag_name))
-    .map((r): TestBuild => {
-      const version = r.tag_name.replace(/^v/i, '');
-      const jars = (r.assets ?? []).flatMap((a): TestJar[] => {
-        const m = TEST_JAR.exec(a.name);
-        return m
-          ? [
-              {
-                minecraft: m[1],
-                loader: (m[2] as Loader) ?? 'fabric',
-                url: a.browser_download_url,
-                name: a.name,
-              },
-            ]
-          : [];
-      });
-      // The warning paragraph says what a test build is: the page says it itself.
-      const body = (r.body ?? '').replace(/^A build of develop[\s\S]*?\n\s*\n/, '');
-      const notes = r.body ? (parseChangelog(`## ${version}\n\n${body}`)[0] ?? null) : null;
-      return {
-        version,
-        url: r.html_url,
-        date: r.published_at,
-        downloads: r.downloads ?? 0,
-        jars,
-        notes,
-      };
-    })
-    .sort((a, b) => (b.date ?? '').localeCompare(a.date ?? ''));
+    .map(parseTestBuild)
+    .filter((b) => !latest || compareVersions(b.version.split('-')[0], latest) > 0)
+    .sort(newestFirst);
+}
+
+/**
+ * The latest build of each pull request still open (`vX.Y.Z-pr.<number>.<B>` pre-releases),
+ * newest first. Its notes hold its own changes only (`ownNotes` in sources.ts), after a line
+ * that says what it was built on: "**title** (link), on top of `develop`."
+ */
+export function parsePullBuilds(
+  releases: GhRelease[] | undefined,
+  pulls: OpenPull[] | undefined,
+): PullBuild[] {
+  const latest = new Map<number, PullBuild>();
+  for (const r of releases ?? []) {
+    const number = pullOfTag(r.tag_name);
+    const pull = pulls?.find((p) => p.number === number);
+    if (r.draft || !number || !pull) continue;
+    const build = parseTestBuild(r);
+    const known = latest.get(number);
+    if (known && newestFirst(build, known) >= 0) continue;
+    const compat = build.notes?.groups.filter((g) => g.kind === 'compat') ?? [];
+    const mods = compat.flatMap((g) => g.entries.map((e) => e.subject.map((s) => s.text).join('')));
+    const title = pull.title.replace(/^\w+(?:\([^)]*\))?!?:\s*/, '');
+    latest.set(number, {
+      ...build,
+      number,
+      title: title.charAt(0).toUpperCase() + title.slice(1),
+      base: BUILT_ON.exec(r.body ?? '')?.[1] ?? null,
+      mods: [...new Set(mods.filter(Boolean))],
+    });
+  }
+  return [...latest.values()].sort(newestFirst);
 }
 
 /** Downloads of every file attached to a GitHub release, development builds included. */
@@ -375,13 +410,8 @@ export function parseChangelog(md: string | undefined): ChangelogVersion[] {
   return versions.filter((v) => v.groups.length);
 }
 
-/** The refs a bullet ends with, `(#512, #514)`, and the text before them. */
-const REFS = /\s*\((#\d+(?:,\s*#\d+)*)\)\s*$/;
-
 function parseEntry(line: string): ChangeEntry {
-  const r = REFS.exec(line);
-  const refs = r ? r[1].split(',').map((n) => Number(n.trim().slice(1))) : [];
-  const text = r ? line.slice(0, r.index) : line;
+  const { text, refs } = splitRefs(line);
   // `**Title** — text` before December 2026; `**Mod**: text` on a Compatibility line.
   const m = /^\*\*(.+?)\*\*\s*(?:[—–-]|:)\s*(.*)$/.exec(text);
   if (m) return { subject: parseInline(m[1]), body: parseInline(m[2]), refs };

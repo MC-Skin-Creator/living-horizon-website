@@ -57,7 +57,7 @@ export const ko: Messages = {
     testing: {
       title: '테스트 빌드',
       description:
-        'Living Horizon의 다음 버전을 출시 전에 써 보세요. 내 게임 버전과 로더에 맞는 최신 테스트 빌드를 다운로드하고 무엇이 달라졌는지 확인하세요.',
+        'Living Horizon의 테스트 빌드: 출시 전의 다음 버전과, 다른 모드 지원처럼 변경 하나만 더한 버전입니다.',
     },
     support: {
       title: '프로젝트 후원',
@@ -680,6 +680,7 @@ export const ko: Messages = {
     needs: { before: '·', after: '필요' },
     untested: '이 파일로 게임은 실행되지만, 세계에서 작동하는지는 아직 아무도 알려 주지 않았습니다',
     jar: 'jar 다운로드',
+    allFiles: 'GitHub의 모든 파일',
     releasePage: '릴리스 페이지에서 받기',
     sameJar: '같은 jar를 서버에도',
     pick: '릴리스 페이지나 CurseForge에서 파일을 고르세요.',
@@ -732,20 +733,38 @@ export const ko: Messages = {
     failedLink: 'GitHub에서 목록 보기',
   },
 
-  /** The testing page: the latest build of develop for the testers, what it brings, the ones before. */
+  /** The testing page: the latest build of develop, then the latest of each open pull request. */
   testing: {
     eyebrow: '테스트',
     title: '다음 버전을 먼저 써 보세요,',
     accent: '출시되기 전에.',
     text: '테스트 빌드는 변경이 준비되는 대로 모든 게임 버전과 로더용으로 나옵니다. 발견한 것을 알려 주세요. 여러분의 보고에 따라 출시 시기가 정해집니다.',
+    /** The latest build of develop: everything ready for the next version. */
+    general: {
+      title: '다음 버전',
+      text: '다음 출시를 위해 준비된 모든 변경이 들어 있습니다.',
+    },
+    /** The builds of a pull request each, still open on GitHub. */
+    single: {
+      title: '변경을 하나씩',
+      text: '각 버전은 다른 모드 지원처럼 모드에 아직 없는 변경을 하나 더합니다.',
+    },
+    /** The mods a pull request's build is for, by name. */
+    compat: (mods: string) => `${mods} 호환성`,
+    pull: (n: number) => `풀 리퀘스트 #${n}`,
+    /** What a pull request's build holds besides its own change. */
+    builtOn: {
+      develop: '아직 개발 중인 다음 버전 기반',
+      main: '출시된 버전 기반',
+      other: (branch: string) => `${branch} 브랜치 기반`,
+    },
+    /** A pull request's build published before the latest release. */
+    older: (version: string) =>
+      `v${version} 이전에 만들어져 그 버전의 일부 변경이 빠져 있을 수 있습니다.`,
     latest: '최신 테스트 빌드',
     badge: '테스트 빌드',
     warning:
       '이 버전은 아직 완성되지 않아 문제가 생길 수 있습니다. 써 보기 전에 세계를 백업하세요.',
-    version: 'Minecraft 버전',
-    loader: '로더',
-    download: 'jar 다운로드',
-    allFiles: 'GitHub의 모든 파일',
     notes: '달라진 점',
     /** Shown in a language other than English: the notes come from GitHub. */
     notesEnglish: 'GitHub의 빌드에서 그대로 가져온 영어 내용입니다.',

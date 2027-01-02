@@ -8,8 +8,8 @@
 
 .version {
   display: grid;
-  grid-template-columns: 200px 1fr;
-  gap: 20px 32px;
+  grid-template-columns: 250px minmax(0, 1fr);
+  gap: 20px 28px;
 
   &.latest {
     border-color: rgb(255 179 94 / 0.35);
@@ -28,6 +28,13 @@
   .num {
     font: 800 1.7rem/1 var(--font-display);
     letter-spacing: -0.02em;
+  }
+
+  // The latest version's button is the one to see; the older ones have a quieter one.
+  .get {
+    max-width: 100%;
+    margin-block: 4px;
+    white-space: normal;
   }
 
   time,
@@ -67,6 +74,14 @@
   display: grid;
   gap: 16px;
   min-width: 0;
+  align-content: start;
+}
+
+.files {
+  padding: 16px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
 }
 
 .side {
