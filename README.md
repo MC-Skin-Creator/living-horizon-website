@@ -230,7 +230,7 @@ GitHub Pages allows about 100 GB a month for the whole site, some 50,000 views o
 
 | Clip | What it shows |
 |---|---|
-| `distance-comes-alive` | Mobs live on past your render distance |
+| `distance-comes-alive` | Mobs past your simulation distance, on the blocks rendered by Voxy or Distant Horizons |
 | `distance-is-yours` | How far mobs are drawn, up to no limit |
 | `village-1500-blocks` | A village, 1,500 blocks away |
 | `pillager-patrol` | A pillager patrol, seen first |
