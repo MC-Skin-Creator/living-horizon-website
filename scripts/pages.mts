@@ -26,7 +26,8 @@ const PAGES = ['mods', 'modpacks', 'changelog', 'testing', 'support'];
 
 const OUT = new URL('../dist/living-horizon-website/browser/', import.meta.url);
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
-const SITE_URL = process.env['SITE_URL']?.replace(/\/?$/, '/');
+// GitHub Pages says `http:` until it holds the domain's certificate, never the case behind a proxy.
+const SITE_URL = process.env['SITE_URL']?.replace(/^http:/, 'https:').replace(/\/?$/, '/');
 
 // The dictionaries, bundled the way the app is: their imports carry no file extension.
 const bundle = await build({
