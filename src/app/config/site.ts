@@ -72,6 +72,26 @@ export const LINKS = {
 };
 
 /**
+ * Short addresses of the site that send straight to a page of the mod: `…/curseforge` opens
+ * its CurseForge page. `scripts/pages.mts` writes one small page for each at build time;
+ * share them anywhere. A name here must not be a page of the app (`app.routes.ts`).
+ */
+export const SHORT_LINKS: Record<string, string> = {
+  curseforge: LINKS.curseforge,
+  modrinth: LINKS.modrinth,
+  nexus: LINKS.nexus,
+  nexusmods: LINKS.nexus,
+  github: LINKS.github,
+  source: LINKS.github,
+  releases: LINKS.releases,
+  issues: LINKS.issues,
+  report: LINKS.newIssue,
+  discord: LINKS.discord,
+  wiki: LINKS.readme,
+  license: LINKS.license,
+};
+
+/**
  * Where to give money to the project, shown on the support page in this order, each a button
  * with its logo (a file of `public/img/logos/`, or none). The page leaves the block out while
  * the list is empty: add a platform here, never a link nobody gave.

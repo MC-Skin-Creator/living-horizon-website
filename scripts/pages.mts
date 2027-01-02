@@ -9,6 +9,9 @@
  * so this page carries the question and its answer for their preview, and sends a visitor on
  * to the home page with the question open (`?lang=fr#faq-frame-rate`).
  *
+ * Each short link of `SHORT_LINKS` (`src/app/config/site.ts`) gets a page that sends the
+ * visitor straight on: `…/curseforge` opens the mod's CurseForge page.
+ *
  * `SITE_URL` (the deploy workflow sets it from GitHub Pages) makes the preview pictures'
  * addresses absolute, as some apps want them.
  */
@@ -31,6 +34,7 @@ const bundle = await build({
     contents: `
       export { LANGUAGES } from './src/app/i18n/languages';
       export { FAQ_GROUPS, faqPage, faqSlug } from './src/app/sections/faq-groups';
+      export { SHORT_LINKS } from './src/app/config/site';
       import { en } from './src/app/i18n/en';
       import { fr } from './src/app/i18n/fr';
       import { de } from './src/app/i18n/de';
@@ -67,6 +71,7 @@ const i18n = (await import(
   faqPage: (lang: string, key: string) => string;
   faqSlug: (key: string) => string;
   DICTIONARIES: Record<string, Messages>;
+  SHORT_LINKS: Record<string, string>;
 };
 
 const escape = (text: string) =>
@@ -278,3 +283,30 @@ ${paragraphs.map((p) => `    <p>${escape(p)}</p>`).join('\n')}
   }
 }
 console.log(`pages: ${count} FAQ pages (faq/<lang>/<question>/index.html)`);
+
+// Short links: a page that sends on at once, which search engines read as a redirect.
+for (const [name, target] of Object.entries(i18n.SHORT_LINKS)) {
+  if (PAGES.includes(name) || name === 'faq') {
+    throw new Error(`pages: the short link "${name}" is a page of the site`);
+  }
+  const url = escape(target);
+  const page = `<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Living Horizon · ${escape(name)}</title>
+    <meta name="robots" content="noindex" />
+    <link rel="canonical" href="${url}" />
+    <meta http-equiv="refresh" content="0; url=${url}" />
+    <script>location.replace(${JSON.stringify(target)});</script>
+  </head>
+  <body>
+    <p><a href="${url}">${url}</a></p>
+  </body>
+</html>
+`;
+  const dir = new URL(`${name}/`, OUT);
+  await mkdir(dir, { recursive: true });
+  await writeFile(new URL('index.html', dir), page);
+}
+console.log(`pages: short links ${Object.keys(i18n.SHORT_LINKS).join(', ')}`);
