@@ -20,6 +20,29 @@ export const LANGUAGES = [
   { code: 'ko', name: '한국어', mod: 'ko_kr' },
 ] as const;
 
+/** The folder of a language's pages, from the site's root: `fr/`, and none for English. */
+export function langFolder(code: Lang): string {
+  return code === DEFAULT_LANG ? '' : `${code.toLowerCase()}/`;
+}
+
+/** The language whose folder a path starts with (`pt-br/mods/` → `pt-BR`), if any. */
+export function folderLang(path: string): Lang | null {
+  const folder = path.split('/')[0];
+  return (
+    LANGUAGES.find((l) => l.code !== DEFAULT_LANG && l.code.toLowerCase() === folder)?.code ?? null
+  );
+}
+
+/** The site's root, where the page's base points: `/` on its own domain. */
+export function siteRoot(): string {
+  return new URL(document.baseURI).pathname;
+}
+
+/** The language of the address, when it is a page of one (`/fr/mods/`). */
+export function addressLang(): Lang | null {
+  return folderLang(location.pathname.slice(siteRoot().length));
+}
+
 /** Chinese and Japanese put no space between words, nor between the halves of a heading. */
 export function isSpaceless(code: Lang): boolean {
   return LANGUAGES.some((l) => l.code === code && 'spaceless' in l);

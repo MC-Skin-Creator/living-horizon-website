@@ -3,6 +3,7 @@ import {
   Component,
   computed,
   inject,
+  input,
   linkedSignal,
   signal,
 } from '@angular/core';
@@ -37,7 +38,7 @@ interface Platform {
     @let t = i18n.t().download;
     <section class="section" id="download">
       <div class="container">
-        <header lhHead [texts]="t" [center]="true" lhReveal>
+        <header lhHead [texts]="t" [page]="page()" [center]="true" lhReveal>
           <p>{{ t.text.before }} <code>mods</code> {{ t.text.after }}</p>
         </header>
 
@@ -186,6 +187,8 @@ interface Platform {
   styleUrl: './download.scss',
 })
 export class Download {
+  /** On a page of its own: its heading is the `h1`. */
+  readonly page = input(false);
   protected readonly site = SITE;
   protected readonly data = inject(ProjectData);
   protected readonly i18n = inject(I18n);

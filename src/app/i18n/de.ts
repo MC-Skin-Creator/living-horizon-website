@@ -43,6 +43,21 @@ export const de: Messages = {
   },
 
   pages: {
+    download: {
+      title: 'Herunterladen',
+      description:
+        'Lade Living Horizon für Fabric, Quilt, NeoForge oder Forge herunter: Wähle deine Minecraft-Version und hol dir die Datei.',
+    },
+    voxy: {
+      title: 'Voxy',
+      description:
+        'Sieh Kreaturen und Spieler auf den von Voxy dargestellten Blöcken, jenseits deiner Simulationsweite, mit der Minecraft-Mod Living Horizon.',
+    },
+    distantHorizons: {
+      title: 'Distant Horizons',
+      description:
+        'Sieh Kreaturen und Spieler auf den von Distant Horizons dargestellten Blöcken, jenseits deiner Simulationsweite, mit der Minecraft-Mod Living Horizon.',
+    },
     mods: {
       title: 'Kompatible Mods',
       description:
@@ -66,6 +81,44 @@ export const de: Messages = {
       title: 'Projekt unterstützen',
       description:
         'Wege, Living Horizon zu helfen: spenden, auf GitHub einen Stern geben, es mit deinem Setup testen, mitwirken oder davon erzählen.',
+    },
+  },
+
+  /** The pages about one far-terrain mod, for those who search by its name. */
+  guides: {
+    farfield: 'Kreaturen und Spieler auf den von Farfield dargestellten Blöcken, ohne Shader.',
+    platform: {
+      title: (n: string) => `Bei ${n} herunterladen`,
+      text: (n: string) =>
+        `Living Horizon ist bei ${n}. Wähle dort deine Minecraft-Version und deinen Loader.`,
+    },
+    mods: {
+      voxy: {
+        eyebrow: 'Mod-Kompatibilität',
+        title: 'Kreaturen und Spieler',
+        accent: 'auf den Blöcken von Voxy.',
+        text: 'Living Horizon zeigt Kreaturen und Spieler jenseits deiner Simulationsweite, auf den von Voxy dargestellten Blöcken.',
+        lines: [
+          'Auch mit Shaderpaketen.',
+          'Funktioniert im Einzelspieler und auf Servern.',
+          'Auf einem Server ohne die Mod kann dein Spiel mit Voxy erratene Kreaturen zeigen. Vor Ort können sie anders sein oder fehlen.',
+          'Je mehr Kreaturen du darstellst, desto mehr FPS kostet es.',
+          'Voxy ist optional: Living Horizon funktioniert auch ohne.',
+        ],
+      },
+      distantHorizons: {
+        eyebrow: 'Mod-Kompatibilität',
+        title: 'Kreaturen und Spieler',
+        accent: 'auf den Blöcken von Distant Horizons.',
+        text: 'Living Horizon zeigt Kreaturen und Spieler jenseits deiner Simulationsweite, auf den von Distant Horizons dargestellten Blöcken.',
+        lines: [
+          'Distant Horizons 2.3 und neuer.',
+          'Funktioniert im Einzelspieler und auf Servern.',
+          'Auf einem Server ohne die Mod kann dein Spiel mit Distant Horizons erratene Kreaturen zeigen. Vor Ort können sie anders sein oder fehlen.',
+          'Je mehr Kreaturen du darstellst, desto mehr FPS kostet es.',
+          'Distant Horizons ist optional: Living Horizon funktioniert auch ohne.',
+        ],
+      },
     },
   },
 

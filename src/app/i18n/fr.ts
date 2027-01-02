@@ -43,6 +43,21 @@ export const fr: Messages = {
   },
 
   pages: {
+    download: {
+      title: 'Télécharger',
+      description:
+        'Télécharge Living Horizon pour Fabric, Quilt, NeoForge ou Forge : choisis ta version de Minecraft et prends le fichier.',
+    },
+    voxy: {
+      title: 'Voxy',
+      description:
+        'Vois les mobs et les joueurs sur les blocs rendus par Voxy, au-delà de ta distance de simulation, avec le mod Living Horizon pour Minecraft.',
+    },
+    distantHorizons: {
+      title: 'Distant Horizons',
+      description:
+        'Vois les mobs et les joueurs sur les blocs rendus par Distant Horizons, au-delà de ta distance de simulation, avec le mod Living Horizon pour Minecraft.',
+    },
     mods: {
       title: 'Mods compatibles',
       description:
@@ -66,6 +81,44 @@ export const fr: Messages = {
       title: 'Soutenir le projet',
       description:
         "Les façons d'aider Living Horizon : faire un don, lui donner une étoile sur GitHub, le tester sur ta config, contribuer ou en parler.",
+    },
+  },
+
+  /** The pages about one far-terrain mod, for those who search by its name. */
+  guides: {
+    farfield: 'Les mobs et les joueurs sur les blocs rendus par Farfield, sans shaders.',
+    platform: {
+      title: (n: string) => `Télécharger sur ${n}`,
+      text: (n: string) =>
+        `Living Horizon est sur ${n}. Choisis-y ta version de Minecraft et ton loader.`,
+    },
+    mods: {
+      voxy: {
+        eyebrow: 'Compatibilité',
+        title: 'Les mobs et les joueurs',
+        accent: 'sur les blocs rendus par Voxy.',
+        text: 'Living Horizon affiche les mobs et les joueurs au-delà de ta distance de simulation, sur les blocs rendus par Voxy.',
+        lines: [
+          'Shaders compris.',
+          'Fonctionne en solo et sur les serveurs.',
+          'Sur un serveur sans le mod, Voxy permet à ton jeu d’afficher des mobs devinés. Ils peuvent être différents, ou absents, une fois sur place.',
+          'Plus tu affiches de mobs, plus ça coûte de FPS.',
+          'Voxy est facultatif : Living Horizon fonctionne aussi sans.',
+        ],
+      },
+      distantHorizons: {
+        eyebrow: 'Compatibilité',
+        title: 'Les mobs et les joueurs',
+        accent: 'sur les blocs rendus par Distant Horizons.',
+        text: 'Living Horizon affiche les mobs et les joueurs au-delà de ta distance de simulation, sur les blocs rendus par Distant Horizons.',
+        lines: [
+          'Distant Horizons 2.3 et plus.',
+          'Fonctionne en solo et sur les serveurs.',
+          'Sur un serveur sans le mod, Distant Horizons permet à ton jeu d’afficher des mobs devinés. Ils peuvent être différents, ou absents, une fois sur place.',
+          'Plus tu affiches de mobs, plus ça coûte de FPS.',
+          'Distant Horizons est facultatif : Living Horizon fonctionne aussi sans.',
+        ],
+      },
     },
   },
 

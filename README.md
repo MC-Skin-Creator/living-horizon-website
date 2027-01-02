@@ -19,9 +19,15 @@ section short: the table of game versions is folded. What grows with time and is
 own, with a preview and a "see all" link on the home page. The pages are routes of the app
 (`src/app/app.routes.ts`); `npm run build` gives each one an `index.html` of its own
 (`scripts/pages.mts`) so that GitHub Pages serves `…/mods/` opened directly. A new page: a
-route, its path in `PAGES` of `scripts/pages.mts`, its title and description under `pages`
+route, its path in `NAMED` of `scripts/pages.mts`, its title and description under `pages`
 of every dictionary (`pageMeta()` in its constructor), and a link in the nav or the footer.
 A link to a section of the home page from any page is a `routerLink="/"` with a `fragment`.
+
+**Languages**: each page has an address per language (`/mods/`, `/fr/mods/`), written by
+`scripts/pages.mts` with its title, description and `hreflang` links, and listed in
+`sitemap.xml`. The FAQ's pages (`faq/fr/frame-rate/`) read without any script. A new page of
+the app goes in `NAMED` of `scripts/pages.mts`; the pages of far-terrain mods (`/voxy/`) and of
+download platforms (`/download/modrinth/`) come from the lists of `src/app/pages/page-list.ts`.
 
 **Short links**: `…/curseforge`, `/modrinth`, `/nexus`, `/github`, `/releases`, `/issues`,
 `/report`, `/discord`, `/wiki`, `/license` open the mod's own pages. They are `SHORT_LINKS`
@@ -88,9 +94,7 @@ starts so it never shows English first.
   `/#faq-frame-rate`): opened, the page scrolls to the question and opens it. Its *Copy link*
   button, under the answer, gives the question's own page in the visitor's language,
   `faq/fr/frame-rate/`, which `scripts/pages.mts` writes for every question and language at
-  build time (`faqPage()` in `src/app/sections/faq-groups.ts`). Discord and other apps read
-  no script: that page carries the question, its answer and the mod's icon in its tags for
-  their preview, and sends a visitor on to `?lang=fr#faq-frame-rate`. The order of the
+  build time: the answer as a page of its own, for search engines and link previews. The order of the
   questions is `FAQ_GROUPS` there.
 - **Rare figures**: on some visits (`EGG_CHANCE`), an illustration hides one figure of the
   mod's own surprises far off: Herobrine on a ridge, a ghost, Bigfoot, a saucer

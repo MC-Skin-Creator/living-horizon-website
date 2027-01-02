@@ -18,7 +18,7 @@ export const faqSlug = (key: string) => key.replace(/[A-Z]/g, (c) => '-' + c.toL
 
 /**
  * The page of a question in a language, `faq/fr/frame-rate/`, relative to the site's root.
- * Built by `scripts/pages.mts` for link previews (Discord…); it opens the question on the
- * home page.
+ * Built by `scripts/pages.mts`: the answer as a page, for search engines and link previews
+ * (Discord…).
  */
 export const faqPage = (lang: string, key: string) => `faq/${lang.toLowerCase()}/${faqSlug(key)}/`;

@@ -1,19 +1,20 @@
 /*
- * Gives each page of the site but the home page an `index.html` of its own, so GitHub Pages
- * serves `…/mods/` and the others when they are opened directly instead of a 404. Each is the
- * home page's, one folder down: its base goes up a folder, and the app's router shows the page
- * the address names. Run after `ng build` (`npm run build` does).
+ * Writes the static pages GitHub Pages serves, after `ng build` (`npm run build` does).
+ *
+ * Each page of the site gets an `index.html` of its own in every language, `mods/`, `fr/mods/`:
+ * the built home page with its title, description and addresses in that language, its base
+ * pointing back to the root. The app reads the language from the folder and the page from the
+ * rest of the address.
  *
  * Each question of the FAQ also gets a page in every language, `faq/fr/frame-rate/`: the link
- * its "Copy link" button gives. Discord and other apps read no script, only the page's tags,
- * so this page carries the question and its answer for their preview, and sends a visitor on
- * to the home page with the question open (`?lang=fr#faq-frame-rate`).
+ * its "Copy link" button gives. It reads without any script, for search engines and link
+ * previews (Discord…): the question, its answer and the other questions.
  *
  * Each short link of `SHORT_LINKS` (`src/app/config/site.ts`) gets a page that sends the
  * visitor straight on: `…/curseforge` opens the mod's CurseForge page.
  *
- * `SITE_URL` (the deploy workflow sets it from GitHub Pages) makes the preview pictures'
- * addresses absolute, as some apps want them.
+ * `SITE_URL` (the deploy workflow sets it from GitHub Pages) gives the full addresses that
+ * search engines and previews want: pictures, canonical, `sitemap.xml` and `robots.txt`.
  */
 import { build } from 'esbuild';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -21,8 +22,15 @@ import { fileURLToPath } from 'node:url';
 import type { Messages } from '../src/app/i18n/en.ts';
 import type { Block, Segment } from '../src/app/i18n/rich.ts';
 
-/** Every path of `src/app/app.routes.ts` but the home page. */
-const PAGES = ['mods', 'modpacks', 'changelog', 'testing', 'support'];
+/** The pages of `src/app/app.routes.ts` named in `pages` of a dictionary, by their path. */
+const NAMED = {
+  download: 'download',
+  mods: 'mods',
+  modpacks: 'modpacks',
+  changelog: 'changelog',
+  testing: 'testing',
+  support: 'support',
+} as const;
 
 const OUT = new URL('../dist/living-horizon-website/browser/', import.meta.url);
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
@@ -33,7 +41,9 @@ const SITE_URL = process.env['SITE_URL']?.replace(/^http:/, 'https:').replace(/\
 const bundle = await build({
   stdin: {
     contents: `
-      export { LANGUAGES } from './src/app/i18n/languages';
+      export { LANGUAGES, langFolder } from './src/app/i18n/languages';
+      export { LINKS } from './src/app/config/site';
+      export { GUIDES, PLATFORMS, listedMeta } from './src/app/pages/page-list';
       export { FAQ_GROUPS, faqPage, faqSlug } from './src/app/sections/faq-groups';
       export { SHORT_LINKS } from './src/app/config/site';
       import { en } from './src/app/i18n/en';
@@ -68,6 +78,11 @@ const i18n = (await import(
   'data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64')
 )) as {
   LANGUAGES: readonly { code: string; mod: string; spaceless?: boolean }[];
+  langFolder: (code: string) => string;
+  LINKS: Record<string, string>;
+  GUIDES: Record<string, string>;
+  PLATFORMS: Record<string, unknown>;
+  listedMeta: (t: Messages, path: string) => { title: string; description: string };
   FAQ_GROUPS: { questions: string[] }[];
   faqPage: (lang: string, key: string) => string;
   faqSlug: (key: string) => string;
@@ -106,35 +121,43 @@ function cut(text: string, max: number, spaceless: boolean): string {
   return head.slice(0, end > max / 2 ? end : head.length).replace(/[\s,.;:،、，。]+$/, '') + '…';
 }
 
-// Each page's own head: its title and description (English; the app writes the visitor's
-// language once it runs), its address, the same page in every language, and on the home page
-// what the site is about for search engines (schema.org). The addresses need `SITE_URL`.
 const en = i18n.DICTIONARIES['en'];
-const LANG_PARAM = (code: string) => (code === 'en' ? '' : `?lang=${code}`);
+// Every path of the app but the home page.
+const PAGES = [
+  ...Object.keys(NAMED),
+  ...Object.keys(i18n.PLATFORMS).map((p) => `download/${p}`),
+  ...Object.keys(i18n.GUIDES),
+];
+const folder = i18n.langFolder;
+const full = (path: string) => (SITE_URL ?? '') + path;
+const locale = (mod: string) => mod.replace(/_(.*)/, (_, region) => `_${region.toUpperCase()}`);
 
-/** `<link>`s naming this page in every language. */
-function addresses(path: string): string {
+/** `<link>`s naming a page (`mods/`) in every language, and the one shown. */
+function addresses(page: string, lang: string): string {
   if (!SITE_URL) return '';
-  const url = SITE_URL + path;
-  // No canonical here: every language shares this file, and the app writes the canonical
-  // address of the language shown (`page-meta.ts`), or Google would take ?lang=fr for a copy.
+  const address = (code: string) => full(folder(code) + page);
   return [
-    `<meta property="og:url" content="${url}" />`,
+    `<meta property="og:url" content="${address(lang)}" />`,
+    // English at the root also answers `?lang=`: there the app writes the canonical address.
+    ...(lang === 'en' ? [] : [`<link rel="canonical" href="${address(lang)}" />`]),
     ...i18n.LANGUAGES.map(
-      (l) => `<link rel="alternate" hreflang="${l.code}" href="${url}${LANG_PARAM(l.code)}" />`,
+      (l) => `<link rel="alternate" hreflang="${l.code}" href="${address(l.code)}" />`,
     ),
-    `<link rel="alternate" hreflang="x-default" href="${url}" />`,
+    `<link rel="alternate" hreflang="x-default" href="${address('en')}" />`,
   ].join('\n    ');
 }
 
 /** The page's head with its own title and description. */
 function withHead(source: string, title: string, description: string, extra: string): string {
   return source
-    .replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(title)}</title>`)
-    .replace(/(name="description"\s+content=")[^"]*"/, `$1${escape(description)}"`)
-    .replace(/(property="og:title"\s+content=")[^"]*"/, `$1${escape(title)}"`)
-    .replace(/(property="og:description"\s+content=")[^"]*"/, `$1${escape(description)}"`)
-    .replace('</head>', extra ? `  ${extra}\n  </head>` : '</head>');
+    .replace(/<title>[\s\S]*?<\/title>/, () => `<title>${escape(title)}</title>`)
+    .replace(/(name="description"\s+content=")[^"]*"/, (_, a) => `${a}${escape(description)}"`)
+    .replace(/(property="og:title"\s+content=")[^"]*"/, (_, a) => `${a}${escape(title)}"`)
+    .replace(
+      /(property="og:description"\s+content=")[^"]*"/,
+      (_, a) => `${a}${escape(description)}"`,
+    )
+    .replace('</head>', () => (extra ? `  ${extra}\n  </head>` : '</head>'));
 }
 
 let html = await readFile(new URL('index.html', OUT), 'utf8');
@@ -162,13 +185,9 @@ const structured = SITE_URL
         applicationSubCategory: 'Minecraft mod',
         operatingSystem: 'Windows, macOS, Linux',
         offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-        downloadUrl: 'https://github.com/MC-Skin-Creator/living-horizon/releases',
+        downloadUrl: `${SITE_URL}download/`,
         author: { '@type': 'Person', name: 'clixmods', url: 'https://clixmods.github.io/' },
-        sameAs: [
-          'https://github.com/MC-Skin-Creator/living-horizon',
-          'https://www.curseforge.com/minecraft/mc-mods/living-horizon',
-          'https://www.nexusmods.com/minecraft/mods/1376',
-        ],
+        sameAs: [i18n.LINKS.github, i18n.LINKS.curseforge, i18n.LINKS.modrinth, i18n.LINKS.nexus],
       },
       {
         '@context': 'https://schema.org',
@@ -190,62 +209,94 @@ const structured = SITE_URL
       .join('\n    ')
   : '';
 
-// The pages one folder down start from the home page's head before its own additions.
-const nested = html.replace('<base href="./">', '<base href="../">');
-await writeFile(
-  new URL('index.html', OUT),
-  withHead(
-    html,
-    en.meta.title,
-    en.meta.description,
-    [addresses(''), structured].filter(Boolean).join('\n    '),
-  ),
-);
-for (const page of PAGES) {
-  const meta = en.pages[page as keyof Messages['pages']];
-  const dir = new URL(`${page}/`, OUT);
-  await mkdir(dir, { recursive: true });
-  await writeFile(
-    new URL('index.html', dir),
-    withHead(nested, `${meta.title} · Living Horizon`, meta.description, addresses(`${page}/`)),
-  );
-}
-console.log(`pages: ${PAGES.map((p) => `${p}/index.html`).join(', ')}`);
+/** Every address search engines are given, with the same page in the other languages. */
+const urls: { path: (code: string) => string }[] = [];
 
-// Every page in every language, for search engines (Search Console reads it at its address).
-if (SITE_URL) {
-  const entries = ['', ...PAGES.map((p) => `${p}/`)].map((path) => {
-    const url = SITE_URL + path;
-    const alternates = i18n.LANGUAGES.map(
-      (l) =>
-        `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${escape(url + LANG_PARAM(l.code))}" />`,
-    ).join('\n');
-    return `  <url>\n    <loc>${url}</loc>\n${alternates}\n  </url>`;
-  });
-  await writeFile(
-    new URL('sitemap.xml', OUT),
-    `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${entries.join('\n')}
-</urlset>
-`,
-  );
-  console.log(`pages: sitemap.xml, ${entries.length} pages in ${i18n.LANGUAGES.length} languages`);
+// The pages of the app, in every language. Each starts from the built home page's head.
+for (const page of ['', ...PAGES.map((p) => `${p}/`)]) {
+  urls.push({ path: (code) => folder(code) + page });
+  for (const lang of i18n.LANGUAGES) {
+    const t = i18n.DICTIONARIES[lang.code];
+    const name = page.slice(0, -1);
+    const own =
+      name in NAMED ? t.pages[NAMED[name as keyof typeof NAMED]] : name && i18n.listedMeta(t, name);
+    const meta = own
+      ? { title: `${own.title} · Living Horizon`, description: own.description }
+      : t.meta;
+    const path = folder(lang.code) + page;
+    const up = '../'.repeat(path.split('/').length - 1) || './';
+    const source = html
+      .replace('<base href="./">', `<base href="${up}">`)
+      .replace('<html lang="en"', `<html lang="${lang.code}"`);
+    const extra = [addresses(page, lang.code), path ? '' : structured].filter(Boolean);
+    const dir = new URL(path, OUT);
+    await mkdir(dir, { recursive: true });
+    await writeFile(
+      new URL('index.html', dir),
+      withHead(source, meta.title, meta.description, extra.join('\n    ')),
+    );
+  }
+}
+console.log(`pages: ${urls.length} pages in ${i18n.LANGUAGES.length} languages`);
+
+/** An answer as HTML. Links to a section of the home page go to it in the same language. */
+function answer(blocks: Block[], t: Messages, home: string): string {
+  const part = (s: Segment): string => {
+    if (typeof s === 'object' && 'strong' in s) return `<strong>${escape(s.strong)}</strong>`;
+    if (typeof s === 'object' && 'code' in s) return `<code>${escape(s.code)}</code>`;
+    if (typeof s === 'object' && 'link' in s) {
+      const target = i18n.LINKS[s.link];
+      const href = target.startsWith('#') ? home + target : target;
+      return `<a href="${escape(href)}">${escape(s.text)}</a>`;
+    }
+    return escape(segment(s, t));
+  };
+  const text = (parts: Segment[]) => parts.map(part).join('');
+  return blocks
+    .map((b) =>
+      Array.isArray(b)
+        ? `<p>${text(b)}</p>`
+        : `<ul>${b.list.map((li) => `<li>${text(li)}</li>`).join('')}</ul>`,
+    )
+    .join('\n      ');
 }
 
+const FAQ_STYLE = `body{margin:0;background:#0a0d1c;color:#eef0f8;font:17px/1.6 system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:32px 16px 64px}a{color:#ffb35e}h1{line-height:1.25}
+p,li{color:#c3c8da}strong{color:#eef0f8}nav{margin-top:40px}
+.btn{display:inline-block;margin-right:12px;padding:10px 18px;border-radius:12px;background:#ffb35e;color:#1d0f0c;font-weight:700;text-decoration:none}`;
+
+// The FAQ: one page per question and language, readable as it is.
 let count = 0;
-for (const lang of i18n.LANGUAGES) {
-  const t = i18n.DICTIONARIES[lang.code];
-  const spaceless = !!lang.spaceless;
-  const [base, region] = lang.mod.split('_');
-  for (const key of i18n.FAQ_GROUPS.flatMap((g) => g.questions)) {
-    const item = t.faq.questions[key as keyof Messages['faq']['questions']];
+for (const key of faqKeys) {
+  urls.push({ path: (code) => i18n.faqPage(code, key) });
+  for (const lang of i18n.LANGUAGES) {
+    const t = i18n.DICTIONARIES[lang.code];
+    const spaceless = !!lang.spaceless;
+    const item = t.faq.questions[key];
     const path = i18n.faqPage(lang.code, key);
     const paragraphs = plain(item.a, t, spaceless);
     const description = cut(paragraphs.join(spaceless ? '' : ' '), 300, spaceless);
-    // From `faq/<lang>/<question>/`, the home page is three folders up.
-    const home = `../../../?lang=${lang.code}#faq-${i18n.faqSlug(key)}`;
-    const image = `${SITE_URL ?? '../../../'}img/icon-512.png`;
+    // From `faq/<lang>/<question>/`, the root is three folders up.
+    const home = `../../../${folder(lang.code)}`;
+    const others = faqKeys
+      .filter((other) => other !== key)
+      .map(
+        (other) =>
+          `<li><a href="../${i18n.faqSlug(other)}/">${escape(t.faq.questions[other].q)}</a></li>`,
+      )
+      .join('');
+    const alternates = SITE_URL
+      ? [
+          `<link rel="canonical" href="${full(path)}" />`,
+          `<meta property="og:url" content="${full(path)}" />`,
+          ...i18n.LANGUAGES.map(
+            (l) =>
+              `<link rel="alternate" hreflang="${l.code}" href="${full(i18n.faqPage(l.code, key))}" />`,
+          ),
+          `<link rel="alternate" hreflang="x-default" href="${full(i18n.faqPage('en', key))}" />`,
+        ].join('\n    ')
+      : '';
     const page = `<!doctype html>
 <html lang="${lang.code}">
   <head>
@@ -253,27 +304,30 @@ for (const lang of i18n.LANGUAGES) {
     <title>${escape(item.q)} · Living Horizon</title>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="${escape(description)}" />
-    <meta name="robots" content="noindex" />
     <meta name="theme-color" content="#ffb35e" />
+    <meta name="color-scheme" content="dark" />
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Living Horizon · ${escape(t.faq.eyebrow)}" />
     <meta property="og:title" content="${escape(item.q)}" />
     <meta property="og:description" content="${escape(description)}" />
-    <meta property="og:locale" content="${base}_${region.toUpperCase()}" />${
-      SITE_URL ? `\n    <meta property="og:url" content="${SITE_URL}${path}" />` : ''
-    }
-    <meta property="og:image" content="${image}" />
+    <meta property="og:locale" content="${locale(lang.mod)}" />
+    <meta property="og:image" content="${SITE_URL ?? '../../../'}img/icon-512.png" />
     <meta property="og:image:width" content="512" />
     <meta property="og:image:height" content="512" />
     <meta property="og:image:alt" content="Living Horizon" />
     <meta name="twitter:card" content="summary" />
-    <meta http-equiv="refresh" content="0; url=${escape(home)}" />
-    <script>location.replace(${JSON.stringify(home)});</script>
+    <link rel="icon" type="image/png" sizes="32x32" href="../../../favicon.png?v=2" />
+    ${alternates}
+    <style>${FAQ_STYLE}</style>
   </head>
   <body>
-    <h1>${escape(item.q)}</h1>
-${paragraphs.map((p) => `    <p>${escape(p)}</p>`).join('\n')}
-    <p><a href="${escape(home)}">Living Horizon</a></p>
+    <main>
+      <p><a href="${home}">Living Horizon</a> · ${escape(t.faq.eyebrow)}</p>
+      <h1>${escape(item.q)}</h1>
+      ${answer(item.a, t, home)}
+      <p><a class="btn" href="${home}download/">${escape(t.common.download)}</a></p>
+      <nav><ul>${others}</ul></nav>
+    </main>
   </body>
 </html>
 `;
@@ -287,7 +341,8 @@ console.log(`pages: ${count} FAQ pages (faq/<lang>/<question>/index.html)`);
 
 // Short links: a page that sends on at once, which search engines read as a redirect.
 for (const [name, target] of Object.entries(i18n.SHORT_LINKS)) {
-  if (PAGES.includes(name) || name === 'faq') {
+  const folders = i18n.LANGUAGES.map((l) => folder(l.code).slice(0, -1));
+  if (PAGES.includes(name) || folders.includes(name) || name === 'faq') {
     throw new Error(`pages: the short link "${name}" is a page of the site`);
   }
   const url = escape(target);
@@ -311,3 +366,31 @@ for (const [name, target] of Object.entries(i18n.SHORT_LINKS)) {
   await writeFile(new URL('index.html', dir), page);
 }
 console.log(`pages: short links ${Object.keys(i18n.SHORT_LINKS).join(', ')}`);
+
+// For search engines (Search Console reads the sitemap at its address).
+let robots = 'User-agent: *\nAllow: /\n';
+if (SITE_URL) {
+  const entries = urls.flatMap(({ path }) => {
+    const alternates = [
+      ...i18n.LANGUAGES.map(
+        (l) =>
+          `    <xhtml:link rel="alternate" hreflang="${l.code}" href="${escape(full(path(l.code)))}" />`,
+      ),
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${escape(full(path('en')))}" />`,
+    ].join('\n');
+    return i18n.LANGUAGES.map(
+      (l) => `  <url>\n    <loc>${escape(full(path(l.code)))}</loc>\n${alternates}\n  </url>`,
+    );
+  });
+  await writeFile(
+    new URL('sitemap.xml', OUT),
+    `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.join('\n')}
+</urlset>
+`,
+  );
+  robots += `\nSitemap: ${SITE_URL}sitemap.xml\n`;
+  console.log(`pages: sitemap.xml, ${entries.length} addresses`);
+}
+await writeFile(new URL('robots.txt', OUT), robots);

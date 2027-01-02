@@ -97,7 +97,7 @@ export class Faq {
 
   /**
    * The question's link, in the page's language: its own page (`faq/fr/frame-rate/`), whose
-   * preview on Discord and elsewhere shows the question and its answer, and which opens it.
+   * preview on Discord and elsewhere shows the question and its answer.
    */
   protected link(key: string): string {
     return new URL(faqPage(this.i18n.lang(), key), this.document.baseURI).href;
