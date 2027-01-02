@@ -13,8 +13,7 @@ Minecraft mod that gives life to the distance. Angular, fully static, deployed t
 | `/changelog` | Every version of the changelog |
 
 The home page keeps what convinces a player to install the mod, read top to bottom, each
-section short: the details of a feature open in a window, the table of game versions is
-folded. What grows with time and is looked up (mods, modpacks, versions) has a page of its
+section short: the table of game versions is folded. What grows with time and is looked up (mods, modpacks, versions) has a page of its
 own, with a preview and a "see all" link on the home page. The pages are routes of the app
 (`src/app/app.routes.ts`); `npm run build` gives each one an `index.html` of its own
 (`scripts/pages.mts`) so that GitHub Pages serves `…/mods/` opened directly. A new page: a
@@ -31,6 +30,7 @@ npm ci
 npm start            # http://localhost:4200
 npm run build        # dist/living-horizon-website/browser, relative base href
 npm run snapshot     # refresh public/data/snapshot.json
+npm run settings     # refresh the texts of the settings drawn on the site
 ```
 
 ## Where the data comes from
@@ -74,8 +74,8 @@ starts so it never shows English first.
   language.
 - **FAQ**: the questions of the mod's README, in `faq.questions` of every dictionary, grouped
   and ordered by `FAQ_GROUPS` in `src/app/sections/faq-groups.ts`. An answer is a list of paragraphs and
-  lists made of pieces (`src/app/i18n/rich.ts`): text, a setting's name, code, or a link of
-  `LINKS`. When the mod's README FAQ changes, change it here too.
+  lists made of pieces (`src/app/i18n/rich.ts`): text, bold text, code, a link of `LINKS`, or
+  settings of the mod. When the mod's README FAQ changes, change it here too.
   Each question has an id, `#faq-` and its key in kebab case (`frameRate` →
   `/#faq-frame-rate`): opened, the page scrolls to the question and opens it. Its *Copy link*
   button, under the answer, gives the question's own page in the visitor's language,
@@ -140,11 +140,22 @@ starts so it never shows English first.
 - **Features and servers**: the feature cards are in `src/app/sections/features.ts`, the
   multiplayer section and its table (what works in single player, on LAN, on a server with or
   without the mod) in `src/app/sections/servers.ts`, their texts under `features` and `servers`
-  in the dictionaries. Each card has a *More details* button: the card spreads across the
-  whole row, above the others, and shows how the feature works, part by part:
-  `features.items.<feature>.details`, a list of headings and rich blocks like the FAQ's
-  answers (`details()` in `src/app/i18n/rich.ts`). Keep both in step with the mod's README,
-  changelog and `docs/technical.md`.
+  in the dictionaries. A `wide` card takes the whole row, its clip beside its text. Keep them
+  in step with the mod's README, changelog and `docs/technical.md`.
+- **Settings**: a setting of the mod is never named in a sentence, it is drawn as in the game's
+  menu, and the visitor can move it and read its tooltip: `{ settings: ['mobMaxDistance'] }` at
+  the end of a rich sentence, or `<lh-setting key="mobMaxDistance" />`
+  (`src/app/shared/setting.ts`). Their ranges are in `src/app/config/settings.ts`, from the
+  mod's `FarConfigScreen.java`. Their names, tooltips and values, in every language, are word
+  for word those of the mod and of the game: `npm run settings` writes them to
+  `src/app/i18n/settings/` from the mod's `lang/` files and Minecraft's. Never edit them by
+  hand; run it when the mod changes one. To draw one more: a line in `SETTINGS`, then
+  `npm run settings`.
+  Their letters are `src/fonts/pixel.woff2`, built by `scripts/pixel-font.py` from two free
+  fonts in the shape of the game's (`src/fonts/OFL.txt`); it covers the Latin and Cyrillic
+  languages.
+- **The diagram** of the concept section (`src/app/sections/concept.ts`): the same land without
+  and with the mod. *Mob Render Distance* under it brings the far mobs in one by one.
 - **Get involved**: `src/app/sections/help.ts`, three cards (test, contribute, Discord) under
   `help` in the dictionaries. The compatibility report it opens is prefilled by
   `src/app/shared/report.ts`, also linked from the versions table.
@@ -159,7 +170,8 @@ starts so it never shows English first.
 - **Before / after**: the slider's tabs are `SITE.screenshots`, each a pair of in-game
   screenshots with the same framing, mod off then on: `<id>-before.webp` and `<id>-after.webp`
   in `public/img/compare/`, the tab's title and sentence in `compare.shots` of every
-  dictionary.
+  dictionary. The pictures are taken with the simulation distance shown on them
+  (`simulationDistance` in `SETTINGS`).
 - **Clips**: the in-game videos are in `public/media/`, and `<lh-clip clip="birds" />`
   (`src/app/shared/clip.ts`) shows one like a moving picture: silent, looping, playing only
   while it is on screen, with no player to see or click. A visitor who asked for less motion

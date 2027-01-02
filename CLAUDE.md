@@ -33,10 +33,11 @@ the nav; the browser's language is the default, and `?lang=fr` forces one.
   other files (`fr.ts`, `de.ts`, `es.ts`, `it.ts`, `pt-br.ts`, `pl.ts`, `tr.ts`, `ru.ts`, `uk.ts`,
   `zh-cn.ts`, `zh-tw.ts`, `ja.ts`, `ko.ts`). A key missing from one of them fails the build;
   a changed English sentence does not, so never leave the old translation behind it.
-- Names of the mod's settings (presets, *Mob Render Distance*, *Simplified Entities*,
-  *(offline)*…) use the mod's own translation, from `assets/livinghorizon/lang/<lang>.json` in
-  the mod repository; game words use the official Minecraft translation, but French, which says "mobs"
-  outside the settings' names, as the author does. Keep the site's register (French "tu", German "du"…).
+- A setting of the mod is never named in a sentence: it is drawn as in the game, with
+  `{ settings: […] }` (README, *Settings*). Its name, tooltip and values come from
+  `assets/livinghorizon/lang/<lang>.json` in the mod repository through `npm run settings`, never
+  by hand; game words use the official Minecraft translation, but French, which says "mobs"
+  outside the settings, as the author does. Keep the site's register (French "tu", German "du"…).
 - French puts a narrow no-break space (U+202F), never a plain space, before `? ! : ;` and inside
   `« »`, so the mark never starts a line on its own.
 - A sentence around a link, logo or highlighted word is a `{ before, …, after }` object, so each
@@ -60,6 +61,7 @@ Node 24 (Angular 22 needs 22.22.3+ or 24.15+).
 npm ci
 npm start           # http://localhost:4200, ?lang=de to see a language
 npm run build       # also type-checks every dictionary against en.ts
+npm run settings    # texts of the settings drawn on the site, from the mod and the game
 npx prettier --write "src/**/*.{ts,scss}"
 ```
 
