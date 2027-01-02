@@ -686,22 +686,26 @@ export const pl: Messages = {
         ],
       },
       modrinth: {
-        q: 'Dlaczego nie ma go już na Modrinth?',
+        q: 'Czy jest na Modrinth?',
         a: [
           [
-            'Living Horizon był na Modrinth jako ukryty. Po mojej drugiej prośbie o ponowne upublicznienie go Modrinth odrzucił projekt: nie da się go już tam w ogóle znaleźć. Rozmawiam z nimi, żeby spróbować go przywrócić.',
+            'Tak, na ',
+            { link: 'modrinth', text: 'swojej stronie na Modrinth' },
+            '. Modrinth odrzucił wcześniej projekt, a teraz jest on tam z powrotem, ale ukryty: nie pojawia się w wyszukiwarce Modrinth, potrzebny jest link. ',
+            { link: 'modrinthRules', text: 'Zasady Modrinth' },
+            ' nie pozwalają, aby projekt stworzony głównie z pomocą AI był publiczny.',
           ],
           [
-            'Do tego czasu te same pliki są na ',
+            'Te same pliki są na ',
             { link: 'curseforge', text: 'CurseForge' },
             ', ',
             { link: 'nexus', text: 'Nexus Mods' },
             ' i na ',
             { link: 'releases', text: 'stronie wydań na GitHubie' },
-            '. Przepraszam wszystkich, którzy pobierali go z Modrinth: ta druga prośba była błędem.',
+            '.',
           ],
           [
-            'Odrzucony nie znaczy niebezpieczny. Kod jest publiczny w jego ',
+            'Ukryty nie znaczy niebezpieczny. Kod jest publiczny w jego ',
             { link: 'github', text: 'repozytorium na GitHubie' },
             ', GitHub buduje z niego każde wydanie z publicznymi logami budowania, a mod nie ma własnego kodu, który łączy się z internetem.',
           ],

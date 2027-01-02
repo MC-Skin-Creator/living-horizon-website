@@ -132,6 +132,9 @@ const TURN = FAR_MOD_TURN;
           <a [href]="site.links.curseforge" target="_blank" rel="noopener"
             ><img src="img/logos/curseforge.svg" alt="" width="18" height="18" />CurseForge</a
           >
+          <a [href]="site.links.modrinth" target="_blank" rel="noopener"
+            ><img src="img/logos/modrinth.svg" alt="" width="18" height="18" />Modrinth</a
+          >
           <a [href]="site.links.nexus" target="_blank" rel="noopener"
             ><img src="img/logos/nexusmods.png" alt="" width="18" height="18" />Nexus Mods</a
           >

@@ -693,22 +693,26 @@ export const en = {
         ],
       },
       modrinth: {
-        q: 'Why is it no longer on Modrinth?',
+        q: 'Is it on Modrinth?',
         a: [
           [
-            'Living Horizon was on Modrinth, unlisted. I asked for it to be made public again, and after this second request Modrinth rejected the project: it can no longer be reached there at all. I am talking with them to try to bring it back.',
+            'Yes, on ',
+            { link: 'modrinth', text: 'its Modrinth page' },
+            ". Modrinth had rejected the project, and it is now back, but unlisted: it does not show in Modrinth's search, you need the link. ",
+            { link: 'modrinthRules', text: "Modrinth's rules" },
+            ' do not allow a project made mainly with AI to be public.',
           ],
           [
-            'In the meantime, the same files are on ',
+            'The same files are on ',
             { link: 'curseforge', text: 'CurseForge' },
             ', ',
             { link: 'nexus', text: 'Nexus Mods' },
             ' and the ',
             { link: 'releases', text: 'GitHub releases page' },
-            '. Sorry to everyone who got it from Modrinth: I should not have asked them again.',
+            '.',
           ],
           [
-            'Rejected does not mean unsafe. The code is public in its ',
+            'Unlisted does not mean unsafe. The code is public in its ',
             { link: 'github', text: 'GitHub repository' },
             ', GitHub builds every release from it with public build logs, and the mod has no code of its own that connects to the internet.',
           ],

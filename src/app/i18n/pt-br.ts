@@ -694,22 +694,26 @@ export const ptBR: Messages = {
         ],
       },
       modrinth: {
-        q: 'Por que ele não está mais no Modrinth?',
+        q: 'Ele está no Modrinth?',
         a: [
           [
-            'O Living Horizon estava no Modrinth, não listado. Pedi para ele voltar a ser público e, depois desse segundo pedido, o Modrinth rejeitou o projeto: ele não pode mais ser acessado lá de jeito nenhum. Estou conversando com eles para tentar trazê-lo de volta.',
+            'Sim, na ',
+            { link: 'modrinth', text: 'página dele no Modrinth' },
+            '. O Modrinth tinha rejeitado o projeto, e agora ele está de volta, mas não listado: ele não aparece na busca do Modrinth, é preciso ter o link. ',
+            { link: 'modrinthRules', text: 'As regras do Modrinth' },
+            ' não permitem que um projeto feito principalmente com IA seja público.',
           ],
           [
-            'Enquanto isso, os mesmos arquivos estão no ',
+            'Os mesmos arquivos estão no ',
             { link: 'curseforge', text: 'CurseForge' },
             ', no ',
             { link: 'nexus', text: 'Nexus Mods' },
             ' e na ',
             { link: 'releases', text: 'página de lançamentos do GitHub' },
-            '. Peço desculpas a todos que baixavam pelo Modrinth: eu não deveria ter pedido de novo.',
+            '.',
           ],
           [
-            'Rejeitado não quer dizer inseguro. O código é público no ',
+            'Não listado não quer dizer inseguro. O código é público no ',
             { link: 'github', text: 'repositório no GitHub' },
             ', o GitHub compila cada versão a partir dele com logs de compilação públicos, e o mod não tem nenhum código próprio que se conecte à internet.',
           ],

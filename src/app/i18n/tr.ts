@@ -663,22 +663,26 @@ export const tr: Messages = {
         ],
       },
       modrinth: {
-        q: "Neden artık Modrinth'te yok?",
+        q: "Modrinth'te var mı?",
         a: [
           [
-            "Living Horizon Modrinth'te listelenmemiş olarak duruyordu. Yeniden herkese açık yapılmasını istedim ve bu ikinci talebimden sonra Modrinth projeyi reddetti: artık orada hiçbir şekilde erişilemiyor. Geri getirmeyi denemek için onlarla konuşuyorum.",
+            'Evet, ',
+            { link: 'modrinth', text: 'Modrinth sayfasında' },
+            '. Modrinth projeyi reddetmişti, şimdi ise geri döndü ama listelenmemiş olarak: Modrinth aramasında çıkmaz, bağlantı gerekir. ',
+            { link: 'modrinthRules', text: "Modrinth'in kuralları" },
+            ' büyük ölçüde yapay zekâ ile yapılan bir projenin herkese açık olmasına izin vermiyor.',
           ],
           [
-            'Bu arada aynı dosyalar ',
+            'Aynı dosyalar ',
             { link: 'curseforge', text: 'CurseForge' },
             ', ',
             { link: 'nexus', text: 'Nexus Mods' },
             ' ve ',
             { link: 'releases', text: 'GitHub sürümler sayfası' },
-            "'nda bulunuyor. Modu Modrinth'ten edinen herkesten özür dilerim: onlara yeniden başvurmamalıydım.",
+            "'nda da bulunuyor.",
           ],
           [
-            'Reddedilmiş olması güvensiz olduğu anlamına gelmez. Kod ',
+            'Listelenmemiş olması güvensiz olduğu anlamına gelmez. Kod ',
             { link: 'github', text: 'GitHub deposunda' },
             ' herkese açıktır, GitHub her sürümü bu koddan herkese açık derleme kayıtlarıyla derler ve modun internete bağlanan kendine ait hiçbir kodu yoktur.',
           ],

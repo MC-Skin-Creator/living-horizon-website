@@ -152,7 +152,7 @@ h1 {
 
   .k {
     grid-row: 1;
-    grid-column: 1 / span 3;
+    grid-column: 1 / span 4;
     font: 0.66rem var(--font-pixel);
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -254,8 +254,21 @@ h1 {
     flex: 1 1 auto;
   }
 
+  // Four buttons do not fit on a phone's width: two rows of two.
   .platforms {
     width: 100%;
+    grid-auto-flow: row;
+    grid-template-rows: none;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 6px;
+
+    .k {
+      grid-column: 1 / -1;
+    }
+
+    a {
+      grid-row: auto;
+    }
   }
 }
 
