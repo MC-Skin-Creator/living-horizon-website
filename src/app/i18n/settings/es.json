@@ -2,7 +2,6 @@
   "label": "%s: %s",
   "blocks": "%s bloques",
   "chunks": "%s chunks",
-  "fps": "%s FPS",
   "items": {
     "simulationDistance": {
       "name": "Simulación"
@@ -31,18 +30,6 @@
       "tooltip": "Cuántas criaturas lejanas se muestran a la vez, las más cercanas primero, criaturas adivinadas incluidas. Bajarlo mejora el rendimiento. Aviso: Sin límite aquí y en Renderizado de criaturas puede hacer que el juego deje de funcionar.",
       "last": "Sin límite",
       "first": "Ninguna"
-    },
-    "targetFpsOn": {
-      "name": "FPS objetivo",
-      "tooltip": "Los FPS a los que apunta el mod. Parte de tus opciones, muestra más poco a poco mientras el juego aguanta, y menos cuando va más lento.\n\nAjusta estas, en gris mientras tanto: Máx. de criaturas, Renderizado de criaturas, Renderizado de entidades, Renderizado de jugadores, Máx. desconectados, Densidad de aves, Distancia de aves.\n\nAl desactivarlo, tus opciones vuelven a ser las de antes. Si otra cosa ralentiza el juego, se usan tal cual.",
-      "values": {
-        "on": "SÍ",
-        "off": "NO"
-      }
-    },
-    "targetFps": {
-      "name": "Objetivo",
-      "tooltip": "Los FPS a los que apunta el mod. Nunca más de lo que permitan los FPS máximos del juego o el VSync."
     },
     "preset": {
       "name": "Plantilla",
@@ -81,14 +68,6 @@
         "off": "NO"
       }
     },
-    "seedMobs": {
-      "name": "Criaturas adivinadas",
-      "tooltip": "Las criaturas adivinadas son las que el mundo pondría en las tierras que nadie ha explorado aún, calculadas a partir de la semilla: en un jugador y en un servidor con el mod.\n\nEn los demás casos se adivinan según los biomas que registró Voxy o Distant Horizons: los tipos de criaturas propios del lugar, no las del servidor.\n\nEs una suposición, no un avistamiento: puede que no estén cuando llegues.",
-      "values": {
-        "on": "SÍ",
-        "off": "NO"
-      }
-    },
     "enabled": {
       "name": "Mostrar jugadores",
       "tooltip": "Sigue mostrando a los demás jugadores más allá de la distancia a la que el servidor deja de enviarlos. La tecla «Mostrar/ocultar jugadores lejanos» también lo cambia.",
@@ -116,10 +95,6 @@
     "chooseMobs": {
       "name": "Criaturas y entidades...",
       "tooltip": "Elige una a una qué criaturas, barcas y otras entidades siguen visibles a lo lejos."
-    },
-    "chooseBirds": {
-      "name": "Tipos de aves...",
-      "tooltip": "Elige qué tipos de aves aparecen."
     }
   }
 }

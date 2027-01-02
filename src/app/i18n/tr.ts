@@ -137,7 +137,6 @@ export const tr: Messages = {
           ],
           [
             'Kimsenin keşfetmediği yığınlarda da tohumdan tahmin edilen canlılar vardır. Oraya vardığınızda farklı olabilir ya da orada olmayabilirler.',
-            { settings: ['seedMobs'] },
           ],
           [
             { strong: 'Yalnızca görsel' },
@@ -150,7 +149,7 @@ export const tr: Messages = {
       players: {
         title: 'Uzaktaki oyuncular',
         lines: bullets([
-          ['Oyuncular her uzaklıkta çizilir.', { settings: ['playerMaxDistance'] }],
+          ['Oyuncular her uzaklıkta çizilir.'],
           [
             'Neyin paylaşılacağını sunucunun sahibi seçer: ne kadar uzağa kadar, yalnızca takım arkadaşlarıyla mı, hangi oyuncuların ve boyutların gizli kalacağı (bkz. ',
             { link: 'serverSettings', text: 'sunucu ayarları' },
@@ -166,7 +165,6 @@ export const tr: Messages = {
         lines: bullets([
           [
             'Oyundan çıkan oyuncular dünyanızda kalır ve gerçek oyuncu dönene kadar etrafta gezinir.',
-            { settings: ['offlinePlayers'] },
           ],
           ['Çok çeşitli davranışları vardır; onları keşfetmek size kalmış.'],
           [
@@ -184,7 +182,7 @@ export const tr: Messages = {
           ],
           [
             'Ne kadar uzağa uçacaklarını ve hangilerinin görüneceğini siz seçersiniz.',
-            { settings: ['birdMaxDistance', 'chooseBirds'] },
+            { settings: ['birdMaxDistance'] },
           ],
           [
             { strong: 'Yalnızca görsel' },
@@ -203,16 +201,8 @@ export const tr: Messages = {
             'Uzaktaki canlıların yapay zekâsı yoktur, yalnızca basit animasyonları vardır: simülasyon mesafenizi düşürebilir ve yine de uzaktaki canlıları görebilirsiniz.',
           ],
           [
-            'Bir FPS değeri seçin: mod, oyununuz yetiştikçe daha fazla, yavaşladığında daha az canlı çizer.',
-            { settings: ['targetFpsOn', 'targetFps'] },
-          ],
-          [
             'Ne kadar çok canlı çizilirse o kadar çok FPS harcanır. Bir hazır ayar her şeyi tek seferde ayarlar.',
             { settings: ['preset'] },
-          ],
-          [
-            'Dikkat: bu iki ayar aynı anda sınırsız olursa oyun çökebilir.',
-            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: 'Her şey sizin oyununuzda çalışır. Sunucu yalnızca konumları paylaşır.',

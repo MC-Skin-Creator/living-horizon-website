@@ -5,6 +5,9 @@
 .grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
+  // The mobs on a row of their own, then the four others, all of one size.
+  grid-template-rows: auto;
+  grid-auto-rows: 1fr;
   gap: 18px;
 }
 
@@ -178,20 +181,9 @@ lh-clip,
     display: grid;
     grid-template-columns: 7fr 5fr;
 
-    lh-clip-reel,
-    lh-clip,
-    .swap {
+    lh-clip-reel {
       border-right: 1px solid var(--line);
-      border-bottom: 0;
     }
-
-    .swap {
-      aspect-ratio: auto;
-    }
-  }
-
-  .drawn {
-    grid-template-columns: 5fr 7fr;
   }
 }
 
@@ -204,5 +196,6 @@ lh-clip,
 @media (max-width: 760px) {
   .grid {
     grid-template-columns: minmax(0, 1fr);
+    grid-auto-rows: auto;
   }
 }

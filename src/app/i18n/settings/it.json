@@ -2,7 +2,6 @@
   "label": "%s: %s",
   "blocks": "%s blocchi",
   "chunks": "%s chunk",
-  "fps": "%s fps",
   "items": {
     "simulationDistance": {
       "name": "Simulazione"
@@ -31,18 +30,6 @@
       "tooltip": "Quante creature lontane vengono mostrate insieme, prima le più vicine, creature indovinate comprese. Abbassarlo migliora le prestazioni. Attenzione: Illimitato qui e in Visibilità creature può far arrestare il gioco.",
       "last": "Illimitato",
       "first": "Nessuna"
-    },
-    "targetFpsOn": {
-      "name": "FPS obiettivo",
-      "tooltip": "La frequenza a cui punta la mod. Parte dalle tue opzioni, mostra di più a poco a poco finché il gioco regge, e di meno quando è più lento.\n\nRegola queste, in grigio nel frattempo: Limite creature, Visibilità creature, Visibilità entità, Visibilità giocatori, Limite disconnessi, Densità uccelli, Distanza uccelli.\n\nUna volta disattivata, le tue opzioni tornano com'erano. Se è altro a rallentare il gioco, vengono usate così come sono.",
-      "values": {
-        "on": "Sì",
-        "off": "No"
-      }
-    },
-    "targetFps": {
-      "name": "Obiettivo",
-      "tooltip": "La frequenza a cui punta la mod. Mai oltre quanto permettono il limite di frequenza del gioco o il sincronismo verticale."
     },
     "preset": {
       "name": "Qualità",
@@ -81,14 +68,6 @@
         "off": "No"
       }
     },
-    "seedMobs": {
-      "name": "Creature indovinate",
-      "tooltip": "Le creature indovinate sono quelle che il mondo metterebbe nelle terre che nessuno ha ancora esplorato, calcolate dal seme: in giocatore singolo e su un server con la mod.\n\nAltrove sono indovinate dai biomi registrati da Voxy o Distant Horizons: i tipi di creature adatti al luogo, non quelle del server.\n\nÈ una supposizione, non un avvistamento: potrebbero non esserci quando arrivi.",
-      "values": {
-        "on": "Sì",
-        "off": "No"
-      }
-    },
     "enabled": {
       "name": "Mostra giocatori",
       "tooltip": "Continua a mostrare gli altri giocatori oltre la distanza a cui il server smette di inviarli. Anche il tasto «Mostra/nascondi giocatori lontani» la attiva e disattiva.",
@@ -116,10 +95,6 @@
     "chooseMobs": {
       "name": "Creature ed entità...",
       "tooltip": "Scegli una per una quali creature, barche e altre entità restano visibili da lontano."
-    },
-    "chooseBirds": {
-      "name": "Tipi di uccelli...",
-      "tooltip": "Scegli quali tipi di uccelli compaiono."
     }
   }
 }

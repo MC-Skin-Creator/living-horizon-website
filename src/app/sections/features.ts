@@ -45,12 +45,7 @@ interface Feature {
         <div class="grid">
           @for (f of features; track f.stage; let i = $index) {
             @let item = t.items[f.stage];
-            <article
-              class="card feature"
-              [class.wide]="f.wide"
-              [class.drawn]="!f.clips.length"
-              [lhReveal]="i % 2 ? 0 : 80"
-            >
+            <article class="card feature" [class.wide]="f.wide" [lhReveal]="i % 2 ? 0 : 80">
               @if (f.clips.length > 1) {
                 <lh-clip-reel [clips]="f.clips" />
               } @else if (f.clips.length) {
@@ -108,7 +103,7 @@ export class Features {
     },
     { stage: 'players', icon: 'users', clips: ['distant-players'] },
     { stage: 'offline', icon: 'calendar', everywhere: true, clips: ['offline-players'] },
-    { stage: 'birds', icon: 'feather', everywhere: true, wide: true, clips: ['birds'] },
-    { stage: 'light', icon: 'gauge', everywhere: true, wide: true, clips: [] },
+    { stage: 'birds', icon: 'feather', everywhere: true, clips: ['birds'] },
+    { stage: 'light', icon: 'gauge', everywhere: true, clips: [] },
   ];
 }

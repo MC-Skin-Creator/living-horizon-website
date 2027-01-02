@@ -149,7 +149,6 @@ export const es: Messages = {
           ],
           [
             'Los chunks que nadie ha explorado también tienen criaturas, adivinadas a partir de la semilla. Pueden ser distintas, o no estar, cuando llegues.',
-            { settings: ['seedMobs'] },
           ],
           [
             { strong: 'Solo visual' },
@@ -162,10 +161,7 @@ export const es: Messages = {
       players: {
         title: 'Jugadores lejanos',
         lines: bullets([
-          [
-            'Los jugadores se renderizan a cualquier distancia.',
-            { settings: ['playerMaxDistance'] },
-          ],
+          ['Los jugadores se renderizan a cualquier distancia.'],
           [
             'El dueño del servidor elige qué se comparte: hasta qué distancia, solo con los compañeros de equipo, y qué jugadores y dimensiones quedan ocultos (ver los ',
             { link: 'serverSettings', text: 'ajustes del servidor' },
@@ -181,7 +177,6 @@ export const es: Messages = {
         lines: bullets([
           [
             'Los jugadores que se desconectan se quedan en tu mundo y pasean por él hasta que vuelve el jugador real.',
-            { settings: ['offlinePlayers'] },
           ],
           ['Tienen comportamientos muy variados: descúbrelos tú mismo.'],
           [
@@ -197,10 +192,7 @@ export const es: Messages = {
           [
             'Añade pájaros al cielo: bandadas, gansos, rapaces, gaviotas, patos, y murciélagos por la noche.',
           ],
-          [
-            'Tú eliges hasta dónde vuelan y cuáles aparecen.',
-            { settings: ['birdMaxDistance', 'chooseBirds'] },
-          ],
+          ['Tú eliges hasta dónde vuelan y cuáles aparecen.', { settings: ['birdMaxDistance'] }],
           [{ strong: 'Solo visual' }, ': nadie más los ve, y no se añade nada a tu mundo.'],
         ]),
         where: 'En un jugador y en cualquier servidor.',
@@ -215,16 +207,8 @@ export const es: Messages = {
             'Las criaturas lejanas no tienen IA, solo animaciones sencillas: puedes bajar tu distancia de simulación y seguir viendo criaturas a lo lejos.',
           ],
           [
-            'Elige una tasa de FPS: el mod renderiza más criaturas mientras tu juego aguante, y menos cuando va más lento.',
-            { settings: ['targetFpsOn', 'targetFps'] },
-          ],
-          [
             'Cuantas más criaturas renderizas, más FPS cuesta. Una plantilla lo ajusta todo de una vez.',
             { settings: ['preset'] },
-          ],
-          [
-            'Cuidado: estos dos ajustes sin límite a la vez pueden hacer que el juego se cierre de golpe.',
-            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: 'Todo se ejecuta en tu juego. El servidor solo comparte posiciones.',

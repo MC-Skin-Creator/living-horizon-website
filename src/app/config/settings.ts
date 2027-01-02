@@ -9,7 +9,7 @@ export interface SliderSpec {
   kind: 'slider';
   min: number;
   max: number;
-  unit?: 'blocks' | 'chunks' | 'fps';
+  unit?: 'blocks' | 'chunks';
   /** One more place at the right end: no limit. */
   unlimited?: boolean;
   /** Where it stands on the page; no limit when it is left out. */
@@ -53,8 +53,6 @@ const specs = {
   entityMaxDistance: distance,
   birdMaxDistance: { kind: 'slider', min: 100, max: 3000, unit: 'blocks', start: 3000 },
   maxDistantMobs: { kind: 'slider', min: 0, max: 4000, unlimited: true },
-  targetFpsOn: toggle,
-  targetFps: { kind: 'slider', min: 30, max: 240, unit: 'fps', start: 60 },
   preset: {
     kind: 'cycle',
     values: ['potato', 'low', 'normal', 'high', 'ultra'],
@@ -63,12 +61,10 @@ const specs = {
   impostors: simplified,
   impostorEntities: simplified,
   distantMobs: toggle,
-  seedMobs: toggle,
   enabled: toggle,
   offlinePlayers: toggle,
   skyBirds: toggle,
   chooseMobs: { kind: 'button' },
-  chooseBirds: { kind: 'button' },
 } satisfies Record<string, SettingSpec>;
 
 export type SettingKey = keyof typeof specs;
@@ -91,7 +87,6 @@ export interface SettingTexts {
   label: string;
   blocks: string;
   chunks: string;
-  fps: string;
   items: Record<SettingKey, SettingText>;
 }
 

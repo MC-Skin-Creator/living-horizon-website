@@ -2,7 +2,6 @@
   "label": "%s: %s",
   "blocks": "%s Blöcke",
   "chunks": "%s Chunks",
-  "fps": "%s FPS",
   "items": {
     "simulationDistance": {
       "name": "Simulationsweite"
@@ -31,18 +30,6 @@
       "tooltip": "Wie viele ferne Kreaturen gleichzeitig angezeigt werden, die nächsten zuerst, erratene Kreaturen eingeschlossen. Ein niedrigerer Wert verbessert die Leistung. Achtung: Unbegrenzt hier und bei „Kreaturen‐Sichtweite“ kann das Spiel zum Absturz bringen.",
       "last": "Unbegrenzt",
       "first": "Keine"
-    },
-    "targetFpsOn": {
-      "name": "Ziel-FPS",
-      "tooltip": "Die Bildrate, die die Mod anstrebt. Sie geht von Ihren Einstellungen aus, zeigt nach und nach mehr, solange das Spiel mitkommt, und weniger, wenn es langsamer läuft.\n\nSie passt diese an, die solange ausgegraut sind: Max. Kreaturen, Kreaturen‐Sichtweite, Objekt‐Sichtweite, Spieler‐Sichtweite, Max. Offline, Vogeldichte, Vogelreichweite.\n\nAusgeschaltet gelten wieder Ihre Einstellungen wie zuvor. Bremst etwas anderes das Spiel, werden sie unverändert verwendet.",
-      "values": {
-        "on": "An",
-        "off": "Aus"
-      }
-    },
-    "targetFps": {
-      "name": "Ziel",
-      "tooltip": "Die Bildrate, die die Mod anstrebt. Nie mehr, als die maximale Bildrate des Spiels oder VSync zulassen."
     },
     "preset": {
       "name": "Voreinstellung",
@@ -81,14 +68,6 @@
         "off": "Aus"
       }
     },
-    "seedMobs": {
-      "name": "Erratene Kreaturen",
-      "tooltip": "Erratene Kreaturen sind die, die die Welt in Land setzen würde, das noch niemand erkundet hat, berechnet aus dem Startwert: im Einzelspielermodus und auf einem Server mit der Mod.\n\nAnderswo werden sie aus den Biomen erraten, die Voxy oder Distant Horizons aufgezeichnet hat: die passenden Arten für das Land, nicht die des Servers.\n\nEine Vermutung, keine Sichtung: Sie sind vielleicht nicht da, wenn du ankommst.",
-      "values": {
-        "on": "An",
-        "off": "Aus"
-      }
-    },
     "enabled": {
       "name": "Spieler anzeigen",
       "tooltip": "Zeigt andere Spieler weiterhin an, auch jenseits der Entfernung, ab der der Server sie nicht mehr sendet. Die Taste „Ferne Spieler umschalten“ schaltet dies ebenfalls um.",
@@ -116,10 +95,6 @@
     "chooseMobs": {
       "name": "Kreaturen & Objekte …",
       "tooltip": "Einzeln auswählen, welche Kreaturen, Boote und anderen Objekte aus der Ferne sichtbar bleiben."
-    },
-    "chooseBirds": {
-      "name": "Vogelarten …",
-      "tooltip": "Auswählen, welche Vogelarten erscheinen."
     }
   }
 }

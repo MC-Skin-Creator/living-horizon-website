@@ -134,7 +134,6 @@ export const ko: Messages = {
           ],
           [
             '아무도 탐험하지 않은 청크에도 시드로 추측된 몹이 있습니다. 막상 가 보면 다르거나 없을 수 있습니다.',
-            { settings: ['seedMobs'] },
           ],
           [
             { strong: '보이기만 할 뿐입니다.' },
@@ -147,7 +146,7 @@ export const ko: Messages = {
       players: {
         title: '멀리 있는 플레이어',
         lines: bullets([
-          ['플레이어는 어떤 거리에서든 렌더링됩니다.', { settings: ['playerMaxDistance'] }],
+          ['플레이어는 어떤 거리에서든 렌더링됩니다.'],
           [
             '무엇을 공유할지는 서버 주인이 고릅니다. 얼마나 멀리까지 공유할지, 팀원끼리만 공유할지, 어떤 플레이어와 차원을 숨길지 정할 수 있습니다(',
             { link: 'serverSettings', text: '서버 설정' },
@@ -161,10 +160,7 @@ export const ko: Messages = {
       offline: {
         title: '오프라인 플레이어',
         lines: bullets([
-          [
-            '접속을 종료한 플레이어는 진짜 플레이어가 돌아올 때까지 내 세계에 남아 거닙니다.',
-            { settings: ['offlinePlayers'] },
-          ],
+          ['접속을 종료한 플레이어는 진짜 플레이어가 돌아올 때까지 내 세계에 남아 거닙니다.'],
           ['행동이 아주 다양합니다. 직접 찾아보세요.'],
           [
             { strong: '보이기만 할 뿐입니다.' },
@@ -179,7 +175,7 @@ export const ko: Messages = {
           ['하늘에 새를 추가합니다. 새 떼, 기러기, 맹금류, 갈매기, 오리, 그리고 밤에는 박쥐.'],
           [
             '얼마나 멀리까지 나는지, 어떤 새를 표시할지 고를 수 있습니다.',
-            { settings: ['birdMaxDistance', 'chooseBirds'] },
+            { settings: ['birdMaxDistance'] },
           ],
           [
             { strong: '보이기만 할 뿐입니다.' },
@@ -198,16 +194,8 @@ export const ko: Messages = {
             '멀리 있는 몹은 AI 없이 간단한 애니메이션만 재생합니다. 시뮬레이션 거리를 낮춰도 멀리 있는 몹을 볼 수 있습니다.',
           ],
           [
-            'FPS를 정하면, 게임이 따라오는 동안은 몹을 더 많이, 느려지면 더 적게 렌더링합니다.',
-            { settings: ['targetFpsOn', 'targetFps'] },
-          ],
-          [
             '몹을 많이 렌더링할수록 FPS가 더 떨어집니다. 사전 설정으로 모든 것을 한 번에 설정할 수 있습니다.',
             { settings: ['preset'] },
-          ],
-          [
-            '주의: 이 두 설정을 모두 무제한으로 하면 게임이 튕길 수 있습니다.',
-            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: '모든 것이 내 게임에서 실행됩니다. 서버는 위치만 공유합니다.',

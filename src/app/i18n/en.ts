@@ -157,7 +157,6 @@ export const en = {
           ],
           [
             'Chunks nobody has explored have mobs too, guessed from the seed. They may differ, or be gone, once you get there.',
-            { settings: ['seedMobs'] },
           ],
           [
             { strong: 'Only visual' },
@@ -170,7 +169,7 @@ export const en = {
       players: {
         title: 'Distant players',
         lines: bullets([
-          ['Players are rendered at any distance.', { settings: ['playerMaxDistance'] }],
+          ['Players are rendered at any distance.'],
           [
             'The server owner chooses what is shared: how far, with teammates only, and which players and dimensions stay hidden (see the ',
             { link: 'serverSettings', text: 'server settings' },
@@ -186,7 +185,6 @@ export const en = {
         lines: bullets([
           [
             'Players who log off stay in your world and wander around until the real player comes back.',
-            { settings: ['offlinePlayers'] },
           ],
           ['They have all kinds of behaviours, for you to discover.'],
           [
@@ -200,10 +198,7 @@ export const en = {
         title: 'Birds',
         lines: bullets([
           ['Adds birds to the sky: flocks, geese, birds of prey, gulls, ducks, and bats at night.'],
-          [
-            'You choose how far they fly, and which ones show.',
-            { settings: ['birdMaxDistance', 'chooseBirds'] },
-          ],
+          ['You choose how far they fly, and which ones show.', { settings: ['birdMaxDistance'] }],
           [
             { strong: 'Only visual' },
             ': nobody else sees them, and nothing is added to your world.',
@@ -221,16 +216,8 @@ export const en = {
             'Distant mobs have no AI, only simple animations: you can lower your simulation distance and still see mobs far away.',
           ],
           [
-            'Choose a frame rate: the mod renders more mobs while your game keeps up, and fewer when it slows down.',
-            { settings: ['targetFpsOn', 'targetFps'] },
-          ],
-          [
             'The more mobs you render, the more FPS it costs. A preset sets everything at once.',
             { settings: ['preset'] },
-          ],
-          [
-            'Careful: with no limit on both of these settings, the game can crash.',
-            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: 'Everything runs in your game. The server only shares positions.',

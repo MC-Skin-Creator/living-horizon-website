@@ -141,7 +141,6 @@ export const pl: Messages = {
           ],
           [
             'Chunki, których nikt jeszcze nie zbadał, też mają stworzenia, zgadnięte z ziarna. Gdy tam dotrzesz, mogą być inne albo może ich nie być.',
-            { settings: ['seedMobs'] },
           ],
           [
             { strong: 'Tylko efekt wizualny' },
@@ -154,7 +153,7 @@ export const pl: Messages = {
       players: {
         title: 'Odlegli gracze',
         lines: bullets([
-          ['Gracze są renderowani z dowolnej odległości.', { settings: ['playerMaxDistance'] }],
+          ['Gracze są renderowani z dowolnej odległości.'],
           [
             'Właściciel serwera wybiera, co jest udostępniane: jak daleko, czy tylko członkom drużyny oraz którzy gracze i które wymiary pozostają ukryte (zobacz ',
             { link: 'serverSettings', text: 'ustawienia serwera' },
@@ -170,7 +169,6 @@ export const pl: Messages = {
         lines: bullets([
           [
             'Gracze, którzy się wylogują, zostają w twoim świecie i spacerują po nim, aż wróci prawdziwy gracz.',
-            { settings: ['offlinePlayers'] },
           ],
           ['Zachowują się na wiele różnych sposobów: odkryj je w grze.'],
           [
@@ -188,7 +186,7 @@ export const pl: Messages = {
           ],
           [
             'Wybierasz, jak daleko latają i które się pojawiają.',
-            { settings: ['birdMaxDistance', 'chooseBirds'] },
+            { settings: ['birdMaxDistance'] },
           ],
           [
             { strong: 'Tylko efekt wizualny' },
@@ -207,16 +205,8 @@ export const pl: Messages = {
             'Odległe stworzenia nie mają AI, tylko proste animacje: możesz zmniejszyć zasięg symulacji i nadal widzieć stworzenia w oddali.',
           ],
           [
-            'Wybierz liczbę FPS: mod renderuje więcej stworzeń, dopóki gra nadąża, a mniej, gdy zwalnia.',
-            { settings: ['targetFpsOn', 'targetFps'] },
-          ],
-          [
             'Im więcej stworzeń renderujesz, tym więcej FPS to kosztuje. Jedna opcja ustawia wszystko naraz.',
             { settings: ['preset'] },
-          ],
-          [
-            'Uwaga: te dwa ustawienia naraz bez limitu mogą spowodować awarię gry.',
-            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: 'Wszystko działa w twojej grze. Serwer udostępnia tylko pozycje.',

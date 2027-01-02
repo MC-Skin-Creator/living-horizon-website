@@ -133,7 +133,6 @@ export const zhTW: Messages = {
           ],
           [
             '無人探索過的區塊裡也有生物，依據種子推測得出。當您到達時，牠們可能有所不同，或已經不在。',
-            { settings: ['seedMobs'] },
           ],
           [
             { strong: '只是視覺效果' },
@@ -146,7 +145,7 @@ export const zhTW: Messages = {
       players: {
         title: '遠處的玩家',
         lines: bullets([
-          ['玩家在任意距離都能顯示。', { settings: ['playerMaxDistance'] }],
+          ['玩家在任意距離都能顯示。'],
           [
             '共享什麼由伺服器擁有者決定：多遠、是否只限隊友，以及哪些玩家和維度保持隱藏（見',
             { link: 'serverSettings', text: '伺服器設定' },
@@ -160,10 +159,7 @@ export const zhTW: Messages = {
       offline: {
         title: '離線玩家',
         lines: bullets([
-          [
-            '登出的玩家會留在您的世界裡四處閒逛，直到真正的玩家回來。',
-            { settings: ['offlinePlayers'] },
-          ],
+          ['登出的玩家會留在您的世界裡四處閒逛，直到真正的玩家回來。'],
           ['他們的行為多種多樣，等您來發現。'],
           [{ strong: '只是視覺效果' }, '：他們只在您的遊戲中模擬，生物會無視他們。'],
         ]),
@@ -173,10 +169,7 @@ export const zhTW: Messages = {
         title: '鳥類',
         lines: bullets([
           ['在天空中加入鳥類：鳥群、大雁、猛禽、海鷗、鴨子，夜裡還有蝙蝠。'],
-          [
-            '牠們飛多遠、顯示哪些鳥，都由您選擇。',
-            { settings: ['birdMaxDistance', 'chooseBirds'] },
-          ],
+          ['牠們飛多遠、顯示哪些鳥，都由您選擇。', { settings: ['birdMaxDistance'] }],
           [{ strong: '只是視覺效果' }, '：別人看不到牠們，也不會在您的世界裡加入任何東西。'],
         ]),
         where: '單人遊戲和任何伺服器。',
@@ -186,16 +179,6 @@ export const zhTW: Messages = {
         lines: bullets([
           [
             '在遠處，生物、玩家、載具和鳥類會繪製成簡化圖像，而不是 3D 模型。開銷小得多，所以您能看到的也多得多。',
-          ],
-          ['遠處的生物沒有 AI，只有簡單的動畫：您可以調低模擬距離，依然看得到遠處的生物。'],
-          [
-            '選定一個 FPS：遊戲跟得上時模組會顯示更多生物，變慢時則減少。',
-            { settings: ['targetFpsOn', 'targetFps'] },
-          ],
-          ['顯示的生物越多，FPS 開銷越大。用預設可以一次調好所有設定。', { settings: ['preset'] }],
-          [
-            '注意：這兩項設定同時不設限制時，遊戲可能會當機。',
-            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: '一切都在您的遊戲中執行。伺服器只共享位置。',

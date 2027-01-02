@@ -2,7 +2,6 @@
   "label": "%s: %s",
   "blocks": "%s bloków",
   "chunks": "%s chunków",
-  "fps": "%s FPS",
   "items": {
     "simulationDistance": {
       "name": "Zasięg symulacji"
@@ -31,18 +30,6 @@
       "tooltip": "Ile odległych stworzeń jest widocznych naraz, najbliższe najpierw, łącznie ze zgadniętymi. Zmniejszenie poprawia wydajność. Uwaga: Bez limitu tutaj i w „Zasięg render. stworzeń” może spowodować awarię gry.",
       "last": "Bez limitu",
       "first": "Brak"
-    },
-    "targetFpsOn": {
-      "name": "Docelowe FPS",
-      "tooltip": "Liczba FPS, do której dąży mod. Zaczyna od twoich opcji, stopniowo pokazuje więcej, dopóki gra nadąża, a mniej, gdy działa wolniej.\n\nDostosowuje te opcje, w tym czasie wyszarzone: Maks. stworzeń, Zasięg render. stworzeń, Zasięg render. bytów, Zasięg render. graczy, Maks. offline, Gęstość ptaków, Zasięg ptaków.\n\nPo wyłączeniu wracają twoje opcje, takie jak były. Gdy grę spowalnia coś innego, są używane bez zmian.",
-      "values": {
-        "on": "Wł.",
-        "off": "Wył."
-      }
-    },
-    "targetFps": {
-      "name": "Cel",
-      "tooltip": "Liczba FPS, do której dąży mod. Nigdy więcej, niż pozwalają maksymalne FPS gry lub synchronizacja pionowa."
     },
     "preset": {
       "name": "Domyślne",
@@ -81,14 +68,6 @@
         "off": "Wył."
       }
     },
-    "seedMobs": {
-      "name": "Zgadnięte stworzenia",
-      "tooltip": "Zgadnięte stworzenia to te, które świat umieściłby na ziemiach, których nikt jeszcze nie zbadał, wyliczone z ziarna: w trybie jednoosobowym i na serwerze z modem.\n\nGdzie indziej są zgadywane na podstawie biomów zapisanych przez Voxy lub Distant Horizons: gatunki właściwe dla danego miejsca, a nie stworzenia z serwera.\n\nTo przypuszczenie, nie obserwacja: może ich tam nie być, gdy dotrzesz.",
-      "values": {
-        "on": "Wł.",
-        "off": "Wył."
-      }
-    },
     "enabled": {
       "name": "Pokazuj graczy",
       "tooltip": "Nadal pokazuje innych graczy poza odległością, na której serwer przestaje ich wysyłać. Klawisz „Przełącz odległych graczy” również to przełącza.",
@@ -116,10 +95,6 @@
     "chooseMobs": {
       "name": "Stworzenia i byty…",
       "tooltip": "Wybierz po kolei, które stworzenia, łódki i inne byty pozostają widoczne z daleka."
-    },
-    "chooseBirds": {
-      "name": "Rodzaje ptaków…",
-      "tooltip": "Wybierz, które rodzaje ptaków się pojawiają."
     }
   }
 }

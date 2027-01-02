@@ -144,7 +144,6 @@ export const de: Messages = {
           ],
           [
             'Auch Chunks, die noch niemand erkundet hat, haben Kreaturen, erraten aus dem Startwert. Sie können abweichen oder verschwunden sein, sobald du dort ankommst.',
-            { settings: ['seedMobs'] },
           ],
           [
             { strong: 'Nur optisch' },
@@ -157,7 +156,7 @@ export const de: Messages = {
       players: {
         title: 'Ferne Spieler',
         lines: bullets([
-          ['Spieler werden in jeder Entfernung gerendert.', { settings: ['playerMaxDistance'] }],
+          ['Spieler werden in jeder Entfernung gerendert.'],
           [
             'Der Serverbetreiber wählt, was geteilt wird: wie weit, ob nur mit Teamkameraden und welche Spieler und Dimensionen verborgen bleiben (siehe die ',
             { link: 'serverSettings', text: 'Servereinstellungen' },
@@ -173,7 +172,6 @@ export const de: Messages = {
         lines: bullets([
           [
             'Spieler, die sich abmelden, bleiben in deiner Welt und schlendern umher, bis der echte Spieler zurückkommt.',
-            { settings: ['offlinePlayers'] },
           ],
           ['Sie verhalten sich ganz unterschiedlich: Wie, das entdeckst du selbst.'],
           [
@@ -191,7 +189,7 @@ export const de: Messages = {
           ],
           [
             'Du wählst, wie weit sie fliegen und welche erscheinen.',
-            { settings: ['birdMaxDistance', 'chooseBirds'] },
+            { settings: ['birdMaxDistance'] },
           ],
           [
             { strong: 'Nur optisch' },
@@ -210,16 +208,8 @@ export const de: Messages = {
             'Ferne Kreaturen haben keine KI, nur einfache Animationen: Du kannst deine Simulationsdistanz senken und siehst trotzdem Kreaturen in der Ferne.',
           ],
           [
-            'Wähl eine Bildrate: Die Mod rendert mehr Kreaturen, solange dein Spiel mithält, und weniger, wenn es langsamer wird.',
-            { settings: ['targetFpsOn', 'targetFps'] },
-          ],
-          [
             'Je mehr Kreaturen du renderst, desto mehr FPS kostet es. Eine Voreinstellung stellt alles auf einmal ein.',
             { settings: ['preset'] },
-          ],
-          [
-            'Vorsicht: Sind diese beiden Einstellungen gleichzeitig unbegrenzt, kann das Spiel abstürzen.',
-            { settings: ['maxDistantMobs', 'mobMaxDistance'] },
           ],
         ]),
         where: 'Alles läuft in deinem Spiel. Der Server teilt nur Positionen.',
